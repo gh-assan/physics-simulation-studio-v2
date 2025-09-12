@@ -37,8 +37,19 @@ try {
     console.warn('⚠️  Could not check git status');
 }
 
-// Step 3: Run tests to establish baseline
-console.log('\n3. Establishing test baseline...');
+// Step 3: Run linter
+console.log('\n3. Running linter...');
+try {
+    execSync('npm run lint', { stdio: 'inherit' });
+    console.log('✅ Linter passed');
+} catch (error) {
+    console.error('❌ Linter failed!');
+    console.error('Fix linting errors before making changes.');
+    process.exit(1);
+}
+
+// Step 4: Run tests to establish baseline
+console.log('\n4. Establishing test baseline...');
 try {
     execSync('npm test', { stdio: 'inherit' });
     console.log('✅ All tests passing - baseline established');
@@ -48,8 +59,8 @@ try {
     process.exit(1);
 }
 
-// Step 4: Check build
-console.log('\n4. Checking build status...');
+// Step 5: Check build
+console.log('\n5. Checking build status...');
 try {
     execSync('npm run build', { stdio: 'pipe' });
     console.log('✅ Build successful');
@@ -59,7 +70,7 @@ try {
     process.exit(1);
 }
 
-// Step 5: Display reminder checklist
+// Step 6: Display reminder checklist
 console.log('\n📋 REMINDER CHECKLIST:');
 console.log('Before making changes, ensure you:');
 console.log('□ Understand what you\'re changing and why');

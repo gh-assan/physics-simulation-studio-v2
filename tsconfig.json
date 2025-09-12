@@ -1,0 +1,21 @@
+
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ES2020",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
+    "baseUrl": ".",
+    "paths": {
+      "@core/*": ["src/core/*"],
+      "@plugins/*": ["src/plugins/*"],
+      "@interfaces/*": ["src/interfaces/*"],
+      "@studio/*": ["src/studio/*"]
+    },
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

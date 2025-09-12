@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "tests/**/*.ts",
+    "jest.setup.ts",
+    "vite.config.ts",
+    ".eslintrc.json",
+    ".prettierrc.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "build",
+    "dist",
+    "out",
+    "coverage"
+  ]
+}

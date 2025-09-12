@@ -1,0 +1,16 @@
+{
+  "timestamp": "2025-08-12T09:19:12.114Z",
+  "compliance": true,
+  "violations": [],
+  "protocolFiles": {
+    "docs/development/protocols/assistant-protocol.md": true,
+    "docs/development/protocols/tdd-protocol.md": true,
+    "docs/development/protocols/development-protocol.md": true
+  },
+  "enforcementMechanisms": {
+    "gitHooks": true,
+    "npmScripts": true,
+    "vscodeSettings": true,
+    "snippets": true
+  }
+}

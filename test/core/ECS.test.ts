@@ -82,9 +82,10 @@ describe('ECS Core', () => {
     entity.addComponent(new Position());
     ecsWorld.addEntity(entity);
 
-    const mockSystem = {
-      execute: jest.fn(),
-    } as unknown as System; // Mock the system's execute method
+    class MockSystem extends System {
+      execute = jest.fn();
+    }
+    const mockSystem = new MockSystem();
     ecsWorld.addSystem(mockSystem);
 
     ecsWorld.run(1); // Run with delta time 1

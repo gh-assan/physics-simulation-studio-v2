@@ -12,7 +12,7 @@ console.log(`
 This project has MANDATORY protocols that MUST be followed.
 
 📋 BEFORE making ANY code changes:
-   1. Read: docs/development/protocols/assistant-protocol.md
+   1. Read: docs/protocols/assistant-protocol.md
    2. Run: npm run pre-change
    3. Write failing tests FIRST
    4. Write minimal code to pass tests
@@ -34,7 +34,7 @@ This project has MANDATORY protocols that MUST be followed.
 `);
 
 // Check if protocols are in place
-const protocolFile = 'docs/development/protocols/assistant-protocol.md';
+const protocolFile = 'docs/protocols/assistant-protocol.md';
 if (fs.existsSync(protocolFile)) {
   console.log('✅ AI Assistant Protocol: ACTIVE');
 } else {

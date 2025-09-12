@@ -4,28 +4,28 @@
 
 ### **Before Making ANY Code Changes:**
 
-#### 1. **Understanding Phase** (30 minutes minimum)
+#### 1. **Understanding
 - [ ] Read existing documentation about the component
 - [ ] Run current tests and document results  
 - [ ] Understand current architecture and why it exists
 - [ ] Identify all files that will be affected
 - [ ] List all systems that depend on what you're changing
 
-#### 2. **Impact Assessment** (15 minutes minimum)
+#### 2. **Impact Assessment** 
 - [ ] What other plugins/systems use this code?
 - [ ] What tests cover this functionality?
 - [ ] What would break if this component fails?
 - [ ] How will users be affected?
 - [ ] Is this a breaking change or enhancement?
 
-#### 3. **Change Plan** (15 minutes minimum)  
+#### 3. **Change Plan** 
 - [ ] Write specific failing test for desired behavior
 - [ ] Define minimal change needed to pass test
 - [ ] Identify validation steps for each change
 - [ ] Plan rollback strategy if changes fail
 - [ ] Set maximum time limit for change attempt
 
-#### 4. **Backup Strategy** (5 minutes)
+#### 4. **Backup Strategy**
 - [ ] Backup current working files
 - [ ] Tag current git state
 - [ ] Document current working behavior
@@ -42,9 +42,7 @@
 - [ ] All original tests still pass
 - [ ] New test passes
 - [ ] Build succeeds
-- [ ] Manual testing confirms expected behavior
 - [ ] Documentation updated
-- [ ] Rollback tested and confirmed working
 
 ## 🚨 **STOP Conditions**
 If ANY of these occur, STOP and rollback:

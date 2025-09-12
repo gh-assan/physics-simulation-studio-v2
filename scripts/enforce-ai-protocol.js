@@ -9,7 +9,7 @@ console.log('==================================');
 
 class ProtocolEnforcer {
   constructor() {
-    this.protocolFile = 'docs/development/protocols/assistant-protocol.md';
+    this.protocolFile = 'docs/protocols/assistant-protocol.md';
     this.violations = [];
     this.compliance = true;
   }
@@ -25,10 +25,10 @@ class ProtocolEnforcer {
 
     // Check required protocol files
     const requiredFiles = [
-      'docs/development/protocols/tdd-protocol.md',
-      'docs/development/protocols/change-safety.md',
-      'docs/development/protocols/rollback-strategy.md',
-      'docs/development/protocols/development-protocol.md'
+      'docs/protocols/tdd-protocol.md',
+      'docs/protocols/change-safety.md',
+      'docs/protocols/rollback-strategy.md',
+      'docs/protocols/development-protocol.md'
     ];
 
     for (const file of requiredFiles) {
@@ -115,9 +115,9 @@ class ProtocolEnforcer {
       compliance: this.compliance,
       violations: this.violations,
       protocolFiles: {
-        'docs/development/protocols/assistant-protocol.md': fs.existsSync('docs/development/protocols/assistant-protocol.md'),
-        'docs/development/protocols/tdd-protocol.md': fs.existsSync('docs/development/protocols/tdd-protocol.md'),
-        'docs/development/protocols/development-protocol.md': fs.existsSync('docs/development/protocols/development-protocol.md')
+        'docs/protocols/assistant-protocol.md': fs.existsSync('docs/protocols/assistant-protocol.md'),
+        'docs/protocols/tdd-protocol.md': fs.existsSync('docs/protocols/tdd-protocol.md'),
+        'docs/protocols/development-protocol.md': fs.existsSync('docs/protocols/development-protocol.md')
       },
       enforcementMechanisms: {
         gitHooks: fs.existsSync('.githooks/pre-commit'),

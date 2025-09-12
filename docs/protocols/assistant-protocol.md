@@ -96,10 +96,10 @@ npm test  # Verify system restored
 Before starting ANY development work, AI assistant MUST:
 
 1. Confirm all protocol files exist:
-   - `docs/development/protocols/tdd-protocol.md`
-   - `docs/development/protocols/change-safety.md`
-   - `docs/development/protocols/rollback-strategy.md`
-   - `docs/reports/postmortems/system-failures.md`
+   - `docs/protocols/tdd-protocol.md`
+   - `docs/protocols/change-safety.md`
+   - `docs/protocols/rollback-strategy.md`
+   - `docs/postmortems/system-failures.md`
 
 2. **Read the Learning Postmortem** to avoid repeating common mistakes:
    - Review command reference card

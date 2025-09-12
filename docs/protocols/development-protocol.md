@@ -55,9 +55,9 @@ or use VS Code Task: `🔒 Safe Commit`
 
 ### **💡 Protocol Files Reference:**
 
-- `docs/development/protocols/tdd-protocol.md` - Test-First Development Rules
-- `docs/development/protocols/change-safety.md` - Pre-change analysis requirements
-- `docs/development/protocols/rollback-strategy.md` - Emergency recovery procedures  
+- `docs/protocols/tdd-protocol.md` - Test-First Development Rules
+- `docs/protocols/change-safety.md` - Pre-change analysis requirements
+- `docs/protocols/rollback-strategy.md` - Emergency recovery procedures  
 - `docs/reports/postmortems/system-failures.md` - Learning from past failures
 
 ## **⚡ This System Prevents:**

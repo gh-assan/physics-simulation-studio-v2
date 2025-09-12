@@ -9,9 +9,9 @@ console.log('===========================');
 // Step 1: Verify all protocol files exist
 console.log('\n1. Checking protocol files...');
 const requiredFiles = [
-    'docs/development/protocols/tdd-protocol.md',
-    'docs/development/protocols/change-safety.md',
-    'docs/development/protocols/rollback-strategy.md'
+    'docs/protocols/tdd-protocol.md',
+    'docs/protocols/change-safety.md',
+    'docs/protocols/rollback-strategy.md'
 ];
 
 for (const file of requiredFiles) {

@@ -1,4 +1,4 @@
-import { IApplicationEventBus } from "../interfaces/IApplicationEventBus";
+import { IApplicationEventBus } from '../interfaces/IApplicationEventBus';
 
 export class ApplicationEventBus implements IApplicationEventBus {
   private subscribers: { [event: string]: ((data?: any) => void)[] } = {};

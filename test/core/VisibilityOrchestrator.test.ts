@@ -23,6 +23,8 @@ describe('VisibilityOrchestrator', () => {
     mockPane = new Pane(); // Create a new mocked Pane instance
     mockUIManager = {
       getPane: jest.fn(() => mockPane), // Return the mocked Pane instance
+      setupPluginSelection: jest.fn(),
+      setupApplicationSettings: jest.fn(),
     };
     visibilityOrchestrator = new VisibilityOrchestrator(graphicsManager, mockUIManager);
   });

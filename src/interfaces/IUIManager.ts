@@ -2,5 +2,6 @@ import { Pane } from 'tweakpane';
 
 export interface IUIManager {
   getPane(): Pane;
-  // Add more methods as needed for UI management
+  setupPluginSelection(plugins: Array<{getName(): string}>, onPluginChange: (pluginName: string) => void): void;
+  setupApplicationSettings(settings: {theme: string, backgroundColor: string}, onSettingsChange: (settings: any) => void): void;
 }

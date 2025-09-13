@@ -29,6 +29,14 @@ class MockComponent extends Component {
   testBoolean = true;
 }
 
+// Define another mock component with a schema
+class AnotherMockComponent extends Component {
+  static schema: IParameterSchema = {
+    testString: { type: 'string', label: 'Test String', default: 'hello' },
+  };
+  testString = 'hello';
+}
+
 describe('PropertyInspectorSystem', () => {
   let mockUIManager: IUIManager;
   let propertyInspectorSystem: PropertyInspectorSystem;
@@ -61,5 +69,24 @@ describe('PropertyInspectorSystem', () => {
     const mockFolder = (mockPane.addFolder as jest.Mock).mock.results[0].value;
     expect(mockFolder.addBinding).toHaveBeenCalledWith(component, 'testNumber', expect.any(Object));
     expect(mockFolder.addBinding).toHaveBeenCalledWith(component, 'testBoolean', expect.any(Object));
+  });
+
+  it('should generate UI controls for multiple components on an entity', () => {
+    const entity = new Entity();
+    const component1 = new MockComponent();
+    const component2 = new AnotherMockComponent();
+    entity.addComponent(component1);
+    entity.addComponent(component2);
+
+    propertyInspectorSystem.execute([entity], 0);
+
+    // Expect addBinding to be called for MockComponent's properties
+    const mockFolder1 = (mockPane.addFolder as jest.Mock).mock.results[0].value;
+    expect(mockFolder1.addBinding).toHaveBeenCalledWith(component1, 'testNumber', expect.any(Object));
+    expect(mockFolder1.addBinding).toHaveBeenCalledWith(component1, 'testBoolean', expect.any(Object));
+
+    // Expect addBinding to be called for AnotherMockComponent's properties
+    const mockFolder2 = (mockPane.addFolder as jest.Mock).mock.results[1].value;
+    expect(mockFolder2.addBinding).toHaveBeenCalledWith(component2, 'testString', expect.any(Object));
   });
 });

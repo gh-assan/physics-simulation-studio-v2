@@ -37,9 +37,6 @@ export class PropertyInspectorSystem extends System {
               });
             }
           }
-          // For now, we only process the first component with a schema
-          // In a real scenario, we might want to process all or a specific one
-          break;
         }
       }
     });

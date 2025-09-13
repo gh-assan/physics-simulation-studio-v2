@@ -13,6 +13,7 @@ describe('PluginRegistry Plugin Loading', () => {
   let studio: Studio;
   let mockWorld: World;
   let pluginRegistry: PluginRegistry;
+  let warnSpy: jest.SpyInstance;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -20,6 +21,12 @@ describe('PluginRegistry Plugin Loading', () => {
     // Create a mock Rapier world
     mockWorld = {} as World;
     pluginRegistry = new PluginRegistry(studio, mockWorld);
+    // Silence warn output while capturing messages for assertions
+    warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    warnSpy.mockRestore();
   });
 
   describe('autoRegisterPlugins', () => {
@@ -93,6 +100,8 @@ describe('PluginRegistry Plugin Loading', () => {
       // No plugins should be loaded
       const plugins = pluginRegistry.getPlugins();
       expect(plugins).toHaveLength(0);
+      // Expect a warning about missing directory or manifest
+      expect(warnSpy).toHaveBeenCalled();
     });
 
     it('should handle malformed plugin.json gracefully', async () => {
@@ -104,6 +113,7 @@ describe('PluginRegistry Plugin Loading', () => {
 
       // Should handle JSON parse errors gracefully
       await expect(pluginRegistry.autoRegisterPlugins()).resolves.not.toThrow();
+      expect(warnSpy).toHaveBeenCalled();
     });
   });
 

@@ -27,6 +27,8 @@ export class Studio implements IStudio {
   private isPausedState = false;
   private lastFrameTime = 0;
   private currentDeltaTime: number = 1 / 60; // Default to 60 FPS initially
+  private timeScale = 1;
+  private singleStepRequested = false;
   private performanceMetrics = {
     fps: 60,
     frameTime: 1 / 60,
@@ -81,20 +83,35 @@ export class Studio implements IStudio {
 
     // Start the main update/render loop with enhanced timing
     this.lastFrameTime = performance.now();
-    this.graphics.addRenderCallback((deltaTime) => {
-      if (!this.isPausedState) {
-        // Calculate proper delta time
-        const currentTime = performance.now();
-        this.currentDeltaTime = (currentTime - this.lastFrameTime) / 1000; // Convert to seconds
-        this.lastFrameTime = currentTime;
+    this.graphics.addRenderCallback((_ignored) => {
+      const currentTime = performance.now();
+      let rawDelta = (currentTime - this.lastFrameTime) / 1000;
+      if (rawDelta <= 0) rawDelta = 0.000001; // guard
+      this.lastFrameTime = currentTime;
 
-        // Update performance metrics
-        this.updatePerformanceMetrics(this.currentDeltaTime);
+      // Apply pause / single-step logic
+      if (this.isPausedState && !this.singleStepRequested) {
+        return; // fully paused
+      }
 
-        // Update the render orchestrator with proper delta time (only if physics is initialized)
-        if (this.physics.isInitialized()) {
-          this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
-        }
+      // Determine effective delta with time scaling
+      const scaled = rawDelta * this.timeScale;
+      this.currentDeltaTime = scaled;
+
+      // Reset single-step if it was requested
+      const wasSingleStep = this.singleStepRequested;
+      this.singleStepRequested = false;
+
+      // Update metrics based on unscaled raw delta (real frame time)
+      this.updatePerformanceMetrics(rawDelta);
+
+      if (this.physics.isInitialized()) {
+        this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
+      }
+
+      if (wasSingleStep && this.isPausedState) {
+        // remain paused after single step
+        return;
       }
     });
     this.graphics.start();
@@ -152,6 +169,26 @@ export class Studio implements IStudio {
 
   public isPaused(): boolean {
     return this.isPausedState;
+  }
+
+  // Simulation control methods
+  public setTimeScale(scale: number): void {
+    if (scale <= 0) scale = 0.0001; // prevent zero divide
+    this.timeScale = scale;
+    this.eventBus.publish('time-scale-changed', { scale });
+  }
+
+  public getTimeScale(): number {
+    return this.timeScale;
+  }
+
+  public stepOnce(): void {
+    if (!this.isPausedState) {
+      // If running, pause first to achieve deterministic single frame
+      this.pause();
+    }
+    this.singleStepRequested = true;
+    this.eventBus.publish('single-step');
   }
 
   public getPerformanceMetrics(): typeof this.performanceMetrics {

@@ -7,7 +7,7 @@ import { Pane } from 'tweakpane';
 // Mock Tweakpane
 jest.mock('tweakpane', () => ({
   Pane: jest.fn(() => ({
-    hidden: false, // Add hidden property to mock
+    hidden: false, // The 'hidden' property is required to test visibility state changes in the VisibilityOrchestrator
   })),
 }));
 

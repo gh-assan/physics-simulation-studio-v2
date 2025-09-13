@@ -48,6 +48,12 @@ describe('ECS Core', () => {
     expect(entity.getComponent(Position)?.x).toBe(0);
   });
 
+  it('should have a valid UUID as an id', () => {
+    const entity = new Entity();
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    expect(entity.id).toMatch(uuidRegex);
+  });
+
   it('should update component data through a system', () => {
     const entity = new Entity();
     entity.addComponent(new Position());

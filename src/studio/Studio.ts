@@ -118,12 +118,23 @@ export class Studio implements IStudio {
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
+      // Decay collision flashes each frame
+      (this.graphics as any).updateCollisionFlashes?.();
+
       if (wasSingleStep && this.isPausedState) {
         // remain paused after single step
         return;
       }
     });
     this.graphics.start();
+
+    // Subscribe to synthetic collision events for visual flash
+    this.eventBus.subscribe('collision', (payload: any) => {
+      const ids: string[] = [];
+      if (payload?.a) ids.push(payload.a);
+      if (payload?.b) ids.push(payload.b);
+      (this.graphics as any).flashCollision?.(ids);
+    });
     this.logger.info('Studio: Graphics manager started.');
 
     this.logger.info('Studio: Application started.');

@@ -10,6 +10,9 @@ export class GraphicsManager implements IGraphicsManager {
   private meshes: Map<string, THREE.Mesh> = new Map();
   private highlightedId: string | null = null;
   private originalMaterialCache: Map<string, THREE.Material | THREE.Material[]> = new Map();
+  // Collision flash tracking
+  private collisionFlash: Map<string, number> = new Map(); // id -> frames remaining
+  private pendingCollisionFlash: Set<string> = new Set();
 
   constructor() {
     this.scene = new THREE.Scene();
@@ -272,6 +275,53 @@ export class GraphicsManager implements IGraphicsManager {
     mesh.material = highlightMat;
     (mesh.userData ||= {}).__highlighted = true;
     this.highlightedId = id;
+  }
+
+  /**
+   * Trigger a temporary collision flash on the provided entity ids.
+   * Each call resets the flash duration (1 frame) so consecutive events persist until a quiet frame.
+   */
+  public flashCollision(ids: string[]): void {
+    ids.forEach(id => {
+      const mesh = this.meshes.get(id);
+      if (!mesh) {
+        // Defer until mesh is available
+        this.pendingCollisionFlash.add(id);
+        return;
+      }
+      (mesh.userData ||= {}).__collisionFlash = true;
+      this.collisionFlash.set(id, 2); // two decrement cycles => visible for one full frame after event
+    });
+  }
+
+  /**
+   * Called once per render update to decay collision flash flags.
+   */
+  public updateCollisionFlashes(): void {
+    for (const [id, frames] of [...this.collisionFlash.entries()]) {
+      const next = frames - 1;
+      if (next <= 0) {
+        const mesh = this.meshes.get(id);
+        if (mesh && mesh.userData) {
+          delete mesh.userData.__collisionFlash;
+        }
+        this.collisionFlash.delete(id);
+      } else {
+        this.collisionFlash.set(id, next);
+      }
+    }
+
+    // Apply any pending flashes whose meshes now exist
+    if (this.pendingCollisionFlash.size) {
+      [...this.pendingCollisionFlash].forEach(id => {
+        const mesh = this.meshes.get(id);
+        if (mesh) {
+          (mesh.userData ||= {}).__collisionFlash = true;
+          this.collisionFlash.set(id, 2);
+          this.pendingCollisionFlash.delete(id);
+        }
+      });
+    }
   }
 
   private getRandomColor(): number {

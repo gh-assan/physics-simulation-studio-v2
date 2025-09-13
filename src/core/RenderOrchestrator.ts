@@ -25,6 +25,8 @@ export class RenderOrchestrator {
     this.renderers.forEach(renderer => {
       renderer.update(physicsWorld, scene, deltaTime); // Pass physicsWorld and scene
     });
+    // Update transient visual effects (e.g., collision flashes)
+    (this.graphicsManager as any).updateCollisionFlashes?.();
     // Render the scene (handled by GraphicsManager in real impl)
   }
 }

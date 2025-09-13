@@ -10,11 +10,16 @@ jest.mock('three', () => {
       setClearColor: jest.fn(), // Add setClearColor method to mock
       dispose: jest.fn(), // Add dispose method to mock
     })),
-    Scene: jest.fn(() => ({
-      add: jest.fn(),
-      remove: jest.fn(),
-      getObjectByName: jest.fn(), // Add getObjectByName method to mock
-    })),
+    Scene: jest.fn(() => {
+      const children: any[] = [];
+      const sceneObj: any = {
+        children,
+        add: jest.fn((obj: any) => { children.push(obj); obj.parent = sceneObj; }),
+        remove: jest.fn((obj: any) => { const i = children.indexOf(obj); if (i >= 0) children.splice(i,1); }),
+        getObjectByName: jest.fn(),
+      };
+      return sceneObj;
+    }),
         PerspectiveCamera: jest.fn(() => ({
           position: { set: jest.fn() },
           lookAt: jest.fn(),

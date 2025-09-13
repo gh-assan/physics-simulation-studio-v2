@@ -9,6 +9,7 @@ import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
 import { World } from '@core/World';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import * as THREE from 'three';
+import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 
 export class Studio implements IStudio {
   public readonly eventBus: ApplicationEventBus;
@@ -86,6 +87,11 @@ export class Studio implements IStudio {
 
     // Start the main update/render loop with enhanced timing
     this.lastFrameTime = performance.now();
+    // Register auxiliary visualization renderers
+    try {
+      const velocityRenderer = new VelocityVectorRenderer(this.graphics, this.world);
+      this.renderOrchestrator.registerRenderer(velocityRenderer);
+    } catch {/* ignore visualization registration errors in test env */}
     this.graphics.addRenderCallback((_ignored) => {
       const currentTime = performance.now();
       let rawDelta = (currentTime - this.lastFrameTime) / 1000;

@@ -38,6 +38,7 @@ describe('RenderOrchestrator', () => {
       removePhysicsObject: jest.fn(),
       updateObjectTransform: jest.fn(),
       getMesh: jest.fn(),
+      highlightSelection: jest.fn(),
     };
 
     mockRenderer = {

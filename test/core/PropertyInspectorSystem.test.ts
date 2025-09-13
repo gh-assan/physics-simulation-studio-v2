@@ -50,6 +50,7 @@ describe('PropertyInspectorSystem', () => {
       setupApplicationSettings: jest.fn(),
       setupSimulationControls: jest.fn(),
       setupPhysicsSettings: jest.fn(),
+      setupDemoScenes: jest.fn(),
     };
     propertyInspectorSystem = new PropertyInspectorSystem(mockUIManager);
   });

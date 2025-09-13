@@ -36,6 +36,8 @@ export class Studio implements IStudio {
     fpsHistory: [] as number[],
   };
   private selectedEntityId: string | null = null;
+  // Demo scene state
+  private demoSceneBuilt = false;
 
   constructor() {
     this.logger = new Logger(); // Initialize the logger
@@ -172,6 +174,11 @@ export class Studio implements IStudio {
         this.eventBus.publish('physics-settings-changed', { timestep: dt });
       },
     });
+
+    // Demo scenes UI
+    this.ui.setupDemoScenes({
+      buildTower: (p) => this.buildTower(p),
+    });
   }
 
   // Enhanced application loop methods
@@ -223,7 +230,9 @@ export class Studio implements IStudio {
 
   // Scene interaction methods
   public selectEntity(id: string): void {
+    // Apply highlight via graphics manager
     this.selectedEntityId = id;
+    this.graphics.highlightSelection(id);
     this.eventBus.publish('entity-selected', { id });
   }
 
@@ -256,6 +265,37 @@ export class Studio implements IStudio {
 
     this.selectedEntityId = null;
     this.eventBus.publish('scene-reset');
+  }
+
+  // Demo scene builder: constructs a tower of blocks using the rigid-body plugin components via UIManager API.
+  public buildTower(params: { rows: number; blocksPerRow: number; spacing: number; jitter?: number }): void {
+    const { rows, blocksPerRow, spacing, jitter = 0 } = params;
+    if (rows <= 0 || blocksPerRow <= 0) return;
+    let count = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < blocksPerRow; c++) {
+        const x = (c - (blocksPerRow - 1) / 2) * spacing + (Math.random() * 2 - 1) * jitter;
+        const y = r * spacing * 1.1 + 0.5; // slight vertical spacing
+        const z = (Math.random() * 2 - 1) * jitter;
+        const entity = this.ui.createPhysicsObject({
+          shape: 'cube',
+          size: { x: 1, y: 1, z: 1 },
+            mass: 1,
+            friction: 0.5,
+            restitution: 0.1,
+            position: { x, y, z },
+            rotation: { x: 0, y: 0, z: 0, w: 1 },
+            world: this.world,
+        });
+        // Eagerly create a matching mesh so selection/highlight visuals are available immediately
+        try {
+          this.graphics.createPhysicsObject(entity.id, 'cube', { x, y, z }, { width: 1, height: 1, depth: 1 });
+        } catch { /* ignore if graphics creation fails in test environment */ }
+        count++;
+      }
+    }
+    this.demoSceneBuilt = true;
+    this.eventBus.publish('demo-scene-built', { total: count });
   }
 
   private updatePerformanceMetrics(deltaTime: number): void {

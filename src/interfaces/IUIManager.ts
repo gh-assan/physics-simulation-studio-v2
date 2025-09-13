@@ -18,4 +18,7 @@ export interface IUIManager {
     getTimestep(): number;
     setTimestep(dt: number): void;
   }): void;
+  setupDemoScenes(api: {
+    buildTower(params: { rows:number; blocksPerRow:number; spacing:number; jitter?: number }): void;
+  }): void;
 }

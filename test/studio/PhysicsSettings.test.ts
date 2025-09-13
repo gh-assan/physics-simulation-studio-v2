@@ -54,6 +54,7 @@ describe('Physics Settings', () => {
         setupApplicationSettings() {}
         setupSimulationControls() {}
         setupPhysicsSettings(api: any) { this.physicsCb = api; controlCapture.api = api; }
+        setupDemoScenes() {}
       })();
     });
 

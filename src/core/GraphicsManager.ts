@@ -8,6 +8,8 @@ export class GraphicsManager implements IGraphicsManager {
   private renderer: THREE.WebGLRenderer;
   private cameraControls!: OrbitControls;
   private meshes: Map<string, THREE.Mesh> = new Map();
+  private highlightedId: string | null = null;
+  private originalMaterialCache: Map<string, THREE.Material | THREE.Material[]> = new Map();
 
   constructor() {
     this.scene = new THREE.Scene();
@@ -239,6 +241,37 @@ export class GraphicsManager implements IGraphicsManager {
 
   public getMesh(id: string): THREE.Mesh | undefined {
     return this.meshes.get(id);
+  }
+
+  public highlightSelection(id: string | null): void {
+    // Always clear any existing highlight first to ensure deterministic state
+    if (this.highlightedId) {
+      const prevId = this.highlightedId;
+      const prevMesh = this.meshes.get(prevId);
+      const original = this.originalMaterialCache.get(prevId);
+      if (prevMesh && original) {
+        prevMesh.material = original as any;
+        (prevMesh.userData ||= {}).__highlighted = false;
+      } else if (prevMesh) {
+        // Fallback: even if original material missing, ensure flag cleared
+        (prevMesh.userData ||= {}).__highlighted = false;
+      }
+      this.originalMaterialCache.delete(prevId);
+      this.highlightedId = null;
+    }
+
+    if (!id) return; // nothing new to highlight
+    const mesh = this.meshes.get(id);
+    if (!mesh) return; // entity has no mesh yet
+
+    // Cache original material (only if not already cached to avoid overwriting on re-select)
+    if (!this.originalMaterialCache.has(id)) {
+      this.originalMaterialCache.set(id, mesh.material);
+    }
+    const highlightMat = new THREE.MeshLambertMaterial({ color: 0xffff00, emissive: 0x333300 });
+    mesh.material = highlightMat;
+    (mesh.userData ||= {}).__highlighted = true;
+    this.highlightedId = id;
   }
 
   private getRandomColor(): number {

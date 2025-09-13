@@ -18,4 +18,5 @@ export interface IGraphicsManager {
   removePhysicsObject(id: string): void;
   updateObjectTransform(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void;
   getMesh(id: string): THREE.Mesh | undefined;
+  highlightSelection(id: string | null): void;
 }

@@ -49,6 +49,7 @@ describe('Scene Interaction', () => {
       start: jest.fn(),
       stop: jest.fn(),
       getScene: jest.fn(() => scene),
+      highlightSelection: jest.fn(),
     };
     (require('@core/GraphicsManager') as any).GraphicsManager.mockImplementation(() => graphicsMock);
 

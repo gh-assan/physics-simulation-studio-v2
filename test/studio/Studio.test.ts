@@ -1,8 +1,23 @@
 import { Studio } from '../../src/studio/Studio';
+import { PhysicsEngine } from '@core/PhysicsEngine';
 
 // Mock the core modules to avoid initialization issues in tests
 jest.mock('@core/GraphicsManager');
-jest.mock('@core/PhysicsEngine');
+jest.mock('@core/PhysicsEngine', () => {
+  const mockPhysicsEngineInstance = {
+    init: jest.fn().mockResolvedValue(undefined),
+    isInitialized: jest.fn(() => true),
+    getWorld: jest.fn(() => ({})),
+    step: jest.fn(),
+    setGravity: jest.fn(),
+    getGravity: jest.fn(() => ({ x: 0, y: -9.81, z: 0 })),
+    setTimestep: jest.fn(),
+    getTimestep: jest.fn(() => 1 / 60),
+  };
+  return {
+    PhysicsEngine: jest.fn(() => mockPhysicsEngineInstance),
+  };
+});
 jest.mock('@core/UIManager');
 jest.mock('@core/World');
 jest.mock('@core/RenderOrchestrator');
@@ -11,9 +26,12 @@ jest.mock('@core/PluginRegistry');
 
 describe('Studio Application Loop', () => {
   let studio: Studio;
+  let mockPhysicsEngine: jest.Mocked<PhysicsEngine>;
 
   beforeEach(() => {
     studio = new Studio();
+    // Get the instance of the mocked PhysicsEngine
+    mockPhysicsEngine = studio.physics as jest.Mocked<PhysicsEngine>;
   });
 
   it('should be initialized', () => {
@@ -47,5 +65,14 @@ describe('Studio Application Loop', () => {
     expect(metrics).toHaveProperty('fps');
     expect(metrics).toHaveProperty('frameTime');
     expect(metrics).toHaveProperty('totalFrames');
+  });
+
+  it('should call physics.step() in the main loop', async () => {
+    await studio.start();
+    // Simulate one animation frame
+    const renderCallback = (studio.graphics.addRenderCallback as jest.Mock).mock.calls[0][0];
+    renderCallback(0.016); // Simulate a delta time
+
+    expect(mockPhysicsEngine.step).toHaveBeenCalled();
   });
 });

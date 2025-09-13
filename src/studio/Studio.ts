@@ -71,9 +71,9 @@ export class Studio implements IStudio {
       // Continue without physics for basic rendering
     }
 
-    // Skip plugin loading for now to test basic rendering
-    // await this.pluginRegistry.autoRegisterPlugins();
-    this.logger.info('Studio: Skipping plugins for initial test.');
+    // Enable plugin loading now that we've fixed the error handling
+    await this.pluginRegistry.autoRegisterPlugins();
+    this.logger.info('Studio: Plugin auto-registration completed.');
 
     // Setup UI
     this.setupUI();

@@ -175,4 +175,103 @@ export class GraphicsManager implements IGraphicsManager {
       mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
     }
   }
+
+  // New physics object management methods
+  public removeTestObjects(): void {
+    // Remove the static test objects
+    const testCube = this.meshes.get('test-cube');
+    const testSphere = this.meshes.get('test-sphere');
+
+    if (testCube) {
+      this.scene.remove(testCube);
+      this.meshes.delete('test-cube');
+    }
+
+    if (testSphere) {
+      this.scene.remove(testSphere);
+      this.meshes.delete('test-sphere');
+    }
+  }
+
+  public createPhysicsObject(id: string, type: 'cube' | 'sphere' | 'cylinder', position: { x: number; y: number; z: number }, size: any): THREE.Mesh {
+    let geometry: THREE.BufferGeometry;
+
+    switch (type) {
+      case 'cube':
+        geometry = new THREE.BoxGeometry(
+          size.width || 1,
+          size.height || 1,
+          size.depth || 1
+        );
+        break;
+      case 'sphere':
+        geometry = new THREE.SphereGeometry(
+          size.radius || 0.5,
+          32,
+          32
+        );
+        break;
+      case 'cylinder':
+        geometry = new THREE.CylinderGeometry(
+          size.radius || 0.5,
+          size.radius || 0.5,
+          size.height || 1,
+          32
+        );
+        break;
+      default:
+        throw new Error(`Unsupported physics object type: ${type}`);
+    }
+
+    // Create material with physics-appropriate appearance
+    const material = new THREE.MeshLambertMaterial({
+      color: this.getRandomColor(),
+      transparent: false
+    });
+
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(position.x, position.y, position.z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+
+    this.scene.add(mesh);
+    this.meshes.set(id, mesh);
+
+    return mesh;
+  }
+
+  public removePhysicsObject(id: string): void {
+    const mesh = this.meshes.get(id);
+    if (mesh) {
+      this.scene.remove(mesh);
+      this.meshes.delete(id);
+    }
+  }
+
+  public updateObjectTransform(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
+    const mesh = this.meshes.get(id);
+    if (mesh) {
+      mesh.position.set(position.x, position.y, position.z);
+      mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
+    }
+  }
+
+  public getMesh(id: string): THREE.Mesh | undefined {
+    return this.meshes.get(id);
+  }
+
+  private getRandomColor(): number {
+    // Generate pleasant colors for physics objects
+    const colors = [
+      0xff6b6b, // Red
+      0x4ecdc4, // Teal
+      0x45b7d1, // Blue
+      0x96ceb4, // Green
+      0xffeaa7, // Yellow
+      0xdda0dd, // Plum
+      0xf39c12, // Orange
+      0xe74c3c, // Dark red
+    ];
+    return colors[Math.floor(Math.random() * colors.length)];
+  }
 }

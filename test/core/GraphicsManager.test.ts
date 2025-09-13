@@ -1,4 +1,4 @@
-import { GraphicsManager } from '../../src/core/GraphicsManager';
+import { GraphicsManager } from '@core/GraphicsManager';
 import { IGraphicsManager } from '../../src/interfaces/IGraphicsManager';
 
 jest.mock('three', () => {

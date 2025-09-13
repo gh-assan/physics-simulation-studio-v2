@@ -1,0 +1,4 @@
+{
+  "name": "Rigid Body Plugin",
+  "main": "index.ts"
+}

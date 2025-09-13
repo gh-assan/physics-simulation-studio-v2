@@ -1,7 +1,13 @@
 import { Component } from './Component';
+import { v4 as uuidv4 } from 'uuid';
 
 export class Entity {
+  public readonly id: string;
   private components = new Map<new () => Component, Component>();
+
+  constructor() {
+    this.id = uuidv4();
+  }
 
   public addComponent<T extends Component>(component: T): T {
     this.components.set(component.constructor as new () => Component, component);

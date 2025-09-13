@@ -47,6 +47,7 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^22.7.5",
     "@types/three": "^0.178.0",
+    "@types/uuid": "^10.0.0",
     "canvas": "^3.1.2",
     "eslint": "^8.57.1",
     "globals": "^16.3.0",
@@ -69,6 +70,7 @@
     "chartjs-adapter-date-fns": "^3.0.0",
     "date-fns": "^4.1.0",
     "three": "^0.178.0",
-    "tweakpane": "^4.0.5"
+    "tweakpane": "^4.0.5",
+    "uuid": "^13.0.0"
   }
 }

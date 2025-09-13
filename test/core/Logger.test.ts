@@ -1,4 +1,4 @@
-import { Logger } from '../../src/core/Logger';
+import { Logger } from '@core/Logger';
 import { ILogger } from '../../src/interfaces/ILogger';
 
 describe('Logger', () => {

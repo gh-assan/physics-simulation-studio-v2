@@ -1,4 +1,4 @@
-import { PluginRegistry } from '../../src/core/PluginRegistry';
+import { PluginRegistry } from '@core/PluginRegistry';
 import { ISimulationPlugin } from '../../src/interfaces/ISimulationPlugin';
 import { IStudio } from '../../src/interfaces/IStudio';
 import { World } from '@dimforge/rapier3d-compat'; // Mocked
@@ -26,8 +26,8 @@ jest.mock('path', () => ({
 
 // Mock the dynamic import function
 const mockImport = jest.fn();
-jest.mock('../../src/core/PluginRegistry', () => {
-  const originalModule = jest.requireActual('../../src/core/PluginRegistry');
+jest.mock('@core/PluginRegistry', () => {
+  const originalModule = jest.requireActual('@core/PluginRegistry');
   return {
     ...originalModule,
     PluginRegistry: class extends originalModule.PluginRegistry {

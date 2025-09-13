@@ -1,16 +1,20 @@
 module.exports = {
-  transform: {
-    '^.+\.(ts|tsx)$': 'ts-jest',
-  },
+  preset: 'ts-jest',
   testEnvironment: 'jsdom',
+  testMatch: ['<rootDir>/test/**/*.test.ts', '<rootDir>/src/plugins/**/__tests__/**/*.test.ts'],
+  transform: {
+    '^.+\.tsx?': 'ts-jest',
+    '^.+\.js': 'ts-jest',
+  },
+  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   transformIgnorePatterns: [
-    "node_modules/(?!(three|tweakpane)/)"
+    '/node_modules/(?!uuid).+\.js'
   ],
   moduleNameMapper: {
-    '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
-    '^@core/(.*)$': '<rootDir>/src/core/$1',
-    '^@plugins/(.*)$': '<rootDir>/src/plugins/$1',
-    '^@interfaces/(.*)$': '<rootDir>/src/interfaces/$1',
-    '^@studio/(.*)$': '<rootDir>/src/studio/$1',
+    '\.(css|less|scss|sass)': 'identity-obj-proxy',
+    '^@core/(.*)': '<rootDir>/src/core/$1',
+    '^@plugins/(.*)': '<rootDir>/src/plugins/$1',
+    '^@interfaces/(.*)': '<rootDir>/src/interfaces/$1',
+    '^@studio/(.*)': '<rootDir>/src/studio/$1',
   },
 };

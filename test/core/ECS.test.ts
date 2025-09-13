@@ -1,8 +1,8 @@
 import { World as PhysicsWorld } from '@dimforge/rapier3d-compat'; // Renamed to avoid conflict
-import { System } from '../../src/core/System';
-import { Entity } from '../../src/core/Entity';
-import { Component } from '../../src/core/Component';
-import { World } from '../../src/core/World'; // New import
+import { System } from '@core/System';
+import { Entity } from '@core/Entity';
+import { Component } from '@core/Component';
+import { World } from '@core/World'; // New import
 
 // Mock Rapier's World for testing purposes
 jest.mock('@dimforge/rapier3d-compat', () => ({
@@ -46,6 +46,12 @@ describe('ECS Core', () => {
     entity.addComponent(new Position());
     expect(entity.hasComponent(Position)).toBe(true);
     expect(entity.getComponent(Position)?.x).toBe(0);
+  });
+
+  it('should have a valid UUID as an id', () => {
+    const entity = new Entity();
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    expect(entity.id).toMatch(uuidRegex);
   });
 
   it('should update component data through a system', () => {

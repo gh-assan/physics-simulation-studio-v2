@@ -1,4 +1,4 @@
-import { RenderOrchestrator } from '../../src/core/RenderOrchestrator';
+import { RenderOrchestrator } from '@core/RenderOrchestrator';
 import { IGraphicsManager } from '../../src/interfaces/IGraphicsManager';
 import { IRenderer } from '../../src/interfaces/IRenderer';
 import * as THREE from 'three';
@@ -29,6 +29,9 @@ describe('RenderOrchestrator', () => {
       }) as unknown as THREE.WebGLRenderer),
       start: jest.fn(),
       stop: jest.fn(),
+      addMesh: jest.fn(), // Added missing method
+      removeMesh: jest.fn(), // Added missing method
+      updateMesh: jest.fn(), // Added missing method
     };
     renderOrchestrator = new RenderOrchestrator(mockGraphicsManager);
     mockPhysicsWorld = new World({ x: 0, y: 0, z: 0 }); // Initialize mock physics world

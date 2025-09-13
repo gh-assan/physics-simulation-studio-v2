@@ -21,6 +21,17 @@ export class Studio implements IStudio {
   public readonly pluginRegistry: PluginRegistry;
   public readonly logger: Logger; // Declare the logger
 
+  // Application loop state
+  private isPausedState = false;
+  private lastFrameTime = 0;
+  private currentDeltaTime: number = 1/60; // Default to 60 FPS initially
+  private performanceMetrics = {
+    fps: 60,
+    frameTime: 1/60,
+    totalFrames: 0,
+    fpsHistory: [] as number[],
+  };
+
   constructor() {
     this.logger = new Logger(); // Initialize the logger
     this.eventBus = new ApplicationEventBus();
@@ -46,9 +57,21 @@ export class Studio implements IStudio {
     this.setupUI();
     this.logger.info('Studio: UI initialized.');
 
-    // Start the main update/render loop
+    // Start the main update/render loop with enhanced timing
+    this.lastFrameTime = performance.now();
     this.graphics.addRenderCallback((deltaTime) => {
-      this.renderOrchestrator.update(this.physics.getWorld(), deltaTime);
+      if (!this.isPausedState) {
+        // Calculate proper delta time
+        const currentTime = performance.now();
+        this.currentDeltaTime = (currentTime - this.lastFrameTime) / 1000; // Convert to seconds
+        this.lastFrameTime = currentTime;
+
+        // Update performance metrics
+        this.updatePerformanceMetrics(this.currentDeltaTime);
+
+        // Update the render orchestrator with proper delta time
+        this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
+      }
     });
     this.graphics.start();
     this.logger.info('Studio: Graphics manager started.');
@@ -80,5 +103,53 @@ export class Studio implements IStudio {
       }
       this.eventBus.publish('settings-changed', settings);
     });
+  }
+
+  // Enhanced application loop methods
+  public getDeltaTime(): number {
+    return this.currentDeltaTime;
+  }
+
+  public pause(): void {
+    this.isPausedState = true;
+    this.graphics.stop();
+    this.logger.info('Studio: Application paused');
+    this.eventBus.publish('application-paused');
+  }
+
+  public resume(): void {
+    this.isPausedState = false;
+    this.graphics.start();
+    this.logger.info('Studio: Application resumed');
+    this.eventBus.publish('application-resumed');
+  }
+
+  public isPaused(): boolean {
+    return this.isPausedState;
+  }
+
+  public getPerformanceMetrics(): typeof this.performanceMetrics {
+    return { ...this.performanceMetrics };
+  }
+
+  private updatePerformanceMetrics(deltaTime: number): void {
+    this.performanceMetrics.totalFrames++;
+    this.performanceMetrics.frameTime = deltaTime;
+
+    // Calculate FPS
+    const fps = deltaTime > 0 ? 1 / deltaTime : 0;
+    this.performanceMetrics.fps = fps;
+
+    // Keep a rolling average of FPS over the last 60 frames
+    this.performanceMetrics.fpsHistory.push(fps);
+    if (this.performanceMetrics.fpsHistory.length > 60) {
+      this.performanceMetrics.fpsHistory.shift();
+    }
+
+    // Update average FPS
+    if (this.performanceMetrics.fpsHistory.length > 0) {
+      const avgFps = this.performanceMetrics.fpsHistory.reduce((a, b) => a + b, 0) / this.performanceMetrics.fpsHistory.length;
+      this.performanceMetrics.fps = avgFps;
+    }
   }
 }

@@ -334,8 +334,6 @@ export class Studio implements IStudio {
     this.dragState.screenX = screenX;
     this.dragState.screenY = screenY;
 
-    this.dragState.screenX = screenX;
-    this.dragState.screenY = screenY;
   }
 
   public endDrag(): void {

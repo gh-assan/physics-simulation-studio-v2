@@ -27,18 +27,16 @@ describe('Mouse Picking', () => {
       highlightSelection: jest.fn(),
     };
 
-    jest.resetModules();
-    jest.doMock('three', () => {
-      const original = jest.requireActual('three');
-      return {
-        ...original,
-        Raycaster: jest.fn().mockImplementation(() => ({
-          setFromCamera: jest.fn(),
-          intersectObjects: raycastMock,
-        })),
-        Vector2: original.Vector2,
-      };
-    });
+    // Patch intersectObjects behavior on shared Raycaster prototype created in setup
+    const threeModule = require('three');
+    const RaycasterCls = (threeModule as any).Raycaster;
+    if (RaycasterCls && RaycasterCls.mock) {
+      // Override new instances' intersectObjects each time we need different results in a test
+      RaycasterCls.mockImplementation(() => ({
+        setFromCamera: jest.fn(),
+        intersectObjects: raycastMock,
+      }));
+    }
 
     jest.doMock('@core/GraphicsManager', () => ({
       GraphicsManager: jest.fn().mockImplementation(() => graphicsMock),
@@ -68,8 +66,7 @@ describe('Mouse Picking', () => {
     // Simulate raycast hit
     raycastMock.mockReturnValueOnce([{ object: hitMesh }]);
 
-    // @ts-ignore invoke internal method (to be implemented)
-    studio.handlePointerDown({ clientX: 100, clientY: 50, target: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 200, height: 100 }) } });
+  studio.handlePointerDown({ clientX: 100, clientY: 50, target: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 200, height: 100 }) } });
 
     expect(selectSpy).toHaveBeenCalledWith({ id: 'ent-1' });
     expect(graphicsMock.highlightSelection).toHaveBeenCalledWith('ent-1');
@@ -79,13 +76,11 @@ describe('Mouse Picking', () => {
     const selectSpy = jest.fn();
     studio.eventBus.subscribe('entity-selected', selectSpy);
 
-    // Provide an existing selection first
-    // @ts-ignore
-    studio.selectEntity('ent-1');
+  // Provide an existing selection first
+  studio.selectEntity('ent-1');
 
     raycastMock.mockReturnValueOnce([]); // no hits
-    // @ts-ignore
-    studio.handlePointerDown({ clientX: 10, clientY: 10, target: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) } });
+  studio.handlePointerDown({ clientX: 10, clientY: 10, target: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) } });
 
     expect(studio.getSelectedEntityId()).toBeNull();
   });

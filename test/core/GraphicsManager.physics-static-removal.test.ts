@@ -11,17 +11,13 @@ import { GraphicsManager } from '../../src/core/GraphicsManager';
 
 // Minimal DOM mocks for three.js
 beforeAll(() => {
-  // @ts-ignore
-  global.window = { innerWidth: 800, innerHeight: 600 };
-  // @ts-ignore
-  global.document = {
+  (global as any).window = { innerWidth: 800, innerHeight: 600 };
+  (global as any).document = {
     getElementById: () => ({ innerHTML: '', appendChild: (node: any) => node } as any),
     body: { appendChild: (node: any) => node } as any
-  } as any;
-  // @ts-ignore
-  global.requestAnimationFrame = (cb: any) => setTimeout(() => cb(), 0);
-  // @ts-ignore
-  global.cancelAnimationFrame = (id: any) => clearTimeout(id);
+  };
+  (global as any).requestAnimationFrame = (cb: any) => setTimeout(() => cb(), 0);
+  (global as any).cancelAnimationFrame = (id: any) => clearTimeout(id);
 });
 
 describe('GraphicsManager static object removal & physics object creation', () => {

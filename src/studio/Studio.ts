@@ -41,6 +41,7 @@ export class Studio implements IStudio {
   private pointer: THREE.Vector2 | null = null;
   // Demo scene state
   private demoSceneBuilt = false;
+  private dragState: { entityId: string; screenX: number; screenY: number; } | null = null;
 
   constructor() {
     this.logger = new Logger(); // Initialize the logger
@@ -117,6 +118,7 @@ export class Studio implements IStudio {
       this.updatePerformanceMetrics(rawDelta);
 
       if (this.physics.isInitialized()) {
+        this.physics.step(); // Advance the physics simulation
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
@@ -300,6 +302,42 @@ export class Studio implements IStudio {
 
   public getSelectedEntityId(): string | null {
     return this.selectedEntityId;
+  }
+
+  public getDragState(): { entityId: string; screenX: number; screenY: number; } | null {
+    return this.dragState;
+  }
+
+  public startDrag(entityId: string, screenX: number, screenY: number): void {
+    this.dragState = { entityId, screenX, screenY };
+    this.selectEntity(entityId);
+  }
+
+  public updateDrag(screenX: number, screenY: number): void {
+    if (!this.dragState) return;
+
+    const mesh = this.graphics.getMesh(this.dragState.entityId);
+    if (!mesh) return;
+
+    // Simplified screen to world conversion for dragging
+    // This will need to be more sophisticated for proper 3D interaction
+    // For now, we'll just move the object along the camera's forward vector
+    // Simplified drag: move the mesh directly based on screen delta
+    // This is a placeholder and will need proper screen-to-world conversion
+    // considering camera projection and object depth in a later iteration.
+    const deltaX = (screenX - this.dragState.screenX) * 0.01; // Scale factor
+    const deltaY = (screenY - this.dragState.screenY) * 0.01; // Scale factor
+
+    mesh.position.set(mesh.position.x + deltaX, mesh.position.y - deltaY, mesh.position.z);
+
+    // Update the stored screen coordinates for the next delta calculation
+    this.dragState.screenX = screenX;
+    this.dragState.screenY = screenY;
+
+  }
+
+  public endDrag(): void {
+    this.dragState = null;
   }
 
   public resetScene(): void {

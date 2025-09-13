@@ -60,17 +60,15 @@ describe('Scene Interaction', () => {
   it('selects an entity and emits event', () => {
     const spy = jest.fn();
     studio.eventBus.subscribe('entity-selected', spy);
-    // Call method to select (to implement)
-    // @ts-ignore
-    studio.selectEntity('entity-123');
+  // Call public method to select entity
+  studio.selectEntity('entity-123');
     expect(spy).toHaveBeenCalledWith({ id: 'entity-123' });
   });
 
   it('resets the scene removing meshes and emitting event', () => {
     const spy = jest.fn();
     studio.eventBus.subscribe('scene-reset', spy);
-    // @ts-ignore
-    studio.resetScene();
+  studio.resetScene();
     expect(scene.remove).toHaveBeenCalledTimes(2); // removed both meshes
     expect(spy).toHaveBeenCalled();
   });

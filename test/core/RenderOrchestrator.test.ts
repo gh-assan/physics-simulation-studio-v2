@@ -18,7 +18,7 @@ describe('RenderOrchestrator', () => {
   let mockScene: THREE.Scene; // Declare mockScene here
 
   beforeEach(() => {
-    mockScene = new THREE.Scene(); // Initialize mockScene once
+    mockScene = new THREE.Scene(); // Initialize mockScene before each test
     mockGraphicsManager = {
       getScene: jest.fn(() => mockScene), // Return the same mockScene
       getCamera: jest.fn(() => new THREE.PerspectiveCamera()),

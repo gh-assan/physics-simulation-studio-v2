@@ -15,7 +15,10 @@ export class PropertyInspectorSystem extends System {
 
   execute(entities: Entity[], delta: number): void {
     const pane = this.uiManager.getPane();
-    pane.dispose(); // Clear previous UI
+    // Remove all folders and bindings from the pane without disposing it
+    while (pane.children.length > 0) {
+      pane.remove(pane.children[0]);
+    }
 
     entities.forEach(entity => {
       // Iterate over all components of the entity

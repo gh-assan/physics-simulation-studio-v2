@@ -146,6 +146,16 @@ export class Studio implements IStudio {
       }
       this.eventBus.publish('settings-changed', settings);
     });
+
+    // Simulation controls UI
+    this.ui.setupSimulationControls({
+      getTimeScale: () => this.getTimeScale(),
+      setTimeScale: (s: number) => this.setTimeScale(s),
+      isPaused: () => this.isPaused(),
+      pause: () => this.pause(),
+      resume: () => this.resume(),
+      stepOnce: () => this.stepOnce(),
+    });
   }
 
   // Enhanced application loop methods

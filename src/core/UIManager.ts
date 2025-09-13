@@ -10,6 +10,7 @@ export class UIManager implements IUIManager {
   private pane: Pane;
   private pluginFolder: any;
   private settingsFolder: any;
+  private simulationFolder: any;
 
   constructor() {
     this.pane = new Pane();
@@ -20,6 +21,7 @@ export class UIManager implements IUIManager {
     // Create main UI sections
     this.pluginFolder = this.pane.addFolder({ title: 'Plugin Selection' });
     this.settingsFolder = this.pane.addFolder({ title: 'Application Settings' });
+    this.simulationFolder = this.pane.addFolder({ title: 'Simulation Controls' });
   }
 
   public getPane(): Pane {
@@ -84,5 +86,48 @@ export class UIManager implements IUIManager {
     entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
     params.world.addEntity(entity);
     return entity;
+  }
+
+  public setupSimulationControls(api: {
+    getTimeScale(): number;
+    setTimeScale(scale: number): void;
+    isPaused(): boolean;
+    pause(): void;
+    resume(): void;
+    stepOnce(): void;
+  }): void {
+    if (!this.simulationFolder) return;
+
+    const state = {
+      paused: api.isPaused(),
+      timeScale: api.getTimeScale(),
+    };
+
+    // Play/Pause toggle
+    this.simulationFolder
+      .addBinding(state, 'paused', { label: 'Paused' })
+      .on('change', (ev: any) => {
+        if (ev.value) {
+          api.pause();
+        } else {
+          api.resume();
+        }
+        state.paused = api.isPaused();
+      });
+
+    // Time scale slider (0.1x to 4x)
+    this.simulationFolder
+      .addBinding(state, 'timeScale', { label: 'Time Scale', min: 0.1, max: 4, step: 0.1 })
+      .on('change', (ev: any) => {
+        api.setTimeScale(ev.value);
+        state.timeScale = api.getTimeScale();
+      });
+
+    // Single step button
+    this.simulationFolder
+      .addButton({ title: 'Step Once' })
+      .on('click', () => {
+        api.stepOnce();
+      });
   }
 }

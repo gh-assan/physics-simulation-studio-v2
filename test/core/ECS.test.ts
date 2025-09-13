@@ -1,8 +1,8 @@
 import { World as PhysicsWorld } from '@dimforge/rapier3d-compat'; // Renamed to avoid conflict
-import { System } from '../../src/core/System';
-import { Entity } from '../../src/core/Entity';
-import { Component } from '../../src/core/Component';
-import { World } from '../../src/core/World'; // New import
+import { System } from '@core/System';
+import { Entity } from '@core/Entity';
+import { Component } from '@core/Component';
+import { World } from '@core/World'; // New import
 
 // Mock Rapier's World for testing purposes
 jest.mock('@dimforge/rapier3d-compat', () => ({

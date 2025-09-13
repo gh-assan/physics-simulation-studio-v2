@@ -1,4 +1,4 @@
-import { RenderOrchestrator } from '../../src/core/RenderOrchestrator';
+import { RenderOrchestrator } from '@core/RenderOrchestrator';
 import { IGraphicsManager } from '../../src/interfaces/IGraphicsManager';
 import { IRenderer } from '../../src/interfaces/IRenderer';
 import * as THREE from 'three';

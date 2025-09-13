@@ -1,14 +1,14 @@
-import { RigidBodyPlugin } from '../../../src/plugins/rigid-body/index';
-import { PhysicsSystem } from '../../../src/plugins/rigid-body/systems/PhysicsSystem';
-import { InputSystem } from '../../../src/plugins/rigid-body/systems/InputSystem';
-import { rigidBodyParameterSchema } from '../../../src/plugins/rigid-body/parameterSchema';
-import { World as ECSWorld } from '../../../src/core/World';
-import { PhysicsEngine } from '../../../src/core/PhysicsEngine';
-import { IStudio } from '../../../src/interfaces/IStudio';
-import { IApplicationEventBus } from '../../../src/interfaces/IApplicationEventBus';
-import { IGraphicsManager } from '../../../src/interfaces/IGraphicsManager';
-import { IUIManager } from '../../../src/interfaces/IUIManager';
-import { ILogger } from '../../../src/interfaces/ILogger';
+import { RigidBodyPlugin } from '@plugins/rigid-body/index';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { InputSystem } from '@plugins/rigid-body/systems/InputSystem';
+import { rigidBodyParameterSchema } from '@plugins/rigid-body/parameterSchema';
+import { World as ECSWorld } from '@core/World';
+import { PhysicsEngine } from '@core/PhysicsEngine';
+import { IStudio } from '@interfaces/IStudio';
+import { IApplicationEventBus } from '@interfaces/IApplicationEventBus';
+import { IGraphicsManager } from '@interfaces/IGraphicsManager';
+import { IUIManager } from '@interfaces/IUIManager';
+import { ILogger } from '@interfaces/ILogger';
 
 describe('RigidBodyPlugin', () => {
   let plugin: RigidBodyPlugin;

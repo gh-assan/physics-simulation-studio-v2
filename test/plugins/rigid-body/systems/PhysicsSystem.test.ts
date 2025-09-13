@@ -1,8 +1,8 @@
-import { PhysicsSystem } from '../../../../src/plugins/rigid-body/systems/PhysicsSystem';
-import { PhysicsEngine } from '../../../../src/core/PhysicsEngine';
-import { World } from '../../../../src/core/World';
-import { Entity } from '../../../../src/core/Entity';
-import { System } from '../../../../src/core/System';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { PhysicsEngine } from '@core/PhysicsEngine';
+import { World } from '@core/World';
+import { Entity } from '@core/Entity';
+import { System } from '@core/System';
 
 describe('PhysicsSystem', () => {
   let physicsEngine: PhysicsEngine;

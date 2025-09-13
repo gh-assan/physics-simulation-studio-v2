@@ -1,5 +1,5 @@
 
-import { Velocity } from '../../../../src/plugins/rigid-body/components/Velocity';
+import { Velocity } from '@plugins/rigid-body/components/Velocity';
 
 describe('Velocity Component', () => {
   it('should create a Velocity component with default values', () => {

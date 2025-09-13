@@ -1,10 +1,10 @@
-import { InputSystem } from '../../../../src/plugins/rigid-body/systems/InputSystem';
-import { World } from '../../../../src/core/World';
-import { Entity } from '../../../../src/core/Entity';
-import { PhysicsBody } from '../../../../src/plugins/rigid-body/components/PhysicsBody';
+import { InputSystem } from '@plugins/rigid-body/systems/InputSystem';
+import { World } from '@core/World';
+import { Entity } from '@core/Entity';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 
 // Mock the World class
-jest.mock('../../../../src/core/World');
+jest.mock('@core/World');
 
 describe('InputSystem', () => {
   let world: jest.Mocked<World>;

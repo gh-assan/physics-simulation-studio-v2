@@ -1,4 +1,4 @@
-import { PhysicsEngine } from '../../src/core/PhysicsEngine';
+import { PhysicsEngine } from '@core/PhysicsEngine';
 import { IPhysicsEngine } from '../../src/interfaces/IPhysicsEngine';
 
 jest.mock('@dimforge/rapier3d-compat', () => ({

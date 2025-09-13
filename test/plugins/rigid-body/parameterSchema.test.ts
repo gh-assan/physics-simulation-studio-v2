@@ -1,4 +1,4 @@
-import { rigidBodyParameterSchema } from '../../../src/plugins/rigid-body/parameterSchema';
+import { rigidBodyParameterSchema } from '@plugins/rigid-body/parameterSchema';
 
 describe('Rigid Body Parameter Schema', () => {
   it('should define parameters for mass, friction, and restitution', () => {

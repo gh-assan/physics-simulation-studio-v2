@@ -1,4 +1,4 @@
-import { VisibilityOrchestrator } from '../../src/core/VisibilityOrchestrator';
+import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
 import { IGraphicsManager } from '../../src/interfaces/IGraphicsManager';
 import { IUIManager } from '../../src/interfaces/IUIManager';
 import * as THREE from 'three';

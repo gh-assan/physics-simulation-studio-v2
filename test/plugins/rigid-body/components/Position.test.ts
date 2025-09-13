@@ -1,5 +1,5 @@
 
-import { Position } from '../../../../src/plugins/rigid-body/components/Position';
+import { Position } from '@plugins/rigid-body/components/Position';
 
 describe('Position Component', () => {
   it('should create a Position component with default values', () => {

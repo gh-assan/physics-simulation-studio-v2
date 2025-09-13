@@ -1,5 +1,5 @@
 
-import { Rotation } from '../../../../src/plugins/rigid-body/components/Rotation';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
 
 describe('Rotation Component', () => {
   it('should create a Rotation component with default values (identity quaternion)', () => {

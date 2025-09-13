@@ -1,5 +1,5 @@
 
-import { PhysicsBody } from '../../../../src/plugins/rigid-body/components/PhysicsBody';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 
 describe('PhysicsBody Component', () => {
   it('should create a PhysicsBody component with default values', () => {

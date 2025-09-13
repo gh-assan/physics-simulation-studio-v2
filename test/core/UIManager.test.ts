@@ -1,4 +1,4 @@
-import { UIManager } from '../../src/core/UIManager';
+import { UIManager } from '@core/UIManager';
 import { IUIManager } from '../../src/interfaces/IUIManager';
 
 jest.mock('tweakpane', () => ({

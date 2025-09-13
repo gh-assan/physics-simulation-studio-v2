@@ -1,4 +1,4 @@
-import { ApplicationEventBus } from '../../src/core/ApplicationEventBus';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { IApplicationEventBus } from '../../src/interfaces/IApplicationEventBus';
 
 describe('ApplicationEventBus', () => {

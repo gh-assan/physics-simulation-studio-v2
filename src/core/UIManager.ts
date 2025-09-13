@@ -95,6 +95,7 @@ export class UIManager implements IUIManager {
     pause(): void;
     resume(): void;
     stepOnce(): void;
+    resetScene?: () => void;
   }): void {
     if (!this.simulationFolder) return;
 
@@ -129,5 +130,11 @@ export class UIManager implements IUIManager {
       .on('click', () => {
         api.stepOnce();
       });
+
+    if (api.resetScene) {
+      this.simulationFolder
+        .addButton({ title: 'Reset Scene' })
+        .on('click', () => api.resetScene && api.resetScene());
+    }
   }
 }

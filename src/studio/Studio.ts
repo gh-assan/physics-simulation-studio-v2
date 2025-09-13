@@ -35,6 +35,7 @@ export class Studio implements IStudio {
     totalFrames: 0,
     fpsHistory: [] as number[],
   };
+  private selectedEntityId: string | null = null;
 
   constructor() {
     this.logger = new Logger(); // Initialize the logger
@@ -155,6 +156,7 @@ export class Studio implements IStudio {
       pause: () => this.pause(),
       resume: () => this.resume(),
       stepOnce: () => this.stepOnce(),
+      resetScene: () => this.resetScene(),
     });
   }
 
@@ -203,6 +205,43 @@ export class Studio implements IStudio {
 
   public getPerformanceMetrics(): typeof this.performanceMetrics {
     return { ...this.performanceMetrics };
+  }
+
+  // Scene interaction methods
+  public selectEntity(id: string): void {
+    this.selectedEntityId = id;
+    this.eventBus.publish('entity-selected', { id });
+  }
+
+  public getSelectedEntityId(): string | null {
+    return this.selectedEntityId;
+  }
+
+  public resetScene(): void {
+    // Clear world entities if possible
+    try {
+      // World currently lacks an explicit clear method; attempt best-effort
+      const entities = (this.world as any).getEntities?.() || [];
+      if (Array.isArray(entities)) {
+        // If removeEntity exists, remove each
+        for (const e of entities) {
+          (this.world as any).removeEntity?.(e.id);
+        }
+      }
+    } catch (err) {
+      this.logger.warn?.('Studio: resetScene entity clearing issue', err);
+    }
+
+    // Remove meshes from scene
+    const scene = this.graphics.getScene();
+    // Copy to avoid mutation issues
+    const toRemove = [...scene.children];
+    toRemove.forEach(obj => {
+      if (scene.remove) scene.remove(obj);
+    });
+
+    this.selectedEntityId = null;
+    this.eventBus.publish('scene-reset');
   }
 
   private updatePerformanceMetrics(deltaTime: number): void {

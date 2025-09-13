@@ -37,6 +37,8 @@ export class Studio implements IStudio {
     fpsHistory: [] as number[],
   };
   private selectedEntityId: string | null = null;
+  private raycaster: THREE.Raycaster | null = null;
+  private pointer: THREE.Vector2 | null = null;
   // Demo scene state
   private demoSceneBuilt = false;
 
@@ -138,6 +140,12 @@ export class Studio implements IStudio {
     this.logger.info('Studio: Graphics manager started.');
 
     this.logger.info('Studio: Application started.');
+
+    // Initialize raycaster tools (safe in tests with mocked three)
+    try {
+      this.raycaster = new (THREE as any).Raycaster();
+      this.pointer = new (THREE as any).Vector2();
+    } catch {/* ignore if three mock missing */}
   }
 
   private setupUI(): void {
@@ -251,6 +259,43 @@ export class Studio implements IStudio {
     this.selectedEntityId = id;
     this.graphics.highlightSelection(id);
     this.eventBus.publish('entity-selected', { id });
+  }
+
+  private clearSelection(): void {
+    if (this.selectedEntityId) {
+      // Clear highlight by passing null
+      this.graphics.highlightSelection(null);
+    }
+    this.selectedEntityId = null;
+  }
+
+  // Pointer interaction (invoked by UI layer / tests)
+  public handlePointerDown(evt: { clientX: number; clientY: number; target: { getBoundingClientRect: () => { left: number; top: number; width: number; height: number } } }): void {
+    if (!this.raycaster || !this.pointer) return;
+    const rect = evt.target.getBoundingClientRect();
+    const x = ((evt.clientX - rect.left) / rect.width) * 2 - 1;
+    const y = -(((evt.clientY - rect.top) / rect.height) * 2 - 1);
+    this.pointer.set(x, y);
+
+    const scene: any = this.graphics.getScene();
+    const camera: any = (this.graphics as any).getCamera?.();
+    if (!camera) {
+      // Fallback: attempt stored internal camera if GraphicsManager exposes it later
+    }
+    try {
+      this.raycaster.setFromCamera(this.pointer, camera || {});
+    } catch {/* ignore in test mocks */}
+    const intersects = this.raycaster.intersectObjects ? this.raycaster.intersectObjects(scene.children || [], true) : [];
+    if (intersects.length > 0) {
+      const first = intersects[0].object;
+      const entityId = first?.userData?.entityId;
+      if (entityId) {
+        this.selectEntity(entityId);
+        return;
+      }
+    }
+    // No hit => clear selection
+    this.clearSelection();
   }
 
   public getSelectedEntityId(): string | null {

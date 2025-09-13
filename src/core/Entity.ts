@@ -1,7 +1,12 @@
 import { Component } from './Component';
 
 export class Entity {
+  public readonly id: string;
   private components = new Map<new () => Component, Component>();
+
+  constructor() {
+    this.id = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+  }
 
   public addComponent<T extends Component>(component: T): T {
     this.components.set(component.constructor as new () => Component, component);

@@ -31,6 +31,9 @@ describe('VisibilityOrchestrator', () => {
       }) as unknown as THREE.WebGLRenderer),
       start: jest.fn(),
       stop: jest.fn(),
+      addMesh: jest.fn(), // Added missing method
+      removeMesh: jest.fn(), // Added missing method
+      updateMesh: jest.fn(), // Added missing method
     };
     mockUIManager = {
       getPane: jest.fn(() => mockPane), // Return the mocked Pane instance

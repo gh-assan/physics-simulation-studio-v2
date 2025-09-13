@@ -158,6 +158,20 @@ export class Studio implements IStudio {
       stepOnce: () => this.stepOnce(),
       resetScene: () => this.resetScene(),
     });
+
+    // Physics settings UI
+    this.ui.setupPhysicsSettings({
+      getGravity: () => (this.physics as any).getGravity ? (this.physics as any).getGravity() : { x:0, y:-9.81, z:0 },
+      setGravity: (g) => {
+        (this.physics as any).setGravity?.(g);
+        this.eventBus.publish('physics-settings-changed', { gravity: g });
+      },
+      getTimestep: () => (this.physics as any).getTimestep ? (this.physics as any).getTimestep() : 1/60,
+      setTimestep: (dt) => {
+        (this.physics as any).setTimestep?.(dt);
+        this.eventBus.publish('physics-settings-changed', { timestep: dt });
+      },
+    });
   }
 
   // Enhanced application loop methods

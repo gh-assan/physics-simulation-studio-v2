@@ -11,6 +11,7 @@ export class UIManager implements IUIManager {
   private pluginFolder: any;
   private settingsFolder: any;
   private simulationFolder: any;
+  private physicsFolder: any;
 
   constructor() {
     this.pane = new Pane();
@@ -22,6 +23,7 @@ export class UIManager implements IUIManager {
     this.pluginFolder = this.pane.addFolder({ title: 'Plugin Selection' });
     this.settingsFolder = this.pane.addFolder({ title: 'Application Settings' });
     this.simulationFolder = this.pane.addFolder({ title: 'Simulation Controls' });
+    this.physicsFolder = this.pane.addFolder({ title: 'Physics Settings' });
   }
 
   public getPane(): Pane {
@@ -136,5 +138,32 @@ export class UIManager implements IUIManager {
         .addButton({ title: 'Reset Scene' })
         .on('click', () => api.resetScene && api.resetScene());
     }
+  }
+
+  public setupPhysicsSettings(api: {
+    getGravity(): { x:number;y:number;z:number };
+    setGravity(g: { x:number;y:number;z:number }): void;
+    getTimestep(): number;
+    setTimestep(dt: number): void;
+  }): void {
+    if (!this.physicsFolder) return;
+    const state = {
+      gx: api.getGravity().x,
+      gy: api.getGravity().y,
+      gz: api.getGravity().z,
+      timestep: api.getTimestep(),
+    };
+
+    const updateGravity = () => {
+      api.setGravity({ x: state.gx, y: state.gy, z: state.gz });
+    };
+
+    this.physicsFolder.addBinding(state, 'gx', { label: 'Gravity X', min: -50, max: 50, step: 0.1 }).on('change', updateGravity);
+    this.physicsFolder.addBinding(state, 'gy', { label: 'Gravity Y', min: -50, max: 50, step: 0.1 }).on('change', updateGravity);
+    this.physicsFolder.addBinding(state, 'gz', { label: 'Gravity Z', min: -50, max: 50, step: 0.1 }).on('change', updateGravity);
+
+    this.physicsFolder.addBinding(state, 'timestep', { label: 'Timestep (s)', min: 1/240, max: 1/30, step: 0.0001 }).on('change', (ev: any) => {
+      api.setTimestep(ev.value);
+    });
   }
 }

@@ -12,4 +12,10 @@ export interface IUIManager {
     resume(): void;
     stepOnce(): void;
   }): void;
+  setupPhysicsSettings(api: {
+    getGravity(): { x:number; y:number; z:number };
+    setGravity(g: { x:number; y:number; z:number }): void;
+    getTimestep(): number;
+    setTimestep(dt: number): void;
+  }): void;
 }

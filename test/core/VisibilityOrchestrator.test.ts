@@ -24,6 +24,7 @@ describe('VisibilityOrchestrator', () => {
       setupPluginSelection: jest.fn(),
       setupApplicationSettings: jest.fn(),
       setupSimulationControls: jest.fn(),
+      setupPhysicsSettings: jest.fn(),
     };
     visibilityOrchestrator = new VisibilityOrchestrator(graphicsManager, mockUIManager);
   });

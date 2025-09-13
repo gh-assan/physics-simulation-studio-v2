@@ -1,0 +1,4 @@
+{
+  "name": "Mock Plugin 1",
+  "main": "index.ts"
+}

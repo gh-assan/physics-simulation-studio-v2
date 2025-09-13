@@ -46,8 +46,8 @@ describe('Demo Scene Tower Builder', () => {
   it('builds tower and emits event with correct entity count', () => {
     const spy = jest.fn();
     studio.eventBus.subscribe('demo-scene-built', spy);
-    // @ts-ignore method to implement
-    studio.buildTower({ rows: 3, blocksPerRow: 4, spacing: 1 });
+  // Use public buildTower API
+  studio.buildTower({ rows: 3, blocksPerRow: 4, spacing: 1 });
     // Expect 12 entities added
     const entities = studio.world.getEntities();
     expect(entities.length).toBeGreaterThanOrEqual(12);

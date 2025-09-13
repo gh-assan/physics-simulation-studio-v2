@@ -39,26 +39,7 @@ export class GraphicsManager implements IGraphicsManager {
     this.camera.position.set(5, 5, 5);
     this.camera.lookAt(0, 0, 0);
 
-    // Add a test cube to make sure we can see something
-    this.addTestContent();
-  }
-
-  private addTestContent(): void {
-    // Add a simple cube as test content
-    const geometry = new THREE.BoxGeometry(1, 1, 1);
-    const material = new THREE.MeshLambertMaterial({ color: 0x00ff00 });
-    const cube = new THREE.Mesh(geometry, material);
-    cube.position.set(0, 0.5, 0);
-    this.scene.add(cube);
-    this.meshes.set('test-cube', cube);
-
-    // Add a simple sphere
-    const sphereGeometry = new THREE.SphereGeometry(0.5, 32, 32);
-    const sphereMaterial = new THREE.MeshLambertMaterial({ color: 0xff0000 });
-    const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
-    sphere.position.set(-2, 0.5, 0);
-    this.scene.add(sphere);
-    this.meshes.set('test-sphere', sphere);
+    // Legacy static test objects removed (Phase 9): rendering now starts with empty scene for physics-driven objects
   }
 
   private setupCameraControls(): void {

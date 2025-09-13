@@ -15,32 +15,35 @@ jest.mock('three', () => {
       remove: jest.fn(),
       getObjectByName: jest.fn(), // Add getObjectByName method to mock
     })),
-    PerspectiveCamera: jest.fn(),
+        PerspectiveCamera: jest.fn(() => ({
+          position: { set: jest.fn() },
+          lookAt: jest.fn(),
+        })),
     AmbientLight: jest.fn(),
-    DirectionalLight: jest.fn(),
+        DirectionalLight: jest.fn(() => ({
+          position: { set: jest.fn() },
+          castShadow: false,
+        })),
     GridHelper: jest.fn(),
+        BoxGeometry: jest.fn(() => ({})),
+        SphereGeometry: jest.fn(() => ({})),
+        CylinderGeometry: jest.fn(() => ({})),
+        MeshLambertMaterial: jest.fn(() => ({})),
+        MeshBasicMaterial: jest.fn(() => ({})),
+        Mesh: jest.fn(() => ({
+          position: { set: jest.fn() },
+          quaternion: { set: jest.fn() },
+          castShadow: false,
+          receiveShadow: false,
+        })),
   };
 });
 
-// Mock GraphicsManager
-jest.mock('@core/GraphicsManager', () => {
-  const mockScene = {
-    add: jest.fn(),
-    remove: jest.fn(),
-    getObjectByName: jest.fn(),
-  };
-  return {
-    GraphicsManager: jest.fn().mockImplementation(() => {
-      return {
-        getScene: jest.fn(() => mockScene),
-        getCamera: jest.fn(),
-        getRenderer: jest.fn(),
-        start: jest.fn(),
-        stop: jest.fn(),
-        addMesh: jest.fn(),
-        removeMesh: jest.fn(),
-        updateMesh: jest.fn(),
-      };
-    }),
-  };
-});
+jest.mock('three/examples/jsm/controls/OrbitControls', () => ({
+  OrbitControls: jest.fn(() => ({
+    enableDamping: true,
+    dampingFactor: 0.05,
+    update: jest.fn(),
+    dispose: jest.fn(),
+  })),
+}));

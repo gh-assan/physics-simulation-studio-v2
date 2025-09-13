@@ -3,6 +3,7 @@ import { IGraphicsManager } from '../../src/interfaces/IGraphicsManager';
 import { IUIManager } from '../../src/interfaces/IUIManager';
 import * as THREE from 'three';
 import { Pane } from 'tweakpane';
+import { GraphicsManager } from '@core/GraphicsManager'; // Import the actual GraphicsManager
 
 // Mock Tweakpane
 jest.mock('tweakpane', () => ({
@@ -12,33 +13,18 @@ jest.mock('tweakpane', () => ({
 }));
 
 describe('VisibilityOrchestrator', () => {
-  let mockGraphicsManager: IGraphicsManager;
+  let graphicsManager: GraphicsManager; // Use the actual GraphicsManager
   let mockUIManager: IUIManager;
   let visibilityOrchestrator: VisibilityOrchestrator;
-  let mockScene: THREE.Scene;
   let mockPane: Pane; // Reference to the mocked Pane instance
 
   beforeEach(() => {
-    mockScene = new THREE.Scene();
+    graphicsManager = new GraphicsManager(); // Instantiate the mocked GraphicsManager
     mockPane = new Pane(); // Create a new mocked Pane instance
-    mockGraphicsManager = {
-      getScene: jest.fn(() => mockScene),
-      getCamera: jest.fn(() => new THREE.PerspectiveCamera()),
-      getRenderer: jest.fn(() => ({
-        setSize: jest.fn(),
-        domElement: document.createElement('div'),
-        render: jest.fn(),
-      }) as unknown as THREE.WebGLRenderer),
-      start: jest.fn(),
-      stop: jest.fn(),
-      addMesh: jest.fn(), // Added missing method
-      removeMesh: jest.fn(), // Added missing method
-      updateMesh: jest.fn(), // Added missing method
-    };
     mockUIManager = {
       getPane: jest.fn(() => mockPane), // Return the mocked Pane instance
     };
-    visibilityOrchestrator = new VisibilityOrchestrator(mockGraphicsManager, mockUIManager);
+    visibilityOrchestrator = new VisibilityOrchestrator(graphicsManager, mockUIManager);
   });
 
   it('should be initialized', () => {
@@ -46,15 +32,16 @@ describe('VisibilityOrchestrator', () => {
   });
 
   it('should show and hide 3D objects', () => {
-    const object = new THREE.Mesh();
-    object.name = 'testObject';
-    mockScene.add(object);
+    const mockObject = { visible: true }; // Mock the object with a visible property
+    (graphicsManager.getScene() as any).getObjectByName.mockReturnValue(mockObject); // Mock getObjectByName to return our mock object
 
     visibilityOrchestrator.hide('testObject');
-    expect(object.visible).toBe(false);
+    expect((graphicsManager.getScene() as any).getObjectByName).toHaveBeenCalledWith('testObject');
+    expect(mockObject.visible).toBe(false);
 
     visibilityOrchestrator.show('testObject');
-    expect(object.visible).toBe(true);
+    expect((graphicsManager.getScene() as any).getObjectByName).toHaveBeenCalledWith('testObject');
+    expect(mockObject.visible).toBe(true);
   });
 
   it('should show and hide UI panels', () => {

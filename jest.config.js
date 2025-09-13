@@ -1,6 +1,7 @@
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
+  setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
   testMatch: ['<rootDir>/test/**/*.test.ts', '<rootDir>/src/plugins/**/__tests__/**/*.test.ts'],
   transform: {
     '^.+\.tsx?': 'ts-jest',
@@ -8,7 +9,7 @@ module.exports = {
   },
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   transformIgnorePatterns: [
-    '/node_modules/(?!uuid).+\.js'
+    '/node_modules/(?!(uuid|tweakpane)).+\.js'
   ],
   moduleNameMapper: {
     '\.(css|less|scss|sass)': 'identity-obj-proxy',

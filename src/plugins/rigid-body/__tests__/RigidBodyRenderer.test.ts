@@ -7,12 +7,11 @@ import { Rotation } from '@plugins/rigid-body/components/Rotation';
 import * as THREE from 'three';
 import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 
-// Mock the GraphicsManager and World classes
-jest.mock('@core/GraphicsManager');
+// Mock the World class (GraphicsManager is now globally mocked)
 jest.mock('@core/World');
 
 describe('RigidBodyRenderer', () => {
-  let graphicsManager: jest.Mocked<GraphicsManager>;
+  let graphicsManager: GraphicsManager; // Use the actual GraphicsManager
   let world: jest.Mocked<ECSWorld>;
   let rigidBodyRenderer: RigidBodyRenderer;
   let mockRapierWorld: jest.Mocked<RapierWorld>;
@@ -21,21 +20,16 @@ describe('RigidBodyRenderer', () => {
   beforeEach(() => {
     jest.clearAllMocks();
 
-    graphicsManager = new GraphicsManager() as jest.Mocked<GraphicsManager>;
-    graphicsManager.addMesh.mockClear(); // Clear mock calls from constructor
-    graphicsManager.removeMesh = jest.fn();
-    graphicsManager.updateMesh = jest.fn();
-    graphicsManager.getScene = jest.fn();
-    graphicsManager.getCamera = jest.fn();
-    graphicsManager.getRenderer = jest.fn();
-    graphicsManager.start = jest.fn();
-    graphicsManager.stop = jest.fn();
-
+    graphicsManager = new GraphicsManager(); // Instantiate the globally mocked GraphicsManager
     world = new ECSWorld() as jest.Mocked<ECSWorld>;
     world.getEntities.mockReturnValue([]);
 
     mockRapierWorld = {} as jest.Mocked<RapierWorld>; // Mock Rapier World
-    mockThreeScene = {} as jest.Mocked<THREE.Scene>; // Mock Three.js Scene
+    mockThreeScene = { // Mock Three.js Scene with necessary methods
+      add: jest.fn(),
+      remove: jest.fn(),
+      getObjectByName: jest.fn(),
+    } as unknown as jest.Mocked<THREE.Scene>;
 
     rigidBodyRenderer = new RigidBodyRenderer(graphicsManager, world);
   });

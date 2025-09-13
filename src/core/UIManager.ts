@@ -1,5 +1,10 @@
 import { Pane } from 'tweakpane';
 import { IUIManager } from '../interfaces/IUIManager';
+import { Entity } from './Entity';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { World } from './World';
 
 export class UIManager implements IUIManager {
   private pane: Pane;
@@ -59,5 +64,25 @@ export class UIManager implements IUIManager {
     }).on('change', (ev: any) => {
       onSettingsChange({ ...settings, backgroundColor: ev.value });
     });
+  }
+
+  // Simple programmatic API (Phase 9 incremental) for spawning physics-enabled entities.
+  // UI bindings/folders for interactive spawning will be added in subsequent steps.
+  public createPhysicsObject(params: {
+    shape: 'cube' | 'sphere' | 'cylinder';
+    size?: any;
+    mass: number;
+    friction: number;
+    restitution: number;
+    position: { x: number; y: number; z: number };
+    rotation: { x: number; y: number; z: number; w: number };
+    world: World;
+  }): Entity {
+    const entity = new Entity();
+    entity.addComponent(new Position(params.position.x, params.position.y, params.position.z));
+    entity.addComponent(new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w));
+    entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
+    params.world.addEntity(entity);
+    return entity;
   }
 }

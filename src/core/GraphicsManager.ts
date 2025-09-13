@@ -1,10 +1,12 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 import { IGraphicsManager } from '../interfaces/IGraphicsManager';
 
 export class GraphicsManager implements IGraphicsManager {
   private scene: THREE.Scene;
   private camera: THREE.Camera;
   private renderer: THREE.WebGLRenderer;
+  private cameraControls!: OrbitControls;
   private meshes: Map<string, THREE.Mesh> = new Map();
 
   constructor() {
@@ -13,6 +15,9 @@ export class GraphicsManager implements IGraphicsManager {
     this.renderer = new THREE.WebGLRenderer();
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     document.body.appendChild(this.renderer.domElement);
+
+    // Set up camera controls
+    this.setupCameraControls();
 
     // Set up basic lighting
     this.setupLighting();
@@ -23,6 +28,15 @@ export class GraphicsManager implements IGraphicsManager {
     // Position camera for better view
     this.camera.position.set(5, 5, 5);
     this.camera.lookAt(0, 0, 0);
+  }
+
+  private setupCameraControls(): void {
+    this.cameraControls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.cameraControls.enableDamping = true;
+    this.cameraControls.dampingFactor = 0.05;
+    this.cameraControls.enableZoom = true;
+    this.cameraControls.enableRotate = true;
+    this.cameraControls.enablePan = true;
   }
 
   private setupLighting(): void {
@@ -55,6 +69,10 @@ export class GraphicsManager implements IGraphicsManager {
     return this.renderer;
   }
 
+  public getCameraControls(): OrbitControls {
+    return this.cameraControls;
+  }
+
   private animationFrameId: number | null = null;
   private renderCallbacks: ((deltaTime: number) => void)[] = [];
 
@@ -65,6 +83,9 @@ export class GraphicsManager implements IGraphicsManager {
 
     const animate = () => {
       this.animationFrameId = requestAnimationFrame(animate);
+
+      // Update camera controls
+      this.cameraControls.update();
 
       // Calculate deltaTime (if needed, for now just pass a dummy value)
       const deltaTime = 1 / 60; // Assuming 60 FPS for now
@@ -82,6 +103,7 @@ export class GraphicsManager implements IGraphicsManager {
       cancelAnimationFrame(this.animationFrameId);
       this.animationFrameId = null;
     }
+    this.cameraControls.dispose();
   }
 
   public addRenderCallback(callback: (deltaTime: number) => void): void {

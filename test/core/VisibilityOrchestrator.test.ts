@@ -23,6 +23,9 @@ describe('VisibilityOrchestrator', () => {
       getPane: jest.fn(() => mockPane), // Return the mocked Pane instance
       setupPluginSelection: jest.fn(),
       setupApplicationSettings: jest.fn(),
+      setupSimulationControls: jest.fn(),
+      setupPhysicsSettings: jest.fn(),
+      setupDemoScenes: jest.fn(),
     };
     visibilityOrchestrator = new VisibilityOrchestrator(graphicsManager, mockUIManager);
   });

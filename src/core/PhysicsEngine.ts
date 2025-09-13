@@ -4,6 +4,8 @@ import { IPhysicsEngine } from '../interfaces/IPhysicsEngine';
 export class PhysicsEngine implements IPhysicsEngine {
   private world: RAPIER.World | null = null;
   private initialized = false;
+  private timestep = 1 / 60;
+  private gravity = { x: 0.0, y: -9.81, z: 0.0 };
 
   constructor() {
     // Don't initialize here - do it in init() method
@@ -14,8 +16,7 @@ export class PhysicsEngine implements IPhysicsEngine {
 
     try {
       await RAPIER.init();
-      const gravity = { x: 0.0, y: -9.81, z: 0.0 };
-      this.world = new RAPIER.World(gravity);
+  this.world = new RAPIER.World(this.gravity);
       this.initialized = true;
       console.log('✅ PhysicsEngine: Rapier initialized successfully');
     } catch (error) {
@@ -33,11 +34,34 @@ export class PhysicsEngine implements IPhysicsEngine {
 
   public step(): void {
     if (this.world) {
+      this.world.timestep = this.timestep; // rapier property if available
       this.world.step();
     }
   }
 
   public isInitialized(): boolean {
     return this.initialized;
+  }
+
+  public setGravity(g: { x:number;y:number;z:number }): void {
+    this.gravity = { ...g };
+    if (this.world) {
+      this.world.gravity.x = g.x;
+      this.world.gravity.y = g.y;
+      this.world.gravity.z = g.z;
+    }
+  }
+
+  public getGravity(): { x:number;y:number;z:number } {
+    return { ...this.gravity };
+  }
+
+  public setTimestep(dt: number): void {
+    if (dt <= 0) return;
+    this.timestep = dt;
+  }
+
+  public getTimestep(): number {
+    return this.timestep;
   }
 }

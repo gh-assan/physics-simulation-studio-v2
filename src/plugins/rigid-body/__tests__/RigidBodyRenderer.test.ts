@@ -21,6 +21,10 @@ describe('RigidBodyRenderer', () => {
     jest.clearAllMocks();
 
     graphicsManager = new GraphicsManager(); // Instantiate the globally mocked GraphicsManager
+    // Wrap relevant methods with spies if they exist on prototype
+    graphicsManager.addMesh = jest.fn(graphicsManager.addMesh.bind(graphicsManager)) as any;
+    graphicsManager.removeMesh = jest.fn(graphicsManager.removeMesh.bind(graphicsManager)) as any;
+    graphicsManager.updateMesh = jest.fn(graphicsManager.updateMesh.bind(graphicsManager)) as any;
     world = new ECSWorld() as jest.Mocked<ECSWorld>;
     world.getEntities.mockReturnValue([]);
 

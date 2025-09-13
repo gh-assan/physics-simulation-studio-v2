@@ -8,6 +8,11 @@ export class GraphicsManager implements IGraphicsManager {
   private renderer: THREE.WebGLRenderer;
   private cameraControls!: OrbitControls;
   private meshes: Map<string, THREE.Mesh> = new Map();
+  private highlightedId: string | null = null;
+  private originalMaterialCache: Map<string, THREE.Material | THREE.Material[]> = new Map();
+  // Collision flash tracking
+  private collisionFlash: Map<string, number> = new Map(); // id -> frames remaining
+  private pendingCollisionFlash: Set<string> = new Set();
 
   constructor() {
     this.scene = new THREE.Scene();
@@ -39,26 +44,7 @@ export class GraphicsManager implements IGraphicsManager {
     this.camera.position.set(5, 5, 5);
     this.camera.lookAt(0, 0, 0);
 
-    // Add a test cube to make sure we can see something
-    this.addTestContent();
-  }
-
-  private addTestContent(): void {
-    // Add a simple cube as test content
-    const geometry = new THREE.BoxGeometry(1, 1, 1);
-    const material = new THREE.MeshLambertMaterial({ color: 0x00ff00 });
-    const cube = new THREE.Mesh(geometry, material);
-    cube.position.set(0, 0.5, 0);
-    this.scene.add(cube);
-    this.meshes.set('test-cube', cube);
-
-    // Add a simple sphere
-    const sphereGeometry = new THREE.SphereGeometry(0.5, 32, 32);
-    const sphereMaterial = new THREE.MeshLambertMaterial({ color: 0xff0000 });
-    const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
-    sphere.position.set(-2, 0.5, 0);
-    this.scene.add(sphere);
-    this.meshes.set('test-sphere', sphere);
+    // Legacy static test objects removed (Phase 9): rendering now starts with empty scene for physics-driven objects
   }
 
   private setupCameraControls(): void {
@@ -174,5 +160,182 @@ export class GraphicsManager implements IGraphicsManager {
       mesh.position.set(position.x, position.y, position.z);
       mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
     }
+  }
+
+  // New physics object management methods
+  public removeTestObjects(): void {
+    // Remove the static test objects
+    const testCube = this.meshes.get('test-cube');
+    const testSphere = this.meshes.get('test-sphere');
+
+    if (testCube) {
+      this.scene.remove(testCube);
+      this.meshes.delete('test-cube');
+    }
+
+    if (testSphere) {
+      this.scene.remove(testSphere);
+      this.meshes.delete('test-sphere');
+    }
+  }
+
+  public createPhysicsObject(id: string, type: 'cube' | 'sphere' | 'cylinder', position: { x: number; y: number; z: number }, size: any): THREE.Mesh {
+    let geometry: THREE.BufferGeometry;
+
+    switch (type) {
+      case 'cube':
+        geometry = new THREE.BoxGeometry(
+          size.width || 1,
+          size.height || 1,
+          size.depth || 1
+        );
+        break;
+      case 'sphere':
+        geometry = new THREE.SphereGeometry(
+          size.radius || 0.5,
+          32,
+          32
+        );
+        break;
+      case 'cylinder':
+        geometry = new THREE.CylinderGeometry(
+          size.radius || 0.5,
+          size.radius || 0.5,
+          size.height || 1,
+          32
+        );
+        break;
+      default:
+        throw new Error(`Unsupported physics object type: ${type}`);
+    }
+
+    // Create material with physics-appropriate appearance
+    const material = new THREE.MeshLambertMaterial({
+      color: this.getRandomColor(),
+      transparent: false
+    });
+
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(position.x, position.y, position.z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+
+    this.scene.add(mesh);
+    this.meshes.set(id, mesh);
+
+    return mesh;
+  }
+
+  public removePhysicsObject(id: string): void {
+    const mesh = this.meshes.get(id);
+    if (mesh) {
+      this.scene.remove(mesh);
+      this.meshes.delete(id);
+    }
+  }
+
+  public updateObjectTransform(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
+    const mesh = this.meshes.get(id);
+    if (mesh) {
+      mesh.position.set(position.x, position.y, position.z);
+      mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
+    }
+  }
+
+  public getMesh(id: string): THREE.Mesh | undefined {
+    return this.meshes.get(id);
+  }
+
+  public highlightSelection(id: string | null): void {
+    // Always clear any existing highlight first to ensure deterministic state
+    if (this.highlightedId) {
+      const prevId = this.highlightedId;
+      const prevMesh = this.meshes.get(prevId);
+      const original = this.originalMaterialCache.get(prevId);
+      if (prevMesh && original) {
+        prevMesh.material = original as any;
+        (prevMesh.userData ||= {}).__highlighted = false;
+      } else if (prevMesh) {
+        // Fallback: even if original material missing, ensure flag cleared
+        (prevMesh.userData ||= {}).__highlighted = false;
+      }
+      this.originalMaterialCache.delete(prevId);
+      this.highlightedId = null;
+    }
+
+    if (!id) return; // nothing new to highlight
+    const mesh = this.meshes.get(id);
+    if (!mesh) return; // entity has no mesh yet
+
+    // Cache original material (only if not already cached to avoid overwriting on re-select)
+    if (!this.originalMaterialCache.has(id)) {
+      this.originalMaterialCache.set(id, mesh.material);
+    }
+    const highlightMat = new THREE.MeshLambertMaterial({ color: 0xffff00, emissive: 0x333300 });
+    mesh.material = highlightMat;
+    (mesh.userData ||= {}).__highlighted = true;
+    this.highlightedId = id;
+  }
+
+  /**
+   * Trigger a temporary collision flash on the provided entity ids.
+   * Each call resets the flash duration (1 frame) so consecutive events persist until a quiet frame.
+   */
+  public flashCollision(ids: string[]): void {
+    ids.forEach(id => {
+      const mesh = this.meshes.get(id);
+      if (!mesh) {
+        // Defer until mesh is available
+        this.pendingCollisionFlash.add(id);
+        return;
+      }
+      (mesh.userData ||= {}).__collisionFlash = true;
+      this.collisionFlash.set(id, 2); // two decrement cycles => visible for one full frame after event
+    });
+  }
+
+  /**
+   * Called once per render update to decay collision flash flags.
+   */
+  public updateCollisionFlashes(): void {
+    for (const [id, frames] of [...this.collisionFlash.entries()]) {
+      const next = frames - 1;
+      if (next <= 0) {
+        const mesh = this.meshes.get(id);
+        if (mesh && mesh.userData) {
+          delete mesh.userData.__collisionFlash;
+        }
+        this.collisionFlash.delete(id);
+      } else {
+        this.collisionFlash.set(id, next);
+      }
+    }
+
+    // Apply any pending flashes whose meshes now exist
+    if (this.pendingCollisionFlash.size) {
+      [...this.pendingCollisionFlash].forEach(id => {
+        const mesh = this.meshes.get(id);
+        if (mesh) {
+          (mesh.userData ||= {}).__collisionFlash = true;
+          this.collisionFlash.set(id, 2);
+          this.pendingCollisionFlash.delete(id);
+        }
+      });
+    }
+  }
+
+  private getRandomColor(): number {
+    // Generate pleasant colors for physics objects
+    const colors = [
+      0xff6b6b, // Red
+      0x4ecdc4, // Teal
+      0x45b7d1, // Blue
+      0x96ceb4, // Green
+      0xffeaa7, // Yellow
+      0xdda0dd, // Plum
+      0xf39c12, // Orange
+      0xe74c3c, // Dark red
+    ];
+    return colors[Math.floor(Math.random() * colors.length)];
   }
 }

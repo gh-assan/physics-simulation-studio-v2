@@ -24,26 +24,67 @@ export class PluginRegistry {
   }
 
   public async autoRegisterPlugins(): Promise<void> {
-    const pluginsDir = path.resolve('src/plugins');
-    const pluginFolders = fs.readdirSync(pluginsDir);
+    try {
+      const pluginsDir = path.resolve('src/plugins');
 
-    for (const folderName of pluginFolders) {
-      const pluginFolderPath = path.join(pluginsDir, folderName);
-      const manifestPath = path.join(pluginFolderPath, 'plugin.json');
-
-      if (fs.existsSync(manifestPath)) {
-        const manifestContent = fs.readFileSync(manifestPath, 'utf8');
-        const manifest = JSON.parse(manifestContent);
-
-        // Dynamically import the plugin's main file using path.resolve
-        const pluginMainPath = path.resolve(pluginFolderPath, manifest.main);
-        const pluginModule = await import(pluginMainPath); // Use resolved path
-
-        const PluginConstructor = pluginModule[Object.keys(pluginModule)[0]]; // Get the first export
-
-        const pluginInstance: ISimulationPlugin = new PluginConstructor();
-        this.registerPlugin(pluginInstance);
+      // Check if plugins directory exists
+      if (!fs.existsSync(pluginsDir)) {
+        console.warn(`Plugins directory not found: ${pluginsDir}`);
+        return;
       }
+
+      const pluginFolders = fs.readdirSync(pluginsDir);
+
+      for (const folderName of pluginFolders) {
+        try {
+          const pluginFolderPath = path.join(pluginsDir, folderName);
+          const manifestPath = path.join(pluginFolderPath, 'plugin.json');
+
+          if (fs.existsSync(manifestPath)) {
+            const manifestContent = fs.readFileSync(manifestPath, 'utf8');
+
+            let manifest;
+            try {
+              manifest = JSON.parse(manifestContent);
+            } catch (parseError) {
+              console.warn(`Failed to parse plugin.json for ${folderName}:`, parseError);
+              continue; // Skip this plugin and continue with others
+            }
+
+            // Validate manifest has required fields
+            if (!manifest.main) {
+              console.warn(`Plugin ${folderName} missing 'main' field in plugin.json`);
+              continue;
+            }
+
+            // Dynamically import the plugin's main file using path.resolve
+            const pluginMainPath = path.resolve(pluginFolderPath, manifest.main);
+
+            try {
+              const pluginModule = await import(pluginMainPath);
+              const PluginConstructor = pluginModule[Object.keys(pluginModule)[0]]; // Get the first export
+
+              if (!PluginConstructor) {
+                console.warn(`No plugin constructor found in ${pluginMainPath}`);
+                continue;
+              }
+
+              const pluginInstance: ISimulationPlugin = new PluginConstructor();
+              this.registerPlugin(pluginInstance);
+              console.info(`Successfully loaded plugin: ${pluginInstance.getName()}`);
+            } catch (importError) {
+              console.warn(`Failed to import plugin ${folderName}:`, importError);
+              continue; // Skip this plugin and continue with others
+            }
+          }
+        } catch (pluginError) {
+          console.warn(`Error processing plugin ${folderName}:`, pluginError);
+          continue; // Skip this plugin and continue with others
+        }
+      }
+    } catch (error) {
+      console.error('Failed to auto-register plugins:', error);
+      // Don't re-throw, just log the error to allow the application to continue
     }
   }
 }

@@ -5,7 +5,7 @@
 ### **Phase 1: Test-First Analysis (ALWAYS START HERE)**
 ```bash
 # 1. Run existing tests BEFORE any changes
-npm test -- --testPathPatterns="[ComponentName]"
+npm test -- -- testPathPatterns="[ComponentName]"
 
 # 2. Document current test state
 echo "Current test status: X passing, Y failing, Z skipped" > change-log.md

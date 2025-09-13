@@ -1,10 +1,12 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 import { IGraphicsManager } from '../interfaces/IGraphicsManager';
 
 export class GraphicsManager implements IGraphicsManager {
   private scene: THREE.Scene;
   private camera: THREE.Camera;
   private renderer: THREE.WebGLRenderer;
+  private cameraControls!: OrbitControls;
   private meshes: Map<string, THREE.Mesh> = new Map();
 
   constructor() {
@@ -13,6 +15,46 @@ export class GraphicsManager implements IGraphicsManager {
     this.renderer = new THREE.WebGLRenderer();
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     document.body.appendChild(this.renderer.domElement);
+
+    // Set up camera controls
+    this.setupCameraControls();
+
+    // Set up basic lighting
+    this.setupLighting();
+
+    // Add grid helper
+    this.setupGridHelper();
+
+    // Position camera for better view
+    this.camera.position.set(5, 5, 5);
+    this.camera.lookAt(0, 0, 0);
+  }
+
+  private setupCameraControls(): void {
+    this.cameraControls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.cameraControls.enableDamping = true;
+    this.cameraControls.dampingFactor = 0.05;
+    this.cameraControls.enableZoom = true;
+    this.cameraControls.enableRotate = true;
+    this.cameraControls.enablePan = true;
+  }
+
+  private setupLighting(): void {
+    // Add ambient light for overall illumination
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    this.scene.add(ambientLight);
+
+    // Add directional light for shadows and definition
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    directionalLight.position.set(50, 50, 50);
+    directionalLight.castShadow = true;
+    this.scene.add(directionalLight);
+  }
+
+  private setupGridHelper(): void {
+    // Add grid helper for spatial reference
+    const gridHelper = new THREE.GridHelper(20, 20, 0x444444, 0x444444);
+    this.scene.add(gridHelper);
   }
 
   public getScene(): THREE.Scene {
@@ -27,12 +69,49 @@ export class GraphicsManager implements IGraphicsManager {
     return this.renderer;
   }
 
+  public getCameraControls(): OrbitControls {
+    return this.cameraControls;
+  }
+
+  private animationFrameId: number | null = null;
+  private renderCallbacks: ((deltaTime: number) => void)[] = [];
+
   public start(): void {
-    // No-op for now
+    if (this.animationFrameId !== null) {
+      return; // Already running
+    }
+
+    const animate = () => {
+      this.animationFrameId = requestAnimationFrame(animate);
+
+      // Update camera controls
+      this.cameraControls.update();
+
+      // Calculate deltaTime (if needed, for now just pass a dummy value)
+      const deltaTime = 1 / 60; // Assuming 60 FPS for now
+
+      this.renderCallbacks.forEach(callback => callback(deltaTime));
+
+      this.renderer.render(this.scene, this.camera);
+    };
+
+    animate();
   }
 
   public stop(): void {
-    // No-op for now
+    if (this.animationFrameId !== null) {
+      cancelAnimationFrame(this.animationFrameId);
+      this.animationFrameId = null;
+    }
+    this.cameraControls.dispose();
+  }
+
+  public addRenderCallback(callback: (deltaTime: number) => void): void {
+    this.renderCallbacks.push(callback);
+  }
+
+  public removeRenderCallback(callback: (deltaTime: number) => void): void {
+    this.renderCallbacks = this.renderCallbacks.filter(cb => cb !== callback);
   }
 
   public addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: 'cube' | 'sphere'): void {

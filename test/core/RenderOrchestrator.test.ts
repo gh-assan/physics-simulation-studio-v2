@@ -27,6 +27,12 @@ describe('RenderOrchestrator', () => {
         domElement: document.createElement('div'),
         render: jest.fn(), // Mock the render method
       }) as unknown as THREE.WebGLRenderer),
+      getCameraControls: jest.fn(() => ({
+        enableDamping: true,
+        dampingFactor: 0.05,
+        update: jest.fn(),
+        dispose: jest.fn(),
+      }) as any),
       start: jest.fn(),
       stop: jest.fn(),
       addMesh: jest.fn(), // Added missing method

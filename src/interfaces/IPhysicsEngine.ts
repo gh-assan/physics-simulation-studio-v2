@@ -1,6 +1,8 @@
-import { World } from '@dimforge/rapier3d-compat';
+import RAPIER from '@dimforge/rapier3d-compat';
 
 export interface IPhysicsEngine {
-  getWorld(): World;
+  init(): Promise<void>;
+  getWorld(): RAPIER.World;
   step(): void;
+  isInitialized(): boolean;
 }

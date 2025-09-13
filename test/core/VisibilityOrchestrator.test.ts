@@ -1,9 +1,7 @@
-import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
-import { IGraphicsManager } from '../../src/interfaces/IGraphicsManager';
-import { IUIManager } from '../../src/interfaces/IUIManager';
-import * as THREE from 'three';
-import { Pane } from 'tweakpane';
 import { GraphicsManager } from '@core/GraphicsManager'; // Import the actual GraphicsManager
+import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
+import { Pane } from 'tweakpane';
+import { IUIManager } from '../../src/interfaces/IUIManager';
 
 // Mock Tweakpane
 jest.mock('tweakpane', () => ({

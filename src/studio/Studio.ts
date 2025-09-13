@@ -1,12 +1,12 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { GraphicsManager } from '@core/GraphicsManager';
-import { PhysicsEngine } from '@core/PhysicsEngine';
-import { UIManager } from '@core/UIManager';
-import { World } from '@core/World';
-import { RenderOrchestrator } from '@core/RenderOrchestrator';
-import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
-import { PluginRegistry } from '@core/PluginRegistry';
 import { Logger } from '@core/Logger'; // Import the Logger
+import { PhysicsEngine } from '@core/PhysicsEngine';
+import { PluginRegistry } from '@core/PluginRegistry';
+import { RenderOrchestrator } from '@core/RenderOrchestrator';
+import { UIManager } from '@core/UIManager';
+import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
+import { World } from '@core/World';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import * as THREE from 'three';
 
@@ -18,16 +18,18 @@ export class Studio implements IStudio {
   public readonly world: World;
   public readonly renderOrchestrator: RenderOrchestrator;
   public readonly visibilityOrchestrator: VisibilityOrchestrator;
-  public readonly pluginRegistry: PluginRegistry;
   public readonly logger: Logger; // Declare the logger
+
+  // PluginRegistry will be initialized after physics engine
+  private _pluginRegistry: PluginRegistry | null = null;
 
   // Application loop state
   private isPausedState = false;
   private lastFrameTime = 0;
-  private currentDeltaTime: number = 1/60; // Default to 60 FPS initially
+  private currentDeltaTime: number = 1 / 60; // Default to 60 FPS initially
   private performanceMetrics = {
     fps: 60,
-    frameTime: 1/60,
+    frameTime: 1 / 60,
     totalFrames: 0,
     fpsHistory: [] as number[],
   };
@@ -41,17 +43,37 @@ export class Studio implements IStudio {
     this.world = new World();
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);
     this.visibilityOrchestrator = new VisibilityOrchestrator(this.graphics, this.ui);
-    this.pluginRegistry = new PluginRegistry(this, this.physics.getWorld());
+    // PluginRegistry will be initialized in start() after physics is ready
 
     this.logger.info('Studio: Core systems initialized.');
+  }
+
+  public get pluginRegistry(): PluginRegistry {
+    if (!this._pluginRegistry) {
+      throw new Error('PluginRegistry not initialized. Call start() first.');
+    }
+    return this._pluginRegistry;
   }
 
   async start(): Promise<void> {
     this.logger.info('Studio: Application starting...');
 
-    // Auto-register plugins
-    await this.pluginRegistry.autoRegisterPlugins();
-    this.logger.info('Studio: Plugins auto-registered.');
+    // Initialize physics engine first
+    try {
+      await this.physics.init();
+      this.logger.info('Studio: Physics engine initialized.');
+
+      // Now initialize plugin registry with the ready physics world
+      this._pluginRegistry = new PluginRegistry(this, this.physics.getWorld());
+      this.logger.info('Studio: Plugin registry initialized.');
+    } catch (error) {
+      this.logger.error('Studio: Failed to initialize physics engine:', error);
+      // Continue without physics for basic rendering
+    }
+
+    // Skip plugin loading for now to test basic rendering
+    // await this.pluginRegistry.autoRegisterPlugins();
+    this.logger.info('Studio: Skipping plugins for initial test.');
 
     // Setup UI
     this.setupUI();
@@ -69,8 +91,10 @@ export class Studio implements IStudio {
         // Update performance metrics
         this.updatePerformanceMetrics(this.currentDeltaTime);
 
-        // Update the render orchestrator with proper delta time
-        this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
+        // Update the render orchestrator with proper delta time (only if physics is initialized)
+        if (this.physics.isInitialized()) {
+          this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
+        }
       }
     });
     this.graphics.start();
@@ -80,13 +104,15 @@ export class Studio implements IStudio {
   }
 
   private setupUI(): void {
-    // Setup plugin selection dropdown
-    const plugins = this.pluginRegistry.getPlugins();
-    this.ui.setupPluginSelection(plugins, (pluginName: string) => {
-      this.logger.info(`Studio: Plugin changed to ${pluginName}`);
-      // TODO: Implement plugin switching logic
-      this.eventBus.publish('plugin-changed', { pluginName });
-    });
+    // Setup plugin selection dropdown (only if plugin registry is available)
+    if (this._pluginRegistry) {
+      const plugins = this._pluginRegistry.getPlugins();
+      this.ui.setupPluginSelection(plugins, (pluginName: string) => {
+        this.logger.info(`Studio: Plugin changed to ${pluginName}`);
+        // TODO: Implement plugin switching logic
+        this.eventBus.publish('plugin-changed', { pluginName });
+      });
+    }
 
     // Setup application settings
     const defaultSettings = {

@@ -2,17 +2,17 @@
 
 This phase focuses on creating the centralized coordinators for rendering and visibility, as mandated by the V2 blueprint.
 
-- [ ] **Render Orchestrator:**
-  - [ ] Write tests for the `RenderOrchestrator`.
-  - [ ] Implement the `RenderOrchestrator` class.
-    - [ ] It should manage a list of `IRenderer` implementations.
-    - [ ] It should have a method to register/unregister renderers.
-    - [ ] It should have a central `update` method that calls `update` on all registered renderers.
-    - [ ] It should manage scene clearing and render requests.
+- [x] **Render Orchestrator:**
+  - [x] Write tests for the `RenderOrchestrator`.
+  - [x] Implement the `RenderOrchestrator` class.
+    - [x] It should manage a list of `IRenderer` implementations.
+    - [x] It should have a method to register/unregister renderers.
+    - [x] It should have a central `update` method that calls `update` on all registered renderers.
+    - [x] It should manage scene clearing and render requests.
 
-- [ ] **Visibility Orchestrator:**
-  - [ ] Write tests for the `VisibilityOrchestrator`.
-  - [ ] Implement the `VisibilityOrchestrator` class.
-    - [ ] It should manage the visibility state of UI panels and 3D objects.
-    - [ ] It should provide methods to show/hide elements by an identifier.
-    - [ ] It should ensure that UI and scene visibility are synchronized based on application state.
+- [x] **Visibility Orchestrator:**
+  - [x] Write tests for the `VisibilityOrchestrator`.
+  - [x] Implement the `VisibilityOrchestrator` class.
+    - [x] It should manage the visibility state of UI panels and 3D objects.
+    - [x] It should provide methods to show/hide elements by an identifier.
+    - [x] It should ensure that UI and scene visibility are synchronized based on application state.

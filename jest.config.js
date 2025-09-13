@@ -1,6 +1,7 @@
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
+  testMatch: ['<rootDir>/test/**/*.test.ts', '<rootDir>/src/plugins/**/__tests__/**/*.test.ts'],
   transform: {
     '^.+\.tsx?': 'ts-jest',
     '^.+\.js': 'ts-jest',

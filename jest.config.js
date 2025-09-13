@@ -1,7 +1,7 @@
 module.exports = {
   transform: {
-    '^.+\.ts': 'ts-jest',
-  },
+  '^.+\\.(ts|tsx)$': 'ts-jest',
+},
   testEnvironment: 'jsdom',
   transformIgnorePatterns: [
     "node_modules/(?!(three|tweakpane)/)"

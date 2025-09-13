@@ -1,6 +1,6 @@
 
-import { World } from '../../../../src/core/World';
-import { System } from '../../../../src/core/System';
+import { World } from '@core/World';
+import { System } from '@core/System';
 import { PhysicsBody } from '../components/PhysicsBody';
 
 export class InputSystem extends System {

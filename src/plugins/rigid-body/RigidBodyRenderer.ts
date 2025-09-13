@@ -1,6 +1,6 @@
-import { IRenderer } from '../../../src/interfaces/IRenderer';
-import { GraphicsManager } from '../../../src/core/GraphicsManager';
-import { World as ECSWorld } from '../../../src/core/World'; // Renamed to avoid conflict with Rapier's World
+import { IRenderer } from '@interfaces/IRenderer';
+import { GraphicsManager } from '@core/GraphicsManager';
+import { World as ECSWorld } from '@core/World'; // Renamed to avoid conflict with Rapier's World
 import { Position } from './components/Position';
 import { Rotation } from './components/Rotation';
 import * as THREE from 'three';

@@ -1,8 +1,8 @@
-import { ISimulationPlugin } from '../../../src/interfaces/ISimulationPlugin';
-import { IStudio } from '../../../src/interfaces/IStudio';
-import { World as ECSWorld } from '../../../src/core/World';
-import { PhysicsEngine } from '../../../src/core/PhysicsEngine';
-import { System } from '../../../src/core/System';
+import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
+import { IStudio } from '@interfaces/IStudio';
+import { World as ECSWorld } from '@core/World';
+import { PhysicsEngine } from '@core/PhysicsEngine';
+import { System } from '@core/System';
 
 import { PhysicsSystem } from './systems/PhysicsSystem';
 import { InputSystem } from './systems/InputSystem';

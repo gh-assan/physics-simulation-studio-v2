@@ -1,7 +1,7 @@
 
-import { PhysicsEngine } from '../../../../src/core/PhysicsEngine';
-import { World } from '../../../../src/core/World';
-import { System } from '../../../../src/core/System';
+import { PhysicsEngine } from '@core/PhysicsEngine';
+import { World } from '@core/World';
+import { System } from '@core/System';
 
 export class PhysicsSystem extends System {
   constructor(private physicsEngine: PhysicsEngine, private world: World) {

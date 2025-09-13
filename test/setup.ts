@@ -72,3 +72,12 @@ console.warn = (...args: any[]) => {
   }
   originalWarn(...args);
 };
+
+// Conditional log silencing: keep errors and (filtered) warnings; silence info/debug/log unless SHOW_TEST_LOGS=1
+if (process.env.SHOW_TEST_LOGS !== '1') {
+  const noop = () => {};
+  console.info = noop;
+  console.debug = noop;
+  // Allow opting-in to see generic console.log if needed with SHOW_TEST_LOGS
+  console.log = noop;
+}

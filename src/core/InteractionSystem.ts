@@ -100,6 +100,7 @@ export class InteractionSystem {
     if (this.selectedEntityId !== entityId) {
       this.selectEntity(entityId);
     }
+    this.eventBus.publish('drag-started', { entityId });
   }
 
   public updateDrag(screenX: number, screenY: number): void {
@@ -117,10 +118,15 @@ export class InteractionSystem {
     } catch { /* ignore positioning errors in test env */ }
     this.dragState.screenX = screenX;
     this.dragState.screenY = screenY;
+    this.eventBus.publish('drag-updated', { entityId: this.dragState.entityId, screenX, screenY });
   }
 
   public endDrag(): void {
+    const endedId = this.dragState?.entityId;
     this.dragState = null;
+    if (endedId) {
+      this.eventBus.publish('drag-ended', { entityId: endedId });
+    }
   }
 
   public getDragState(): { entityId: string; screenX: number; screenY: number } | null {

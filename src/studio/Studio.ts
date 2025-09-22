@@ -39,7 +39,6 @@ export class Studio implements IStudio {
     fpsHistory: [] as number[],
   };
   private interactionSystem: InteractionSystem | null = null;
-  private selectedEntityId: string | null = null; // kept for backward compatibility; source of truth now InteractionSystem
   // Demo scene state
   private demoSceneBuilt = false;
   // Drag state now handled by InteractionSystem
@@ -272,10 +271,7 @@ export class Studio implements IStudio {
   public selectEntity(id: string): void {
     if (this.interactionSystem) {
       this.interactionSystem.selectEntity(id);
-      this.selectedEntityId = this.interactionSystem.getSelectedEntityId();
     } else {
-      // Fallback if interaction system not initialized (tests without three)
-      this.selectedEntityId = id;
       this.graphics.highlightSelection(id);
       this.eventBus.publish('entity-selected', { id });
     }
@@ -284,25 +280,18 @@ export class Studio implements IStudio {
   private clearSelection(): void {
     if (this.interactionSystem) {
       this.interactionSystem.clearSelection();
-      this.selectedEntityId = this.interactionSystem.getSelectedEntityId();
     } else {
-      if (this.selectedEntityId) {
-        this.graphics.highlightSelection(null);
-      }
-      this.selectedEntityId = null;
+      this.graphics.highlightSelection(null);
     }
   }
 
   // Pointer interaction (invoked by UI layer / tests)
   public handlePointerDown(evt: { clientX: number; clientY: number; target: { getBoundingClientRect: () => { left: number; top: number; width: number; height: number } } }): void {
-    if (this.interactionSystem) {
-      this.interactionSystem.handlePointerDown(evt);
-      this.selectedEntityId = this.interactionSystem.getSelectedEntityId();
-    }
+    this.interactionSystem?.handlePointerDown(evt);
   }
 
   public getSelectedEntityId(): string | null {
-    return this.selectedEntityId;
+    return this.interactionSystem?.getSelectedEntityId() ?? null;
   }
 
   public getDragState(): { entityId: string; screenX: number; screenY: number; } | null {
@@ -310,10 +299,7 @@ export class Studio implements IStudio {
   }
 
   public startDrag(entityId: string, screenX: number, screenY: number): void {
-    if (this.interactionSystem) {
-      this.interactionSystem.startDrag(entityId, screenX, screenY);
-      this.selectedEntityId = this.interactionSystem.getSelectedEntityId();
-    }
+    this.interactionSystem?.startDrag(entityId, screenX, screenY);
   }
 
   public updateDrag(screenX: number, screenY: number): void {
@@ -340,7 +326,6 @@ export class Studio implements IStudio {
       if (scene.remove) scene.remove(obj);
     });
 
-    this.selectedEntityId = null;
     this.eventBus.publish('scene-reset');
   }
 

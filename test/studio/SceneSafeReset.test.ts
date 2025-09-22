@@ -31,17 +31,17 @@ describe('Studio Safe Scene Reset (expected FAIL until infrastructure preserved)
       stop: jest.fn(),
       getScene: jest.fn(() => scene),
       updateCollisionFlashes: jest.fn(),
-      getCamera: jest.fn(()=>({})),
+      getCamera: jest.fn(() => ({})),
       highlightSelection: jest.fn(),
       flashCollision: jest.fn(),
     };
     jest.doMock('@core/GraphicsManager', () => ({ GraphicsManager: jest.fn().mockImplementation(() => graphicsMock) }));
-    jest.doMock('@core/PhysicsEngine', () => ({ PhysicsEngine: jest.fn().mockImplementation(() => ({ init: jest.fn().mockResolvedValue(undefined), isInitialized: jest.fn(()=>true), getWorld: jest.fn(()=>({})) })) }));
+    jest.doMock('@core/PhysicsEngine', () => ({ PhysicsEngine: jest.fn().mockImplementation(() => ({ init: jest.fn().mockResolvedValue(undefined), isInitialized: jest.fn(() => true), getWorld: jest.fn(() => ({})) })) }));
     jest.doMock('@core/UIManager');
-    jest.doMock('@core/World', () => ({ World: jest.fn().mockImplementation(() => ({ clear: jest.fn(), getEntities: jest.fn(()=>[]) })) }));
+    jest.doMock('@core/World', () => ({ World: jest.fn().mockImplementation(() => ({ clear: jest.fn(), getEntities: jest.fn(() => []) })) }));
     jest.doMock('@core/RenderOrchestrator', () => ({ RenderOrchestrator: jest.fn().mockImplementation(() => ({ update: jest.fn() })) }));
     jest.doMock('@core/VisibilityOrchestrator');
-    jest.doMock('@core/PluginRegistry', () => ({ PluginRegistry: jest.fn().mockImplementation(() => ({ autoRegisterPlugins: jest.fn().mockResolvedValue(undefined), getPlugins: jest.fn(()=>[]) })) }));
+    jest.doMock('@core/PluginRegistry', () => ({ PluginRegistry: jest.fn().mockImplementation(() => ({ autoRegisterPlugins: jest.fn().mockResolvedValue(undefined), getPlugins: jest.fn(() => []) })) }));
     const { Studio: Fresh } = await import('@studio/Studio');
     studio = new Fresh();
     await studio.start();
@@ -51,7 +51,7 @@ describe('Studio Safe Scene Reset (expected FAIL until infrastructure preserved)
     // Act
     studio.resetScene();
     const scene = graphicsMock.getScene();
-    const types = scene.children.map((c: any)=>c.type);
+    const types = scene.children.map((c: any) => c.type);
     expect(types).toContain('AmbientLight');
     expect(types).toContain('DirectionalLight');
     expect(types).toContain('GridHelper');

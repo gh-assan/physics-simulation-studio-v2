@@ -1,6 +1,6 @@
+import { World } from '@dimforge/rapier3d-compat';
 import { IGraphicsManager } from '../interfaces/IGraphicsManager';
 import { IRenderer } from '../interfaces/IRenderer';
-import { World } from '@dimforge/rapier3d-compat';
 
 export class RenderOrchestrator {
   private graphicsManager: IGraphicsManager;

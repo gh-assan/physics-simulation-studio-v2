@@ -1,23 +1,20 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { GraphicsManager } from '@core/GraphicsManager'; // transitional direct import until guard enforces DI only
-import { Logger } from '@core/Logger'; // kept for legacy references
-import { ILogger } from '@interfaces/ILogger';
-import { getLogger } from '@core/SharedLogger';
+import { CompositeEntityCreationService } from '@core/CompositeEntityCreationService';
+import { createDefaultGraphicsManager } from '@core/createGraphicsManager';
+import { createDefaultSceneResetService } from '@core/createSceneResetService';
+import { InteractionSystem } from '@core/InteractionSystem';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { PluginRegistry } from '@core/PluginRegistry';
 import { RenderOrchestrator } from '@core/RenderOrchestrator';
+import { getLogger } from '@core/SharedLogger';
 import { UIManager } from '@core/UIManager';
 import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
 import { World } from '@core/World';
-import { IStudio } from '@interfaces/IStudio'; // Import IStudio
-import { InteractionSystem } from '@core/InteractionSystem';
-import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
-import { SafeSceneResetService } from '@core/SafeSceneResetService'; // transitional: will be removed from direct usage after guard
-import { ISceneResetService } from '@interfaces/ISceneResetService';
-import { createDefaultSceneResetService } from '@core/createSceneResetService';
-import { createDefaultGraphicsManager } from '@core/createGraphicsManager';
 import { IGraphicsManager } from '@interfaces/IGraphicsManager';
-import { CompositeEntityCreationService } from '@core/CompositeEntityCreationService';
+import { ILogger } from '@interfaces/ILogger';
+import { ISceneResetService } from '@interfaces/ISceneResetService';
+import { IStudio } from '@interfaces/IStudio'; // Import IStudio
+import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -65,15 +62,15 @@ export class Studio implements IStudio {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
     this.graphics = graphicsManager;
-  this.physics = new PhysicsEngine(this.logger);
+    this.physics = new PhysicsEngine(this.logger);
     this.ui = new UIManager();
     this.world = new World();
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);
     this.visibilityOrchestrator = new VisibilityOrchestrator(this.graphics, this.ui);
     // PluginRegistry will be initialized in start() after physics is ready
 
-  this.performanceStatsIntervalMs = Math.max(100, options.performanceStatsIntervalMs ?? 500);
-  this.logger.info('Studio: Core systems initialized.');
+    this.performanceStatsIntervalMs = Math.max(100, options.performanceStatsIntervalMs ?? 500);
+    this.logger.info('Studio: Core systems initialized.');
     this.safeSceneReset = sceneResetService; // assign injected implementation
   }
   private safeSceneReset: ISceneResetService;
@@ -113,7 +110,7 @@ export class Studio implements IStudio {
         this.ui.setEntityCreationService(composite);
         this.logger.info(`Studio: Bound composite entity creation service with ${services.length} providers.`);
       }
-    } catch {/* ignore service wiring errors */}
+    } catch {/* ignore service wiring errors */ }
 
     // Setup UI
     this.setupUI();
@@ -125,7 +122,7 @@ export class Studio implements IStudio {
     try {
       const velocityRenderer = new VelocityVectorRenderer(this.graphics, this.world);
       this.renderOrchestrator.registerRenderer(velocityRenderer);
-    } catch {/* ignore visualization registration errors in test env */}
+    } catch {/* ignore visualization registration errors in test env */ }
     this.graphics.addRenderCallback((_ignored) => {
       const currentTime = performance.now();
       let rawDelta = (currentTime - this.lastFrameTime) / 1000;
@@ -202,7 +199,7 @@ export class Studio implements IStudio {
       this.ui.setupPluginSelection(plugins, (pluginName: string) => {
         this.logger.info(`Studio: Plugin changed to ${pluginName}`);
         // TODO: Implement plugin switching logic
-  this.eventBus.publish('plugin-changed', { pluginName });
+        this.eventBus.publish('plugin-changed', { pluginName });
       });
     }
 
@@ -218,7 +215,7 @@ export class Studio implements IStudio {
       if (settings.backgroundColor) {
         this.graphics.setBackgroundColor(settings.backgroundColor);
       }
-  this.eventBus.publish('settings-changed', settings);
+      this.eventBus.publish('settings-changed', settings);
     });
 
     // Simulation controls UI
@@ -237,12 +234,12 @@ export class Studio implements IStudio {
       getGravity: () => this.physics.getGravity(),
       setGravity: (g) => {
         this.physics.setGravity(g);
-  this.eventBus.publish('physics-settings-changed', { gravity: g });
+        this.eventBus.publish('physics-settings-changed', { gravity: g });
       },
       getTimestep: () => this.physics.getTimestep(),
       setTimestep: (dt) => {
         this.physics.setTimestep(dt);
-  this.eventBus.publish('physics-settings-changed', { timestep: dt });
+        this.eventBus.publish('physics-settings-changed', { timestep: dt });
       },
     });
 
@@ -261,14 +258,14 @@ export class Studio implements IStudio {
     this.isPausedState = true;
     this.graphics.stop();
     this.logger.info('Studio: Application paused');
-  this.eventBus.publish('application-paused', {});
+    this.eventBus.publish('application-paused', {});
   }
 
   public resume(): void {
     this.isPausedState = false;
     this.graphics.start();
     this.logger.info('Studio: Application resumed');
-  this.eventBus.publish('application-resumed', {});
+    this.eventBus.publish('application-resumed', {});
   }
 
   public isPaused(): boolean {
@@ -279,7 +276,7 @@ export class Studio implements IStudio {
   public setTimeScale(scale: number): void {
     if (scale <= 0) scale = 0.0001; // prevent zero divide
     this.timeScale = scale;
-  this.eventBus.publish('time-scale-changed', { scale });
+    this.eventBus.publish('time-scale-changed', { scale });
   }
 
   public getTimeScale(): number {
@@ -292,7 +289,7 @@ export class Studio implements IStudio {
       this.pause();
     }
     this.singleStepRequested = true;
-  this.eventBus.publish('single-step', {});
+    this.eventBus.publish('single-step', {});
   }
 
   public getPerformanceMetrics(): typeof this.performanceMetrics {
@@ -321,7 +318,7 @@ export class Studio implements IStudio {
     el.textContent = 'perf: -- fps';
     target.appendChild(el);
     const update = (p: { fps: number; frameTime: number; totalFrames: number }) => {
-      el.textContent = `fps:${p.fps.toFixed(1)} frame:${(p.frameTime*1000).toFixed(2)}ms total:${p.totalFrames}`;
+      el.textContent = `fps:${p.fps.toFixed(1)} frame:${(p.frameTime * 1000).toFixed(2)}ms total:${p.totalFrames}`;
     };
     this.eventBus.subscribe('performance-stats', update);
     const dispose = () => {
@@ -339,7 +336,7 @@ export class Studio implements IStudio {
       this.interactionSystem.selectEntity(id);
     } else {
       this.graphics.highlightSelection(id);
-  this.eventBus.publish('entity-selected', { id });
+      this.eventBus.publish('entity-selected', { id });
     }
   }
 
@@ -390,7 +387,7 @@ export class Studio implements IStudio {
     } catch (e) {
       this.logger.error?.('Studio: safe scene reset failed', e);
     }
-  this.eventBus.publish('scene-reset', {});
+    this.eventBus.publish('scene-reset', {});
   }
 
   // Demo scene builder: constructs a tower of blocks using the rigid-body plugin components via UIManager API.
@@ -406,12 +403,12 @@ export class Studio implements IStudio {
         const entity = this.ui.createPhysicsObject({
           shape: 'cube',
           size: { x: 1, y: 1, z: 1 },
-            mass: 1,
-            friction: 0.5,
-            restitution: 0.1,
-            position: { x, y, z },
-            rotation: { x: 0, y: 0, z: 0, w: 1 },
-            world: this.world,
+          mass: 1,
+          friction: 0.5,
+          restitution: 0.1,
+          position: { x, y, z },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
+          world: this.world,
         });
         // Eagerly create a matching mesh so selection/highlight visuals are available immediately
         try {
@@ -421,7 +418,7 @@ export class Studio implements IStudio {
       }
     }
     this.demoSceneBuilt = true;
-  this.eventBus.publish('demo-scene-built', { total: count });
+    this.eventBus.publish('demo-scene-built', { total: count });
   }
 
   private updatePerformanceMetrics(deltaTime: number): void {

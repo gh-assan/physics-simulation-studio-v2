@@ -1,5 +1,4 @@
 import { Logger } from '@core/Logger';
-import { LogLevel } from '@interfaces/ILogger';
 
 describe('Logger level filtering', () => {
   const original = { debug: console.debug, info: console.info, warn: console.warn, error: console.error };
@@ -30,21 +29,21 @@ describe('Logger level filtering', () => {
     const logger = new Logger();
     logger.setLevel('debug');
     exerciseAll(logger);
-    expect(outputs.map(o => o.split(':')[0])).toEqual(['debug','info','warn','error']);
+    expect(outputs.map(o => o.split(':')[0])).toEqual(['debug', 'info', 'warn', 'error']);
   });
 
   it('suppresses debug at info level', () => {
     const logger = new Logger();
     logger.setLevel('info');
     exerciseAll(logger);
-    expect(outputs.map(o => o.split(':')[0])).toEqual(['info','warn','error']);
+    expect(outputs.map(o => o.split(':')[0])).toEqual(['info', 'warn', 'error']);
   });
 
   it('only warns+errors at warn level', () => {
     const logger = new Logger();
     logger.setLevel('warn');
     exerciseAll(logger);
-    expect(outputs.map(o => o.split(':')[0])).toEqual(['warn','error']);
+    expect(outputs.map(o => o.split(':')[0])).toEqual(['warn', 'error']);
   });
 
   it('only errors at error level', () => {

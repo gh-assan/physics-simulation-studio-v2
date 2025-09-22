@@ -1,5 +1,5 @@
-import { Studio } from '@studio/Studio';
 import { SafeSceneResetService } from '@core/SafeSceneResetService';
+import { Studio } from '@studio/Studio';
 
 // We spy on GraphicsManager.ensureInfrastructure via monkey patch since GraphicsManager isn't interface-based yet.
 

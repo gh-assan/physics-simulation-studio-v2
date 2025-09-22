@@ -349,7 +349,7 @@ export class GraphicsManager implements IGraphicsManager {
 
   public ensureInfrastructure(): { added: number; total: number } {
     if (this.infrastructureEnsured) {
-      const totalExisting = this.scene.children.filter(c => ['AmbientLight','DirectionalLight','GridHelper'].includes((c as any).type)).length;
+      const totalExisting = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes((c as any).type)).length;
       return { added: 0, total: totalExisting };
     }
     let added = 0;
@@ -373,7 +373,7 @@ export class GraphicsManager implements IGraphicsManager {
       }
     } catch { /* ignore if three unavailable */ }
     this.infrastructureEnsured = true; // mark as ensured regardless of partial adds
-    const total = this.scene.children.filter(c => ['AmbientLight','DirectionalLight','GridHelper'].includes((c as any).type)).length;
+    const total = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes((c as any).type)).length;
     return { added, total };
   }
 }

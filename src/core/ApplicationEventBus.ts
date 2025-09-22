@@ -7,7 +7,7 @@ export class ApplicationEventBus<EvtMap extends Record<string, any> = IStudioEve
     const list = this.subscribers[event];
     if (list) {
       list.forEach(cb => {
-        try { cb(data); } catch {/* ignore individual listener errors */}
+        try { cb(data); } catch {/* ignore individual listener errors */ }
       });
     }
   }

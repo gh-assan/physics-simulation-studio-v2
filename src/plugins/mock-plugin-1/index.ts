@@ -1,8 +1,8 @@
+import { System } from '@core/System';
+import { World } from '@dimforge/rapier3d-compat';
+import { IParameterSchema } from '@interfaces/IParameterSchema';
 import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
 import { IStudio } from '@interfaces/IStudio';
-import { World } from '@dimforge/rapier3d-compat';
-import { System } from '@core/System';
-import { IParameterSchema } from '@interfaces/IParameterSchema';
 
 export class MockPlugin1 implements ISimulationPlugin {
   getName(): string {

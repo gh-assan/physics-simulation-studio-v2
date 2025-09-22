@@ -23,14 +23,14 @@ describe('Architecture: Logging Standardization', () => {
   test('ILogger declares all standard methods', () => {
     const ifacePath = path.join(SRC_DIR, 'interfaces', 'ILogger.ts');
     const content = readFileSafe(ifacePath);
-    ['setLevel','getLevel','debug', 'info', 'warn', 'error'].forEach(method => {
+    ['setLevel', 'getLevel', 'debug', 'info', 'warn', 'error'].forEach(method => {
       expect(content).toMatch(new RegExp(`\\b${method}\\s*\\(`));
     });
   });
 
   test('Logger implements all standard methods', () => {
     const content = readFileSafe(LOGGER_FILE);
-    ['setLevel','getLevel','debug', 'info', 'warn', 'error'].forEach(method => {
+    ['setLevel', 'getLevel', 'debug', 'info', 'warn', 'error'].forEach(method => {
       expect(content).toMatch(new RegExp(`${method}\\s*\\(`));
     });
   });

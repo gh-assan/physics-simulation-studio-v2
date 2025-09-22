@@ -1,8 +1,8 @@
 import { RenderOrchestrator } from '@core/RenderOrchestrator';
+import { World } from '@dimforge/rapier3d-compat';
 import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { IRenderer } from '@interfaces/IRenderer';
 import * as THREE from 'three';
-import { World } from '@dimforge/rapier3d-compat';
 
 // Mock Rapier's World for testing purposes
 jest.mock('@dimforge/rapier3d-compat', () => ({

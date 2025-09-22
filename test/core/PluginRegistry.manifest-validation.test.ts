@@ -1,21 +1,21 @@
 import { PluginRegistry } from '@core/PluginRegistry';
-import { IPluginManifestLoader } from '@interfaces/IPluginManifestLoader';
-import { IPluginManifest } from '@interfaces/IPluginManifest';
-import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
 import { World } from '@dimforge/rapier3d-compat';
+import { IPluginManifest } from '@interfaces/IPluginManifest';
+import { IPluginManifestLoader } from '@interfaces/IPluginManifestLoader';
+import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
 
-class DummyWorld extends (World as any) {}
+class DummyWorld extends (World as any) { }
 
 class TestPlugin implements ISimulationPlugin {
   getName() { return 'Test Plugin'; }
-  register(): void {/* noop */}
+  register(): void {/* noop */ }
   getSystems() { return []; }
   getParameterSchema() { return null; }
 }
 
 class AltExportPlugin implements ISimulationPlugin {
   getName() { return 'Alt Export'; }
-  register(): void {/* noop */}
+  register(): void {/* noop */ }
   getSystems() { return []; }
   getParameterSchema() { return null; }
 }

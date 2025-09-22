@@ -28,10 +28,10 @@ describe('Architecture: No unnecessary (as any) casts in core/studio', () => {
       content.split(/\n/).forEach((line, idx) => {
         if (line.includes('as any')) {
           // Skip allowed patterns
-            const permitted = allowedPatterns.some(r => r.test(line));
-            if (!permitted) {
-              violations.push({ file: rel, line: idx + 1, content: line.trim() });
-            }
+          const permitted = allowedPatterns.some(r => r.test(line));
+          if (!permitted) {
+            violations.push({ file: rel, line: idx + 1, content: line.trim() });
+          }
         }
       });
     });

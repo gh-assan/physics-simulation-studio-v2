@@ -1,6 +1,6 @@
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 
 /**
  * CompositeEntityCreationService
@@ -11,7 +11,7 @@ import { Entity } from '@core/Entity';
  * and still create entities in a decoupled fashion.
  */
 export class CompositeEntityCreationService implements IEntityCreationService {
-  constructor(private readonly services: IEntityCreationService[]) {}
+  constructor(private readonly services: IEntityCreationService[]) { }
 
   getName(): string {
     return 'CompositeEntityCreationService';

@@ -7,7 +7,7 @@ describe('ApplicationEventBus', () => {
   let eventBus: IApplicationEventBus<TestEventMap>;
 
   beforeEach(() => {
-  eventBus = new ApplicationEventBus<TestEventMap>();
+    eventBus = new ApplicationEventBus<TestEventMap>();
   });
 
   it('should call a subscriber when an event is published', () => {

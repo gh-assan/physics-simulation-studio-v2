@@ -122,8 +122,11 @@ export class Studio implements IStudio {
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
-      // Decay collision flashes each frame
-      (this.graphics as any).updateCollisionFlashes?.();
+      // Decay collision flashes each frame (if supported)
+      const gm: any = this.graphics as any;
+      if (typeof gm.updateCollisionFlashes === 'function') {
+        gm.updateCollisionFlashes();
+      }
 
       if (wasSingleStep && this.isPausedState) {
         // remain paused after single step
@@ -137,7 +140,7 @@ export class Studio implements IStudio {
       const ids: string[] = [];
       if (payload?.a) ids.push(payload.a);
       if (payload?.b) ids.push(payload.b);
-      (this.graphics as any).flashCollision?.(ids);
+      this.graphics.flashCollision(ids);
     });
     this.logger.info('Studio: Graphics manager started.');
 
@@ -190,14 +193,14 @@ export class Studio implements IStudio {
 
     // Physics settings UI
     this.ui.setupPhysicsSettings({
-      getGravity: () => (this.physics as any).getGravity ? (this.physics as any).getGravity() : { x:0, y:-9.81, z:0 },
+      getGravity: () => this.physics.getGravity(),
       setGravity: (g) => {
-        (this.physics as any).setGravity?.(g);
+        this.physics.setGravity(g);
         this.eventBus.publish('physics-settings-changed', { gravity: g });
       },
-      getTimestep: () => (this.physics as any).getTimestep ? (this.physics as any).getTimestep() : 1/60,
+      getTimestep: () => this.physics.getTimestep(),
       setTimestep: (dt) => {
-        (this.physics as any).setTimestep?.(dt);
+        this.physics.setTimestep(dt);
         this.eventBus.publish('physics-settings-changed', { timestep: dt });
       },
     });

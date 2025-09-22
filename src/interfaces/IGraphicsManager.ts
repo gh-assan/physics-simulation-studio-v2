@@ -1,7 +1,13 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 
-export interface IGraphicsManager {
+/** Additional visual feedback utilities supported by graphics layer */
+export interface IVisualHighlighting {
+  highlightSelection(id: string | null): void;
+  flashCollision(ids: string[]): void;
+}
+
+export interface IGraphicsManager extends IVisualHighlighting {
   getScene(): THREE.Scene;
   getCamera(): THREE.Camera;
   getRenderer(): THREE.WebGLRenderer;
@@ -18,5 +24,6 @@ export interface IGraphicsManager {
   removePhysicsObject(id: string): void;
   updateObjectTransform(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void;
   getMesh(id: string): THREE.Mesh | undefined;
-  highlightSelection(id: string | null): void;
+  // highlightSelection inherited
+  // flashCollision inherited
 }

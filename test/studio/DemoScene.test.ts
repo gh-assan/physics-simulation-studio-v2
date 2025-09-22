@@ -10,11 +10,20 @@ jest.mock('@core/GraphicsManager', () => ({
 }));
 
 jest.mock('@core/PhysicsEngine', () => ({
-  PhysicsEngine: jest.fn().mockImplementation(() => ({
-    init: jest.fn().mockResolvedValue(undefined),
-    isInitialized: jest.fn(() => true),
-    getWorld: jest.fn(() => ({ /* world */ })),
-  })),
+  PhysicsEngine: jest.fn().mockImplementation(() => {
+    let gravity = { x: 0, y: -9.81, z: 0 };
+    let timestep = 1/60;
+    return {
+      init: jest.fn().mockResolvedValue(undefined),
+      isInitialized: jest.fn(() => true),
+      getWorld: jest.fn(() => ({ /* world */ })),
+      getGravity: jest.fn(() => gravity),
+      setGravity: jest.fn((g:any) => { gravity = { ...g }; }),
+      getTimestep: jest.fn(() => timestep),
+      setTimestep: jest.fn((dt:number) => { timestep = dt; }),
+      step: jest.fn(),
+    };
+  }),
 }));
 
 // Use real UIManager so that createPhysicsObject functions during tower build

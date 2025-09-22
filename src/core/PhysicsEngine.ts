@@ -1,8 +1,8 @@
-import RAPIER from '@dimforge/rapier3d-compat';
+import RAPIER, { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { IPhysicsEngine } from '../interfaces/IPhysicsEngine';
 
 export class PhysicsEngine implements IPhysicsEngine {
-  private world: RAPIER.World | null = null;
+  private world: RapierWorld | null = null;
   private initialized = false;
   private timestep = 1 / 60;
   private gravity = { x: 0.0, y: -9.81, z: 0.0 };
@@ -25,7 +25,7 @@ export class PhysicsEngine implements IPhysicsEngine {
     }
   }
 
-  public getWorld(): RAPIER.World {
+  public getWorld(): RapierWorld {
     if (!this.world) {
       throw new Error('PhysicsEngine not initialized. Call init() first.');
     }

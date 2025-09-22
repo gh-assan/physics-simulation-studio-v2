@@ -12,6 +12,7 @@ import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import * as THREE from 'three';
 import { InteractionSystem } from '@core/InteractionSystem';
 import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
+import { SafeSceneResetService } from '@core/SafeSceneResetService';
 
 export class Studio implements IStudio {
   public readonly eventBus: ApplicationEventBus;
@@ -56,6 +57,8 @@ export class Studio implements IStudio {
 
     this.logger.info('Studio: Core systems initialized.');
   }
+
+  private safeSceneReset = new SafeSceneResetService();
 
   public get pluginRegistry(): PluginRegistry {
     if (!this._pluginRegistry) {
@@ -317,15 +320,13 @@ export class Studio implements IStudio {
     } catch (err) {
       this.logger.warn?.('Studio: resetScene world.clear() issue', err);
     }
-
-    // Remove meshes from scene
-    const scene = this.graphics.getScene();
-    // Copy to avoid mutation issues
-    const toRemove = [...scene.children];
-    toRemove.forEach(obj => {
-      if (scene.remove) scene.remove(obj);
-    });
-
+    try {
+      const scene = this.graphics.getScene();
+      const summary = this.safeSceneReset.reset(scene);
+      this.logger.info?.('Studio: safe scene reset complete', summary);
+    } catch (e) {
+      this.logger.error?.('Studio: safe scene reset failed', e);
+    }
     this.eventBus.publish('scene-reset');
   }
 

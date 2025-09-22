@@ -43,34 +43,6 @@ export class PhysicsEngine implements IPhysicsEngine {
     return this.initialized;
   }
 
-  public addRigidBody(rigidBodyDesc: RAPIER.RigidBodyDesc): RAPIER.RigidBody {
-    if (!this.world) {
-      throw new Error('PhysicsEngine not initialized. Call init() first.');
-    }
-    return (this.world as any).createRigidBody(rigidBodyDesc);
-  }
-
-  public removeRigidBody(rigidBody: RAPIER.RigidBody): void {
-    if (!this.world) {
-      throw new Error('PhysicsEngine not initialized. Call init() first.');
-    }
-    (this.world as any).removeRigidBody(rigidBody);
-  }
-
-  public addCollider(colliderDesc: RAPIER.ColliderDesc, parent: RAPIER.RigidBody): RAPIER.Collider {
-    if (!this.world) {
-      throw new Error('PhysicsEngine not initialized. Call init() first.');
-    }
-    return (this.world as any).createCollider(colliderDesc, parent.handle);
-  }
-
-  public removeCollider(collider: RAPIER.Collider): void {
-    if (!this.world) {
-      throw new Error('PhysicsEngine not initialized. Call init() first.');
-    }
-    (this.world as any).removeCollider(collider);
-  }
-
   public setGravity(g: { x:number;y:number;z:number }): void {
     this.gravity = { ...g };
     if (this.world) {

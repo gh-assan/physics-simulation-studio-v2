@@ -3,7 +3,9 @@
  * Responsibility: Clear dynamic simulation objects while preserving infrastructure objects.
  * It delegates infrastructure (re)creation to a provided callback so it no longer imports three.js directly.
  */
-export class SafeSceneResetService {
+import { ISceneResetService } from '@interfaces/ISceneResetService';
+
+export class SafeSceneResetService implements ISceneResetService {
   private INFRA_TYPES = new Set(['AmbientLight', 'DirectionalLight', 'GridHelper']);
 
   /**

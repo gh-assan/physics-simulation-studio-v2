@@ -12,7 +12,9 @@ import { World } from '@core/World';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import { InteractionSystem } from '@core/InteractionSystem';
 import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
-import { SafeSceneResetService } from '@core/SafeSceneResetService';
+import { SafeSceneResetService } from '@core/SafeSceneResetService'; // transitional: will be removed from direct usage after guard
+import { ISceneResetService } from '@interfaces/ISceneResetService';
+import { createDefaultSceneResetService } from '@core/createSceneResetService';
 import { CompositeEntityCreationService } from '@core/CompositeEntityCreationService';
 
 export class Studio implements IStudio {
@@ -45,7 +47,7 @@ export class Studio implements IStudio {
   private demoSceneBuilt = false;
   // Drag state now handled by InteractionSystem
 
-  constructor() {
+  constructor(sceneResetService: ISceneResetService = createDefaultSceneResetService()) {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
     this.graphics = new GraphicsManager();
@@ -57,9 +59,9 @@ export class Studio implements IStudio {
     // PluginRegistry will be initialized in start() after physics is ready
 
     this.logger.info('Studio: Core systems initialized.');
+    this.safeSceneReset = sceneResetService; // assign injected implementation
   }
-
-  private safeSceneReset = new SafeSceneResetService();
+  private safeSceneReset: ISceneResetService;
 
   public get pluginRegistry(): PluginRegistry {
     if (!this._pluginRegistry) {

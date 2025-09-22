@@ -1,4 +1,4 @@
-import { Studio } from '../../src/studio/Studio';
+import { Studio } from '@studio/Studio';
 
 jest.mock('@core/GraphicsManager', () => ({
   GraphicsManager: jest.fn().mockImplementation(() => ({

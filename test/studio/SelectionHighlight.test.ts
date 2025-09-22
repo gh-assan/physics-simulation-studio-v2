@@ -1,9 +1,9 @@
-import { Studio } from '../../src/studio/Studio';
-import { IEntityCreationService } from '../../src/interfaces/IEntityCreationService';
-import { Entity } from '../../src/core/Entity';
-import { Position } from '../../src/plugins/rigid-body/components/Position';
-import { Rotation } from '../../src/plugins/rigid-body/components/Rotation';
-import { PhysicsBody } from '../../src/plugins/rigid-body/components/PhysicsBody';
+import { Studio } from '@studio/Studio';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { Entity } from '@core/Entity';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 
 /**
  * Selection Highlight spec:

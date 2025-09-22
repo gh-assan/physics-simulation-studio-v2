@@ -1,4 +1,4 @@
-import { Studio } from '../../src/studio/Studio';
+import { Studio } from '@studio/Studio';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { Entity } from '@core/Entity';
 import { Position } from '@plugins/rigid-body/components/Position';

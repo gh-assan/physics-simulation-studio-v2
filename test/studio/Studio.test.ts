@@ -1,4 +1,4 @@
-import { Studio } from '../../src/studio/Studio';
+import { Studio } from '@studio/Studio';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 
 // Mock the core modules to avoid initialization issues in tests

@@ -1,6 +1,7 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { GraphicsManager } from '@core/GraphicsManager';
-import { Logger } from '@core/Logger'; // Import the Logger
+import { Logger } from '@core/Logger'; // kept for type consistency if needed
+import { getLogger } from '@core/SharedLogger';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { PluginRegistry } from '@core/PluginRegistry';
 import { RenderOrchestrator } from '@core/RenderOrchestrator';
@@ -44,10 +45,10 @@ export class Studio implements IStudio {
   private dragState: { entityId: string; screenX: number; screenY: number; } | null = null;
 
   constructor() {
-    this.logger = new Logger(); // Initialize the logger
+    this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
     this.graphics = new GraphicsManager();
-    this.physics = new PhysicsEngine();
+  this.physics = new PhysicsEngine(this.logger);
     this.ui = new UIManager();
     this.world = new World();
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);

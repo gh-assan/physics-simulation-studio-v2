@@ -1,6 +1,6 @@
 import { PropertyInspectorSystem } from '@core/PropertyInspectorSystem';
-import { IUIManager } from '../../src/interfaces/IUIManager';
-import { IParameterSchema } from '../../src/interfaces/IParameterSchema';
+import { IUIManager } from '@interfaces/IUIManager';
+import { IParameterSchema } from '@interfaces/IParameterSchema';
 import { Entity } from '@core/Entity';
 import { Component } from '@core/Component';
 import { Pane } from 'tweakpane';

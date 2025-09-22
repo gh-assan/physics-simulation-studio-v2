@@ -1,4 +1,4 @@
-import { Studio } from '../../src/studio/Studio';
+import { Studio } from '@studio/Studio';
 
 /**
  * Mouse Picking Spec (initial slice):

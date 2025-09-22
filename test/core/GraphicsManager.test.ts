@@ -1,5 +1,5 @@
 import { GraphicsManager } from '@core/GraphicsManager';
-import { IGraphicsManager } from '../../src/interfaces/IGraphicsManager';
+import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 
 jest.mock('three', () => {
   const originalThree = jest.requireActual('three');

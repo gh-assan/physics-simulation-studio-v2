@@ -1,6 +1,6 @@
 import { PluginRegistry } from '@core/PluginRegistry';
-import { ISimulationPlugin } from '../../src/interfaces/ISimulationPlugin';
-import { IStudio } from '../../src/interfaces/IStudio';
+import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
+import { IStudio } from '@interfaces/IStudio';
 import { World } from '@dimforge/rapier3d-compat'; // Mocked
 import * as fs from 'fs';
 import * as path from 'path';

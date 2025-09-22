@@ -1,5 +1,5 @@
-import { PluginRegistry } from '../../src/core/PluginRegistry';
-import { Studio } from '../../src/studio/Studio';
+import { PluginRegistry } from '@core/PluginRegistry';
+import { Studio } from '@studio/Studio';
 import { World } from '@dimforge/rapier3d-compat';
 import { IPluginManifestLoader } from '@interfaces/IPluginManifestLoader';
 import { IPluginManifest } from '@interfaces/IPluginManifest';

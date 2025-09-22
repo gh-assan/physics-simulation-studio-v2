@@ -10,6 +10,7 @@ import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
 import { World } from '@core/World';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import * as THREE from 'three';
+import { InteractionSystem } from '@core/InteractionSystem';
 import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 
 export class Studio implements IStudio {
@@ -37,9 +38,8 @@ export class Studio implements IStudio {
     totalFrames: 0,
     fpsHistory: [] as number[],
   };
-  private selectedEntityId: string | null = null;
-  private raycaster: THREE.Raycaster | null = null;
-  private pointer: THREE.Vector2 | null = null;
+  private interactionSystem: InteractionSystem | null = null;
+  private selectedEntityId: string | null = null; // kept for backward compatibility; source of truth now InteractionSystem
   // Demo scene state
   private demoSceneBuilt = false;
   private dragState: { entityId: string; screenX: number; screenY: number; } | null = null;
@@ -153,11 +153,14 @@ export class Studio implements IStudio {
 
     this.logger.info('Studio: Application started.');
 
-    // Initialize raycaster tools (safe in tests with mocked three)
+    // Initialize interaction system (raycaster/pointer encapsulated here)
     try {
-      this.raycaster = new (THREE as any).Raycaster();
-      this.pointer = new (THREE as any).Vector2();
-    } catch {/* ignore if three mock missing */}
+      this.interactionSystem = InteractionSystem.createWithThree({
+        graphics: this.graphics,
+        eventBus: this.eventBus,
+        three: THREE,
+      });
+    } catch { /* ignore if three mock missing */ }
   }
 
   private setupUI(): void {
@@ -267,47 +270,35 @@ export class Studio implements IStudio {
 
   // Scene interaction methods
   public selectEntity(id: string): void {
-    // Apply highlight via graphics manager
-    this.selectedEntityId = id;
-    this.graphics.highlightSelection(id);
-    this.eventBus.publish('entity-selected', { id });
+    if (this.interactionSystem) {
+      this.interactionSystem.selectEntity(id);
+      this.selectedEntityId = this.interactionSystem.getSelectedEntityId();
+    } else {
+      // Fallback if interaction system not initialized (tests without three)
+      this.selectedEntityId = id;
+      this.graphics.highlightSelection(id);
+      this.eventBus.publish('entity-selected', { id });
+    }
   }
 
   private clearSelection(): void {
-    if (this.selectedEntityId) {
-      // Clear highlight by passing null
-      this.graphics.highlightSelection(null);
+    if (this.interactionSystem) {
+      this.interactionSystem.clearSelection();
+      this.selectedEntityId = this.interactionSystem.getSelectedEntityId();
+    } else {
+      if (this.selectedEntityId) {
+        this.graphics.highlightSelection(null);
+      }
+      this.selectedEntityId = null;
     }
-    this.selectedEntityId = null;
   }
 
   // Pointer interaction (invoked by UI layer / tests)
   public handlePointerDown(evt: { clientX: number; clientY: number; target: { getBoundingClientRect: () => { left: number; top: number; width: number; height: number } } }): void {
-    if (!this.raycaster || !this.pointer) return;
-    const rect = evt.target.getBoundingClientRect();
-    const x = ((evt.clientX - rect.left) / rect.width) * 2 - 1;
-    const y = -(((evt.clientY - rect.top) / rect.height) * 2 - 1);
-    this.pointer.set(x, y);
-
-  const scene: any = this.graphics.getScene();
-  const camera = this.graphics.getCamera();
-    if (!camera) {
-      // Fallback: attempt stored internal camera if GraphicsManager exposes it later
+    if (this.interactionSystem) {
+      this.interactionSystem.handlePointerDown(evt);
+      this.selectedEntityId = this.interactionSystem.getSelectedEntityId();
     }
-    try {
-      this.raycaster.setFromCamera(this.pointer, camera || {});
-    } catch {/* ignore in test mocks */}
-    const intersects = this.raycaster.intersectObjects ? this.raycaster.intersectObjects(scene.children || [], true) : [];
-    if (intersects.length > 0) {
-      const first = intersects[0].object;
-      const entityId = first?.userData?.entityId;
-      if (entityId) {
-        this.selectEntity(entityId);
-        return;
-      }
-    }
-    // No hit => clear selection
-    this.clearSelection();
   }
 
   public getSelectedEntityId(): string | null {
@@ -319,6 +310,7 @@ export class Studio implements IStudio {
   }
 
   public startDrag(entityId: string, screenX: number, screenY: number): void {
+    // For now preserve existing drag state logic until InteractionSystem drag implemented
     this.dragState = { entityId, screenX, screenY };
     this.selectEntity(entityId);
   }

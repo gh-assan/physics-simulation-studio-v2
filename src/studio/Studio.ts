@@ -9,7 +9,6 @@ import { UIManager } from '@core/UIManager';
 import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
 import { World } from '@core/World';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
-import * as THREE from 'three';
 import { InteractionSystem } from '@core/InteractionSystem';
 import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 import { SafeSceneResetService } from '@core/SafeSceneResetService';
@@ -162,7 +161,6 @@ export class Studio implements IStudio {
       this.interactionSystem = InteractionSystem.createWithThree({
         graphics: this.graphics,
         eventBus: this.eventBus,
-        three: THREE,
       });
     } catch { /* ignore if three mock missing */ }
   }
@@ -188,8 +186,7 @@ export class Studio implements IStudio {
       this.logger.info('Studio: Application settings changed', settings);
       // Apply background color to renderer
       if (settings.backgroundColor) {
-        const scene = this.graphics.getScene();
-        scene.background = new THREE.Color(settings.backgroundColor);
+        this.graphics.setBackgroundColor(settings.backgroundColor);
       }
       this.eventBus.publish('settings-changed', settings);
     });

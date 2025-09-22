@@ -34,7 +34,16 @@ export class InteractionSystem {
 
   // Factory helper to create with Three.js if available; isolates Three-specific construction here
   static createWithThree(deps: Omit<IInteractionSystemDeps, 'raycaster' | 'pointer'> & { three?: any }): InteractionSystem | null {
-    const three = deps.three;
+    let three = deps.three;
+    if (!three) {
+      try {
+        // Dynamically require three to avoid hard dependency for environments/tests without it
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        three = require('three');
+      } catch {
+        return null;
+      }
+    }
     if (!three) return null;
     try {
       const raycaster = new (three as any).Raycaster();

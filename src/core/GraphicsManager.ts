@@ -338,4 +338,10 @@ export class GraphicsManager implements IGraphicsManager {
     ];
     return colors[Math.floor(Math.random() * colors.length)];
   }
+
+  public setBackgroundColor(hex: string): void {
+    try {
+      this.scene.background = new (THREE as any).Color(hex);
+    } catch { /* ignore in non-Three test env */ }
+  }
 }

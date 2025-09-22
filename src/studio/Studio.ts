@@ -44,6 +44,7 @@ export class Studio implements IStudio {
     totalFrames: 0,
     fpsHistory: [] as number[],
   };
+  private lastPerfEventTime = 0;
   private interactionSystem: InteractionSystem | null = null;
   // Demo scene state
   private demoSceneBuilt = false;
@@ -137,6 +138,18 @@ export class Studio implements IStudio {
 
       // Update metrics based on unscaled raw delta (real frame time)
       this.updatePerformanceMetrics(rawDelta);
+
+      // Throttled performance metric event (every ~500ms) regardless of pause state if frames advance
+      const nowMs = currentTime;
+      if (nowMs - this.lastPerfEventTime >= 500) {
+        this.lastPerfEventTime = nowMs;
+        const snapshot = this.getPerformanceMetrics();
+        this.eventBus.publish('performance-stats', {
+          fps: snapshot.fps,
+          frameTime: snapshot.frameTime,
+          totalFrames: snapshot.totalFrames,
+        });
+      }
 
       if (this.physics.isInitialized()) {
         this.physics.step(); // Advance the physics simulation

@@ -20,4 +20,5 @@ export interface IStudioEventMap {
   'drag-started': { entityId: string };
   'drag-updated': { entityId: string; screenX: number; screenY: number };
   'drag-ended': { entityId: string };
+  'performance-stats': { fps: number; frameTime: number; totalFrames: number };
 }

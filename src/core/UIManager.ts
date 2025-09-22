@@ -1,10 +1,8 @@
 import { Pane } from 'tweakpane';
 import { IUIManager } from '../interfaces/IUIManager';
 import { Entity } from './Entity';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { World } from './World';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 
 export class UIManager implements IUIManager {
   private pane: Pane;
@@ -13,6 +11,7 @@ export class UIManager implements IUIManager {
   private simulationFolder: any;
   private physicsFolder: any;
   private demoFolder: any;
+  private creationService: IEntityCreationService | null = null;
 
   constructor() {
     this.pane = new Pane();
@@ -72,8 +71,14 @@ export class UIManager implements IUIManager {
     });
   }
 
-  // Simple programmatic API (Phase 9 incremental) for spawning physics-enabled entities.
-  // UI bindings/folders for interactive spawning will be added in subsequent steps.
+  /**
+   * Inject an entity creation service (provided by a plugin via registry).
+   */
+  public setEntityCreationService(service: IEntityCreationService): void {
+    this.creationService = service;
+  }
+
+  /** Delegated programmatic API for spawning physics-enabled entities (Phase 2). */
   public createPhysicsObject(params: {
     shape: 'cube' | 'sphere' | 'cylinder';
     size?: any;
@@ -84,12 +89,10 @@ export class UIManager implements IUIManager {
     rotation: { x: number; y: number; z: number; w: number };
     world: World;
   }): Entity {
-    const entity = new Entity();
-    entity.addComponent(new Position(params.position.x, params.position.y, params.position.z));
-    entity.addComponent(new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w));
-    entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
-    params.world.addEntity(entity);
-    return entity;
+    if (!this.creationService) {
+      throw new Error('UIManager: No entity creation service registered');
+    }
+    return this.creationService.createPhysicsObject(params);
   }
 
   public setupSimulationControls(api: {

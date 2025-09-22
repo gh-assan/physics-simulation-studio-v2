@@ -1,4 +1,9 @@
-import { Studio } from '../../src/studio/Studio';
+import { Studio } from '@studio/Studio';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { Entity } from '@core/Entity';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 
 /**
  * Collision Highlight Spec:
@@ -14,7 +19,19 @@ describe('Collision Highlighting', () => {
   beforeEach(async () => {
     studio = new Studio();
     await studio.start();
-    // Build a small set of entities (reuse tower builder for simplicity)
+    const svc: IEntityCreationService = {
+      getName: () => 'TestCreationService',
+      supports: () => true,
+      createPhysicsObject: (params: any) => {
+        const entity = new Entity();
+        entity.addComponent(new Position(params.position.x, params.position.y, params.position.z));
+        entity.addComponent(new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w));
+        entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
+        params.world.addEntity(entity);
+        return entity;
+      }
+    };
+    (studio.ui as any).setEntityCreationService(svc);
     studio.buildTower({ rows: 1, blocksPerRow: 2, spacing: 1.2 });
     if (studio.physics.isInitialized()) {
       studio.renderOrchestrator.update(studio.physics.getWorld(), 1/60);

@@ -1,7 +1,10 @@
-import { Studio } from '../../src/studio/Studio';
-import { Velocity } from '../../src/plugins/rigid-body/components/Velocity';
-import { Position } from '../../src/plugins/rigid-body/components/Position';
-import { Rotation } from '../../src/plugins/rigid-body/components/Rotation';
+import { Studio } from '@studio/Studio';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { Entity } from '@core/Entity';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Velocity } from '@plugins/rigid-body/components/Velocity';
 
 /**
  * Spec: Velocity Vector Visualization
@@ -18,13 +21,26 @@ describe('Velocity Vector Visualization', () => {
   beforeEach(async () => {
     studio = new Studio();
     await studio.start();
+    const svc: IEntityCreationService = {
+      getName: () => 'TestCreationService',
+      supports: () => true,
+      createPhysicsObject: (params: any) => {
+        const entity = new Entity();
+        entity.addComponent(new Position(params.position.x, params.position.y, params.position.z));
+        entity.addComponent(new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w));
+        entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
+        params.world.addEntity(entity);
+        return entity;
+      }
+    };
+    (studio.ui as any).setEntityCreationService(svc);
   });
 
   it('creates and updates velocity vector lines for moving entities', () => {
     // Create an entity manually with required components
     const entity = studio.world.getEntities()[0] || (() => {
       // fallback: spawn via object creation API
-      return studio.ui.createPhysicsObject({
+  return studio.ui.createPhysicsObject({
         shape: 'cube',
         size: { x: 1, y: 1, z: 1 },
         mass: 1,

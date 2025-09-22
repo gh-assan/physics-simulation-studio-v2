@@ -1,14 +1,15 @@
-import RAPIER from '@dimforge/rapier3d-compat';
+import RAPIER, { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { IPhysicsEngine } from '../interfaces/IPhysicsEngine';
+import { ILogger } from '../interfaces/ILogger';
 
 export class PhysicsEngine implements IPhysicsEngine {
-  private world: RAPIER.World | null = null;
+  private world: RapierWorld | null = null;
   private initialized = false;
   private timestep = 1 / 60;
   private gravity = { x: 0.0, y: -9.81, z: 0.0 };
 
-  constructor() {
-    // Don't initialize here - do it in init() method
+  constructor(private logger?: ILogger) {
+    // Logger is optional to avoid breaking existing construction paths; if absent, no-op logging
   }
 
   public async init(): Promise<void> {
@@ -18,14 +19,14 @@ export class PhysicsEngine implements IPhysicsEngine {
       await RAPIER.init();
   this.world = new RAPIER.World(this.gravity);
       this.initialized = true;
-      console.log('✅ PhysicsEngine: Rapier initialized successfully');
+      this.logger?.info('✅ PhysicsEngine: Rapier initialized successfully');
     } catch (error) {
-      console.error('❌ PhysicsEngine: Failed to initialize Rapier:', error);
+      this.logger?.error('❌ PhysicsEngine: Failed to initialize Rapier:', error);
       throw error;
     }
   }
 
-  public getWorld(): RAPIER.World {
+  public getWorld(): RapierWorld {
     if (!this.world) {
       throw new Error('PhysicsEngine not initialized. Call init() first.');
     }
@@ -41,34 +42,6 @@ export class PhysicsEngine implements IPhysicsEngine {
 
   public isInitialized(): boolean {
     return this.initialized;
-  }
-
-  public addRigidBody(rigidBodyDesc: RAPIER.RigidBodyDesc): RAPIER.RigidBody {
-    if (!this.world) {
-      throw new Error('PhysicsEngine not initialized. Call init() first.');
-    }
-    return (this.world as any).createRigidBody(rigidBodyDesc);
-  }
-
-  public removeRigidBody(rigidBody: RAPIER.RigidBody): void {
-    if (!this.world) {
-      throw new Error('PhysicsEngine not initialized. Call init() first.');
-    }
-    (this.world as any).removeRigidBody(rigidBody);
-  }
-
-  public addCollider(colliderDesc: RAPIER.ColliderDesc, parent: RAPIER.RigidBody): RAPIER.Collider {
-    if (!this.world) {
-      throw new Error('PhysicsEngine not initialized. Call init() first.');
-    }
-    return (this.world as any).createCollider(colliderDesc, parent.handle);
-  }
-
-  public removeCollider(collider: RAPIER.Collider): void {
-    if (!this.world) {
-      throw new Error('PhysicsEngine not initialized. Call init() first.');
-    }
-    (this.world as any).removeCollider(collider);
   }
 
   public setGravity(g: { x:number;y:number;z:number }): void {

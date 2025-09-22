@@ -1,5 +1,5 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { IApplicationEventBus } from '../../src/interfaces/IApplicationEventBus';
+import { IApplicationEventBus } from '@interfaces/IApplicationEventBus';
 
 describe('ApplicationEventBus', () => {
   let eventBus: IApplicationEventBus;

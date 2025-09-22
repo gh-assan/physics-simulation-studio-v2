@@ -1,6 +1,6 @@
-import { RenderOrchestrator } from '../../src/core/RenderOrchestrator';
-import { IGraphicsManager } from '../../src/interfaces/IGraphicsManager';
-import { IRenderer } from '../../src/interfaces/IRenderer';
+import { RenderOrchestrator } from '@core/RenderOrchestrator';
+import { IGraphicsManager } from '@interfaces/IGraphicsManager';
+import { IRenderer } from '@interfaces/IRenderer';
 import * as THREE from 'three';
 import { World } from '@dimforge/rapier3d-compat';
 
@@ -39,6 +39,7 @@ describe('RenderOrchestrator', () => {
       updateObjectTransform: jest.fn(),
       getMesh: jest.fn(),
       highlightSelection: jest.fn(),
+      flashCollision: jest.fn(),
     };
 
     mockRenderer = {

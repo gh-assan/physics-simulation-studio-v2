@@ -1,5 +1,5 @@
-import { Studio } from '../../src/studio/Studio';
 import * as THREE from 'three';
+import { Studio } from '@studio/Studio';
 
 /**
  * Drag Interaction Spec (initial slice):
@@ -32,7 +32,7 @@ describe('Drag Interaction', () => {
       })),
     };
 
-  // Avoid resetting modules to prevent duplicate three instances warning
+    // Avoid resetting modules to prevent duplicate three instances warning
     jest.doMock('@core/GraphicsManager', () => ({ GraphicsManager: jest.fn().mockImplementation(() => graphicsMock) }));
     jest.doMock('@core/PhysicsEngine', () => ({ PhysicsEngine: jest.fn().mockImplementation(() => ({ init: jest.fn().mockResolvedValue(undefined), isInitialized: jest.fn(() => true), getWorld: jest.fn(() => ({})) })) }));
     jest.doMock('@core/UIManager');
@@ -41,24 +41,24 @@ describe('Drag Interaction', () => {
     jest.doMock('@core/VisibilityOrchestrator');
     jest.doMock('@core/PluginRegistry', () => ({ PluginRegistry: jest.fn().mockImplementation(() => ({ autoRegisterPlugins: jest.fn().mockResolvedValue(undefined), getPlugins: jest.fn(() => []) })) }));
 
-    const { Studio: Fresh } = await import('../../src/studio/Studio');
+  const { Studio: Fresh } = await import('@studio/Studio');
     studio = new Fresh();
     await studio.start();
-  // Pre-select entity using public API
-  studio.selectEntity('drag-1');
+    // Pre-select entity using public API
+    studio.selectEntity('drag-1');
   });
 
   it('drag lifecycle updates mesh position and clears state', () => {
-  studio.startDrag('drag-1', 100, 50);
+    studio.startDrag('drag-1', 100, 50);
     // Expect internal state reflects dragging id
-  expect(studio.getDragState()?.entityId).toBe('drag-1');
+    expect(studio.getDragState()?.entityId).toBe('drag-1');
 
-  // Simulate movement
-  studio.updateDrag(120, 70);
+    // Simulate movement
+    studio.updateDrag(120, 70);
     expect(mesh.position.set).toHaveBeenCalled();
 
-  // End drag
-  studio.endDrag();
-  expect(studio.getDragState()).toBeNull();
+    // End drag
+    studio.endDrag();
+    expect(studio.getDragState()).toBeNull();
   });
 });

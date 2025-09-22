@@ -1,5 +1,5 @@
 import { UIManager } from '@core/UIManager';
-import { IUIManager } from '../../src/interfaces/IUIManager';
+import { IUIManager } from '@interfaces/IUIManager';
 
 jest.mock('tweakpane', () => ({
   Pane: jest.fn(() => ({

@@ -1,5 +1,5 @@
 import { Logger } from '@core/Logger';
-import { ILogger } from '../../src/interfaces/ILogger';
+import { ILogger } from '@interfaces/ILogger';
 
 describe('Logger', () => {
   let logger: ILogger;

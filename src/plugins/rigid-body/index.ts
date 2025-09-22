@@ -9,13 +9,17 @@ import { InputSystem } from './systems/InputSystem';
 import { rigidBodyParameterSchema } from './parameterSchema';
 
 import { World as RapierWorld } from '@dimforge/rapier3d-compat';
+import { RigidBodyCreationService } from './RigidBodyCreationService';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
+  private creationService: IEntityCreationService;
 
   constructor(private physicsEngine: PhysicsEngine, private ecsWorld: ECSWorld) {
     this.systems.push(new PhysicsSystem(physicsEngine, ecsWorld));
     this.systems.push(new InputSystem(ecsWorld));
+    this.creationService = new RigidBodyCreationService();
   }
 
   getName(): string {
@@ -32,5 +36,9 @@ export class RigidBodyPlugin implements ISimulationPlugin {
 
   getParameterSchema(): any {
     return rigidBodyParameterSchema;
+  }
+
+  getEntityCreationService(): IEntityCreationService | null {
+    return this.creationService;
   }
 }

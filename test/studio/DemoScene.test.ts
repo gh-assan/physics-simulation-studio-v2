@@ -1,4 +1,9 @@
-import { Studio } from '../../src/studio/Studio';
+import { Studio } from '@studio/Studio';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { Entity } from '@core/Entity';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 
 jest.mock('@core/GraphicsManager', () => ({
   GraphicsManager: jest.fn().mockImplementation(() => ({
@@ -10,11 +15,20 @@ jest.mock('@core/GraphicsManager', () => ({
 }));
 
 jest.mock('@core/PhysicsEngine', () => ({
-  PhysicsEngine: jest.fn().mockImplementation(() => ({
-    init: jest.fn().mockResolvedValue(undefined),
-    isInitialized: jest.fn(() => true),
-    getWorld: jest.fn(() => ({ /* world */ })),
-  })),
+  PhysicsEngine: jest.fn().mockImplementation(() => {
+    let gravity = { x: 0, y: -9.81, z: 0 };
+    let timestep = 1/60;
+    return {
+      init: jest.fn().mockResolvedValue(undefined),
+      isInitialized: jest.fn(() => true),
+      getWorld: jest.fn(() => ({ /* world */ })),
+      getGravity: jest.fn(() => gravity),
+      setGravity: jest.fn((g:any) => { gravity = { ...g }; }),
+      getTimestep: jest.fn(() => timestep),
+      setTimestep: jest.fn((dt:number) => { timestep = dt; }),
+      step: jest.fn(),
+    };
+  }),
 }));
 
 // Use real UIManager so that createPhysicsObject functions during tower build
@@ -41,6 +55,20 @@ describe('Demo Scene Tower Builder', () => {
   beforeEach(async () => {
     studio = new Studio();
     await studio.start();
+    // Inject test creation service since plugin registry is mocked (no real plugin services)
+    const svc: IEntityCreationService = {
+      getName: () => 'TestCreationService',
+      supports: () => true,
+      createPhysicsObject: (params: any) => {
+        const entity = new Entity();
+        entity.addComponent(new Position(params.position.x, params.position.y, params.position.z));
+        entity.addComponent(new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w));
+        entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
+        params.world.addEntity(entity);
+        return entity;
+      }
+    };
+    (studio.ui as any).setEntityCreationService(svc);
   });
 
   it('builds tower and emits event with correct entity count', () => {

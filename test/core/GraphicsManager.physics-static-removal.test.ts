@@ -7,7 +7,7 @@ jest.mock('three/examples/jsm/controls/OrbitControls', () => ({
 }));
 
 // Import directly via relative path avoiding path alias to bypass global mock in setup
-import { GraphicsManager } from '../../src/core/GraphicsManager';
+import { GraphicsManager } from '@core/GraphicsManager';
 
 // Minimal DOM mocks for three.js
 beforeAll(() => {

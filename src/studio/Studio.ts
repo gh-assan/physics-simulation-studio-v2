@@ -1,6 +1,7 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { GraphicsManager } from '@core/GraphicsManager';
-import { Logger } from '@core/Logger'; // Import the Logger
+import { Logger } from '@core/Logger'; // kept for type consistency if needed
+import { getLogger } from '@core/SharedLogger';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { PluginRegistry } from '@core/PluginRegistry';
 import { RenderOrchestrator } from '@core/RenderOrchestrator';
@@ -44,10 +45,10 @@ export class Studio implements IStudio {
   private dragState: { entityId: string; screenX: number; screenY: number; } | null = null;
 
   constructor() {
-    this.logger = new Logger(); // Initialize the logger
+    this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
     this.graphics = new GraphicsManager();
-    this.physics = new PhysicsEngine();
+  this.physics = new PhysicsEngine(this.logger);
     this.ui = new UIManager();
     this.world = new World();
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);
@@ -83,6 +84,15 @@ export class Studio implements IStudio {
     // Enable plugin loading now that we've fixed the error handling
     await this.pluginRegistry.autoRegisterPlugins();
     this.logger.info('Studio: Plugin auto-registration completed.');
+
+    // Wire first available entity creation service into UIManager
+    try {
+      const services = this.pluginRegistry.getEntityCreationServices();
+      if (services.length > 0) {
+        this.ui.setEntityCreationService(services[0]);
+        this.logger.info(`Studio: Bound entity creation service: ${services[0].getName()}`);
+      }
+    } catch {/* ignore service wiring errors */}
 
     // Setup UI
     this.setupUI();
@@ -122,8 +132,11 @@ export class Studio implements IStudio {
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
-      // Decay collision flashes each frame
-      (this.graphics as any).updateCollisionFlashes?.();
+      // Decay collision flashes each frame (if supported)
+      const gm: any = this.graphics as any;
+      if (typeof gm.updateCollisionFlashes === 'function') {
+        gm.updateCollisionFlashes();
+      }
 
       if (wasSingleStep && this.isPausedState) {
         // remain paused after single step
@@ -137,7 +150,7 @@ export class Studio implements IStudio {
       const ids: string[] = [];
       if (payload?.a) ids.push(payload.a);
       if (payload?.b) ids.push(payload.b);
-      (this.graphics as any).flashCollision?.(ids);
+      this.graphics.flashCollision(ids);
     });
     this.logger.info('Studio: Graphics manager started.');
 
@@ -190,14 +203,14 @@ export class Studio implements IStudio {
 
     // Physics settings UI
     this.ui.setupPhysicsSettings({
-      getGravity: () => (this.physics as any).getGravity ? (this.physics as any).getGravity() : { x:0, y:-9.81, z:0 },
+      getGravity: () => this.physics.getGravity(),
       setGravity: (g) => {
-        (this.physics as any).setGravity?.(g);
+        this.physics.setGravity(g);
         this.eventBus.publish('physics-settings-changed', { gravity: g });
       },
-      getTimestep: () => (this.physics as any).getTimestep ? (this.physics as any).getTimestep() : 1/60,
+      getTimestep: () => this.physics.getTimestep(),
       setTimestep: (dt) => {
-        (this.physics as any).setTimestep?.(dt);
+        this.physics.setTimestep(dt);
         this.eventBus.publish('physics-settings-changed', { timestep: dt });
       },
     });
@@ -341,18 +354,11 @@ export class Studio implements IStudio {
   }
 
   public resetScene(): void {
-    // Clear world entities if possible
+    // Use explicit world clear API
     try {
-      // World currently lacks an explicit clear method; attempt best-effort
-      const entities = (this.world as any).getEntities?.() || [];
-      if (Array.isArray(entities)) {
-        // If removeEntity exists, remove each
-        for (const e of entities) {
-          (this.world as any).removeEntity?.(e.id);
-        }
-      }
+      this.world.clear();
     } catch (err) {
-      this.logger.warn?.('Studio: resetScene entity clearing issue', err);
+      this.logger.warn?.('Studio: resetScene world.clear() issue', err);
     }
 
     // Remove meshes from scene

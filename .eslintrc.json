@@ -12,7 +12,22 @@
     "@typescript-eslint/no-explicit-any": "off",
     "@typescript-eslint/no-unused-vars": "off",
     "quotes": "off",
-    "prettier/prettier": "off"
+    "prettier/prettier": "off",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["../../src/*", "../src/*", "./src/*", "../../../src/*"],
+            "message": "Use path aliases (@core, @interfaces, @studio, @plugins) instead of relative paths into src/."
+          },
+          {
+            "group": ["**/../../src/**"],
+            "message": "Avoid deep relative traversal into src; use path aliases."
+          }
+        ]
+      }
+    ]
   },
   "overrides": [
     {

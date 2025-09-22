@@ -1,6 +1,7 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { GraphicsManager } from '@core/GraphicsManager';
-import { Logger } from '@core/Logger'; // kept for type consistency if needed
+import { Logger } from '@core/Logger'; // kept for legacy references
+import { ILogger } from '@interfaces/ILogger';
 import { getLogger } from '@core/SharedLogger';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { PluginRegistry } from '@core/PluginRegistry';
@@ -22,7 +23,7 @@ export class Studio implements IStudio {
   public readonly world: World;
   public readonly renderOrchestrator: RenderOrchestrator;
   public readonly visibilityOrchestrator: VisibilityOrchestrator;
-  public readonly logger: Logger; // Declare the logger
+  public readonly logger: ILogger; // Declare the logger
 
   // PluginRegistry will be initialized after physics engine
   private _pluginRegistry: PluginRegistry | null = null;

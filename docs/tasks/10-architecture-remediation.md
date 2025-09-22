@@ -155,17 +155,19 @@ For each sub-phase:
 
 | Ref | Area / Task (Todo ID) | Scope Summary | Related Violations | Status | Notes / Next Step |
 |-----|-----------------------|---------------|--------------------|--------|-------------------|
-| T1  | Highlighting Interface (2) | Introduce `IHighlighting` + extend `IGraphicsManager` | V6, V13 | Pending | Add failing test first (`HighlightingInterface.test.ts`). |
-| T2  | Enforce explicit plugin export (3) | Remove first-export fallback; require `manifest.exportName` | V4 | Pending | Test already partially covers invalid export; add test for missing exportName. |
-| T3  | Browser Plugin Loader (4) | Add `IPluginModuleResolver` (Vite glob impl) | V3, V5, V16 | Pending | Design interface; supply mock in tests. |
-| T4  | Serialization Contract (5) | `ISerializableComponent` + logged skips | V12, V5 | Pending | Current enriched test passes but still uses casts; add skip warning test. |
-| T5  | Typed Raycaster Wrapper (6) | Remove `(as any)` from interaction & graphics lookups | V10, V13 | Pending | Introduce `IRaycastService`. |
-| T6  | Scene Reset Infra Polish (7) | Guarantee infra retention & idempotent ensure | V15 | In Progress | Basic tests exist; add bundle-level test later. |
-| T7  | Remove Undocumented casts (8) | Replace or document `as any` | V6, V13 | Pending | Run cast scan after interface additions. |
-| T8  | Parameter Schema Typing (9) | Ensure all plugins return `IParameterSchema | null` | V14 | Partially Done | Mock plugins updated; add architecture test. |
-| T9  | Negative Path Coverage (10) | Additional failure scenarios logged/thrown | V4, V5, V16 | Pending | Expand manifest & deserialize tests. |
-| T10 | Docs Updates (11) | New plugin loading & serialization docs | All | Pending | Draft after core interfaces stabilized. |
-| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Pending | Run just before merge. |
+| T1  | Highlighting Interface (2) | Introduce `IHighlighting` + extend `IGraphicsManager` | V6, V13 | Done | Interface + tests (`HighlightingInterface.test.ts`) passing; integrated into `IGraphicsManager`. |
+| T2  | Enforce explicit plugin export (3) | Remove first-export fallback; require `manifest.exportName` | V4 | Done | Heuristic removed; failing test added (`PluginRegistry.exportName-required.test.ts`). |
+| T3  | Browser Plugin Loader (4) | Add `IPluginModuleResolver` (Vite glob impl) | V3, V5, V16 | Partial | `BrowserPluginManifestLoader` + no-Node architecture test done; behavior test still skipped—will unskip after DI resolver test added. |
+| T4  | Serialization Contract (5) | `ISerializableComponent` + logged skips | V12, V5 | Done | Unknown component warning test added (`World.serialization-unknown-component.test.ts`). |
+| T5  | Typed Raycaster Wrapper (6) | Remove `(as any)` from interaction & graphics lookups | V10, V13 | Done | Refactored `InteractionSystem` (no any-cast constructors); architecture guard asserts absence. |
+| T6  | Scene Reset Infra Polish (7) | Guarantee infra retention & idempotent ensure | V15 | In Progress | Core reset tests green; need infra retention assertion & idempotency edge cases. |
+| T7  | Remove Undocumented casts (8) | Replace or document `as any` | V6, V13 | Pending | Global scan & targeted interface additions next; will introduce architecture test for zero stray casts. |
+| T8  | Parameter Schema Typing (9) | Ensure all plugins return `IParameterSchema | null` | V14 | Partial | Rigid-body plugin updated; add architecture test enforcing return type & update mock plugins. |
+| T9  | Negative Path Coverage (10) | Additional failure scenarios logged/thrown | V4, V5, V16 | Pending | Add tests: invalid manifest path, missing module, malformed serialized component. |
+| T10 | Docs Updates (11) | New plugin loading & serialization docs | All | Pending | Draft after unskipping browser loader behavior test; include migration notes for plugin authors. |
+| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Pending | Will run cast scan + Node API scan + coverage threshold before merge. |
+
+Last Updated: (auto) Interaction system refactor & progress sync – ensure revisit before starting T7.
 
 ### Current Sprint Focus
 - Primary: T1, T2 (creates foundation for removing casts & tightening plugin boundary)

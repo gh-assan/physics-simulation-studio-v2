@@ -35,20 +35,25 @@ export class InteractionSystem {
 
   // Factory helper to create with Three.js if available; isolates Three-specific construction here
   static createWithThree(deps: Omit<IInteractionSystemDeps, 'raycaster' | 'pointer'> & { three?: any }): InteractionSystem | null {
-    let three = deps.three;
+    interface ThreeLike {
+      Raycaster: new () => { setFromCamera: (pointer: any, camera: any) => void; intersectObjects: (objects: any[], recursive?: boolean) => any[] };
+      Vector2: new () => { set: (x: number, y: number) => void };
+    }
+    let three: ThreeLike | undefined = deps.three as ThreeLike | undefined;
     if (!three) {
       try {
-        // Dynamically require three to avoid hard dependency for environments/tests without it
         // eslint-disable-next-line @typescript-eslint/no-var-requires
-        three = require('three');
+        const mod = require('three');
+        // Narrow assignment by picking only required constructors
+        three = { Raycaster: mod.Raycaster, Vector2: mod.Vector2 } as ThreeLike;
       } catch {
-        return null;
+        return null; // three not available
       }
     }
-    if (!three) return null;
+    if (!three?.Raycaster || !three?.Vector2) return null;
     try {
-      const raycaster = new (three as any).Raycaster();
-      const pointer = new (three as any).Vector2();
+      const raycaster = new three.Raycaster();
+      const pointer = new three.Vector2();
       return new InteractionSystem({
         graphics: deps.graphics,
         eventBus: deps.eventBus,

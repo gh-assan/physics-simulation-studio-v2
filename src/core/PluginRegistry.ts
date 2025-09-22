@@ -50,8 +50,11 @@ export class PluginRegistry {
       throw new Error('No manifest loader available to resolve entry');
     }
     const entry = await this.manifestLoader.resolveEntry(manifest);
+    if (!manifest.exportName) {
+      throw new Error(`Plugin manifest '${manifest.id}' exportName required (heuristic fallback removed)`);
+    }
     const moduleExports = await import(entry);
-    const exportName = manifest.exportName || Object.keys(moduleExports)[0];
+    const exportName = manifest.exportName;
     const PluginCtor = moduleExports[exportName];
     if (!PluginCtor) {
       throw new Error(`Export '${exportName}' not found for plugin '${manifest.id}' at ${entry}`);

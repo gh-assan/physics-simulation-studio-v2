@@ -1,13 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
+import { IHighlighting } from './IHighlighting';
 
-/** Additional visual feedback utilities supported by graphics layer */
-export interface IVisualHighlighting {
-  highlightSelection(id: string | null): void;
-  flashCollision(ids: string[]): void;
-}
-
-export interface IGraphicsManager extends IVisualHighlighting {
+export interface IGraphicsManager extends IHighlighting {
   getScene(): THREE.Scene;
   getCamera(): THREE.Camera;
   getRenderer(): THREE.WebGLRenderer;

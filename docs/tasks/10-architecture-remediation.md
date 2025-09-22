@@ -150,10 +150,37 @@ For each sub-phase:
 | S7 | Final Hardening | Coverage enforcement, docs updates |
 
 ## Metrics for Completion
-- Lint pass: 0 forbidden patterns (`console.`, `(as any)` leaks)
-- All new tests green
-- Bundle analysis (no Node core modules) confirmed
-- Documentation PR merged with updated diagrams/text
 
----
+## Live Progress Tracking (Updated Sprint impl-task9-5)
+
+| Ref | Area / Task (Todo ID) | Scope Summary | Related Violations | Status | Notes / Next Step |
+|-----|-----------------------|---------------|--------------------|--------|-------------------|
+| T1  | Highlighting Interface (2) | Introduce `IHighlighting` + extend `IGraphicsManager` | V6, V13 | Done | Interface + tests (`HighlightingInterface.test.ts`) passing; integrated into `IGraphicsManager`. |
+| T2  | Enforce explicit plugin export (3) | Remove first-export fallback; require `manifest.exportName` | V4 | Done | Heuristic removed; failing test added (`PluginRegistry.exportName-required.test.ts`). |
+| T3  | Browser Plugin Loader (4) | Add `IPluginModuleResolver` (Vite glob impl) | V3, V5, V16 | Partial | `BrowserPluginManifestLoader` + no-Node architecture test done; behavior test still skipped—will unskip after DI resolver test added. |
+| T4  | Serialization Contract (5) | `ISerializableComponent` + logged skips | V12, V5 | Done | Unknown component warning test added (`World.serialization-unknown-component.test.ts`). |
+| T5  | Typed Raycaster Wrapper (6) | Remove `(as any)` from interaction & graphics lookups | V10, V13 | Done | Refactored `InteractionSystem` (no any-cast constructors); architecture guard asserts absence. |
+| T6  | Scene Reset Infra Polish (7) | Guarantee infra retention & idempotent ensure | V15 | In Progress | Core reset tests green; need infra retention assertion & idempotency edge cases. |
+| T7  | Remove Undocumented casts (8) | Replace or document `as any` | V6, V13 | Pending | Global scan & targeted interface additions next; will introduce architecture test for zero stray casts. |
+| T8  | Parameter Schema Typing (9) | Ensure all plugins return `IParameterSchema | null` | V14 | Partial | Rigid-body plugin updated; add architecture test enforcing return type & update mock plugins. |
+| T9  | Negative Path Coverage (10) | Additional failure scenarios logged/thrown | V4, V5, V16 | Pending | Add tests: invalid manifest path, missing module, malformed serialized component. |
+| T10 | Docs Updates (11) | New plugin loading & serialization docs | All | Pending | Draft after unskipping browser loader behavior test; include migration notes for plugin authors. |
+| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Pending | Will run cast scan + Node API scan + coverage threshold before merge. |
+
+Last Updated: (auto) Interaction system refactor & progress sync – ensure revisit before starting T7.
+
+### Current Sprint Focus
+- Primary: T1, T2 (creates foundation for removing casts & tightening plugin boundary)
+- Secondary: Prep interface for T3 (define `IPluginModuleResolver` contract draft)
+
+### Recently Completed (Previous Branch impl-task9-4)
+- Plugin manifest validation tests (partial V4/V16)
+- Safe scene reset service tests (partial V15)
+- Interaction system extraction baseline (partial V10)
+- Logging standardization tests (V1)
+
+### Risk Watch
+- Mixing loader strategies (Node vs Vite) — ensure conditional path not bundled for browser.
+- Potential increase in type complexity when adding highlighting & raycasting abstractions — keep interfaces minimal.
+
 Prepared during Phase 10 remediation planning. Execute with strict TDD protocol.

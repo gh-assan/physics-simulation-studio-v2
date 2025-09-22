@@ -24,7 +24,10 @@ describe('Mouse Picking', () => {
       start: jest.fn(),
       stop: jest.fn(),
       getScene: jest.fn(() => scene),
+      getCamera: jest.fn(() => ({})),
+      updateCollisionFlashes: jest.fn(),
       highlightSelection: jest.fn(),
+      flashCollision: jest.fn(),
     };
 
     // Patch intersectObjects behavior on shared Raycaster prototype created in setup
@@ -66,7 +69,7 @@ describe('Mouse Picking', () => {
     // Simulate raycast hit
     raycastMock.mockReturnValueOnce([{ object: hitMesh }]);
 
-  studio.handlePointerDown({ clientX: 100, clientY: 50, target: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 200, height: 100 }) } });
+    studio.handlePointerDown({ clientX: 100, clientY: 50, target: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 200, height: 100 }) } });
 
     expect(selectSpy).toHaveBeenCalledWith({ id: 'ent-1' });
     expect(graphicsMock.highlightSelection).toHaveBeenCalledWith('ent-1');
@@ -76,11 +79,11 @@ describe('Mouse Picking', () => {
     const selectSpy = jest.fn();
     studio.eventBus.subscribe('entity-selected', selectSpy);
 
-  // Provide an existing selection first
-  studio.selectEntity('ent-1');
+    // Provide an existing selection first
+    studio.selectEntity('ent-1');
 
     raycastMock.mockReturnValueOnce([]); // no hits
-  studio.handlePointerDown({ clientX: 10, clientY: 10, target: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) } });
+    studio.handlePointerDown({ clientX: 10, clientY: 10, target: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) } });
 
     expect(studio.getSelectedEntityId()).toBeNull();
   });

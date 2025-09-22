@@ -1,5 +1,5 @@
-import * as THREE from 'three';
 import { Studio } from '@studio/Studio';
+import * as THREE from 'three';
 
 /**
  * Drag Interaction Spec (initial slice):
@@ -41,7 +41,7 @@ describe('Drag Interaction', () => {
     jest.doMock('@core/VisibilityOrchestrator');
     jest.doMock('@core/PluginRegistry', () => ({ PluginRegistry: jest.fn().mockImplementation(() => ({ autoRegisterPlugins: jest.fn().mockResolvedValue(undefined), getPlugins: jest.fn(() => []) })) }));
 
-  const { Studio: Fresh } = await import('@studio/Studio');
+    const { Studio: Fresh } = await import('@studio/Studio');
     studio = new Fresh();
     await studio.start();
     // Pre-select entity using public API

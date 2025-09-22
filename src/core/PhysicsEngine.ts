@@ -1,6 +1,6 @@
 import RAPIER, { World as RapierWorld } from '@dimforge/rapier3d-compat';
-import { IPhysicsEngine } from '../interfaces/IPhysicsEngine';
 import { ILogger } from '../interfaces/ILogger';
+import { IPhysicsEngine } from '../interfaces/IPhysicsEngine';
 
 export class PhysicsEngine implements IPhysicsEngine {
   private world: RapierWorld | null = null;
@@ -17,7 +17,7 @@ export class PhysicsEngine implements IPhysicsEngine {
 
     try {
       await RAPIER.init();
-  this.world = new RAPIER.World(this.gravity);
+      this.world = new RAPIER.World(this.gravity);
       this.initialized = true;
       this.logger?.info('✅ PhysicsEngine: Rapier initialized successfully');
     } catch (error) {
@@ -44,7 +44,7 @@ export class PhysicsEngine implements IPhysicsEngine {
     return this.initialized;
   }
 
-  public setGravity(g: { x:number;y:number;z:number }): void {
+  public setGravity(g: { x: number; y: number; z: number }): void {
     this.gravity = { ...g };
     if (this.world) {
       this.world.gravity.x = g.x;
@@ -53,7 +53,7 @@ export class PhysicsEngine implements IPhysicsEngine {
     }
   }
 
-  public getGravity(): { x:number;y:number;z:number } {
+  public getGravity(): { x: number; y: number; z: number } {
     return { ...this.gravity };
   }
 

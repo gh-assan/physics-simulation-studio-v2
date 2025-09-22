@@ -1,7 +1,8 @@
+import { System } from '@core/System';
+import { World } from '@dimforge/rapier3d-compat';
+import { IParameterSchema } from '@interfaces/IParameterSchema';
 import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
 import { IStudio } from '@interfaces/IStudio';
-import { World } from '@dimforge/rapier3d-compat';
-import { System } from '@core/System';
 
 export class MockPlugin1 implements ISimulationPlugin {
   getName(): string {
@@ -13,7 +14,7 @@ export class MockPlugin1 implements ISimulationPlugin {
   getSystems(): System[] {
     return [];
   }
-  getParameterSchema(): any {
-    return {};
+  getParameterSchema(): IParameterSchema | null {
+    return {} as IParameterSchema; // empty schema; demonstrates typed contract
   }
 }

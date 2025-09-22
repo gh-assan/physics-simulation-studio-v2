@@ -1,26 +1,34 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { GraphicsManager } from '@core/GraphicsManager';
-import { Logger } from '@core/Logger'; // kept for type consistency if needed
-import { getLogger } from '@core/SharedLogger';
+import { CompositeEntityCreationService } from '@core/CompositeEntityCreationService';
+import { createDefaultGraphicsManager } from '@core/createGraphicsManager';
+import { createDefaultSceneResetService } from '@core/createSceneResetService';
+import { InteractionSystem } from '@core/InteractionSystem';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { PluginRegistry } from '@core/PluginRegistry';
 import { RenderOrchestrator } from '@core/RenderOrchestrator';
+import { getLogger } from '@core/SharedLogger';
 import { UIManager } from '@core/UIManager';
 import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
 import { World } from '@core/World';
+import { IGraphicsManager } from '@interfaces/IGraphicsManager';
+import { ILogger } from '@interfaces/ILogger';
+import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
-import * as THREE from 'three';
 import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
+
+export interface StudioOptions {
+  performanceStatsIntervalMs?: number;
+}
 
 export class Studio implements IStudio {
   public readonly eventBus: ApplicationEventBus;
-  public readonly graphics: GraphicsManager;
+  public readonly graphics: IGraphicsManager;
   public readonly physics: PhysicsEngine;
   public readonly ui: UIManager;
   public readonly world: World;
   public readonly renderOrchestrator: RenderOrchestrator;
   public readonly visibilityOrchestrator: VisibilityOrchestrator;
-  public readonly logger: Logger; // Declare the logger
+  public readonly logger: ILogger; // Declare the logger
 
   // PluginRegistry will be initialized after physics engine
   private _pluginRegistry: PluginRegistry | null = null;
@@ -37,26 +45,35 @@ export class Studio implements IStudio {
     totalFrames: 0,
     fpsHistory: [] as number[],
   };
-  private selectedEntityId: string | null = null;
-  private raycaster: THREE.Raycaster | null = null;
-  private pointer: THREE.Vector2 | null = null;
+  private lastPerfEventTime = 0;
+  private perfPanel?: { dispose: () => void };
+  private interactionSystem: InteractionSystem | null = null;
   // Demo scene state
   private demoSceneBuilt = false;
-  private dragState: { entityId: string; screenX: number; screenY: number; } | null = null;
+  // Drag state now handled by InteractionSystem
 
-  constructor() {
+  private performanceStatsIntervalMs: number;
+
+  constructor(
+    sceneResetService: ISceneResetService = createDefaultSceneResetService(),
+    graphicsManager: IGraphicsManager = createDefaultGraphicsManager(),
+    options: StudioOptions = {},
+  ) {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
-    this.graphics = new GraphicsManager();
-  this.physics = new PhysicsEngine(this.logger);
+    this.graphics = graphicsManager;
+    this.physics = new PhysicsEngine(this.logger);
     this.ui = new UIManager();
     this.world = new World();
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);
     this.visibilityOrchestrator = new VisibilityOrchestrator(this.graphics, this.ui);
     // PluginRegistry will be initialized in start() after physics is ready
 
+    this.performanceStatsIntervalMs = Math.max(100, options.performanceStatsIntervalMs ?? 500);
     this.logger.info('Studio: Core systems initialized.');
+    this.safeSceneReset = sceneResetService; // assign injected implementation
   }
+  private safeSceneReset: ISceneResetService;
 
   public get pluginRegistry(): PluginRegistry {
     if (!this._pluginRegistry) {
@@ -89,10 +106,11 @@ export class Studio implements IStudio {
     try {
       const services = this.pluginRegistry.getEntityCreationServices();
       if (services.length > 0) {
-        this.ui.setEntityCreationService(services[0]);
-        this.logger.info(`Studio: Bound entity creation service: ${services[0].getName()}`);
+        const composite = new CompositeEntityCreationService(services);
+        this.ui.setEntityCreationService(composite);
+        this.logger.info(`Studio: Bound composite entity creation service with ${services.length} providers.`);
       }
-    } catch {/* ignore service wiring errors */}
+    } catch {/* ignore service wiring errors */ }
 
     // Setup UI
     this.setupUI();
@@ -104,7 +122,7 @@ export class Studio implements IStudio {
     try {
       const velocityRenderer = new VelocityVectorRenderer(this.graphics, this.world);
       this.renderOrchestrator.registerRenderer(velocityRenderer);
-    } catch {/* ignore visualization registration errors in test env */}
+    } catch {/* ignore visualization registration errors in test env */ }
     this.graphics.addRenderCallback((_ignored) => {
       const currentTime = performance.now();
       let rawDelta = (currentTime - this.lastFrameTime) / 1000;
@@ -127,16 +145,25 @@ export class Studio implements IStudio {
       // Update metrics based on unscaled raw delta (real frame time)
       this.updatePerformanceMetrics(rawDelta);
 
+      // Throttled performance metric event (every ~500ms) regardless of pause state if frames advance
+      const nowMs = currentTime;
+      if (nowMs - this.lastPerfEventTime >= this.performanceStatsIntervalMs) {
+        this.lastPerfEventTime = nowMs;
+        const snapshot = this.getPerformanceMetrics();
+        this.eventBus.publish('performance-stats', {
+          fps: snapshot.fps,
+          frameTime: snapshot.frameTime,
+          totalFrames: snapshot.totalFrames,
+        });
+      }
+
       if (this.physics.isInitialized()) {
         this.physics.step(); // Advance the physics simulation
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
-      // Decay collision flashes each frame (if supported)
-      const gm: any = this.graphics as any;
-      if (typeof gm.updateCollisionFlashes === 'function') {
-        gm.updateCollisionFlashes();
-      }
+      // Decay collision flashes each frame via typed interface
+      this.graphics.updateCollisionFlashes();
 
       if (wasSingleStep && this.isPausedState) {
         // remain paused after single step
@@ -145,22 +172,24 @@ export class Studio implements IStudio {
     });
     this.graphics.start();
 
-    // Subscribe to synthetic collision events for visual flash
-    this.eventBus.subscribe('collision', (payload: any) => {
+    // Subscribe to synthetic collision events for visual flash (typed payload)
+    this.eventBus.subscribe('collision', (payload) => {
       const ids: string[] = [];
-      if (payload?.a) ids.push(payload.a);
-      if (payload?.b) ids.push(payload.b);
+      if (payload.a) ids.push(payload.a);
+      if (payload.b) ids.push(payload.b);
       this.graphics.flashCollision(ids);
     });
     this.logger.info('Studio: Graphics manager started.');
 
     this.logger.info('Studio: Application started.');
 
-    // Initialize raycaster tools (safe in tests with mocked three)
+    // Initialize interaction system (raycaster/pointer encapsulated here)
     try {
-      this.raycaster = new (THREE as any).Raycaster();
-      this.pointer = new (THREE as any).Vector2();
-    } catch {/* ignore if three mock missing */}
+      this.interactionSystem = InteractionSystem.createWithThree({
+        graphics: this.graphics,
+        eventBus: this.eventBus,
+      });
+    } catch { /* ignore if three mock missing */ }
   }
 
   private setupUI(): void {
@@ -184,8 +213,7 @@ export class Studio implements IStudio {
       this.logger.info('Studio: Application settings changed', settings);
       // Apply background color to renderer
       if (settings.backgroundColor) {
-        const scene = this.graphics.getScene();
-        scene.background = new THREE.Color(settings.backgroundColor);
+        this.graphics.setBackgroundColor(settings.backgroundColor);
       }
       this.eventBus.publish('settings-changed', settings);
     });
@@ -230,14 +258,14 @@ export class Studio implements IStudio {
     this.isPausedState = true;
     this.graphics.stop();
     this.logger.info('Studio: Application paused');
-    this.eventBus.publish('application-paused');
+    this.eventBus.publish('application-paused', {});
   }
 
   public resume(): void {
     this.isPausedState = false;
     this.graphics.start();
     this.logger.info('Studio: Application resumed');
-    this.eventBus.publish('application-resumed');
+    this.eventBus.publish('application-resumed', {});
   }
 
   public isPaused(): boolean {
@@ -261,96 +289,88 @@ export class Studio implements IStudio {
       this.pause();
     }
     this.singleStepRequested = true;
-    this.eventBus.publish('single-step');
+    this.eventBus.publish('single-step', {});
   }
 
   public getPerformanceMetrics(): typeof this.performanceMetrics {
     return { ...this.performanceMetrics };
   }
 
+  // Enable a lightweight performance stats panel appended to body or provided container
+  public enablePerformanceStatsPanel(container?: HTMLElement): { dispose: () => void } {
+    if (this.perfPanel) return this.perfPanel; // idempotent
+    const target = container || (typeof document !== 'undefined' ? document.body : null);
+    if (!target) {
+      this.logger.warn?.('Studio: Cannot enable performance panel (no DOM available)');
+      return { dispose: () => { /* noop */ } };
+    }
+    const el = document.createElement('div');
+    el.style.position = 'fixed';
+    el.style.right = '8px';
+    el.style.bottom = '8px';
+    el.style.padding = '6px 8px';
+    el.style.background = 'rgba(0,0,0,0.6)';
+    el.style.color = '#0f0';
+    el.style.font = '12px monospace';
+    el.style.border = '1px solid #0f0';
+    el.style.borderRadius = '4px';
+    el.dataset['perfPanel'] = 'true';
+    el.textContent = 'perf: -- fps';
+    target.appendChild(el);
+    const update = (p: { fps: number; frameTime: number; totalFrames: number }) => {
+      el.textContent = `fps:${p.fps.toFixed(1)} frame:${(p.frameTime * 1000).toFixed(2)}ms total:${p.totalFrames}`;
+    };
+    this.eventBus.subscribe('performance-stats', update);
+    const dispose = () => {
+      this.eventBus.unsubscribe('performance-stats', update);
+      el.remove();
+      if (this.perfPanel?.dispose === dispose) this.perfPanel = undefined;
+    };
+    this.perfPanel = { dispose };
+    return this.perfPanel;
+  }
+
   // Scene interaction methods
   public selectEntity(id: string): void {
-    // Apply highlight via graphics manager
-    this.selectedEntityId = id;
-    this.graphics.highlightSelection(id);
-    this.eventBus.publish('entity-selected', { id });
+    if (this.interactionSystem) {
+      this.interactionSystem.selectEntity(id);
+    } else {
+      this.graphics.highlightSelection(id);
+      this.eventBus.publish('entity-selected', { id });
+    }
   }
 
   private clearSelection(): void {
-    if (this.selectedEntityId) {
-      // Clear highlight by passing null
+    if (this.interactionSystem) {
+      this.interactionSystem.clearSelection();
+    } else {
       this.graphics.highlightSelection(null);
     }
-    this.selectedEntityId = null;
   }
 
   // Pointer interaction (invoked by UI layer / tests)
   public handlePointerDown(evt: { clientX: number; clientY: number; target: { getBoundingClientRect: () => { left: number; top: number; width: number; height: number } } }): void {
-    if (!this.raycaster || !this.pointer) return;
-    const rect = evt.target.getBoundingClientRect();
-    const x = ((evt.clientX - rect.left) / rect.width) * 2 - 1;
-    const y = -(((evt.clientY - rect.top) / rect.height) * 2 - 1);
-    this.pointer.set(x, y);
-
-    const scene: any = this.graphics.getScene();
-    const camera: any = (this.graphics as any).getCamera?.();
-    if (!camera) {
-      // Fallback: attempt stored internal camera if GraphicsManager exposes it later
-    }
-    try {
-      this.raycaster.setFromCamera(this.pointer, camera || {});
-    } catch {/* ignore in test mocks */}
-    const intersects = this.raycaster.intersectObjects ? this.raycaster.intersectObjects(scene.children || [], true) : [];
-    if (intersects.length > 0) {
-      const first = intersects[0].object;
-      const entityId = first?.userData?.entityId;
-      if (entityId) {
-        this.selectEntity(entityId);
-        return;
-      }
-    }
-    // No hit => clear selection
-    this.clearSelection();
+    this.interactionSystem?.handlePointerDown(evt);
   }
 
   public getSelectedEntityId(): string | null {
-    return this.selectedEntityId;
+    return this.interactionSystem?.getSelectedEntityId() ?? null;
   }
 
   public getDragState(): { entityId: string; screenX: number; screenY: number; } | null {
-    return this.dragState;
+    return this.interactionSystem?.getDragState() || null;
   }
 
   public startDrag(entityId: string, screenX: number, screenY: number): void {
-    this.dragState = { entityId, screenX, screenY };
-    this.selectEntity(entityId);
+    this.interactionSystem?.startDrag(entityId, screenX, screenY);
   }
 
   public updateDrag(screenX: number, screenY: number): void {
-    if (!this.dragState) return;
-
-    const mesh = this.graphics.getMesh(this.dragState.entityId);
-    if (!mesh) return;
-
-    // Simplified screen to world conversion for dragging
-    // This will need to be more sophisticated for proper 3D interaction
-    // For now, we'll just move the object along the camera's forward vector
-    // Simplified drag: move the mesh directly based on screen delta
-    // This is a placeholder and will need proper screen-to-world conversion
-    // considering camera projection and object depth in a later iteration.
-    const deltaX = (screenX - this.dragState.screenX) * 0.01; // Scale factor
-    const deltaY = (screenY - this.dragState.screenY) * 0.01; // Scale factor
-
-    mesh.position.set(mesh.position.x + deltaX, mesh.position.y - deltaY, mesh.position.z);
-
-    // Update the stored screen coordinates for the next delta calculation
-    this.dragState.screenX = screenX;
-    this.dragState.screenY = screenY;
-
+    this.interactionSystem?.updateDrag(screenX, screenY);
   }
 
   public endDrag(): void {
-    this.dragState = null;
+    this.interactionSystem?.endDrag();
   }
 
   public resetScene(): void {
@@ -360,17 +380,14 @@ export class Studio implements IStudio {
     } catch (err) {
       this.logger.warn?.('Studio: resetScene world.clear() issue', err);
     }
-
-    // Remove meshes from scene
-    const scene = this.graphics.getScene();
-    // Copy to avoid mutation issues
-    const toRemove = [...scene.children];
-    toRemove.forEach(obj => {
-      if (scene.remove) scene.remove(obj);
-    });
-
-    this.selectedEntityId = null;
-    this.eventBus.publish('scene-reset');
+    try {
+      const scene = this.graphics.getScene();
+      const summary = this.safeSceneReset.reset(scene, () => this.graphics.ensureInfrastructure());
+      this.logger.info?.('Studio: safe scene reset complete', summary);
+    } catch (e) {
+      this.logger.error?.('Studio: safe scene reset failed', e);
+    }
+    this.eventBus.publish('scene-reset', {});
   }
 
   // Demo scene builder: constructs a tower of blocks using the rigid-body plugin components via UIManager API.
@@ -386,12 +403,12 @@ export class Studio implements IStudio {
         const entity = this.ui.createPhysicsObject({
           shape: 'cube',
           size: { x: 1, y: 1, z: 1 },
-            mass: 1,
-            friction: 0.5,
-            restitution: 0.1,
-            position: { x, y, z },
-            rotation: { x: 0, y: 0, z: 0, w: 1 },
-            world: this.world,
+          mass: 1,
+          friction: 0.5,
+          restitution: 0.1,
+          position: { x, y, z },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
+          world: this.world,
         });
         // Eagerly create a matching mesh so selection/highlight visuals are available immediately
         try {

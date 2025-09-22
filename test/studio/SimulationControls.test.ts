@@ -1,14 +1,17 @@
 import { Studio } from '@studio/Studio';
 
-jest.mock('@core/GraphicsManager', () => {
-  return {
-    GraphicsManager: jest.fn().mockImplementation(() => ({
-      addRenderCallback: jest.fn(),
-      start: jest.fn(),
-      stop: jest.fn(),
-    })),
-  };
-});
+jest.mock('@core/GraphicsManager', () => ({
+  GraphicsManager: jest.fn().mockImplementation(() => ({
+    addRenderCallback: jest.fn(),
+    start: jest.fn(),
+    stop: jest.fn(),
+    getCamera: jest.fn(() => ({})),
+    getScene: jest.fn(() => ({ children: [] })),
+    updateCollisionFlashes: jest.fn(),
+    highlightSelection: jest.fn(),
+    flashCollision: jest.fn(),
+  })),
+}));
 
 jest.mock('@core/PhysicsEngine', () => ({
   PhysicsEngine: jest.fn().mockImplementation(() => ({
@@ -47,7 +50,16 @@ describe('Simulation Controls', () => {
       .mockReturnValue(1048);    // subsequent frames default
 
     const addRenderCallback = jest.fn((cb: any) => { renderCb = cb; });
-    graphicsMock = { addRenderCallback, start: jest.fn(), stop: jest.fn() };
+    graphicsMock = {
+      addRenderCallback,
+      start: jest.fn(),
+      stop: jest.fn(),
+      getCamera: jest.fn(() => ({})),
+      getScene: jest.fn(() => ({ children: [] })),
+      updateCollisionFlashes: jest.fn(),
+      highlightSelection: jest.fn(),
+      flashCollision: jest.fn(),
+    };
 
     (require('@core/GraphicsManager') as any).GraphicsManager.mockImplementation(() => graphicsMock);
     orchestratorMock = { update: jest.fn() };

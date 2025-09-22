@@ -1,6 +1,6 @@
+import { World } from '@dimforge/rapier3d-compat';
 import { IGraphicsManager } from '../interfaces/IGraphicsManager';
 import { IRenderer } from '../interfaces/IRenderer';
-import { World } from '@dimforge/rapier3d-compat';
 
 export class RenderOrchestrator {
   private graphicsManager: IGraphicsManager;
@@ -25,12 +25,8 @@ export class RenderOrchestrator {
     this.renderers.forEach(renderer => {
       renderer.update(physicsWorld, scene, deltaTime); // Pass physicsWorld and scene
     });
-    // Update transient visual effects (collision flashes) through a guarded call
-    // If method not present (mock in tests), simply skip.
-    const gm: any = this.graphicsManager as any;
-    if (typeof gm.updateCollisionFlashes === 'function') {
-      gm.updateCollisionFlashes();
-    }
+    // Update transient visual effects (collision flashes)
+    this.graphicsManager.updateCollisionFlashes?.();
     // Render the scene (handled by GraphicsManager in real impl)
   }
 }

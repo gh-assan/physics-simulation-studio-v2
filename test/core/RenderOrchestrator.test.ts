@@ -1,8 +1,8 @@
 import { RenderOrchestrator } from '@core/RenderOrchestrator';
+import { World } from '@dimforge/rapier3d-compat';
 import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { IRenderer } from '@interfaces/IRenderer';
 import * as THREE from 'three';
-import { World } from '@dimforge/rapier3d-compat';
 
 // Mock Rapier's World for testing purposes
 jest.mock('@dimforge/rapier3d-compat', () => ({
@@ -29,6 +29,8 @@ describe('RenderOrchestrator', () => {
       getCameraControls: jest.fn(),
       start: jest.fn(),
       stop: jest.fn(),
+      addRenderCallback: jest.fn(),
+      removeRenderCallback: jest.fn(),
       addMesh: jest.fn(),
       removeMesh: jest.fn(),
       updateMesh: jest.fn(),
@@ -40,6 +42,9 @@ describe('RenderOrchestrator', () => {
       getMesh: jest.fn(),
       highlightSelection: jest.fn(),
       flashCollision: jest.fn(),
+      updateCollisionFlashes: jest.fn(),
+      ensureInfrastructure: jest.fn().mockReturnValue({ added: 0, total: 0 }),
+      setBackgroundColor: jest.fn(),
     };
 
     mockRenderer = {

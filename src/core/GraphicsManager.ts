@@ -13,6 +13,8 @@ export class GraphicsManager implements IGraphicsManager {
   // Collision flash tracking
   private collisionFlash: Map<string, number> = new Map(); // id -> frames remaining
   private pendingCollisionFlash: Set<string> = new Set();
+  // Track whether infrastructure has been ensured already to guarantee idempotency
+  private infrastructureEnsured = false;
 
   constructor() {
     this.scene = new THREE.Scene();
@@ -337,5 +339,41 @@ export class GraphicsManager implements IGraphicsManager {
       0xe74c3c, // Dark red
     ];
     return colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  public setBackgroundColor(hex: string): void {
+    try {
+      this.scene.background = new (THREE as any).Color(hex);
+    } catch { /* ignore in non-Three test env */ }
+  }
+
+  public ensureInfrastructure(): { added: number; total: number } {
+    if (this.infrastructureEnsured) {
+      const totalExisting = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes((c as any).type)).length;
+      return { added: 0, total: totalExisting };
+    }
+    let added = 0;
+    try {
+      const typesPresent = new Set(this.scene.children.map(c => (c as any).type));
+      if (!typesPresent.has('AmbientLight')) {
+        const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+        this.scene.add(ambient);
+        added++;
+      }
+      if (!typesPresent.has('DirectionalLight')) {
+        const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+        dir.position.set(50, 50, 50);
+        this.scene.add(dir);
+        added++;
+      }
+      if (!typesPresent.has('GridHelper')) {
+        const grid = new THREE.GridHelper(20, 20, 0x444444, 0x444444);
+        this.scene.add(grid);
+        added++;
+      }
+    } catch { /* ignore if three unavailable */ }
+    this.infrastructureEnsured = true; // mark as ensured regardless of partial adds
+    const total = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes((c as any).type)).length;
+    return { added, total };
   }
 }

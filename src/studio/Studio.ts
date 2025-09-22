@@ -42,7 +42,7 @@ export class Studio implements IStudio {
   private selectedEntityId: string | null = null; // kept for backward compatibility; source of truth now InteractionSystem
   // Demo scene state
   private demoSceneBuilt = false;
-  private dragState: { entityId: string; screenX: number; screenY: number; } | null = null;
+  // Drag state now handled by InteractionSystem
 
   constructor() {
     this.logger = getLogger(); // Use shared singleton logger
@@ -306,40 +306,22 @@ export class Studio implements IStudio {
   }
 
   public getDragState(): { entityId: string; screenX: number; screenY: number; } | null {
-    return this.dragState;
+    return this.interactionSystem?.getDragState() || null;
   }
 
   public startDrag(entityId: string, screenX: number, screenY: number): void {
-    // For now preserve existing drag state logic until InteractionSystem drag implemented
-    this.dragState = { entityId, screenX, screenY };
-    this.selectEntity(entityId);
+    if (this.interactionSystem) {
+      this.interactionSystem.startDrag(entityId, screenX, screenY);
+      this.selectedEntityId = this.interactionSystem.getSelectedEntityId();
+    }
   }
 
   public updateDrag(screenX: number, screenY: number): void {
-    if (!this.dragState) return;
-
-    const mesh = this.graphics.getMesh(this.dragState.entityId);
-    if (!mesh) return;
-
-    // Simplified screen to world conversion for dragging
-    // This will need to be more sophisticated for proper 3D interaction
-    // For now, we'll just move the object along the camera's forward vector
-    // Simplified drag: move the mesh directly based on screen delta
-    // This is a placeholder and will need proper screen-to-world conversion
-    // considering camera projection and object depth in a later iteration.
-    const deltaX = (screenX - this.dragState.screenX) * 0.01; // Scale factor
-    const deltaY = (screenY - this.dragState.screenY) * 0.01; // Scale factor
-
-    mesh.position.set(mesh.position.x + deltaX, mesh.position.y - deltaY, mesh.position.z);
-
-    // Update the stored screen coordinates for the next delta calculation
-    this.dragState.screenX = screenX;
-    this.dragState.screenY = screenY;
-
+    this.interactionSystem?.updateDrag(screenX, screenY);
   }
 
   public endDrag(): void {
-    this.dragState = null;
+    this.interactionSystem?.endDrag();
   }
 
   public resetScene(): void {

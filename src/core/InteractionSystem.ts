@@ -23,6 +23,7 @@ export class InteractionSystem {
   private readonly raycaster: IInteractionSystemDeps['raycaster'];
   private readonly pointer: IInteractionSystemDeps['pointer'];
   private selectedEntityId: string | null = null;
+  private dragState: { entityId: string; screenX: number; screenY: number } | null = null;
 
   constructor(deps: IInteractionSystemDeps) {
     this.graphics = deps.graphics;
@@ -93,7 +94,36 @@ export class InteractionSystem {
   }
 
   // Drag API placeholders (to be wired from Studio during refactor)
-  public startDrag(_entityId: string, _screenX: number, _screenY: number): void { /* to be implemented in refactor */ }
-  public updateDrag(_screenX: number, _screenY: number): void { /* to be implemented in refactor */ }
-  public endDrag(): void { /* to be implemented in refactor */ }
+  public startDrag(entityId: string, screenX: number, screenY: number): void {
+    this.dragState = { entityId, screenX, screenY };
+    // Ensure entity is selected
+    if (this.selectedEntityId !== entityId) {
+      this.selectEntity(entityId);
+    }
+  }
+
+  public updateDrag(screenX: number, screenY: number): void {
+    if (!this.dragState) return;
+    const mesh = (this.graphics as any).getMesh?.(this.dragState.entityId);
+    if (!mesh) return;
+    const deltaX = (screenX - this.dragState.screenX) * 0.01;
+    const deltaY = (screenY - this.dragState.screenY) * 0.01;
+    try {
+      mesh.position.set(
+        mesh.position.x + deltaX,
+        mesh.position.y - deltaY,
+        mesh.position.z,
+      );
+    } catch { /* ignore positioning errors in test env */ }
+    this.dragState.screenX = screenX;
+    this.dragState.screenY = screenY;
+  }
+
+  public endDrag(): void {
+    this.dragState = null;
+  }
+
+  public getDragState(): { entityId: string; screenX: number; screenY: number } | null {
+    return this.dragState ? { ...this.dragState } : null;
+  }
 }

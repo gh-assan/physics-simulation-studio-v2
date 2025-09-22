@@ -322,7 +322,7 @@ export class Studio implements IStudio {
     }
     try {
       const scene = this.graphics.getScene();
-      const summary = this.safeSceneReset.reset(scene);
+      const summary = this.safeSceneReset.reset(scene, () => this.graphics.ensureInfrastructure());
       this.logger.info?.('Studio: safe scene reset complete', summary);
     } catch (e) {
       this.logger.error?.('Studio: safe scene reset failed', e);

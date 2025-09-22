@@ -1,63 +1,55 @@
-import * as THREE from 'three';
-
 /**
- * SafeSceneResetService
- * Responsibility: Clear dynamic simulation objects while preserving or recreating infrastructure
- * (lights, grid helper). Acts idempotently: if infrastructure missing, it recreates it.
+ * SafeSceneResetService (framework-agnostic)
+ * Responsibility: Clear dynamic simulation objects while preserving infrastructure objects.
+ * It delegates infrastructure (re)creation to a provided callback so it no longer imports three.js directly.
  */
 export class SafeSceneResetService {
   private INFRA_TYPES = new Set(['AmbientLight', 'DirectionalLight', 'GridHelper']);
 
-  /** Return summary after reset for potential diagnostics */
-  public reset(scene: THREE.Scene): { removed: number; infraCount: number; skippedInfra: boolean } {
+  /**
+   * Reset the scene by removing dynamic (non-infrastructure) children. Optionally ensure infra via callback.
+   * @param scene Any object with a children[] array and optional add/remove functions (duck-typed).
+   * @param ensureInfrastructure Callback invoked AFTER removals if add() is available and infra recreation desired.
+   */
+  public reset(
+    scene: { children?: any[]; add?: (...objs: any[]) => void; remove?: (obj: any) => void },
+    ensureInfrastructure?: () => { added: number; total: number }
+  ): { removed: number; infraCount: number; skippedInfra: boolean } {
     let removed = 0;
+    const children: any[] = scene.children || [];
+    const hasAdd = typeof scene.add === 'function';
+    const hasRemove = typeof scene.remove === 'function';
 
-    const hasAdd = typeof (scene as any).add === 'function';
-    const hasRemove = typeof (scene as any).remove === 'function';
-
-    // If we can't remove, we cannot safely mutate; perform count only.
     if (!hasRemove) {
-      const children: any[] = (scene as any).children || [];
-      children.forEach(obj => {
-        if (!this.INFRA_TYPES.has(obj?.type)) removed++;
-      });
+      // Read-only mode: count would-be removed objects.
+      children.forEach(obj => { if (!this.INFRA_TYPES.has(obj?.type)) removed++; });
       return { removed, infraCount: 0, skippedInfra: true };
     }
 
-    // Identify infrastructure nodes; remove everything else
-    const keep: THREE.Object3D[] = [];
-    (scene.children || []).forEach((obj: any) => {
-      if (this.INFRA_TYPES.has(obj.type)) {
-        keep.push(obj);
-      } else {
-        removed++;
-      }
-    });
-    const toRemove = (scene.children || []).filter((c: any) => !this.INFRA_TYPES.has(c.type));
-    toRemove.forEach((obj: any) => (scene as any).remove(obj));
+    // Collect non-infra objects to remove
+    const toRemove = children.filter(c => !this.INFRA_TYPES.has(c?.type));
+    toRemove.forEach(obj => { try { scene.remove!(obj); removed++; } catch { /* ignore */ } });
 
-    // If we lack add(), we stop here – dynamic objects removed, infra untouched.
+    // If we cannot add new objects, we skip infra recreation entirely.
     if (!hasAdd) {
-      return { removed, infraCount: keep.length, skippedInfra: true };
+      const infraCount = (scene.children || []).filter(c => this.INFRA_TYPES.has(c?.type)).length;
+      return { removed, infraCount, skippedInfra: true };
     }
 
-    // Ensure required infrastructure objects exist (recreate if absent)
-    if (!keep.find(o => o.type === 'AmbientLight')) {
-      const ambient = new THREE.AmbientLight(0xffffff, 0.6);
-      (scene as any).add(ambient);
-      keep.push(ambient);
+    // Delegate infra assurance if callback provided.
+    let infraCount: number;
+    if (ensureInfrastructure) {
+      try {
+        const result = ensureInfrastructure();
+        infraCount = result.total;
+      } catch {
+        // Fallback: count existing infra only.
+        infraCount = (scene.children || []).filter(c => this.INFRA_TYPES.has(c?.type)).length;
+      }
+    } else {
+      infraCount = (scene.children || []).filter(c => this.INFRA_TYPES.has(c?.type)).length;
     }
-    if (!keep.find(o => o.type === 'DirectionalLight')) {
-      const dir = new THREE.DirectionalLight(0xffffff, 0.8);
-      dir.position.set(50, 50, 50);
-      (scene as any).add(dir);
-      keep.push(dir);
-    }
-    if (!keep.find(o => o.type === 'GridHelper')) {
-      const grid = new THREE.GridHelper(20, 20, 0x444444, 0x444444);
-      (scene as any).add(grid);
-      keep.push(grid);
-    }
-    return { removed, infraCount: keep.length, skippedInfra: false };
+
+    return { removed, infraCount, skippedInfra: !ensureInfrastructure };
   }
 }

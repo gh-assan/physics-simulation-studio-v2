@@ -5,7 +5,7 @@ import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { Position } from './components/Position';
 import { Rotation } from './components/Rotation';
 import { Velocity } from './components/Velocity';
-import { GraphicsManager } from '@core/GraphicsManager';
+import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 
 /**
  * VelocityVectorRenderer
@@ -16,7 +16,7 @@ import { GraphicsManager } from '@core/GraphicsManager';
 export class VelocityVectorRenderer implements IRenderer {
   private created: Map<string, THREE.Line> = new Map();
 
-  constructor(private graphics: GraphicsManager, private world: ECSWorld) {}
+  constructor(private graphics: IGraphicsManager, private world: ECSWorld) {}
 
   update(_physicsWorld: RapierWorld, scene: THREE.Scene, _delta: number): void {
     const entities = this.world.getEntities();

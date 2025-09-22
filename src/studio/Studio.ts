@@ -1,5 +1,5 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { GraphicsManager } from '@core/GraphicsManager';
+import { GraphicsManager } from '@core/GraphicsManager'; // transitional direct import until guard enforces DI only
 import { Logger } from '@core/Logger'; // kept for legacy references
 import { ILogger } from '@interfaces/ILogger';
 import { getLogger } from '@core/SharedLogger';
@@ -15,11 +15,13 @@ import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRender
 import { SafeSceneResetService } from '@core/SafeSceneResetService'; // transitional: will be removed from direct usage after guard
 import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { createDefaultSceneResetService } from '@core/createSceneResetService';
+import { createDefaultGraphicsManager } from '@core/createGraphicsManager';
+import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { CompositeEntityCreationService } from '@core/CompositeEntityCreationService';
 
 export class Studio implements IStudio {
   public readonly eventBus: ApplicationEventBus;
-  public readonly graphics: GraphicsManager;
+  public readonly graphics: IGraphicsManager;
   public readonly physics: PhysicsEngine;
   public readonly ui: UIManager;
   public readonly world: World;
@@ -47,10 +49,13 @@ export class Studio implements IStudio {
   private demoSceneBuilt = false;
   // Drag state now handled by InteractionSystem
 
-  constructor(sceneResetService: ISceneResetService = createDefaultSceneResetService()) {
+  constructor(
+    sceneResetService: ISceneResetService = createDefaultSceneResetService(),
+    graphicsManager: IGraphicsManager = createDefaultGraphicsManager()
+  ) {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
-    this.graphics = new GraphicsManager();
+    this.graphics = graphicsManager;
   this.physics = new PhysicsEngine(this.logger);
     this.ui = new UIManager();
     this.world = new World();

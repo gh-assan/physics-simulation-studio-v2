@@ -14,6 +14,8 @@ export interface IGraphicsManager extends IVisualHighlighting {
   getCameraControls(): OrbitControls;
   start(): void;
   stop(): void;
+  addRenderCallback(callback: (deltaTime: number) => void): void;
+  removeRenderCallback(callback: (deltaTime: number) => void): void;
   addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: 'cube' | 'sphere'): void;
   removeMesh(id: string): void;
   updateMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void;
@@ -26,6 +28,10 @@ export interface IGraphicsManager extends IVisualHighlighting {
   getMesh(id: string): THREE.Mesh | undefined;
   /** Decay and apply pending collision flash states (called per frame by orchestrator or Studio). */
   updateCollisionFlashes(): void;
+  /** Ensure core infrastructure objects (lights, grid) exist; idempotent. */
+  ensureInfrastructure(): { added: number; total: number };
+  /** Set background color (hex string) */
+  setBackgroundColor(hex: string): void;
   // highlightSelection inherited
   // flashCollision inherited
 }

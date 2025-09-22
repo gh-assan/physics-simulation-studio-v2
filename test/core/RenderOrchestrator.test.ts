@@ -29,6 +29,8 @@ describe('RenderOrchestrator', () => {
       getCameraControls: jest.fn(),
       start: jest.fn(),
       stop: jest.fn(),
+      addRenderCallback: jest.fn(),
+      removeRenderCallback: jest.fn(),
       addMesh: jest.fn(),
       removeMesh: jest.fn(),
       updateMesh: jest.fn(),
@@ -41,6 +43,8 @@ describe('RenderOrchestrator', () => {
       highlightSelection: jest.fn(),
       flashCollision: jest.fn(),
       updateCollisionFlashes: jest.fn(),
+      ensureInfrastructure: jest.fn().mockReturnValue({ added: 0, total: 0 }),
+      setBackgroundColor: jest.fn(),
     };
 
     mockRenderer = {

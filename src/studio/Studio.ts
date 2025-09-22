@@ -19,6 +19,10 @@ import { createDefaultGraphicsManager } from '@core/createGraphicsManager';
 import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { CompositeEntityCreationService } from '@core/CompositeEntityCreationService';
 
+export interface StudioOptions {
+  performanceStatsIntervalMs?: number;
+}
+
 export class Studio implements IStudio {
   public readonly eventBus: ApplicationEventBus;
   public readonly graphics: IGraphicsManager;
@@ -45,14 +49,18 @@ export class Studio implements IStudio {
     fpsHistory: [] as number[],
   };
   private lastPerfEventTime = 0;
+  private perfPanel?: { dispose: () => void };
   private interactionSystem: InteractionSystem | null = null;
   // Demo scene state
   private demoSceneBuilt = false;
   // Drag state now handled by InteractionSystem
 
+  private performanceStatsIntervalMs: number;
+
   constructor(
     sceneResetService: ISceneResetService = createDefaultSceneResetService(),
-    graphicsManager: IGraphicsManager = createDefaultGraphicsManager()
+    graphicsManager: IGraphicsManager = createDefaultGraphicsManager(),
+    options: StudioOptions = {},
   ) {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
@@ -64,7 +72,8 @@ export class Studio implements IStudio {
     this.visibilityOrchestrator = new VisibilityOrchestrator(this.graphics, this.ui);
     // PluginRegistry will be initialized in start() after physics is ready
 
-    this.logger.info('Studio: Core systems initialized.');
+  this.performanceStatsIntervalMs = Math.max(100, options.performanceStatsIntervalMs ?? 500);
+  this.logger.info('Studio: Core systems initialized.');
     this.safeSceneReset = sceneResetService; // assign injected implementation
   }
   private safeSceneReset: ISceneResetService;
@@ -141,7 +150,7 @@ export class Studio implements IStudio {
 
       // Throttled performance metric event (every ~500ms) regardless of pause state if frames advance
       const nowMs = currentTime;
-      if (nowMs - this.lastPerfEventTime >= 500) {
+      if (nowMs - this.lastPerfEventTime >= this.performanceStatsIntervalMs) {
         this.lastPerfEventTime = nowMs;
         const snapshot = this.getPerformanceMetrics();
         this.eventBus.publish('performance-stats', {
@@ -288,6 +297,40 @@ export class Studio implements IStudio {
 
   public getPerformanceMetrics(): typeof this.performanceMetrics {
     return { ...this.performanceMetrics };
+  }
+
+  // Enable a lightweight performance stats panel appended to body or provided container
+  public enablePerformanceStatsPanel(container?: HTMLElement): { dispose: () => void } {
+    if (this.perfPanel) return this.perfPanel; // idempotent
+    const target = container || (typeof document !== 'undefined' ? document.body : null);
+    if (!target) {
+      this.logger.warn?.('Studio: Cannot enable performance panel (no DOM available)');
+      return { dispose: () => { /* noop */ } };
+    }
+    const el = document.createElement('div');
+    el.style.position = 'fixed';
+    el.style.right = '8px';
+    el.style.bottom = '8px';
+    el.style.padding = '6px 8px';
+    el.style.background = 'rgba(0,0,0,0.6)';
+    el.style.color = '#0f0';
+    el.style.font = '12px monospace';
+    el.style.border = '1px solid #0f0';
+    el.style.borderRadius = '4px';
+    el.dataset['perfPanel'] = 'true';
+    el.textContent = 'perf: -- fps';
+    target.appendChild(el);
+    const update = (p: { fps: number; frameTime: number; totalFrames: number }) => {
+      el.textContent = `fps:${p.fps.toFixed(1)} frame:${(p.frameTime*1000).toFixed(2)}ms total:${p.totalFrames}`;
+    };
+    this.eventBus.subscribe('performance-stats', update);
+    const dispose = () => {
+      this.eventBus.unsubscribe('performance-stats', update);
+      el.remove();
+      if (this.perfPanel?.dispose === dispose) this.perfPanel = undefined;
+    };
+    this.perfPanel = { dispose };
+    return this.perfPanel;
   }
 
   // Scene interaction methods

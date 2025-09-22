@@ -21,4 +21,15 @@ export class ApplicationEventBus<EvtMap extends Record<string, any> = IStudioEve
     if (!list) return;
     this.subscribers[event] = list.filter(cb => cb !== callback);
   }
+
+  public getSubscriberCount<K extends keyof EvtMap & string>(event: K): number {
+    return this.subscribers[event]?.length || 0;
+  }
+
+  public getDiagnosticsSnapshot(): { event: string; subscribers: number }[] {
+    return Object.keys(this.subscribers).map(event => ({
+      event,
+      subscribers: (this.subscribers as any)[event]?.length || 0,
+    })).sort((a, b) => a.event.localeCompare(b.event));
+  }
 }

@@ -2,6 +2,8 @@ export interface IApplicationEventBus<EvtMap extends Record<string, any>> {
   publish<K extends keyof EvtMap & string>(event: K, data: EvtMap[K]): void;
   subscribe<K extends keyof EvtMap & string>(event: K, callback: (data: EvtMap[K]) => void): void;
   unsubscribe<K extends keyof EvtMap & string>(event: K, callback: (data: EvtMap[K]) => void): void;
+  getSubscriberCount?<K extends keyof EvtMap & string>(event: K): number;
+  getDiagnosticsSnapshot?(): { event: string; subscribers: number }[];
 }
 
 // Central event map for Studio application; extend as new events are formalized.

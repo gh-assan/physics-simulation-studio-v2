@@ -1,5 +1,6 @@
 import { Entity } from './Entity';
 import { System } from './System';
+import { getLogger } from './SharedLogger';
 
 export class World {
   private entities: Entity[] = [];
@@ -66,13 +67,17 @@ export class World {
   /** Restore world from snapshot using a component factory map */
   public deserialize(snapshot: { entities: Array<{ id: string; components: Array<{ type: string; data: any }>}> }, componentFactories: Record<string, (data:any)=>any>): void {
     this.clear();
+    const logger = getLogger();
     snapshot.entities.forEach(se => {
       const entity = new Entity();
       // Preserve original id (override auto-generated)
       (entity as any).id = se.id;
       se.components.forEach(cSnap => {
         const factory = componentFactories[cSnap.type];
-        if (!factory) return; // skip unknown components
+        if (!factory) {
+            logger.warn?.('World.deserialize: unknown component type skipped', { type: cSnap.type });
+            return; // skip unknown components
+        }
         try {
           const comp = factory(cSnap.data);
           (entity as any).addComponent(comp);

@@ -353,18 +353,11 @@ export class Studio implements IStudio {
   }
 
   public resetScene(): void {
-    // Clear world entities if possible
+    // Use explicit world clear API
     try {
-      // World currently lacks an explicit clear method; attempt best-effort
-      const entities = (this.world as any).getEntities?.() || [];
-      if (Array.isArray(entities)) {
-        // If removeEntity exists, remove each
-        for (const e of entities) {
-          (this.world as any).removeEntity?.(e.id);
-        }
-      }
+      this.world.clear();
     } catch (err) {
-      this.logger.warn?.('Studio: resetScene entity clearing issue', err);
+      this.logger.warn?.('Studio: resetScene world.clear() issue', err);
     }
 
     // Remove meshes from scene

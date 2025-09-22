@@ -27,7 +27,7 @@ describe('PluginRegistry Plugin Loading', () => {
     it('loads plugins from loader manifests and registers them', async () => {
       const manifests: IPluginManifest[] = [
         { id: 'p1', main: '/virtual/p1/index.ts', exportName: 'PluginOne' },
-        { id: 'p2', main: '/virtual/p2/index.ts' },
+        { id: 'p2', main: '/virtual/p2/index.ts', exportName: 'DefaultExportPlugin' },
       ];
       (loader.loadManifests as jest.Mock).mockResolvedValue(manifests);
 

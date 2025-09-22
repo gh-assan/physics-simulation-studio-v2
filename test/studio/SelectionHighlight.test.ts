@@ -1,4 +1,9 @@
 import { Studio } from '../../src/studio/Studio';
+import { IEntityCreationService } from '../../src/interfaces/IEntityCreationService';
+import { Entity } from '../../src/core/Entity';
+import { Position } from '../../src/plugins/rigid-body/components/Position';
+import { Rotation } from '../../src/plugins/rigid-body/components/Rotation';
+import { PhysicsBody } from '../../src/plugins/rigid-body/components/PhysicsBody';
 
 /**
  * Selection Highlight spec:
@@ -12,7 +17,19 @@ describe('Selection Highlight', () => {
   beforeEach(async () => {
     studio = new Studio();
     await studio.start();
-    // build a small tower to have some entities
+    const svc: IEntityCreationService = {
+      getName: () => 'TestCreationService',
+      supports: () => true,
+      createPhysicsObject: (params: any) => {
+        const entity = new Entity();
+        entity.addComponent(new Position(params.position.x, params.position.y, params.position.z));
+        entity.addComponent(new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w));
+        entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
+        params.world.addEntity(entity);
+        return entity;
+      }
+    };
+    (studio.ui as any).setEntityCreationService(svc);
     studio.buildTower({ rows: 1, blocksPerRow: 2, spacing: 1.2 });
     // Force a render update so RigidBodyRenderer can create meshes
     if (studio.physics.isInitialized()) {

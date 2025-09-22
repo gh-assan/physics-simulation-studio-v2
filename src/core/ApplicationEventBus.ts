@@ -1,28 +1,24 @@
-import { IApplicationEventBus } from '../interfaces/IApplicationEventBus';
+import { IApplicationEventBus, IStudioEventMap } from '../interfaces/IApplicationEventBus';
 
-export class ApplicationEventBus implements IApplicationEventBus {
-  private subscribers: { [event: string]: ((data?: any) => void)[] } = {};
+export class ApplicationEventBus<EvtMap extends Record<string, any> = IStudioEventMap> implements IApplicationEventBus<EvtMap> {
+  private subscribers: { [K in keyof EvtMap]?: ((data: EvtMap[K]) => void)[] } = {};
 
-  public publish(event: string, data?: any): void {
-    if (this.subscribers[event]) {
-      this.subscribers[event].forEach(callback => {
-        callback(data);
+  public publish<K extends keyof EvtMap & string>(event: K, data: EvtMap[K]): void {
+    const list = this.subscribers[event];
+    if (list) {
+      list.forEach(cb => {
+        try { cb(data); } catch {/* ignore individual listener errors */}
       });
     }
   }
 
-  public subscribe(event: string, callback: (data?: any) => void): void {
-    if (!this.subscribers[event]) {
-      this.subscribers[event] = [];
-    }
-    this.subscribers[event].push(callback);
+  public subscribe<K extends keyof EvtMap & string>(event: K, callback: (data: EvtMap[K]) => void): void {
+    (this.subscribers[event] ||= []).push(callback);
   }
 
-  public unsubscribe(event: string, callback: (data?: any) => void): void {
-    if (this.subscribers[event]) {
-      this.subscribers[event] = this.subscribers[event].filter(
-        cb => cb !== callback
-      );
-    }
+  public unsubscribe<K extends keyof EvtMap & string>(event: K, callback: (data: EvtMap[K]) => void): void {
+    const list = this.subscribers[event];
+    if (!list) return;
+    this.subscribers[event] = list.filter(cb => cb !== callback);
   }
 }

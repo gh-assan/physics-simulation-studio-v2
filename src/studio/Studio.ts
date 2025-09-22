@@ -153,11 +153,11 @@ export class Studio implements IStudio {
     });
     this.graphics.start();
 
-    // Subscribe to synthetic collision events for visual flash
-    this.eventBus.subscribe('collision', (payload: any) => {
+    // Subscribe to synthetic collision events for visual flash (typed payload)
+    this.eventBus.subscribe('collision', (payload) => {
       const ids: string[] = [];
-      if (payload?.a) ids.push(payload.a);
-      if (payload?.b) ids.push(payload.b);
+      if (payload.a) ids.push(payload.a);
+      if (payload.b) ids.push(payload.b);
       this.graphics.flashCollision(ids);
     });
     this.logger.info('Studio: Graphics manager started.');
@@ -180,7 +180,7 @@ export class Studio implements IStudio {
       this.ui.setupPluginSelection(plugins, (pluginName: string) => {
         this.logger.info(`Studio: Plugin changed to ${pluginName}`);
         // TODO: Implement plugin switching logic
-        this.eventBus.publish('plugin-changed', { pluginName });
+  this.eventBus.publish('plugin-changed', { pluginName });
       });
     }
 
@@ -196,7 +196,7 @@ export class Studio implements IStudio {
       if (settings.backgroundColor) {
         this.graphics.setBackgroundColor(settings.backgroundColor);
       }
-      this.eventBus.publish('settings-changed', settings);
+  this.eventBus.publish('settings-changed', settings);
     });
 
     // Simulation controls UI
@@ -215,12 +215,12 @@ export class Studio implements IStudio {
       getGravity: () => this.physics.getGravity(),
       setGravity: (g) => {
         this.physics.setGravity(g);
-        this.eventBus.publish('physics-settings-changed', { gravity: g });
+  this.eventBus.publish('physics-settings-changed', { gravity: g });
       },
       getTimestep: () => this.physics.getTimestep(),
       setTimestep: (dt) => {
         this.physics.setTimestep(dt);
-        this.eventBus.publish('physics-settings-changed', { timestep: dt });
+  this.eventBus.publish('physics-settings-changed', { timestep: dt });
       },
     });
 
@@ -239,14 +239,14 @@ export class Studio implements IStudio {
     this.isPausedState = true;
     this.graphics.stop();
     this.logger.info('Studio: Application paused');
-    this.eventBus.publish('application-paused');
+  this.eventBus.publish('application-paused', {});
   }
 
   public resume(): void {
     this.isPausedState = false;
     this.graphics.start();
     this.logger.info('Studio: Application resumed');
-    this.eventBus.publish('application-resumed');
+  this.eventBus.publish('application-resumed', {});
   }
 
   public isPaused(): boolean {
@@ -257,7 +257,7 @@ export class Studio implements IStudio {
   public setTimeScale(scale: number): void {
     if (scale <= 0) scale = 0.0001; // prevent zero divide
     this.timeScale = scale;
-    this.eventBus.publish('time-scale-changed', { scale });
+  this.eventBus.publish('time-scale-changed', { scale });
   }
 
   public getTimeScale(): number {
@@ -270,7 +270,7 @@ export class Studio implements IStudio {
       this.pause();
     }
     this.singleStepRequested = true;
-    this.eventBus.publish('single-step');
+  this.eventBus.publish('single-step', {});
   }
 
   public getPerformanceMetrics(): typeof this.performanceMetrics {
@@ -283,7 +283,7 @@ export class Studio implements IStudio {
       this.interactionSystem.selectEntity(id);
     } else {
       this.graphics.highlightSelection(id);
-      this.eventBus.publish('entity-selected', { id });
+  this.eventBus.publish('entity-selected', { id });
     }
   }
 
@@ -334,7 +334,7 @@ export class Studio implements IStudio {
     } catch (e) {
       this.logger.error?.('Studio: safe scene reset failed', e);
     }
-    this.eventBus.publish('scene-reset');
+  this.eventBus.publish('scene-reset', {});
   }
 
   // Demo scene builder: constructs a tower of blocks using the rigid-body plugin components via UIManager API.
@@ -365,7 +365,7 @@ export class Studio implements IStudio {
       }
     }
     this.demoSceneBuilt = true;
-    this.eventBus.publish('demo-scene-built', { total: count });
+  this.eventBus.publish('demo-scene-built', { total: count });
   }
 
   private updatePerformanceMetrics(deltaTime: number): void {

@@ -5,7 +5,7 @@ import { rigidBodyParameterSchema } from '@plugins/rigid-body/parameterSchema';
 import { World as ECSWorld } from '@core/World';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { IStudio } from '@interfaces/IStudio';
-import { IApplicationEventBus } from '@interfaces/IApplicationEventBus';
+import { IApplicationEventBus, IStudioEventMap } from '@interfaces/IApplicationEventBus';
 import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { IUIManager } from '@interfaces/IUIManager';
 import { ILogger } from '@interfaces/ILogger';
@@ -31,7 +31,7 @@ describe('RigidBodyPlugin', () => {
     } as unknown as jest.Mocked<PhysicsEngine>;
 
     mockStudioContext = {
-      eventBus: {} as jest.Mocked<IApplicationEventBus>,
+  eventBus: {} as jest.Mocked<IApplicationEventBus<IStudioEventMap>>,
       graphics: {} as jest.Mocked<IGraphicsManager>,
       physics: mockPhysicsEngine,
       ui: {} as jest.Mocked<IUIManager>,

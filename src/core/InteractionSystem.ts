@@ -1,4 +1,5 @@
 import { ApplicationEventBus } from './ApplicationEventBus';
+import { IStudioEventMap } from '../interfaces/IApplicationEventBus';
 
 /**
  * InteractionSystem
@@ -12,14 +13,14 @@ export interface IInteractionSystemDeps {
     getCamera: () => any;
     highlightSelection?: (id: string | null) => void;
   };
-  eventBus: ApplicationEventBus;
+  eventBus: ApplicationEventBus<IStudioEventMap>;
   raycaster: { setFromCamera: (pointer: any, camera: any) => void; intersectObjects: (objects: any[], recursive?: boolean) => any[] };
   pointer: { set: (x: number, y: number) => void };
 }
 
 export class InteractionSystem {
   private readonly graphics: IInteractionSystemDeps['graphics'];
-  private readonly eventBus: ApplicationEventBus;
+  private readonly eventBus: ApplicationEventBus<IStudioEventMap>;
   private readonly raycaster: IInteractionSystemDeps['raycaster'];
   private readonly pointer: IInteractionSystemDeps['pointer'];
   private selectedEntityId: string | null = null;
@@ -66,7 +67,7 @@ export class InteractionSystem {
   public selectEntity(id: string): void {
     this.selectedEntityId = id;
     this.graphics.highlightSelection?.(id);
-    this.eventBus.publish('entity-selected', { id });
+  this.eventBus.publish('entity-selected', { id });
   }
 
   public clearSelection(): void {
@@ -109,7 +110,7 @@ export class InteractionSystem {
     if (this.selectedEntityId !== entityId) {
       this.selectEntity(entityId);
     }
-    this.eventBus.publish('drag-started', { entityId });
+  this.eventBus.publish('drag-started', { entityId });
   }
 
   public updateDrag(screenX: number, screenY: number): void {
@@ -127,14 +128,14 @@ export class InteractionSystem {
     } catch { /* ignore positioning errors in test env */ }
     this.dragState.screenX = screenX;
     this.dragState.screenY = screenY;
-    this.eventBus.publish('drag-updated', { entityId: this.dragState.entityId, screenX, screenY });
+  this.eventBus.publish('drag-updated', { entityId: this.dragState.entityId, screenX, screenY });
   }
 
   public endDrag(): void {
     const endedId = this.dragState?.entityId;
     this.dragState = null;
     if (endedId) {
-      this.eventBus.publish('drag-ended', { entityId: endedId });
+  this.eventBus.publish('drag-ended', { entityId: endedId });
     }
   }
 

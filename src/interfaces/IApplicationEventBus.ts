@@ -1,5 +1,23 @@
-export interface IApplicationEventBus {
-  publish(event: string, data?: any): void;
-  subscribe(event: string, callback: (data?: any) => void): void;
-  unsubscribe(event: string, callback: (data?: any) => void): void;
+export interface IApplicationEventBus<EvtMap extends Record<string, any>> {
+  publish<K extends keyof EvtMap & string>(event: K, data: EvtMap[K]): void;
+  subscribe<K extends keyof EvtMap & string>(event: K, callback: (data: EvtMap[K]) => void): void;
+  unsubscribe<K extends keyof EvtMap & string>(event: K, callback: (data: EvtMap[K]) => void): void;
+}
+
+// Central event map for Studio application; extend as new events are formalized.
+export interface IStudioEventMap {
+  'plugin-changed': { pluginName: string };
+  'settings-changed': { [k: string]: any };
+  'physics-settings-changed': { gravity?: any; timestep?: any };
+  'application-paused': {};
+  'application-resumed': {};
+  'time-scale-changed': { scale: number };
+  'single-step': {};
+  'entity-selected': { id: string | null };
+  'scene-reset': {};
+  'demo-scene-built': { total: number };
+  'collision': { a?: string; b?: string };
+  'drag-started': { entityId: string };
+  'drag-updated': { entityId: string; screenX: number; screenY: number };
+  'drag-ended': { entityId: string };
 }

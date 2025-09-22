@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { InteractionSystem } from '@core/InteractionSystem';
 import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 import { SafeSceneResetService } from '@core/SafeSceneResetService';
+import { CompositeEntityCreationService } from '@core/CompositeEntityCreationService';
 
 export class Studio implements IStudio {
   public readonly eventBus: ApplicationEventBus;
@@ -91,8 +92,9 @@ export class Studio implements IStudio {
     try {
       const services = this.pluginRegistry.getEntityCreationServices();
       if (services.length > 0) {
-        this.ui.setEntityCreationService(services[0]);
-        this.logger.info(`Studio: Bound entity creation service: ${services[0].getName()}`);
+        const composite = new CompositeEntityCreationService(services);
+        this.ui.setEntityCreationService(composite);
+        this.logger.info(`Studio: Bound composite entity creation service with ${services.length} providers.`);
       }
     } catch {/* ignore service wiring errors */}
 

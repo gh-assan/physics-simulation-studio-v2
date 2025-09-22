@@ -24,7 +24,10 @@ describe('Mouse Picking', () => {
       start: jest.fn(),
       stop: jest.fn(),
       getScene: jest.fn(() => scene),
+      getCamera: jest.fn(() => ({})),
+      updateCollisionFlashes: jest.fn(),
       highlightSelection: jest.fn(),
+      flashCollision: jest.fn(),
     };
 
     // Patch intersectObjects behavior on shared Raycaster prototype created in setup

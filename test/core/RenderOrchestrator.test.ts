@@ -40,6 +40,7 @@ describe('RenderOrchestrator', () => {
       getMesh: jest.fn(),
       highlightSelection: jest.fn(),
       flashCollision: jest.fn(),
+      updateCollisionFlashes: jest.fn(),
     };
 
     mockRenderer = {

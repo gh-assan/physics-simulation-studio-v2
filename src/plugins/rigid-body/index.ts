@@ -11,6 +11,7 @@ import { rigidBodyParameterSchema } from './parameterSchema';
 import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { IParameterSchema } from '@interfaces/IParameterSchema';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
@@ -34,8 +35,8 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     return this.systems;
   }
 
-  getParameterSchema(): any {
-    return rigidBodyParameterSchema;
+  getParameterSchema(): IParameterSchema | null {
+    return rigidBodyParameterSchema as IParameterSchema;
   }
 
   getEntityCreationService(): IEntityCreationService | null {

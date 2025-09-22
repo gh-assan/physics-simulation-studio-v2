@@ -132,11 +132,8 @@ export class Studio implements IStudio {
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
-      // Decay collision flashes each frame (if supported)
-      const gm: any = this.graphics as any;
-      if (typeof gm.updateCollisionFlashes === 'function') {
-        gm.updateCollisionFlashes();
-      }
+      // Decay collision flashes each frame via typed interface
+      this.graphics.updateCollisionFlashes();
 
       if (wasSingleStep && this.isPausedState) {
         // remain paused after single step
@@ -292,8 +289,8 @@ export class Studio implements IStudio {
     const y = -(((evt.clientY - rect.top) / rect.height) * 2 - 1);
     this.pointer.set(x, y);
 
-    const scene: any = this.graphics.getScene();
-    const camera: any = (this.graphics as any).getCamera?.();
+  const scene: any = this.graphics.getScene();
+  const camera = this.graphics.getCamera();
     if (!camera) {
       // Fallback: attempt stored internal camera if GraphicsManager exposes it later
     }

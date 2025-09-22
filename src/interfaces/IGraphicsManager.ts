@@ -24,6 +24,8 @@ export interface IGraphicsManager extends IVisualHighlighting {
   removePhysicsObject(id: string): void;
   updateObjectTransform(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void;
   getMesh(id: string): THREE.Mesh | undefined;
+  /** Decay and apply pending collision flash states (called per frame by orchestrator or Studio). */
+  updateCollisionFlashes(): void;
   // highlightSelection inherited
   // flashCollision inherited
 }

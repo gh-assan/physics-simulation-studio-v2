@@ -183,7 +183,7 @@ export class Studio implements IStudio {
 
     this.logger.info('Studio: Application started.');
 
-    // Initialize interaction system (raycaster/pointer encapsulated here)
+  // Initialize interaction system (raycaster & pointer are encapsulated inside InteractionSystem; Studio should not construct THREE.Raycaster directly)
     try {
       this.interactionSystem = InteractionSystem.createWithThree({
         graphics: this.graphics,

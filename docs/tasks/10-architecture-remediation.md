@@ -150,10 +150,35 @@ For each sub-phase:
 | S7 | Final Hardening | Coverage enforcement, docs updates |
 
 ## Metrics for Completion
-- Lint pass: 0 forbidden patterns (`console.`, `(as any)` leaks)
-- All new tests green
-- Bundle analysis (no Node core modules) confirmed
-- Documentation PR merged with updated diagrams/text
 
----
+## Live Progress Tracking (Updated Sprint impl-task9-5)
+
+| Ref | Area / Task (Todo ID) | Scope Summary | Related Violations | Status | Notes / Next Step |
+|-----|-----------------------|---------------|--------------------|--------|-------------------|
+| T1  | Highlighting Interface (2) | Introduce `IHighlighting` + extend `IGraphicsManager` | V6, V13 | Pending | Add failing test first (`HighlightingInterface.test.ts`). |
+| T2  | Enforce explicit plugin export (3) | Remove first-export fallback; require `manifest.exportName` | V4 | Pending | Test already partially covers invalid export; add test for missing exportName. |
+| T3  | Browser Plugin Loader (4) | Add `IPluginModuleResolver` (Vite glob impl) | V3, V5, V16 | Pending | Design interface; supply mock in tests. |
+| T4  | Serialization Contract (5) | `ISerializableComponent` + logged skips | V12, V5 | Pending | Current enriched test passes but still uses casts; add skip warning test. |
+| T5  | Typed Raycaster Wrapper (6) | Remove `(as any)` from interaction & graphics lookups | V10, V13 | Pending | Introduce `IRaycastService`. |
+| T6  | Scene Reset Infra Polish (7) | Guarantee infra retention & idempotent ensure | V15 | In Progress | Basic tests exist; add bundle-level test later. |
+| T7  | Remove Undocumented casts (8) | Replace or document `as any` | V6, V13 | Pending | Run cast scan after interface additions. |
+| T8  | Parameter Schema Typing (9) | Ensure all plugins return `IParameterSchema | null` | V14 | Partially Done | Mock plugins updated; add architecture test. |
+| T9  | Negative Path Coverage (10) | Additional failure scenarios logged/thrown | V4, V5, V16 | Pending | Expand manifest & deserialize tests. |
+| T10 | Docs Updates (11) | New plugin loading & serialization docs | All | Pending | Draft after core interfaces stabilized. |
+| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Pending | Run just before merge. |
+
+### Current Sprint Focus
+- Primary: T1, T2 (creates foundation for removing casts & tightening plugin boundary)
+- Secondary: Prep interface for T3 (define `IPluginModuleResolver` contract draft)
+
+### Recently Completed (Previous Branch impl-task9-4)
+- Plugin manifest validation tests (partial V4/V16)
+- Safe scene reset service tests (partial V15)
+- Interaction system extraction baseline (partial V10)
+- Logging standardization tests (V1)
+
+### Risk Watch
+- Mixing loader strategies (Node vs Vite) — ensure conditional path not bundled for browser.
+- Potential increase in type complexity when adding highlighting & raycasting abstractions — keep interfaces minimal.
+
 Prepared during Phase 10 remediation planning. Execute with strict TDD protocol.

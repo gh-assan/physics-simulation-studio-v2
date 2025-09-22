@@ -4,6 +4,7 @@ import { Entity } from '@core/Entity';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Rotation } from '@plugins/rigid-body/components/Rotation';
 import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 
 jest.mock('@core/World');
 
@@ -13,6 +14,21 @@ describe('Object Creation UI', () => {
     const world = new World() as jest.Mocked<World>;
     const entities: Entity[] = [];
     (world.addEntity as any).mockImplementation((e: Entity) => entities.push(e));
+
+    // Provide a minimal creation service (simulating plugin-provided implementation)
+    const svc: IEntityCreationService = {
+      getName: () => 'TestCreationService',
+      supports: () => true,
+      createPhysicsObject: (params: any) => {
+        const entity = new Entity();
+        entity.addComponent(new Position(params.position.x, params.position.y, params.position.z));
+        entity.addComponent(new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w));
+        entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
+        params.world.addEntity(entity);
+        return entity;
+      }
+    };
+    (ui as any).setEntityCreationService(svc);
 
     // Simulate object creation API (to be implemented)
     // We'll expect a function like createObject({type, size, mass})

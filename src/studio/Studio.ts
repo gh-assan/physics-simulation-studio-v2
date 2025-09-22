@@ -84,6 +84,15 @@ export class Studio implements IStudio {
     await this.pluginRegistry.autoRegisterPlugins();
     this.logger.info('Studio: Plugin auto-registration completed.');
 
+    // Wire first available entity creation service into UIManager
+    try {
+      const services = this.pluginRegistry.getEntityCreationServices();
+      if (services.length > 0) {
+        this.ui.setEntityCreationService(services[0]);
+        this.logger.info(`Studio: Bound entity creation service: ${services[0].getName()}`);
+      }
+    } catch {/* ignore service wiring errors */}
+
     // Setup UI
     this.setupUI();
     this.logger.info('Studio: UI initialized.');

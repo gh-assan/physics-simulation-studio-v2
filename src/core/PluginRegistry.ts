@@ -3,11 +3,13 @@ import { IStudio } from '../interfaces/IStudio';
 import { World } from '@dimforge/rapier3d-compat';
 import * as fs from 'fs';
 import * as path from 'path';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 
 export class PluginRegistry {
   private plugins: ISimulationPlugin[] = [];
   private studio: IStudio;
   private physicsWorld: World;
+  private creationServices: IEntityCreationService[] = [];
 
   constructor(studio: IStudio, physicsWorld: World) {
     this.studio = studio;
@@ -17,10 +19,21 @@ export class PluginRegistry {
   public registerPlugin(plugin: ISimulationPlugin): void {
     this.plugins.push(plugin);
     plugin.register(this.physicsWorld, this.studio); // Register the plugin with the world and studio
+    if (typeof plugin.getEntityCreationService === 'function') {
+      try {
+        const svc = plugin.getEntityCreationService();
+        if (svc) this.creationServices.push(svc);
+      } catch {/* ignore faulty service */}
+    }
   }
 
   public getPlugins(): ISimulationPlugin[] {
     return this.plugins;
+  }
+
+  /** Return all registered entity creation services */
+  public getEntityCreationServices(): IEntityCreationService[] {
+    return this.creationServices;
   }
 
   public async autoRegisterPlugins(): Promise<void> {

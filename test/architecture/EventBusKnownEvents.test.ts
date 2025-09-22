@@ -1,23 +1,37 @@
 import { readFileSync, readdirSync } from 'fs';
 import path from 'path';
 
-// Whitelist of allowed event names derived from IStudioEventMap
-const allowedEvents = [
-  'plugin-changed',
-  'settings-changed',
-  'physics-settings-changed',
-  'application-paused',
-  'application-resumed',
-  'time-scale-changed',
-  'single-step',
-  'entity-selected',
-  'scene-reset',
-  'demo-scene-built',
-  'collision',
-  'drag-started',
-  'drag-updated',
-  'drag-ended',
-];
+// Dynamically extract allowed event names from IStudioEventMap to avoid duplication
+function extractAllowedEvents(): string[] {
+  const ifacePath = path.join(process.cwd(), 'src', 'interfaces', 'IApplicationEventBus.ts');
+  const content = readFileSync(ifacePath, 'utf-8');
+  const startMarker = 'export interface IStudioEventMap';
+  const startIdx = content.indexOf(startMarker);
+  if (startIdx === -1) throw new Error('IStudioEventMap interface not found');
+  const braceStart = content.indexOf('{', startIdx);
+  if (braceStart === -1) throw new Error('IStudioEventMap opening brace not found');
+  let depth = 0;
+  let endIdx = -1;
+  for (let i = braceStart; i < content.length; i++) {
+    const ch = content[i];
+    if (ch === '{') depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) { endIdx = i; break; }
+    }
+  }
+  if (endIdx === -1) throw new Error('IStudioEventMap closing brace not found');
+  const body = content.slice(braceStart + 1, endIdx);
+  const keyRegex = /['"]([a-zA-Z0-9_-]+)['"]\s*:/g;
+  const keys: string[] = [];
+  let km: RegExpExecArray | null;
+  while ((km = keyRegex.exec(body)) !== null) {
+    keys.push(km[1]);
+  }
+  if (keys.length === 0) throw new Error('No events extracted from IStudioEventMap');
+  return keys;
+}
+const allowedEvents = extractAllowedEvents();
 
 // Simple scanner: looks for eventBus.publish('...') string literals and validates they exist in allowedEvents
 function scanFileForUnknownEvents(filePath: string): string[] {
@@ -59,7 +73,14 @@ describe('Architecture: Event bus only uses declared events', () => {
       allUnknown.push(...scanFileForUnknownEvents(f));
     }
     if (allUnknown.length > 0) {
-      fail(`Unknown events published: \n${allUnknown.join('\n')}`);
+      throw new Error(`Unknown events published: \n${allUnknown.join('\n')}`);
     }
+  });
+  it('should keep whitelist in sync with IStudioEventMap', () => {
+    // Sanity: at least one known event
+    expect(allowedEvents.length).toBeGreaterThan(0);
+    // If interface changes, this test automatically reflects it. We just ensure no duplicate keys.
+    const dupes = allowedEvents.filter((k, i, a) => a.indexOf(k) !== i);
+    expect(dupes).toHaveLength(0);
   });
 });

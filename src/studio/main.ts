@@ -1,16 +1,18 @@
 import { Studio } from './Studio';
+import { Logger } from '../core/Logger';
 
-console.log('🚀 Starting Physics Simulation Studio...');
+const logger = new Logger();
+logger.info('🚀 Starting Physics Simulation Studio...');
 
 const studio = new Studio();
 
 async function main() {
   try {
-    console.log('📱 Initializing studio...');
+    logger.info('📱 Initializing studio...');
     await studio.start();
-    console.log('✅ Studio started successfully!');
+    logger.info('✅ Studio started successfully!');
   } catch (error) {
-    console.error('❌ Failed to start studio:', error);
+    logger.error('❌ Failed to start studio:', error);
   }
 }
 

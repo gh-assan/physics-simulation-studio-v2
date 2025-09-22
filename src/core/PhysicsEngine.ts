@@ -1,5 +1,6 @@
 import RAPIER, { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { IPhysicsEngine } from '../interfaces/IPhysicsEngine';
+import { ILogger } from '../interfaces/ILogger';
 
 export class PhysicsEngine implements IPhysicsEngine {
   private world: RapierWorld | null = null;
@@ -7,8 +8,8 @@ export class PhysicsEngine implements IPhysicsEngine {
   private timestep = 1 / 60;
   private gravity = { x: 0.0, y: -9.81, z: 0.0 };
 
-  constructor() {
-    // Don't initialize here - do it in init() method
+  constructor(private logger?: ILogger) {
+    // Logger is optional to avoid breaking existing construction paths; if absent, no-op logging
   }
 
   public async init(): Promise<void> {
@@ -18,9 +19,9 @@ export class PhysicsEngine implements IPhysicsEngine {
       await RAPIER.init();
   this.world = new RAPIER.World(this.gravity);
       this.initialized = true;
-      console.log('✅ PhysicsEngine: Rapier initialized successfully');
+      this.logger?.info('✅ PhysicsEngine: Rapier initialized successfully');
     } catch (error) {
-      console.error('❌ PhysicsEngine: Failed to initialize Rapier:', error);
+      this.logger?.error('❌ PhysicsEngine: Failed to initialize Rapier:', error);
       throw error;
     }
   }

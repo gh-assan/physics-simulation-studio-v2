@@ -2,43 +2,67 @@ import { System } from './System';
 import { Entity } from './Entity';
 import { IUIManager } from '../interfaces/IUIManager';
 import { IParameterSchema } from '../interfaces/IParameterSchema';
-import { Component } from './Component';
-import { Pane } from 'tweakpane'; // Import Pane
+import { Pane, FolderApi } from 'tweakpane';
 
+/**
+ * Incremental Property Inspector
+ * Caches folders and bindings per component type to avoid disposing the entire pane every frame.
+ * Rebuild occurs only when a new component type is encountered for an entity.
+ */
 export class PropertyInspectorSystem extends System {
   private uiManager: IUIManager;
+  // Map of component type name -> folder
+  private folders: Map<string, FolderApi> = new Map();
+  // Map componentTypeName -> binding keys present
+  private bindings: Map<string, Set<string>> = new Map();
 
   constructor(uiManager: IUIManager) {
     super();
     this.uiManager = uiManager;
   }
 
-  execute(entities: Entity[], delta: number): void {
+  execute(entities: Entity[], _delta: number): void {
     const pane = this.uiManager.getPane();
-    pane.dispose(); // Clear previous UI
+
+    // Track which component types were seen this frame to eventually prune removed ones (future enhancement)
+    const seenComponentTypes = new Set<string>();
 
     entities.forEach(entity => {
-      // Iterate over all components of the entity
       for (const componentType of (entity as any).components.keys()) {
         const component = entity.getComponent(componentType);
         const schema: IParameterSchema | undefined = (componentType as any).schema;
+        if (!component || !schema) continue;
 
-        if (component && schema) { // Ensure component is defined
-          const folder = pane.addFolder({ title: componentType.name || 'Component' }); // Add fallback for name
-          for (const key in schema) {
-            if (Object.prototype.hasOwnProperty.call(schema, key)) {
-              const param = schema[key];
-              folder.addBinding(component, key as keyof typeof component, { // Cast key
-                label: param.label,
-                min: param.min,
-                max: param.max,
-                step: param.step,
-                options: param.options,
-              });
-            }
-          }
+        const typeName = componentType.name || 'Component';
+        seenComponentTypes.add(typeName);
+
+        // Create folder lazily
+        let folder = this.folders.get(typeName);
+        if (!folder) {
+          folder = pane.addFolder({ title: typeName });
+          this.folders.set(typeName, folder);
+          this.bindings.set(typeName, new Set());
+        }
+
+        const existingBindings = this.bindings.get(typeName)!;
+
+        for (const key in schema) {
+          if (!Object.prototype.hasOwnProperty.call(schema, key)) continue;
+          if (existingBindings.has(key)) continue; // Binding already established
+          const param = schema[key];
+          folder.addBinding(component as any, key, {
+            label: param.label,
+            min: param.min,
+            max: param.max,
+            step: param.step,
+            options: param.options,
+          });
+          existingBindings.add(key);
         }
       }
     });
+
+    // (Optional future optimization): Remove folders for component types no longer present.
   }
 }
+

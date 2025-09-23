@@ -23,7 +23,7 @@ The architecture for V2 should be built on the successful patterns developed and
     - **Entities:** Simple identifiers.
     - **Components:** Raw data.
     - **Systems:** Pure logic that operates on components.
-- **Plugin-Based Architecture:** Sits atop ECS to provide extensibility. Each simulation (e.g., rigid-body, flag, water) is a self-contained **Plugin** that registers its own components and systems with the core ECS world.
+- **Plugin-Based Architecture:** Sits atop ECS to provide extensibility. Each simulation (e.g., rigid-body, flag, water) is a self-contained **Plugin** that registers its own components and systems with the core ECS world. A future expansion (Phase 11) will evolve the current baseline rigid body plugin into an instrumented, performance-aware module (see `docs/tasks/11-rigid-body-simulation.md`).
 
 ### 2.2. Centralized Orchestration (Key V1 Learning)
 

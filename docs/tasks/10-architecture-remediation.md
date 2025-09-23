@@ -251,3 +251,46 @@ Future edits to this remediation file should append additional progress snapshot
 - Potential increase in type complexity when adding highlighting & raycasting abstractions — keep interfaces minimal.
 
 Prepared during Phase 10 remediation planning. Execute with strict TDD protocol.
+
+---
+
+## 🔄 Progress Snapshot (2025-09-23 – Post Visual Effects Boundary Extraction)
+
+### Newly Completed Since Last Snapshot
+- A3/A5 Combined: Eliminated remaining `(as any)` usages across core (World, PropertyInspectorSystem, InteractionSystem, ApplicationEventBus) and introduced architecture guard test `AnyCastUsage.test.ts` enforcing zero unauthorized casts.
+- Visual Effects Boundary: Extracted `VisualEffectsSystem` (collision flash ownership) and delegated from `GraphicsManager` via `attachVisualEffects()`. Added `IVisualEffectsSystem` interface and unit tests (`VisualEffectsSystem.test.ts`); updated studio render loop to invoke `visualEffectsSystem.update()` instead of `graphics.updateCollisionFlashes()`.
+- Dynamic Importer Injection (earlier A1 foundation) now reinforced by keeping `PluginRegistry` free of direct `import()` usage in tests—DI pattern documented for future browser loader consolidation.
+- Entity Component Iteration Helpers: Added `componentTypes()`, `componentsIter()`, `snapshotComponents()` to `Entity` and refactored serialization + inspector iteration to remove internal map casting.
+
+### Documentation Impact
+Pending docs (this file + new architecture docs) must now reflect:
+1. Visual effects separated from rendering infrastructure.
+2. Standard pattern for capability extraction: (a) interface, (b) dedicated system, (c) orchestration injection, (d) guard tests.
+3. Zero-tolerance any-cast policy enforced by automated test with explicit allowlist (currently empty).
+4. Plugin loader evolution: dynamic importer DI baseline; upcoming step is consolidating browser manifest resolution under dedicated abstraction with explicit test coverage.
+
+### Updated Action Items
+| ID | Status | Note |
+|----|--------|------|
+| A1 | Done (earlier) | Browser loader test infra ready; behavior test activation ensured; revisit for negative path expansions. |
+| A2 | Pending | Infrastructure idempotency multi-reset assertion still to be appended (scene infra retention). |
+| A3 | Done | Iteration helpers + cast removal completed and guarded. |
+| A4 | Done | VisualEffectsSystem implemented & integrated. |
+| A5 | Done | Guard test `AnyCastUsage.test.ts` enforces zero casts. |
+| A6 | Pending | Negative path tests (loader failure, malformed deserialize) next priority. |
+| A7 | In Progress | This remediation doc receiving incremental updates; separate architecture docs now required. |
+| A8 | Pending | Serialization contract doc to be authored after negative path tests. |
+| A9 | Deferred | Plugin switching left until after loader negative tests. |
+| A10 | Superseded | THREE Color cast removal already achieved with typed `THREE.Color`. |
+
+### Next Immediate Steps (Planned Order)
+1. Author docs/architecture/plugin-loading.md (explain DI importer + manifest contract; set stage for browser resolver strategy).
+2. Author docs/architecture/ecs-serialization.md (snapshot format, unknown component handling, extensibility guidelines).
+3. Add negative path tests: malformed serialized component data (graceful skip), browser loader missing module mapping (explicit error), invalid manifest `exportName` mismatch.
+4. Add infrastructure retention multi-reset assertion test (ensure stable light/grid count across N resets). 
+
+### Acceptance Criteria Delta
+- Visual effects logic no longer resides solely in `GraphicsManager`; moved to dedicated system—meets orchestrator boundary enhancement goal.
+- Any-cast guard baseline established preventing regression of cast removal.
+
+---

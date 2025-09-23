@@ -45,6 +45,7 @@ describe('RenderOrchestrator', () => {
       updateCollisionFlashes: jest.fn(),
       ensureInfrastructure: jest.fn().mockReturnValue({ added: 0, total: 0 }),
       setBackgroundColor: jest.fn(),
+      attachVisualEffects: jest.fn(),
     };
 
     mockRenderer = {

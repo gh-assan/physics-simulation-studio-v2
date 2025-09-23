@@ -72,7 +72,8 @@ export class World {
       const entity = new Entity();
       // Override generated id (private readonly at runtime; safe via direct assignment cast)
       (entity as unknown as { id: string }).id = se.id;
-      se.components.forEach(cSnap => {
+      const compArray = Array.isArray(se.components) ? se.components : [];
+      compArray.forEach(cSnap => {
         const factory = componentFactories[cSnap.type];
         if (!factory) {
           logger.warn?.('World.deserialize: unknown component type skipped', { type: cSnap.type });

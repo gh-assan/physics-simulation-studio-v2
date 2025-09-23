@@ -165,7 +165,7 @@ For each sub-phase:
 | T8  | Parameter Schema Typing (9) | Ensure all plugins return `IParameterSchema | null` | V14 | Done | All plugins updated; parameter schema test suite green. |
 | T9  | Negative Path Coverage (10) | Additional failure scenarios logged/thrown | V4, V5, V16 | Done | Added missing module loader test + malformed deserialize test; manifest validation already covered. |
 | T10 | Docs Updates (11) | New plugin loading & serialization docs | All | Done | `plugin-loading.md` & `ecs-serialization.md` committed; remediation doc snapshots updated. |
-| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Pending | Add coverage threshold & extended Node API scan before merge. |
+| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Done | Added coverage & pattern guard scripts; integrated into safety-check. |
 
 Last Updated: (auto) Interaction system refactor & progress sync – ensure revisit before starting T7.
 
@@ -348,4 +348,33 @@ Snapshot authored 2025-09-23 after merging negative path tests & deserialize har
 Proceed with T11 to lock architectural guarantees pre-merge (coverage enforcement + final scans).
 
 Snapshot authored 2025-09-23 following addition of idempotency test.
+
+## 🔄 Progress Snapshot (2025-09-23 – Final Pattern & Coverage Gate)
+
+### Completed
+- Implemented `coverage-baseline.json` with thresholds (lines 87.0, statements 85.5, functions 80.0, branches 65.0) slightly below current run to prevent regression while allowing minor fluctuation.
+- Added `scripts/coverage-guard.js` (fallback aggregation from `coverage-final.json` if summary absent; supports `--ratchet`).
+- Added `scripts/pattern-guard.js` scanning for:
+	- Raw `console.*` outside logger allowlist
+	- `(as any)` usage
+	- Node core imports (`fs`, `path`, `child_process`, `os`) outside explicit infrastructure allowlist
+	- Unauthorized `new THREE.*` construction outside graphics / visual effects / allowed renderer (`VelocityVectorRenderer`)
+	- Legacy plugin loader export-heuristic patterns.
+- Wired both guards into `safety-check` script ensuring they run on every safe commit.
+
+### Allowlist Rationale
+- `NodePluginManifestLoader.ts`: Node-only tooling kept under `src/infrastructure` – explicitly allowed Node core imports.
+- `VelocityVectorRenderer.ts`: Plugin renderer legitimately constructs specialized Three primitives; extension surface accepted.
+
+### Enforcement Outcome
+- Current run: Pattern guard passes with zero violations; coverage guard passes (actual coverage higher than baseline).
+- Future commits failing coverage or introducing forbidden patterns halt safety pipeline before merge.
+
+### Ratchet Strategy
+- Optional manual ratchet via `node scripts/coverage-guard.js --ratchet` after intentional test coverage improvements; prevents accidental downward drift.
+
+### Remaining (Phase Closure)
+- No open remediation tasks; Phase 10 objectives satisfied. Further enhancements (undo/redo, asset pipeline, plugin lifecycle) deferred to later phases.
+
+Snapshot authored 2025-09-23 completing T11.
 

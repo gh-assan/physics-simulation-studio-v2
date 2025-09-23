@@ -9,6 +9,7 @@ jest.mock('@core/GraphicsManager', () => ({
       children: [],
       remove: jest.fn(),
     })),
+    attachVisualEffects: jest.fn(),
   })),
 }));
 
@@ -50,6 +51,7 @@ describe('Scene Interaction', () => {
       stop: jest.fn(),
       getScene: jest.fn(() => scene),
       highlightSelection: jest.fn(),
+      attachVisualEffects: jest.fn(),
     };
     (require('@core/GraphicsManager') as any).GraphicsManager.mockImplementation(() => graphicsMock);
 

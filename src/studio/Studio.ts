@@ -9,6 +9,7 @@ import { RenderOrchestrator } from '@core/RenderOrchestrator';
 import { getLogger } from '@core/SharedLogger';
 import { UIManager } from '@core/UIManager';
 import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
+import { VisualEffectsSystem } from '@core/VisualEffectsSystem';
 import { World } from '@core/World';
 import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { ILogger } from '@interfaces/ILogger';
@@ -48,6 +49,7 @@ export class Studio implements IStudio {
   private lastPerfEventTime = 0;
   private perfPanel?: { dispose: () => void };
   private interactionSystem: InteractionSystem | null = null;
+  private visualEffectsSystem?: VisualEffectsSystem;
   // Demo scene state
   private demoSceneBuilt = false;
   // Drag state now handled by InteractionSystem
@@ -123,7 +125,11 @@ export class Studio implements IStudio {
       const velocityRenderer = new VelocityVectorRenderer(this.graphics, this.world);
       this.renderOrchestrator.registerRenderer(velocityRenderer);
     } catch {/* ignore visualization registration errors in test env */ }
-    this.graphics.addRenderCallback((_ignored) => {
+  // Set up visual effects boundary & delegate before render callbacks
+  this.visualEffectsSystem = new VisualEffectsSystem(this.graphics);
+  this.graphics.attachVisualEffects(this.visualEffectsSystem);
+
+  this.graphics.addRenderCallback((_ignored) => {
       const currentTime = performance.now();
       let rawDelta = (currentTime - this.lastFrameTime) / 1000;
       if (rawDelta <= 0) rawDelta = 0.000001; // guard
@@ -162,8 +168,8 @@ export class Studio implements IStudio {
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
-      // Decay collision flashes each frame via typed interface
-      this.graphics.updateCollisionFlashes();
+  // Advance visual effects (collision flashes etc.)
+  this.visualEffectsSystem?.update();
 
       if (wasSingleStep && this.isPausedState) {
         // remain paused after single step

@@ -7,9 +7,9 @@ jest.mock('@core/GraphicsManager', () => ({
     stop: jest.fn(),
     getCamera: jest.fn(() => ({})),
     getScene: jest.fn(() => ({ children: [] })),
-    updateCollisionFlashes: jest.fn(),
     highlightSelection: jest.fn(),
     flashCollision: jest.fn(),
+  attachVisualEffects: jest.fn(),
   })),
 }));
 
@@ -56,9 +56,9 @@ describe('Simulation Controls', () => {
       stop: jest.fn(),
       getCamera: jest.fn(() => ({})),
       getScene: jest.fn(() => ({ children: [] })),
-      updateCollisionFlashes: jest.fn(),
       highlightSelection: jest.fn(),
       flashCollision: jest.fn(),
+  attachVisualEffects: jest.fn(),
     };
 
     (require('@core/GraphicsManager') as any).GraphicsManager.mockImplementation(() => graphicsMock);

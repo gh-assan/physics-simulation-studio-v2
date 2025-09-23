@@ -30,10 +30,10 @@ describe('Studio Safe Scene Reset (expected FAIL until infrastructure preserved)
       start: jest.fn(),
       stop: jest.fn(),
       getScene: jest.fn(() => scene),
-      updateCollisionFlashes: jest.fn(),
       getCamera: jest.fn(() => ({})),
       highlightSelection: jest.fn(),
       flashCollision: jest.fn(),
+      attachVisualEffects: jest.fn(),
     };
     jest.doMock('@core/GraphicsManager', () => ({ GraphicsManager: jest.fn().mockImplementation(() => graphicsMock) }));
     jest.doMock('@core/PhysicsEngine', () => ({ PhysicsEngine: jest.fn().mockImplementation(() => ({ init: jest.fn().mockResolvedValue(undefined), isInitialized: jest.fn(() => true), getWorld: jest.fn(() => ({})) })) }));

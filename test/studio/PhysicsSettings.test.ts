@@ -6,6 +6,7 @@ jest.mock('@core/GraphicsManager', () => ({
     start: jest.fn(),
     stop: jest.fn(),
     getScene: jest.fn(() => ({ children: [], remove: jest.fn() })),
+    attachVisualEffects: jest.fn(),
   })),
 }));
 

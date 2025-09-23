@@ -23,4 +23,6 @@ export interface IStudioEventMap {
   'drag-updated': { entityId: string; screenX: number; screenY: number };
   'drag-ended': { entityId: string };
   'performance-stats': { fps: number; frameTime: number; totalFrames: number };
+  // Rigid-body plugin: published when queued forces are applied to a body
+  'force-applied': { entityId: string; applied: { x: number; y: number; z: number }; count: number };
 }

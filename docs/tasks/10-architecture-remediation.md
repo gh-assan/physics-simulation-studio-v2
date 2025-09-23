@@ -378,3 +378,25 @@ Snapshot authored 2025-09-23 following addition of idempotency test.
 
 Snapshot authored 2025-09-23 completing T11.
 
+## 🔄 Progress Snapshot (2025-09-23 – Pre-Commit Hook Integration)
+
+### Completed
+- Updated `.githooks/pre-commit` to delegate to unified `npm run safety-check` pipeline (single source of truth for: lint → build → tests → coverage guard → pattern guard).
+- Preserved TDD presence enforcement (staged `src/**/*.ts` changes must include accompanying test changes) ahead of running full pipeline.
+- Hardened hook with `set -euo pipefail` ensuring early exit on undefined vars or pipeline failures.
+
+### Rationale
+- Eliminates duplicated logic (previously ad-hoc build + test) reducing risk of drift when quality gates evolve.
+- Guarantees coverage & architectural pattern enforcement on every commit (not only when developers manually invoke safe commit script).
+- Provides deterministic, centralized failure messaging from guard scripts instead of fragmented inline shell checks.
+
+### Operational Notes
+- Existing `safe-commit` script still runs full `safety-check` before invoking `git commit`; this results in double execution if developers use it (accepted for now). Future optimization (optional) is to simplify `safe-commit` to rely on the hook or pass a bypass env flag.
+- Hook remains conservative: if protocol doc missing or TDD presence violated, it fails fast before heavier work (saves time on large test suites).
+
+### Acceptance Impact
+- Strengthens Phase 10 closure by ensuring gates cannot be bypassed with manual `git commit`.
+- Locks in architectural invariants and coverage baseline as part of everyday workflow, reducing regression surface.
+
+Snapshot authored 2025-09-23 following pre-commit integration.
+

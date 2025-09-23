@@ -151,21 +151,21 @@ For each sub-phase:
 
 ## Metrics for Completion
 
-## Live Progress Tracking (Updated Sprint impl-task9-5)
+## Live Progress Tracking (Updated Sprint impl-task9-6)
 
 | Ref | Area / Task (Todo ID) | Scope Summary | Related Violations | Status | Notes / Next Step |
 |-----|-----------------------|---------------|--------------------|--------|-------------------|
 | T1  | Highlighting Interface (2) | Introduce `IHighlighting` + extend `IGraphicsManager` | V6, V13 | Done | Interface + tests (`HighlightingInterface.test.ts`) passing; integrated into `IGraphicsManager`. |
 | T2  | Enforce explicit plugin export (3) | Remove first-export fallback; require `manifest.exportName` | V4 | Done | Heuristic removed; failing test added (`PluginRegistry.exportName-required.test.ts`). |
-| T3  | Browser Plugin Loader (4) | Add `IPluginModuleResolver` (Vite glob impl) | V3, V5, V16 | Partial | `BrowserPluginManifestLoader` + no-Node architecture test done; behavior test still skipped—will unskip after DI resolver test added. |
-| T4  | Serialization Contract (5) | `ISerializableComponent` + logged skips | V12, V5 | Done | Unknown component warning test added (`World.serialization-unknown-component.test.ts`). |
-| T5  | Typed Raycaster Wrapper (6) | Remove `(as any)` from interaction & graphics lookups | V10, V13 | Done | Refactored `InteractionSystem` (no any-cast constructors); architecture guard asserts absence. |
-| T6  | Scene Reset Infra Polish (7) | Guarantee infra retention & idempotent ensure | V15 | In Progress | Core reset tests green; need infra retention assertion & idempotency edge cases. |
-| T7  | Remove Undocumented casts (8) | Replace or document `as any` | V6, V13 | Pending | Global scan & targeted interface additions next; will introduce architecture test for zero stray casts. |
-| T8  | Parameter Schema Typing (9) | Ensure all plugins return `IParameterSchema | null` | V14 | Partial | Rigid-body plugin updated; add architecture test enforcing return type & update mock plugins. |
-| T9  | Negative Path Coverage (10) | Additional failure scenarios logged/thrown | V4, V5, V16 | Pending | Add tests: invalid manifest path, missing module, malformed serialized component. |
-| T10 | Docs Updates (11) | New plugin loading & serialization docs | All | Pending | Draft after unskipping browser loader behavior test; include migration notes for plugin authors. |
-| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Pending | Will run cast scan + Node API scan + coverage threshold before merge. |
+| T3  | Browser Plugin Loader (4) | Add `IPluginModuleResolver` (Vite glob impl) | V3, V5, V16 | Done | `BrowserPluginManifestLoader` behavior + missing module tests passing; no Node APIs in browser path. |
+| T4  | Serialization Contract (5) | `ISerializableComponent` + logged skips | V12, V5 | Done | Unknown + malformed component tests added; deserialize hardened against invalid arrays. |
+| T5  | Typed Raycaster Wrapper (6) | Remove `(as any)` from interaction & graphics lookups | V10, V13 | Done | `InteractionSystem` abstraction & architecture guard ensure zero casts. |
+| T6  | Scene Reset Infra Polish (7) | Guarantee infra retention & idempotent ensure | V15 | Done | Added multi-reset idempotency test (`SceneResetIdempotency.test.ts`) verifying stable infra & dynamic clearance. |
+| T7  | Remove Undocumented casts (8) | Replace or document `as any` | V6, V13 | Done | Global scan complete; `AnyCastUsage.test.ts` enforces zero unauthorized casts. |
+| T8  | Parameter Schema Typing (9) | Ensure all plugins return `IParameterSchema | null` | V14 | Done | All plugins updated; parameter schema test suite green. |
+| T9  | Negative Path Coverage (10) | Additional failure scenarios logged/thrown | V4, V5, V16 | Done | Added missing module loader test + malformed deserialize test; manifest validation already covered. |
+| T10 | Docs Updates (11) | New plugin loading & serialization docs | All | Done | `plugin-loading.md` & `ecs-serialization.md` committed; remediation doc snapshots updated. |
+| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Pending | Add coverage threshold & extended Node API scan before merge. |
 
 Last Updated: (auto) Interaction system refactor & progress sync – ensure revisit before starting T7.
 
@@ -294,3 +294,58 @@ Pending docs (this file + new architecture docs) must now reflect:
 - Any-cast guard baseline established preventing regression of cast removal.
 
 ---
+
+## 🔄 Progress Snapshot (2025-09-23 – Negative Path Coverage & Deserialize Hardening)
+
+### Recently Completed (since previous snapshot)
+1. Negative deserialize edge cases: Added `World.deserialize-negative.test.ts` covering null/invalid component arrays and factory exceptions; hardened `World.deserialize` to safely ignore malformed `components` collections (no crash, skipped gracefully).
+2. Browser plugin loader behavior: Added `BrowserPluginManifestLoader.behavior.test.ts` validating successful load and explicit error on missing module path. Confirms decoupling from Node APIs in browser context.
+3. Cast elimination consolidation: Verified zero `(as any)` in core/studio via `AnyCastUsage.test.ts` (guard remains green post new tests).
+4. Documentation already in place (`plugin-loading.md`, `ecs-serialization.md`) — no further adjustments required after deserialize hardening.
+
+### Status Adjustments
+- T3 moved from Partial to Done (behavior test active; missing-module negative path covered).
+- T4 expanded to include malformed component array handling (resilience improvement captured in acceptance criteria).
+- T7 marked Done (guard test ensures sustainability).
+- T8 moved to Done (all plugin schemas typed; no lingering `any`).
+- T9 marked Done (negative manifest + loader + deserialize failure paths exercised).
+- T10 marked Done (docs committed earlier; snapshot alignment confirmed).
+
+### Remaining Open Items
+| ID | Gap | Planned Action |
+|----|-----|----------------|
+| T6 | No explicit multi-reset infra retention/idempotency test | Add test invoking `resetScene()` thrice; assert same count & identities for retained infra (grid, lights) |
+| T11 | Final pattern & coverage gate not enforced | Introduce coverage threshold check and broaden Node API / forbidden import scan |
+
+### Risk Review
+- Low: Deserialize path now resilient; residual risk limited to future component API changes. Mitigated by tests.
+- Moderate: Without infra idempotency test, future reset changes could duplicate or remove essential infrastructure. Prioritize T6 next.
+- Low: Plugin loader path validated; further edge case (export name mismatch) already covered by `PluginRegistry.exportName-required.test.ts`.
+
+### Next Immediate Targets
+1. Implement infrastructure retention/idempotency test (T6/A2) – write failing spec first.
+2. Add final coverage / pattern enforcement (T11) – integrate into safety check to prevent regressions.
+
+### Acceptance Criteria Delta
+- Added: Deserialize gracefully handles non-array `components` input (documented behavior; tests assert no throw).
+- Confirmed: Explicit error surfaced on missing browser plugin module path.
+
+Snapshot authored 2025-09-23 after merging negative path tests & deserialize hardening.
+
+## 🔄 Progress Snapshot (2025-09-23 – Scene Reset Idempotency)
+
+### Newly Completed
+- T6: Implemented `SceneResetIdempotency.test.ts` ensuring repeated `resetScene()` calls keep infrastructure count constant (lights + grid) while removing dynamic meshes. Confirms idempotent `ensureInfrastructure` path and safe scene reset service integration.
+
+### Impact
+- Closes remaining V15 risk of infrastructure duplication or accidental removal across consecutive resets.
+- Strengthens confidence before introducing any further rendering or reset-related features.
+
+### Remaining Open (Unchanged)
+- T11 (Final Pattern & Coverage Gate): Add coverage threshold + extended Node API / forbidden import scan.
+
+### Next Focus Recommendation
+Proceed with T11 to lock architectural guarantees pre-merge (coverage enforcement + final scans).
+
+Snapshot authored 2025-09-23 following addition of idempotency test.
+

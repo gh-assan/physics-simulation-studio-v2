@@ -41,4 +41,3 @@ Prefix rigid-body logs with `RB:` (e.g., `RB: collision a=E1 b=E2`). Avoid verbo
 - Narrow-phase contact visualization.
 - Joint constraint debug lines.
 - Per-entity inspector linking Rapier body properties.
-

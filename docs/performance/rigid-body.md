@@ -44,4 +44,3 @@ Status: Planning only – update once implementation lands.
 
 ## Open Items
 - Decide threshold enforcement (warning vs failing test) for CI.
-

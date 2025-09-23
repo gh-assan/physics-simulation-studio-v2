@@ -30,6 +30,7 @@ describe('Drag Interaction', () => {
         projectionMatrix: new THREE.Matrix4(), // Add this
         matrixWorld: new THREE.Matrix4(),      // Add this
       })),
+      attachVisualEffects: jest.fn(),
     };
 
     // Avoid resetting modules to prevent duplicate three instances warning

@@ -27,9 +27,12 @@ export class ApplicationEventBus<EvtMap extends Record<string, any> = IStudioEve
   }
 
   public getDiagnosticsSnapshot(): { event: string; subscribers: number }[] {
-    return Object.keys(this.subscribers).map(event => ({
-      event,
-      subscribers: (this.subscribers as any)[event]?.length || 0,
-    })).sort((a, b) => a.event.localeCompare(b.event));
+    // Cast keys for typed indexing while avoiding 'as any'
+    return (Object.keys(this.subscribers) as Array<keyof EvtMap & string>)
+      .map(event => ({
+        event,
+        subscribers: this.subscribers[event]?.length || 0,
+      }))
+      .sort((a, b) => a.event.localeCompare(b.event));
   }
 }

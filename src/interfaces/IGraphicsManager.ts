@@ -27,6 +27,8 @@ export interface IGraphicsManager extends IHighlighting {
   ensureInfrastructure(): { added: number; total: number };
   /** Set background color (hex string) */
   setBackgroundColor(hex: string): void;
+  /** Attach a visual effects delegate to handle transient FX (e.g., collision flashes). */
+  attachVisualEffects(delegate: { flashCollision(ids: string[]): void; update(): void }): void;
   // highlightSelection inherited
   // flashCollision inherited
 }

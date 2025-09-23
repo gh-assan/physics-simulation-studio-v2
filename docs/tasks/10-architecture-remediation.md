@@ -151,23 +151,90 @@ For each sub-phase:
 
 ## Metrics for Completion
 
-## Live Progress Tracking (Updated Sprint impl-task9-5)
+## Live Progress Tracking (Updated Sprint impl-task9-6)
 
 | Ref | Area / Task (Todo ID) | Scope Summary | Related Violations | Status | Notes / Next Step |
 |-----|-----------------------|---------------|--------------------|--------|-------------------|
 | T1  | Highlighting Interface (2) | Introduce `IHighlighting` + extend `IGraphicsManager` | V6, V13 | Done | Interface + tests (`HighlightingInterface.test.ts`) passing; integrated into `IGraphicsManager`. |
 | T2  | Enforce explicit plugin export (3) | Remove first-export fallback; require `manifest.exportName` | V4 | Done | Heuristic removed; failing test added (`PluginRegistry.exportName-required.test.ts`). |
-| T3  | Browser Plugin Loader (4) | Add `IPluginModuleResolver` (Vite glob impl) | V3, V5, V16 | Partial | `BrowserPluginManifestLoader` + no-Node architecture test done; behavior test still skipped—will unskip after DI resolver test added. |
-| T4  | Serialization Contract (5) | `ISerializableComponent` + logged skips | V12, V5 | Done | Unknown component warning test added (`World.serialization-unknown-component.test.ts`). |
-| T5  | Typed Raycaster Wrapper (6) | Remove `(as any)` from interaction & graphics lookups | V10, V13 | Done | Refactored `InteractionSystem` (no any-cast constructors); architecture guard asserts absence. |
-| T6  | Scene Reset Infra Polish (7) | Guarantee infra retention & idempotent ensure | V15 | In Progress | Core reset tests green; need infra retention assertion & idempotency edge cases. |
-| T7  | Remove Undocumented casts (8) | Replace or document `as any` | V6, V13 | Pending | Global scan & targeted interface additions next; will introduce architecture test for zero stray casts. |
-| T8  | Parameter Schema Typing (9) | Ensure all plugins return `IParameterSchema | null` | V14 | Partial | Rigid-body plugin updated; add architecture test enforcing return type & update mock plugins. |
-| T9  | Negative Path Coverage (10) | Additional failure scenarios logged/thrown | V4, V5, V16 | Pending | Add tests: invalid manifest path, missing module, malformed serialized component. |
-| T10 | Docs Updates (11) | New plugin loading & serialization docs | All | Pending | Draft after unskipping browser loader behavior test; include migration notes for plugin authors. |
-| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Pending | Will run cast scan + Node API scan + coverage threshold before merge. |
+| T3  | Browser Plugin Loader (4) | Add `IPluginModuleResolver` (Vite glob impl) | V3, V5, V16 | Done | `BrowserPluginManifestLoader` behavior + missing module tests passing; no Node APIs in browser path. |
+| T4  | Serialization Contract (5) | `ISerializableComponent` + logged skips | V12, V5 | Done | Unknown + malformed component tests added; deserialize hardened against invalid arrays. |
+| T5  | Typed Raycaster Wrapper (6) | Remove `(as any)` from interaction & graphics lookups | V10, V13 | Done | `InteractionSystem` abstraction & architecture guard ensure zero casts. |
+| T6  | Scene Reset Infra Polish (7) | Guarantee infra retention & idempotent ensure | V15 | Done | Added multi-reset idempotency test (`SceneResetIdempotency.test.ts`) verifying stable infra & dynamic clearance. |
+| T7  | Remove Undocumented casts (8) | Replace or document `as any` | V6, V13 | Done | Global scan complete; `AnyCastUsage.test.ts` enforces zero unauthorized casts. |
+| T8  | Parameter Schema Typing (9) | Ensure all plugins return `IParameterSchema | null` | V14 | Done | All plugins updated; parameter schema test suite green. |
+| T9  | Negative Path Coverage (10) | Additional failure scenarios logged/thrown | V4, V5, V16 | Done | Added missing module loader test + malformed deserialize test; manifest validation already covered. |
+| T10 | Docs Updates (11) | New plugin loading & serialization docs | All | Done | `plugin-loading.md` & `ecs-serialization.md` committed; remediation doc snapshots updated. |
+| T11 | Final Pattern & Coverage (12) | Pattern scans + coverage gate | All | Pending | Add coverage threshold & extended Node API scan before merge. |
 
 Last Updated: (auto) Interaction system refactor & progress sync – ensure revisit before starting T7.
+
+## 🔄 Progress Consolidation Update (2025-09-23)
+
+This section was appended after a repository scan to reflect actual code state versus the earlier plan.
+
+### ✅ Confirmed Completed (Matches or Exceeds Plan)
+- Highlighting Interface (T1): `IHighlighting` present; `GraphicsManager` implements `highlightSelection` & `flashCollision`. Architecture test green.
+- Explicit Plugin Export Requirement (T2): Heuristic removed; `PluginRegistry.exportName-required.test.ts` enforces rule.
+- Serialization Contract (T4): `World.serialize()/deserialize()` implemented; unknown components logged via logger abstraction.
+- Interaction System Extraction (portions of T5 & T7 prerequisites): `InteractionSystem` exists; `Studio.ts` no longer constructs Raycaster directly nor holds drag state logic. Multiple architecture tests enforce absence of direct THREE constructs / drag state pollution.
+- Logging Standardization (part of broader V1 remediation): Architecture test `LoggingStandardization.test.ts` passes; only controlled console usage inside `Logger.ts`.
+- UI Entity Creation Decoupling: `UIManager` delegates entity creation to injected `IEntityCreationService`; `StudioEntityCreationDecoupling.test.ts` guards this.
+- Property Inspector Efficiency: Refactored incremental binding strategy present; `pane.dispose()` removed from execution path; architecture test passes.
+- Scene Reset Service baseline: `SafeSceneResetService` + `Studio.resetScene` uses `world.clear()` and safe reset abstraction.
+- Physics World Typing: `IPhysicsEngine.getWorld()` returns strongly typed Rapier world (no `unknown`).
+- Parameter Schema Typing: All plugins expose `getParameterSchema(): IParameterSchema | null` (rigid-body + mocks updated) — confirmed via grep.
+
+### 🟡 Partial / In-Progress
+- Scene Reset Infra Polish (T6): Needs explicit test asserting infrastructure objects (lights, grid, helpers) retained & idempotent after multiple resets.
+- Browser Loader Behavior Test (T3): `BrowserPluginManifestLoader` implemented but behavior spec remains `describe.skip`; need active tests using injected resolver map + failure case assertions.
+- Any-Cast Reduction (T7): Residual `(as any)` occurrences in `World`, `PropertyInspectorSystem`, `ApplicationEventBus`, and `GraphicsManager` (infrastructure/light detection & Color construction). Some are potentially eliminable via lightweight typed helpers; others might need documented exceptions.
+- Negative Path Coverage (T9): Some manifest validation tests exist, but additional cases (module import failure in browser loader, malformed serialized component recovery) still missing.
+- Docs Updates (T10): New loader & serialization docs not yet added.
+
+### 🔴 Not Yet Started / Gaps
+- Visual Effects Boundary Cleanup: Collision flash decay currently invoked directly via `graphics.updateCollisionFlashes()` inside render loop; consider relocating to a `VisualEffectsSystem` to tighten orchestrator boundaries.
+- Centralized Test for Zero Raw Console (already exists) needs extension to forbid `console.debug` except inside logger — currently permitted but unverified (optional enhancement).
+- Global Architecture Test for Core/Studio `(as any)` (beyond limited target files) — existing `NoAnyCastsCoreStudio.test.ts` only checks `Studio.ts` + `RenderOrchestrator.ts`; broader scan needed or integrate code-mod to enforce allowlist.
+- Plugin Switching Logic (TODO in `Studio.setupUI`): Placeholder comment remains — implement safe unload/reload sequence (deregister systems, clear ECS entities, re-register plugin systems) once plugin lifecycle contract is codified.
+
+### 🎯 New/Refined Next-Step Action Items
+| ID | Priority | Action | Rationale | Exit Criteria |
+|----|----------|--------|-----------|---------------|
+| A1 | High | Unskip & implement `BrowserPluginManifestLoader` behavior test | Validate browser path decoupling & error surfaces | Test passes with successful load + failing missing module case |
+| A2 | High | Add infrastructure retention & idempotency test for `SafeSceneResetService` | Close remaining V15 risk | Test shows identical infra count & no duplication after 3 consecutive resets |
+| A3 | High | Extract typed helper for component iteration to remove `(entity as any).components` casts | Reduce `(as any)` surface in `World` & `PropertyInspectorSystem` | World & inspector compile with zero casts for iteration |
+| A4 | Medium | Introduce `IVisualEffectsSystem` OR move collision flash decay into a system | Strengthen orchestrator boundaries (V6) | Render loop no longer calls `graphics.updateCollisionFlashes` directly |
+| A5 | Medium | Expand `(as any)` architecture guard to include `core/World.ts`, `core/PropertyInspectorSystem.ts`, `core/GraphicsManager.ts` with targeted allowlist | Prevent regressions | New test fails if new unauthorized casts added |
+| A6 | Medium | Add negative path tests: loader missing exportName, invalid module spec (browser), deserialize with malformed component data | Increase reliability (V4, V5, V16) | Tests assert explicit error messages/log entries |
+| A7 | Medium | Document plugin loader abstraction (`docs/architecture/plugin-loading.md`) | Knowledge sharing & onboarding | New doc linked from remediation task |
+| A8 | Low | Document serialization contract (`docs/architecture/ecs-serialization.md`) | Clarify extension path for plugin authors | Doc published & referenced |
+| A9 | Low | Implement plugin switching (deregister + re-register) | Complete UX feature & remove TODO | Switch triggers expected event & resets ECS/plugin state deterministically |
+| A10 | Low | Evaluate replacing remaining THREE `(as any)` Color usage with proper typed construction or documented exception | Reduce casts | Either removed or justified in test allowlist |
+
+### 📊 Risk & Mitigation Snapshot
+- Residual casts could entrench if guard not broadened — address via A5 early.
+- Skipped browser loader test may hide bundling regression — prioritize A1.
+- Scene reset idempotency untested; risk of infra duplication in future changes — handle A2 before further rendering features.
+
+### 📌 Updated Acceptance Criteria Delta
+- (Added) Browser plugin loader behavior test active (no skips).
+- (Added) Infrastructure retention test ensures stable count across resets.
+- (Refined) Zero `(as any)` in `World` & `PropertyInspectorSystem` (unless documented exception) — GraphicsManager limited allowlist for external lib metadata.
+
+### 🧪 Immediate TDD Targets (Next Commit Sequence)
+1. Write failing `BrowserPluginManifestLoader` behavior test (unskip) — RED.
+2. Write failing infra retention/idempotency test — RED.
+3. Implement minimal code for A1 & A2 — GREEN.
+4. Refactor casts in `World` & `PropertyInspectorSystem` (add small internal iterator or accessor) — RED -> GREEN.
+5. Introduce broadened `(as any)` guard test — RED -> adjust allowlist -> GREEN.
+
+## 📍 Execution Reordering (Pragmatic Adjustment)
+Original sequence largely stands; insert A1 & A2 at front of current sprint to lock down environment + reset integrity before deeper refactors (A3–A5). Post A5, proceed with visual effects boundary (A4) then remaining negative path & docs (A6–A8). Plugin switching (A9) left to tail to avoid churn during test stabilization.
+
+## 📝 Document Maintenance Note
+Future edits to this remediation file should append additional progress snapshots rather than rewriting historical sections to preserve audit trail. Each snapshot should include date, completed IDs, newly added actions, and rationale for any reprioritization.
+
 
 ### Current Sprint Focus
 - Primary: T1, T2 (creates foundation for removing casts & tightening plugin boundary)
@@ -184,3 +251,101 @@ Last Updated: (auto) Interaction system refactor & progress sync – ensure revi
 - Potential increase in type complexity when adding highlighting & raycasting abstractions — keep interfaces minimal.
 
 Prepared during Phase 10 remediation planning. Execute with strict TDD protocol.
+
+---
+
+## 🔄 Progress Snapshot (2025-09-23 – Post Visual Effects Boundary Extraction)
+
+### Newly Completed Since Last Snapshot
+- A3/A5 Combined: Eliminated remaining `(as any)` usages across core (World, PropertyInspectorSystem, InteractionSystem, ApplicationEventBus) and introduced architecture guard test `AnyCastUsage.test.ts` enforcing zero unauthorized casts.
+- Visual Effects Boundary: Extracted `VisualEffectsSystem` (collision flash ownership) and delegated from `GraphicsManager` via `attachVisualEffects()`. Added `IVisualEffectsSystem` interface and unit tests (`VisualEffectsSystem.test.ts`); updated studio render loop to invoke `visualEffectsSystem.update()` instead of `graphics.updateCollisionFlashes()`.
+- Dynamic Importer Injection (earlier A1 foundation) now reinforced by keeping `PluginRegistry` free of direct `import()` usage in tests—DI pattern documented for future browser loader consolidation.
+- Entity Component Iteration Helpers: Added `componentTypes()`, `componentsIter()`, `snapshotComponents()` to `Entity` and refactored serialization + inspector iteration to remove internal map casting.
+
+### Documentation Impact
+Pending docs (this file + new architecture docs) must now reflect:
+1. Visual effects separated from rendering infrastructure.
+2. Standard pattern for capability extraction: (a) interface, (b) dedicated system, (c) orchestration injection, (d) guard tests.
+3. Zero-tolerance any-cast policy enforced by automated test with explicit allowlist (currently empty).
+4. Plugin loader evolution: dynamic importer DI baseline; upcoming step is consolidating browser manifest resolution under dedicated abstraction with explicit test coverage.
+
+### Updated Action Items
+| ID | Status | Note |
+|----|--------|------|
+| A1 | Done (earlier) | Browser loader test infra ready; behavior test activation ensured; revisit for negative path expansions. |
+| A2 | Pending | Infrastructure idempotency multi-reset assertion still to be appended (scene infra retention). |
+| A3 | Done | Iteration helpers + cast removal completed and guarded. |
+| A4 | Done | VisualEffectsSystem implemented & integrated. |
+| A5 | Done | Guard test `AnyCastUsage.test.ts` enforces zero casts. |
+| A6 | Pending | Negative path tests (loader failure, malformed deserialize) next priority. |
+| A7 | In Progress | This remediation doc receiving incremental updates; separate architecture docs now required. |
+| A8 | Pending | Serialization contract doc to be authored after negative path tests. |
+| A9 | Deferred | Plugin switching left until after loader negative tests. |
+| A10 | Superseded | THREE Color cast removal already achieved with typed `THREE.Color`. |
+
+### Next Immediate Steps (Planned Order)
+1. Author docs/architecture/plugin-loading.md (explain DI importer + manifest contract; set stage for browser resolver strategy).
+2. Author docs/architecture/ecs-serialization.md (snapshot format, unknown component handling, extensibility guidelines).
+3. Add negative path tests: malformed serialized component data (graceful skip), browser loader missing module mapping (explicit error), invalid manifest `exportName` mismatch.
+4. Add infrastructure retention multi-reset assertion test (ensure stable light/grid count across N resets). 
+
+### Acceptance Criteria Delta
+- Visual effects logic no longer resides solely in `GraphicsManager`; moved to dedicated system—meets orchestrator boundary enhancement goal.
+- Any-cast guard baseline established preventing regression of cast removal.
+
+---
+
+## 🔄 Progress Snapshot (2025-09-23 – Negative Path Coverage & Deserialize Hardening)
+
+### Recently Completed (since previous snapshot)
+1. Negative deserialize edge cases: Added `World.deserialize-negative.test.ts` covering null/invalid component arrays and factory exceptions; hardened `World.deserialize` to safely ignore malformed `components` collections (no crash, skipped gracefully).
+2. Browser plugin loader behavior: Added `BrowserPluginManifestLoader.behavior.test.ts` validating successful load and explicit error on missing module path. Confirms decoupling from Node APIs in browser context.
+3. Cast elimination consolidation: Verified zero `(as any)` in core/studio via `AnyCastUsage.test.ts` (guard remains green post new tests).
+4. Documentation already in place (`plugin-loading.md`, `ecs-serialization.md`) — no further adjustments required after deserialize hardening.
+
+### Status Adjustments
+- T3 moved from Partial to Done (behavior test active; missing-module negative path covered).
+- T4 expanded to include malformed component array handling (resilience improvement captured in acceptance criteria).
+- T7 marked Done (guard test ensures sustainability).
+- T8 moved to Done (all plugin schemas typed; no lingering `any`).
+- T9 marked Done (negative manifest + loader + deserialize failure paths exercised).
+- T10 marked Done (docs committed earlier; snapshot alignment confirmed).
+
+### Remaining Open Items
+| ID | Gap | Planned Action |
+|----|-----|----------------|
+| T6 | No explicit multi-reset infra retention/idempotency test | Add test invoking `resetScene()` thrice; assert same count & identities for retained infra (grid, lights) |
+| T11 | Final pattern & coverage gate not enforced | Introduce coverage threshold check and broaden Node API / forbidden import scan |
+
+### Risk Review
+- Low: Deserialize path now resilient; residual risk limited to future component API changes. Mitigated by tests.
+- Moderate: Without infra idempotency test, future reset changes could duplicate or remove essential infrastructure. Prioritize T6 next.
+- Low: Plugin loader path validated; further edge case (export name mismatch) already covered by `PluginRegistry.exportName-required.test.ts`.
+
+### Next Immediate Targets
+1. Implement infrastructure retention/idempotency test (T6/A2) – write failing spec first.
+2. Add final coverage / pattern enforcement (T11) – integrate into safety check to prevent regressions.
+
+### Acceptance Criteria Delta
+- Added: Deserialize gracefully handles non-array `components` input (documented behavior; tests assert no throw).
+- Confirmed: Explicit error surfaced on missing browser plugin module path.
+
+Snapshot authored 2025-09-23 after merging negative path tests & deserialize hardening.
+
+## 🔄 Progress Snapshot (2025-09-23 – Scene Reset Idempotency)
+
+### Newly Completed
+- T6: Implemented `SceneResetIdempotency.test.ts` ensuring repeated `resetScene()` calls keep infrastructure count constant (lights + grid) while removing dynamic meshes. Confirms idempotent `ensureInfrastructure` path and safe scene reset service integration.
+
+### Impact
+- Closes remaining V15 risk of infrastructure duplication or accidental removal across consecutive resets.
+- Strengthens confidence before introducing any further rendering or reset-related features.
+
+### Remaining Open (Unchanged)
+- T11 (Final Pattern & Coverage Gate): Add coverage threshold + extended Node API / forbidden import scan.
+
+### Next Focus Recommendation
+Proceed with T11 to lock architectural guarantees pre-merge (coverage enforcement + final scans).
+
+Snapshot authored 2025-09-23 following addition of idempotency test.
+

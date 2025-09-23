@@ -25,4 +25,19 @@ export class Entity {
   public removeComponent<T extends Component>(componentType: new () => T): void {
     this.components.delete(componentType);
   }
+
+  /** Internal: iterate component constructor functions (for serialization & inspector). */
+  public *componentTypes(): IterableIterator<new () => Component> {
+    yield* this.components.keys();
+  }
+
+  /** Internal: raw component instances (read-only iteration). */
+  public *componentsIter(): IterableIterator<Component> {
+    yield* this.components.values();
+  }
+
+  /** Internal helper for serialization: plain array snapshot of components */
+  public snapshotComponents(): Component[] {
+    return Array.from(this.components.values());
+  }
 }

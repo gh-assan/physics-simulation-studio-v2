@@ -17,5 +17,6 @@ module.exports = {
     '^@plugins/(.*)': '<rootDir>/src/plugins/$1',
     '^@interfaces/(.*)': '<rootDir>/src/interfaces/$1',
     '^@studio/(.*)': '<rootDir>/src/studio/$1',
+    '^@infrastructure/(.*)': '<rootDir>/src/infrastructure/$1',
   },
 };

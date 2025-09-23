@@ -43,22 +43,22 @@ export class World {
     return {
       entities: this.entities.map(e => ({
         id: e.id,
-        components: (e as any).components ? Array.from((e as any).components.values()).map((c: any) => ({
+        components: e.snapshotComponents().map(c => ({
           type: c.constructor.name,
           data: this.serializeComponent(c)
-        })) : []
+        }))
       }))
     };
   }
 
-  private serializeComponent(c: any): any {
-    if (c && typeof c.toJSON === 'function') {
-      return c.toJSON();
+  private serializeComponent(c: unknown): any {
+    if (c && typeof (c as { toJSON?: () => any }).toJSON === 'function') {
+      return (c as { toJSON: () => any }).toJSON();
     }
-    const data: any = {};
-    Object.getOwnPropertyNames(c).forEach(k => {
+    const data: Record<string, unknown> = {};
+    Object.getOwnPropertyNames(c as object).forEach(k => {
       if (k === 'constructor') return;
-      const val = (c as any)[k];
+      const val = (c as Record<string, unknown>)[k];
       if (typeof val !== 'function') data[k] = val;
     });
     return data;
@@ -70,18 +70,19 @@ export class World {
     const logger = getLogger();
     snapshot.entities.forEach(se => {
       const entity = new Entity();
-      // Preserve original id (override auto-generated)
-      (entity as any).id = se.id;
-      se.components.forEach(cSnap => {
+      // Override generated id (private readonly at runtime; safe via direct assignment cast)
+      (entity as unknown as { id: string }).id = se.id;
+      const compArray = Array.isArray(se.components) ? se.components : [];
+      compArray.forEach(cSnap => {
         const factory = componentFactories[cSnap.type];
         if (!factory) {
-            logger.warn?.('World.deserialize: unknown component type skipped', { type: cSnap.type });
-            return; // skip unknown components
+          logger.warn?.('World.deserialize: unknown component type skipped', { type: cSnap.type });
+          return;
         }
         try {
           const comp = factory(cSnap.data);
-          (entity as any).addComponent(comp);
-        } catch {/* ignore component restoration errors */}
+          entity.addComponent(comp);
+        } catch { /* swallow component restoration errors intentionally */ }
       });
       this.addEntity(entity);
     });

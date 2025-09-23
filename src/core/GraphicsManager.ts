@@ -11,8 +11,8 @@ export class GraphicsManager implements IGraphicsManager {
   private highlightedId: string | null = null;
   private originalMaterialCache: Map<string, THREE.Material | THREE.Material[]> = new Map();
   // Collision flash tracking
-  private collisionFlash: Map<string, number> = new Map(); // id -> frames remaining
-  private pendingCollisionFlash: Set<string> = new Set();
+  // Delegated visual effects handler (optional). Allows extraction of collision flash logic.
+  private visualEffectsDelegate?: { flashCollision(ids: string[]): void; update(): void };
   // Track whether infrastructure has been ensured already to guarantee idempotency
   private infrastructureEnsured = false;
 
@@ -255,7 +255,7 @@ export class GraphicsManager implements IGraphicsManager {
       const prevMesh = this.meshes.get(prevId);
       const original = this.originalMaterialCache.get(prevId);
       if (prevMesh && original) {
-        prevMesh.material = original as any;
+        prevMesh.material = original;
         (prevMesh.userData ||= {}).__highlighted = false;
       } else if (prevMesh) {
         // Fallback: even if original material missing, ensure flag cleared
@@ -284,46 +284,20 @@ export class GraphicsManager implements IGraphicsManager {
    * Each call resets the flash duration (1 frame) so consecutive events persist until a quiet frame.
    */
   public flashCollision(ids: string[]): void {
-    ids.forEach(id => {
-      const mesh = this.meshes.get(id);
-      if (!mesh) {
-        // Defer until mesh is available
-        this.pendingCollisionFlash.add(id);
-        return;
-      }
-      (mesh.userData ||= {}).__collisionFlash = true;
-      this.collisionFlash.set(id, 2); // two decrement cycles => visible for one full frame after event
-    });
+    // Backwards-compatible delegating method (kept to satisfy existing interface & tests).
+    this.visualEffectsDelegate?.flashCollision(ids);
   }
 
   /**
    * Called once per render update to decay collision flash flags.
    */
   public updateCollisionFlashes(): void {
-    for (const [id, frames] of [...this.collisionFlash.entries()]) {
-      const next = frames - 1;
-      if (next <= 0) {
-        const mesh = this.meshes.get(id);
-        if (mesh && mesh.userData) {
-          delete mesh.userData.__collisionFlash;
-        }
-        this.collisionFlash.delete(id);
-      } else {
-        this.collisionFlash.set(id, next);
-      }
-    }
+    this.visualEffectsDelegate?.update();
+  }
 
-    // Apply any pending flashes whose meshes now exist
-    if (this.pendingCollisionFlash.size) {
-      [...this.pendingCollisionFlash].forEach(id => {
-        const mesh = this.meshes.get(id);
-        if (mesh) {
-          (mesh.userData ||= {}).__collisionFlash = true;
-          this.collisionFlash.set(id, 2);
-          this.pendingCollisionFlash.delete(id);
-        }
-      });
-    }
+  /** Attach a visual effects delegate (one-time). */
+  public attachVisualEffects(delegate: { flashCollision(ids: string[]): void; update(): void }): void {
+    this.visualEffectsDelegate = delegate;
   }
 
   private getRandomColor(): number {
@@ -343,18 +317,18 @@ export class GraphicsManager implements IGraphicsManager {
 
   public setBackgroundColor(hex: string): void {
     try {
-      this.scene.background = new (THREE as any).Color(hex);
+      this.scene.background = new THREE.Color(hex);
     } catch { /* ignore in non-Three test env */ }
   }
 
   public ensureInfrastructure(): { added: number; total: number } {
     if (this.infrastructureEnsured) {
-      const totalExisting = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes((c as any).type)).length;
+      const totalExisting = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes(c.type)).length;
       return { added: 0, total: totalExisting };
     }
     let added = 0;
     try {
-      const typesPresent = new Set(this.scene.children.map(c => (c as any).type));
+      const typesPresent = new Set(this.scene.children.map(c => c.type));
       if (!typesPresent.has('AmbientLight')) {
         const ambient = new THREE.AmbientLight(0xffffff, 0.6);
         this.scene.add(ambient);
@@ -373,7 +347,7 @@ export class GraphicsManager implements IGraphicsManager {
       }
     } catch { /* ignore if three unavailable */ }
     this.infrastructureEnsured = true; // mark as ensured regardless of partial adds
-    const total = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes((c as any).type)).length;
+    const total = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes(c.type)).length;
     return { added, total };
   }
 }

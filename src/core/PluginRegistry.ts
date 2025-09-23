@@ -11,7 +11,7 @@ export class PluginRegistry {
   private physicsWorld: World;
   private creationServices: IEntityCreationService[] = [];
 
-  constructor(studio: IStudio, physicsWorld: World, private manifestLoader?: IPluginManifestLoader) {
+  constructor(studio: IStudio, physicsWorld: World, private manifestLoader?: IPluginManifestLoader, private dynamicImporter: (spec: string) => Promise<any> = (spec) => import(spec)) {
     this.studio = studio;
     this.physicsWorld = physicsWorld;
   }
@@ -53,7 +53,7 @@ export class PluginRegistry {
     if (!manifest.exportName) {
       throw new Error(`Plugin manifest '${manifest.id}' exportName required (heuristic fallback removed)`);
     }
-    const moduleExports = await import(entry);
+  const moduleExports = await this.dynamicImporter(entry);
     const exportName = manifest.exportName;
     const PluginCtor = moduleExports[exportName];
     if (!PluginCtor) {

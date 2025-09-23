@@ -12,8 +12,9 @@
     "paths": {
       "@core/*": ["src/core/*"],
       "@plugins/*": ["src/plugins/*"],
-      "@interfaces/*": ["src/interfaces/*"],
-      "@studio/*": ["src/studio/*"]
+  "@interfaces/*": ["src/interfaces/*"],
+  "@studio/*": ["src/studio/*"],
+  "@infrastructure/*": ["src/infrastructure/*"]
     },
     "outDir": "dist"
   },

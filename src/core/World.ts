@@ -43,10 +43,10 @@ export class World {
     return {
       entities: this.entities.map(e => ({
         id: e.id,
-        components: (e as any).components ? Array.from((e as any).components.values()).map((c: any) => ({
+        components: e.snapshotComponents().map(c => ({
           type: c.constructor.name,
-          data: this.serializeComponent(c)
-        })) : []
+          data: this.serializeComponent(c as any)
+        }))
       }))
     };
   }
@@ -70,18 +70,18 @@ export class World {
     const logger = getLogger();
     snapshot.entities.forEach(se => {
       const entity = new Entity();
-      // Preserve original id (override auto-generated)
-      (entity as any).id = se.id;
+      // Override generated id (private readonly at runtime; safe via direct assignment cast)
+      (entity as unknown as { id: string }).id = se.id;
       se.components.forEach(cSnap => {
         const factory = componentFactories[cSnap.type];
         if (!factory) {
-            logger.warn?.('World.deserialize: unknown component type skipped', { type: cSnap.type });
-            return; // skip unknown components
+          logger.warn?.('World.deserialize: unknown component type skipped', { type: cSnap.type });
+          return;
         }
         try {
           const comp = factory(cSnap.data);
-          (entity as any).addComponent(comp);
-        } catch {/* ignore component restoration errors */}
+          entity.addComponent(comp);
+        } catch { /* swallow component restoration errors intentionally */ }
       });
       this.addEntity(entity);
     });

@@ -45,20 +45,20 @@ export class World {
         id: e.id,
         components: e.snapshotComponents().map(c => ({
           type: c.constructor.name,
-          data: this.serializeComponent(c as any)
+          data: this.serializeComponent(c)
         }))
       }))
     };
   }
 
-  private serializeComponent(c: any): any {
-    if (c && typeof c.toJSON === 'function') {
-      return c.toJSON();
+  private serializeComponent(c: unknown): any {
+    if (c && typeof (c as { toJSON?: () => any }).toJSON === 'function') {
+      return (c as { toJSON: () => any }).toJSON();
     }
-    const data: any = {};
-    Object.getOwnPropertyNames(c).forEach(k => {
+    const data: Record<string, unknown> = {};
+    Object.getOwnPropertyNames(c as object).forEach(k => {
       if (k === 'constructor') return;
-      const val = (c as any)[k];
+      const val = (c as Record<string, unknown>)[k];
       if (typeof val !== 'function') data[k] = val;
     });
     return data;

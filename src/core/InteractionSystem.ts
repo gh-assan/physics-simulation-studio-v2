@@ -12,6 +12,7 @@ export interface IInteractionSystemDeps {
     getScene: () => any;
     getCamera: () => any;
     highlightSelection?: (id: string | null) => void;
+  getMesh?: (id: string) => { position: { x: number; y: number; z: number; set?: (...args: any[]) => void } } | undefined;
   };
   eventBus: ApplicationEventBus<IStudioEventMap>;
   raycaster: { setFromCamera: (pointer: any, camera: any) => void; intersectObjects: (objects: any[], recursive?: boolean) => any[] };
@@ -120,12 +121,12 @@ export class InteractionSystem {
 
   public updateDrag(screenX: number, screenY: number): void {
     if (!this.dragState) return;
-    const mesh = (this.graphics as any).getMesh?.(this.dragState.entityId);
+  const mesh = this.graphics.getMesh?.(this.dragState.entityId);
     if (!mesh) return;
     const deltaX = (screenX - this.dragState.screenX) * 0.01;
     const deltaY = (screenY - this.dragState.screenY) * 0.01;
     try {
-      mesh.position.set(
+      mesh.position.set?.(
         mesh.position.x + deltaX,
         mesh.position.y - deltaY,
         mesh.position.z,

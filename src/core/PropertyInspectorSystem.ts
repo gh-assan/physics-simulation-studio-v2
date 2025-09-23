@@ -30,7 +30,7 @@ export class PropertyInspectorSystem extends System {
     entities.forEach(entity => {
       for (const componentType of entity.componentTypes()) {
         // componentType is a constructor function for a Component
-        const component = entity.getComponent(componentType as any);
+        const component = entity.getComponent(componentType);
         // Schema is an optional static property on the constructor; retain guarded access
         const schema: IParameterSchema | undefined = (componentType as unknown as { schema?: IParameterSchema }).schema;
   if (!component || !schema) continue;
@@ -53,7 +53,9 @@ export class PropertyInspectorSystem extends System {
           if (existingBindings.has(key)) continue; // Binding already established
           const param = schema[key];
           // Binding target is the concrete component instance; tweakpane generics not modeled here
-          folder.addBinding(component as any, key, {
+          // Provide a structural view for tweakpane binding while avoiding any-cast
+          const bindTarget = component as unknown as Record<string, unknown>;
+          folder.addBinding(bindTarget, key, {
             label: param.label,
             min: param.min,
             max: param.max,

@@ -1,26 +1,28 @@
 #!/bin/bash
 
-# Pre-Commit TDD Enforcement Hook
-# This hook enforces the TDD protocol and safety measures
+# Unified Pre-Commit Quality Gate
+# Enforces: TDD (test presence), Lint, Build, Tests, Coverage thresholds, Pattern (architecture) rules
+# Relies on central script: npm run safety-check (single source of truth)
 
-echo "🛡️  TDD PROTOCOL ENFORCEMENT CHECK"
+set -euo pipefail
+
+echo "🛡️  PRE-COMMIT QUALITY GATE"
 echo "=================================="
 
-# Check if TDD_PROTOCOL.md exists and is being followed
+# Fast fail if required protocol doc missing
 if [ ! -f "docs/protocols/tdd-protocol.md" ]; then
-    echo "❌ ERROR: docs/protocols/tdd-protocol.md missing!"
-    echo "This commit violates safety protocols."
+    echo "❌ ERROR: docs/protocols/tdd-protocol.md missing!" >&2
+    echo "Commit blocked. Restore the protocol document." >&2
     exit 1
 fi
 
-# Check for test files related to changes
 modified_files=$(git diff --cached --name-only)
 has_test_files=false
 has_source_changes=false
 
-echo "Files being committed:"
+echo "📄 Files staged:" 
 for file in $modified_files; do
-    echo "  - $file"
+    echo "  • $file"
     if [[ $file == *".test."* ]] || [[ $file == *".spec."* ]]; then
         has_test_files=true
     fi
@@ -29,43 +31,30 @@ for file in $modified_files; do
     fi
 done
 
-# Enforce Test-First Development
+# TDD guard: source changes must come with test changes
 if [ "$has_source_changes" = true ] && [ "$has_test_files" = false ]; then
-    echo ""
-    echo "❌ TDD VIOLATION DETECTED!"
-    echo "Source code changes detected without corresponding test changes."
-    echo ""
-    echo "REQUIRED ACTION:"
-    echo "1. Write failing tests first"
-    echo "2. Then implement code to make tests pass"
-    echo "3. Commit tests and implementation together"
-    echo ""
-    echo "Commit rejected to prevent breaking changes."
+    echo "" >&2
+    echo "❌ TDD VIOLATION" >&2
+    echo "Source (.ts) changes in src/ without accompanying test updates (.test./.spec.)." >&2
+    echo "Add or modify tests first (red → green → refactor)." >&2
     exit 1
 fi
 
-# Check if build passes
-echo ""
-echo "🔨 Running build check..."
-npm run build > /dev/null 2>&1
-if [ $? -ne 0 ]; then
-    echo "❌ BUILD FAILED!"
-    echo "Fix build errors before committing."
+echo "✅ TDD presence check passed"
+
+# Run unified safety-check (includes lint, build, tests, coverage guard, pattern guard)
+echo "� Running consolidated safety-check pipeline..."
+if ! npm run --silent safety-check; then
+    echo "❌ Safety check failed (see logs above)." >&2
     exit 1
 fi
 
-# Check if tests pass
-echo "🧪 Running test suite..."
-npm test > /dev/null 2>&1
-if [ $? -ne 0 ]; then
-    echo "❌ TESTS FAILED!"
-    echo "All tests must pass before committing."
-    echo "Run 'npm test' to see failing tests."
-    exit 1
-fi
-
-echo "✅ All safety checks passed!"
-echo "✅ TDD protocol compliance verified!"
-echo "✅ Build and tests successful!"
+echo "" 
+echo "✅ All quality gates passed" 
+echo "   • TDD presence"
+echo "   • Lint & build"
+echo "   • Tests green"
+echo "   • Coverage thresholds met"
+echo "   • Architecture / pattern rules enforced"
 echo ""
 exit 0

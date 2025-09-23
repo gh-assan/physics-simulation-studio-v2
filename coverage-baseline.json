@@ -1,0 +1,7 @@
+{
+  "statements": 85.5,
+  "branches": 65.0,
+  "functions": 80.0,
+  "lines": 87.0,
+  "_note": "Baseline captured 2025-09-23; thresholds are slightly below current run to allow minor fluctuation but prevent regression."
+}

@@ -1,6 +1,6 @@
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { System } from '@core/System';
 import { World } from '@core/World';
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { PhysicsBody } from '../components/PhysicsBody';
 
 export interface MetricsSamplerOptions { sampleEvery?: number }
@@ -49,4 +49,3 @@ export class MetricsSamplerSystem extends System {
     }
   }
 }
-

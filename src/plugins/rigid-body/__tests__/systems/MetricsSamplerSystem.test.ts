@@ -1,6 +1,6 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
+import { World } from '@core/World';
 import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { MetricsSamplerSystem } from '@plugins/rigid-body/systems/MetricsSamplerSystem';
 

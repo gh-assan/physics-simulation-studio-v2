@@ -1,6 +1,6 @@
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { Entity } from '@core/Entity';
 import { World } from '@core/World';
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { DebugFlags } from '@plugins/rigid-body/components/DebugFlags';
 import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { Position } from '@plugins/rigid-body/components/Position';
@@ -42,7 +42,7 @@ describe('RigidBodyDebugSystem (gating & overlays)', () => {
     const pb = new PhysicsBody();
     (pb as any).vx = 1; (pb as any).vy = 2; (pb as any).vz = 0;
     e.addComponent(pb);
-    e.addComponent(new Position(0,0,0));
+    e.addComponent(new Position(0, 0, 0));
     (world.getEntities as jest.Mock).mockReturnValue([e]);
     system.update(16);
     expect((system as any).lastOverlayCount).toBeGreaterThan(0);
@@ -58,7 +58,7 @@ describe('RigidBodyDebugSystem (gating & overlays)', () => {
     e.addComponent(flags);
     const pb = new PhysicsBody(); (pb as any).vx = 1; (pb as any).vy = 0; (pb as any).vz = 0;
     e.addComponent(pb);
-    e.addComponent(new Position(0,0,0));
+    e.addComponent(new Position(0, 0, 0));
     (world.getEntities as jest.Mock).mockReturnValue([e]);
     system.update(16);
     expect((system as any).lastOverlayCount).toBeGreaterThan(0);

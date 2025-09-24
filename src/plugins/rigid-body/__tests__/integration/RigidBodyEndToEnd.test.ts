@@ -1,14 +1,14 @@
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
-import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
 import { ForceApplicationSystem } from '@plugins/rigid-body/systems/ForceApplicationSystem';
 import { MetricsSamplerSystem } from '@plugins/rigid-body/systems/MetricsSamplerSystem';
-import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
 
 describe('RigidBody Integration: force -> physics -> collision -> metrics', () => {
   let world: World;
@@ -38,11 +38,11 @@ describe('RigidBody Integration: force -> physics -> collision -> metrics', () =
   it('applies queued force, advances pseudo-physics, emits collision & enriched metrics', () => {
     // Entities: ground and falling
     const ground = new Entity();
-    const gPos = new Position(0,0,0); const gRot = new Rotation(0,0,0,1); const gBody = new PhysicsBody(1,0.5,0.1);
+    const gPos = new Position(0, 0, 0); const gRot = new Rotation(0, 0, 0, 1); const gBody = new PhysicsBody(1, 0.5, 0.1);
     ground.addComponent(gPos); ground.addComponent(gRot); ground.addComponent(gBody);
 
     const falling = new Entity();
-    const fPos = new Position(0,5,0); const fRot = new Rotation(0,0,0,1); const fBody = new PhysicsBody(1,0.5,0.1, undefined, 0.2, 0);
+    const fPos = new Position(0, 5, 0); const fRot = new Rotation(0, 0, 0, 1); const fBody = new PhysicsBody(1, 0.5, 0.1, undefined, 0.2, 0);
     (fBody as any).vx = 0; (fBody as any).vy = 0; (fBody as any).vz = 0;
     const fq = new ForcesQueue(); fq.addImpulse({ x: 3, y: 0, z: 0 });
     falling.addComponent(fPos); falling.addComponent(fRot); falling.addComponent(fBody); falling.addComponent(fq);
@@ -55,7 +55,7 @@ describe('RigidBody Integration: force -> physics -> collision -> metrics', () =
     eventBus.subscribe('performance-stats' as any, e => perfEvents.push(e));
 
     // Frame loop simulation
-    for (let frame=0; frame<5; frame++) {
+    for (let frame = 0; frame < 5; frame++) {
       // Force application first frame will consume impulse
       forceSystem.update(16);
 
@@ -65,8 +65,8 @@ describe('RigidBody Integration: force -> physics -> collision -> metrics', () =
       }
       // Provide adapter active body snapshot (position sync)
       adapter.setActiveBodies([
-        { entityId: falling.id, translation: { x: fPos.x + ((fBody as any).vx || 0), y: fPos.y, z: fPos.z }, rotation: { x:0,y:0,z:0,w:1 } },
-        { entityId: ground.id, translation: { x: gPos.x, y: gPos.y, z: gPos.z }, rotation: { x:0,y:0,z:0,w:1 } }
+        { entityId: falling.id, translation: { x: fPos.x + ((fBody as any).vx || 0), y: fPos.y, z: fPos.z }, rotation: { x: 0, y: 0, z: 0, w: 1 } },
+        { entityId: ground.id, translation: { x: gPos.x, y: gPos.y, z: gPos.z }, rotation: { x: 0, y: 0, z: 0, w: 1 } }
       ]);
       // Trigger a collision event exactly once when y hits 0
       if (fPos.y === 0 && collisionEvents.length === 0) {
@@ -78,7 +78,7 @@ describe('RigidBody Integration: force -> physics -> collision -> metrics', () =
       physicsSystem.update(16);
       metricsSystem.update(16);
       // Simulate Studio's performance-stats publication each frame
-      eventBus.publish('performance-stats' as any, { fps: 60, frameTime: 16.6, totalFrames: frame+1 });
+      eventBus.publish('performance-stats' as any, { fps: 60, frameTime: 16.6, totalFrames: frame + 1 });
     }
 
     // Assertions

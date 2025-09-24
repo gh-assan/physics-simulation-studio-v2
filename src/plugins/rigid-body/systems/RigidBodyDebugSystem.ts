@@ -1,6 +1,6 @@
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { System } from '@core/System';
 import { World } from '@core/World';
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { DebugFlags } from '../components/DebugFlags';
 import { PhysicsBody } from '../components/PhysicsBody';
 import { Position } from '../components/Position';
@@ -14,7 +14,7 @@ export class RigidBodyDebugSystem extends System {
   constructor(private world: World, private eventBus: ApplicationEventBus) {
     super();
     // Self-subscribe so diagnostics snapshot lists this event even if no external listeners.
-    this.eventBus.subscribe('rigid-body-debug' as any, () => {});
+    this.eventBus.subscribe('rigid-body-debug' as any, () => { });
   }
 
   update(delta: number): void {

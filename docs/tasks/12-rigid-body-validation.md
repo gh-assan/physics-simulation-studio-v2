@@ -37,7 +37,8 @@ Violations block completion. Must be enforced by tests, pattern guards, or expli
 15. No Leaky Rapier Types: External consumers (UI, orchestration) do not touch raw Rapier handles—encapsulation verified by architecture test.
 
 ## Must-Do Checklist
-- [ ] Add validation test suite exercising real integration frames & debug toggling
+- [ ] Add UI interaction test (spawn, select, modify parameter via schema)
+- [ ] Add end-to-end scenario test (gravity + collision + metrics + debug toggle)
 - [ ] Add allocation discipline test (ensures no per-frame growth)
 - [ ] Add collision deduplication stress test (N bodies contacting)
 - [ ] Add performance threshold test (synthetic fixed scenario)
@@ -67,7 +68,7 @@ OUT OF SCOPE:
 ## Validation Dimensions
 | Dimension | Goal | Method |
 |-----------|------|--------|
-| Functional | All systems work in combination | Integration & scenario tests |
+| E2E User Flow | Spawning, interaction, and observation work as expected | Manual run-through + automated scenario test |
 | Determinism | Stable gravity & collision ordering (within epsilon) | Fixed timestep harness |
 | Performance | Step time & loop allocations within bounds | Synthetic perf test + allocation spy |
 | Debug Inertness | Zero overhead when disabled | Allocation + invocation count assertions |
@@ -77,8 +78,20 @@ OUT OF SCOPE:
 | Event Hygiene | No unauthorized events | Bus capture & whitelist enforcement |
 
 ## Test Plan
-### 1. Integration Flow Test
-Spawn mixed shapes → apply impulses → advance N frames → expect: position changes, collision event(s), metrics enriched.
+### 1. End-to-End Scenario Test
+- **Goal**: Verify the complete user-to-engine loop.
+- **Steps**:
+  1. Scripted UI action: spawn a cube.
+  2. Advance N frames.
+  3. Assert position changed due to gravity.
+  4. Scripted UI action: spawn a second cube to collide with the first.
+  5. Advance M frames.
+  6. Assert a `collision` event was emitted.
+  7. Assert `performance-stats` includes physics metrics.
+  8. Scripted UI action: toggle a debug flag.
+  9. Assert debug overlay system became active.
+  10. Scripted UI action: reset the scene.
+  11. Assert all rigid body entities and overlays are gone.
 
 ### 2. Deterministic Gravity Test
 Create body at height → advance fixed frames → final Y matches expected (± epsilon). Repeat to confirm stability.

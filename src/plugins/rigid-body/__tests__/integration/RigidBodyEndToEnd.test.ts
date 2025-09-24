@@ -89,7 +89,14 @@ describe('RigidBody Integration: force -> physics -> collision -> metrics', () =
     expect(((fBody as any).vx)).toBeGreaterThan(0);
     // Collision occurred once
     expect(collisionEvents.length).toBe(1);
-    expect(collisionEvents[0]).toEqual(expect.objectContaining({ a: falling.id, b: ground.id }));
+    // Collision events are deduplicated with consistent ordering (smaller ID first)
+    const collisionEvent = collisionEvents[0];
+    const entityIds = [falling.id, ground.id].sort();
+    expect(collisionEvent).toEqual(expect.objectContaining({
+      a: entityIds[0],
+      b: entityIds[1],
+      impulse: expect.any(Number)
+    }));
     // Metrics enriched at least once with bodyCount
     const enriched = perfEvents.find(e => typeof e.bodyCount === 'number');
     expect(enriched).toBeDefined();

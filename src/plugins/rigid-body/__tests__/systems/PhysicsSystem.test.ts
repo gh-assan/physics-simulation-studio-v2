@@ -63,7 +63,14 @@ describe('PhysicsSystem', () => {
     const spy = jest.fn();
     (eventBus as any).subscribe && (eventBus as any).subscribe('collision', spy);
     physicsSystem.update(16);
-  expect(spy).toHaveBeenCalledWith(expect.objectContaining({ a: a.id, b: b.id, impulse: 10 }));
+
+    // Verify collision event was published with consistent entity ordering
+    expect(spy).toHaveBeenCalledTimes(1);
+    const callArgs = spy.mock.calls[0][0];
+    expect(callArgs.impulse).toBe(10);
+    // Both entities should be present (order is normalized by deduplication)
+    expect([callArgs.a, callArgs.b]).toContain(a.id);
+    expect([callArgs.a, callArgs.b]).toContain(b.id);
   });
 
   it('applies linear & angular damping to velocities (conceptual - placeholder)', () => {

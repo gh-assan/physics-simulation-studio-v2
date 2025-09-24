@@ -5,8 +5,11 @@ import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
 import { IStudio } from '@interfaces/IStudio';
 
 import { rigidBodyParameterSchema } from './parameterSchema';
+import { ForceApplicationSystem } from './systems/ForceApplicationSystem';
 import { InputSystem } from './systems/InputSystem';
+import { MetricsSamplerSystem } from './systems/MetricsSamplerSystem';
 import { PhysicsSystem } from './systems/PhysicsSystem';
+import { RigidBodyDebugSystem } from './systems/RigidBodyDebugSystem';
 
 import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
@@ -16,10 +19,9 @@ import { RigidBodyCreationService } from './RigidBodyCreationService';
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
   private creationService: IEntityCreationService;
-
   constructor(private physicsEngine: PhysicsEngine, private ecsWorld: ECSWorld) {
-    this.systems.push(new PhysicsSystem(physicsEngine, ecsWorld));
-    this.systems.push(new InputSystem(ecsWorld));
+    // Systems are now lazily created during register() when the true event bus is available.
+    // This avoids constructing systems with invalid placeholder dependencies.
     this.creationService = new RigidBodyCreationService();
   }
 
@@ -28,7 +30,15 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   }
 
   register(rapierWorld: RapierWorld, context: IStudio): void {
-    this.systems.forEach(system => context.world.addSystem(system));
+    // Construct systems in explicit order: force application -> physics -> debug -> metrics -> input
+    this.systems = [
+      new ForceApplicationSystem(context.world as any, context.eventBus as any),
+      new PhysicsSystem(this.physicsEngine, context.world),
+      new RigidBodyDebugSystem(context.world as any, context.eventBus as any),
+      new MetricsSamplerSystem(context.world as any, context.eventBus as any),
+      new InputSystem(context.world),
+    ];
+    for (const system of this.systems) context.world.addSystem(system);
   }
 
   getSystems(): System[] {

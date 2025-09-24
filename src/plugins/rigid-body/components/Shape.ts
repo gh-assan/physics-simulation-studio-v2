@@ -21,13 +21,13 @@ export class Shape {
       }
       case 'sphere': {
         const radius = (params as SphereParams)?.radius;
-  if (radius === null || radius === undefined) throw new Error('Shape: sphere requires radius');
+        if (radius === null || radius === undefined) throw new Error('Shape: sphere requires radius');
         this.radius = radius;
         break;
       }
       case 'cylinder': {
         const { radius, height } = (params as CylinderParams) || ({} as CylinderParams);
-  if (radius === null || radius === undefined || height === null || height === undefined) throw new Error('Shape: cylinder requires radius & height');
+        if (radius === null || radius === undefined || height === null || height === undefined) throw new Error('Shape: cylinder requires radius & height');
         this.radius = radius;
         this.height = height;
         break;

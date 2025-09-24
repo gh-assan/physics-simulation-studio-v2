@@ -1,6 +1,6 @@
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { System } from '@core/System';
 import { World } from '@core/World';
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { ForcesQueue } from '../components/ForcesQueue';
 import { PhysicsBody } from '../components/PhysicsBody';
 
@@ -14,14 +14,14 @@ export class ForceApplicationSystem extends System {
     if (!entities || entities.length === 0) return;
 
     for (const e of entities) {
-  const pb = e.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
-  const fq = e.getComponent(ForcesQueue as any) as ForcesQueue | undefined;
+      const pb = e.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
+      const fq = e.getComponent(ForcesQueue as any) as ForcesQueue | undefined;
       if (!pb || !fq) continue; // Missing required components
       if (!fq.impulses.length) continue; // Nothing queued
 
       // Sum impulses
       let sx = 0, sy = 0, sz = 0;
-  for (const imp of fq.impulses) {
+      for (const imp of fq.impulses) {
         // Backwards compatibility: test used addImpulse(vec) while component stores {vec}
         const vec = (imp as any).vec || imp; // allow either shape
         sx += vec.x || 0;

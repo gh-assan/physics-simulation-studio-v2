@@ -15,6 +15,7 @@ This directory breaks down the implementation of the Physics Simulation Studio V
 9.  [Physics Simulation Implementation](./09-physics-simulation.md) ✅
 10. [Architecture Remediation & Hardening](./10-architecture-remediation.md) ✅
 11. [Robust Rigid Body Simulation Plugin](./11-rigid-body-simulation.md) ✅ **COMPLETED**
+12. [Rigid Body Plugin Validation & Certification](./12-rigid-body-validation.md) 🟡 *Planned*
 
 ## Current Status
 
@@ -42,7 +43,12 @@ This directory breaks down the implementation of the Physics Simulation Studio V
   - 55 passing tests with full coverage
   - Production-ready with comprehensive documentation
 
-**🎯 CURRENT STATUS:** Task 11 implementation complete and ready for production use!
+### Upcoming Validation (Phase 12) 🟡
+- Formal verification & certification pass for rigid body plugin
+- Adds validation tests (performance, determinism, debug gating, allocation discipline)
+- Produces a validation report artifact
+
+**🎯 CURRENT STATUS:** Task 11 implementation complete and ready for production use. Phase 12 (validation) planned next.
 
 ## Quick Start
 

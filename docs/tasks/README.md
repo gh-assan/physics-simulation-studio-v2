@@ -13,6 +13,7 @@ This directory breaks down the implementation of the Physics Simulation Studio V
 7.  [Engineering Protocols & Automation](./07-automation.md) ✅
 8.  [Plugin Test Organization](./08-move-plugin-tests.md) ✅
 9.  [Physics Simulation Implementation](./09-physics-simulation.md) 🚧 **NEXT**
+10. [Rigid Body Simulation Expansion](./11-rigid-body-simulation.md) 📝 (Planning)
 
 ## Current Status
 

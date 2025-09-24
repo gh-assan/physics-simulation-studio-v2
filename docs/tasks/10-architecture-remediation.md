@@ -399,4 +399,3 @@ Snapshot authored 2025-09-23 completing T11.
 - Locks in architectural invariants and coverage baseline as part of everyday workflow, reducing regression surface.
 
 Snapshot authored 2025-09-23 following pre-commit integration.
-

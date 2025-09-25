@@ -265,7 +265,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Run simulation for several frames
       for (let i = 0; i < 5; i++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Simulate pause (no system updates)
@@ -276,7 +276,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Resume simulation
       for (let i = 0; i < 3; i++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Capture final state
@@ -314,7 +314,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
       for (let cycle = 0; cycle < 3; cycle++) {
         // Run simulation
         for (let frame = 0; frame < 10; frame++) {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }
 
         // Capture state during "pause"
@@ -423,7 +423,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Run simulation
       for (let frame = 0; frame < 15; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Simulate pause and capture states
@@ -445,7 +445,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Resume simulation
       for (let frame = 0; frame < 10; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Final consistency check
@@ -542,7 +542,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([continuousEntity]);
 
       for (let frame = 0; frame < 20; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       const continuousState = validator.captureEntityState(continuousEntity);
@@ -553,7 +553,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Run first half
       for (let frame = 0; frame < 10; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Pause (capture state to verify it doesn't change)
@@ -561,7 +561,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Resume and complete
       for (let frame = 0; frame < 10; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       const pausedResumedState = validator.captureEntityState(pausedEntity);

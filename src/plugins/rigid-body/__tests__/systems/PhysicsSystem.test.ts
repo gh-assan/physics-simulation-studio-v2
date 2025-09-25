@@ -33,8 +33,8 @@ describe('PhysicsSystem', () => {
     physicsSystem = new PhysicsSystem(physicsEngine, world, adapter as any, eventBus as any);
   });
 
-  it('should call physicsEngine.step on system update', () => {
-    physicsSystem.update(16);
+  it('should call physicsEngine.step on system execute', () => {
+    (physicsSystem as any).execute([], 16);
     expect(physicsEngine.step).toHaveBeenCalled();
   });
 
@@ -48,7 +48,7 @@ describe('PhysicsSystem', () => {
     adapter.setActiveBodies([
       { entityId: e.id, translation: { x: 5, y: 2, z: -3 }, rotation: { x:0,y:0,z:0,w:1 } }
     ]);
-    physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
     expect(pos.x).toBe(5);
     expect(pos.y).toBe(2);
     expect(pos.z).toBe(-3);
@@ -62,7 +62,7 @@ describe('PhysicsSystem', () => {
     ]);
     const spy = jest.fn();
     (eventBus as any).subscribe && (eventBus as any).subscribe('collision', spy);
-    physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
 
     // Verify collision event was published with consistent entity ordering
     expect(spy).toHaveBeenCalledTimes(1);
@@ -82,7 +82,7 @@ describe('PhysicsSystem', () => {
     (body as any).avx = 4; (body as any).avy = 0; (body as any).avz = 0;
     e.addComponent(pos); e.addComponent(rot); e.addComponent(body);
   (world.getEntities as jest.Mock).mockReturnValue([e]);
-    physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
     expect((body as any).vx).toBeLessThan(10); // Should decay
     expect((body as any).avx).toBeLessThan(4);
   });

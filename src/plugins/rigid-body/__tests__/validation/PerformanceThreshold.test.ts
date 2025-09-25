@@ -111,7 +111,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     for (let run = 0; run < testRuns; run++) {
       mockTimer.start();
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       const stepTime = mockTimer.end();
       measurements.push(stepTime);
     }
@@ -145,7 +145,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     for (let run = 0; run < testRuns; run++) {
       mockTimer.start();
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       const stepTime = mockTimer.end();
       measurements.push(stepTime);
     }
@@ -176,7 +176,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     // Measure physics step performance
     mockTimer.start();
-    physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
     const stepTime = mockTimer.end();
 
     // This should fail the performance test
@@ -210,7 +210,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     for (let frame = 0; frame < frameCount; frame++) {
       mockTimer.start();
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       const stepTime = mockTimer.end();
       measurements.push(stepTime);
     }
@@ -269,7 +269,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     for (let run = 0; run < testRuns; run++) {
       mockTimer.start();
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       const stepTime = mockTimer.end();
       measurements.push(stepTime);
 

@@ -298,7 +298,7 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
       });
 
       // Process collision
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
 
       // Verify collision was detected
       expect(collisionEvent).toBeTruthy();
@@ -364,7 +364,7 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
         rotation: {x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w}
       }]);
 
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
 
       // Mass should remain consistent after physics update
       expect(body.mass).toBe(testMass);

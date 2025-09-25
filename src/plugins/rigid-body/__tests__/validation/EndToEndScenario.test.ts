@@ -138,7 +138,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
       }
 
       // Update systems
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       debugSystem.update(16);
       metricsSystem.update(16);
 
@@ -287,7 +287,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
       ]);
 
       // Update physics with fixed timestep
-      physicsSystem.update(fixedDeltaTime);
+  (physicsSystem as any).execute([], fixedDeltaTime);
     }
 
     // Verify deterministic outcome

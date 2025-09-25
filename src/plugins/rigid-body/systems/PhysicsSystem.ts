@@ -17,8 +17,8 @@ export class PhysicsSystem extends System {
   ) {
     super();
   }
-
-  update(deltaTime: number): void {
+  // Instance-level execute (Task 15 migration): accepts _entities (ignored) and deltaTime (ms)
+  execute = (_entities: any[], deltaTime: number): void => {
     this.physicsEngine.step();
 
     if (this.adapter) {
@@ -63,7 +63,7 @@ export class PhysicsSystem extends System {
         }
       }
     }
-  }
+  };
 
   /**
    * Deduplicate collision pairs to prevent (A,B) and (B,A) duplicates in the same frame.

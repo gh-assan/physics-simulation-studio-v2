@@ -213,7 +213,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       ]);
 
       expect(() => {
-        physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       }).not.toThrow();
 
       expect(physicsEngine.step).toHaveBeenCalled();

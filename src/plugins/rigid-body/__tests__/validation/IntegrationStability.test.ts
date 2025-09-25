@@ -195,12 +195,20 @@ class IntegrationStabilityValidator {
 
     // Run simulation for specified iterations
     for (let i = 0; i < iterations; i++) {
-      // Update systems
-      if (systems.physics && typeof systems.physics.update === 'function') {
-        systems.physics.update(this.timestep);
+      // Update systems (prefer execute signature: (entities, delta))
+      if (systems.physics) {
+        if (typeof systems.physics.execute === 'function') {
+          systems.physics.execute(entities, this.timestep);
+        } else if (typeof systems.physics.update === 'function') {
+          systems.physics.update(this.timestep);
+        }
       }
-      if (systems.force && typeof systems.force.update === 'function') {
-        systems.force.update(this.timestep);
+      if (systems.force) {
+        if (typeof systems.force.execute === 'function') {
+          systems.force.execute(entities, this.timestep);
+        } else if (typeof systems.force.update === 'function') {
+          systems.force.update(this.timestep);
+        }
       }
 
       // Check stability every 100 iterations to avoid performance impact
@@ -290,16 +298,19 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
     eventBus = new ApplicationEventBus();
     adapter = new PhysicsQueryAdapter();
 
-    // Mock systems with basic update methods
+    // Mock systems with execute (new API) while retaining backward-compatible update shim
     physicsSystem = {
-      update: jest.fn(),
+      execute: jest.fn(),
       name: 'PhysicsSystem',
     };
+    // Backward compatibility: some validation logic may still call update directly
+    physicsSystem.update = (dt: number) => physicsSystem.execute(entities, dt);
 
     forceSystem = {
-      update: jest.fn(),
+      execute: jest.fn(),
       name: 'ForceApplicationSystem',
     };
+    forceSystem.update = (dt: number) => forceSystem.execute(entities, dt);
   });
 
   afterEach(() => {
@@ -365,12 +376,15 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       const position = entity.getComponent(Position);
       const velocity = entity.getComponent(Velocity);
 
-      physicsSystem.update = jest.fn().mockImplementation(() => {
+  // Provide deterministic integration using execute
+  (physicsSystem as any).execute = jest.fn().mockImplementation((_entities: any[], _dt: number) => {
         if (position && velocity) {
-          position.x += velocity.linearX * 0.016; // Simple integration for testing
+          position.x += velocity.linearX * 0.016; // Simple integration for testing (seconds)
           position.y += velocity.linearY * 0.016;
         }
       });
+      // Keep update shim aligned with replaced execute mock
+      physicsSystem.update = (dt: number) => physicsSystem.execute(entities, dt);
 
       const result = await validator.runStabilityTest(
         entities,
@@ -565,7 +579,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       entities.push(entity);
 
       // Simulate memory pressure by tracking update calls
-      const initialCallCount = physicsSystem.update.mock.calls.length;
+  const initialCallCount = (physicsSystem as any).execute.mock.calls.length;
 
       const result = await validator.runStabilityTest(
         entities,
@@ -573,7 +587,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
         8000 // ~128 seconds of simulation time
       );
 
-      const finalCallCount = physicsSystem.update.mock.calls.length;
+  const finalCallCount = (physicsSystem as any).execute.mock.calls.length;
 
       expect(result.stable).toBe(true);
       expect(finalCallCount - initialCallCount).toBe(8000); // All updates should have occurred

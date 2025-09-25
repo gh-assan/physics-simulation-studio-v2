@@ -142,7 +142,7 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
       ]);
 
       // Update physics system with fixed timestep
-      physicsSystem.update(deltaTime);
+  (physicsSystem as any).execute([], deltaTime);
     }
 
     // Calculate expected final position
@@ -198,7 +198,7 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
           },
         ]);
 
-        physicsSystem.update(deltaTime);
+  (physicsSystem as any).execute([], deltaTime);
       }
 
       finalPositions.push(position.y);
@@ -275,7 +275,7 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
       }
 
       adapter.setActiveBodies(activeBodies);
-      physicsSystem.update(deltaTime);
+  (physicsSystem as any).execute([], deltaTime);
     }
 
     // Verify each entity reached expected deterministic position
@@ -361,7 +361,7 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
         adapter.setCollisions([]);
       }
 
-      physicsSystem.update(deltaTime);
+  (physicsSystem as any).execute([], deltaTime);
 
       // Stop simulation after collision
       if (collisionFrame !== -1 && frame > collisionFrame + 2) {

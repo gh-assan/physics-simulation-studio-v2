@@ -251,7 +251,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
 
       // Run simulation to ensure components are used
       for (let frame = 0; frame < 10; frame++) {
-        physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
   forceSystem.execute([], 16);
       }
 
@@ -405,7 +405,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
 
       // Run simulation to generate events
       for (let frame = 0; frame < 5; frame++) {
-        physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       }
 
       // Remove all entities
@@ -419,7 +419,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
       // In a real implementation, we'd verify event listeners were cleaned up
       // For now, we verify the system handles empty entity lists gracefully
       expect(() => {
-        physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
   forceSystem.execute([], 16);
       }).not.toThrow();
     });
@@ -443,7 +443,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
 
         // Run simulation
         for (let frame = 0; frame < 20; frame++) {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
           forceSystem.execute([], 16);
         }
 
@@ -484,7 +484,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
         const startTime = performance.now();
 
         for (let frame = 0; frame < measurementFrames; frame++) {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
           forceSystem.execute([], 16);
         }
 
@@ -534,7 +534,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
 
       // Run extensive simulation
       for (let frame = 0; frame < 50; frame++) {
-        physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
   forceSystem.execute([], 16);
       }
 

@@ -160,7 +160,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     const baselineRuns = 50;
     for (let i = 0; i < baselineRuns; i++) {
       const endMeasurement = overheadMeter.startMeasurement('baseline');
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       endMeasurement();
     }
 
@@ -168,7 +168,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     const debugDisabledRuns = 50;
     for (let i = 0; i < debugDisabledRuns; i++) {
       const endMeasurement = overheadMeter.startMeasurement('debug-disabled');
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       debugSystem.update(16); // Debug system runs but should be inert
       endMeasurement();
     }

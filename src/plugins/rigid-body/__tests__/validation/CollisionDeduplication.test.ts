@@ -87,7 +87,7 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
     ]);
 
     // Update physics system - should deduplicate collisions
-    physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
 
     // Verify collision events were emitted
     expect(collisionEvents.length).toBeGreaterThan(0);
@@ -162,7 +162,7 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
     adapter.setCollisions(collisions);
 
     // Update physics system
-    physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
 
     // Verify collision events were emitted
     expect(collisionEvents.length).toBeGreaterThan(0);
@@ -228,7 +228,7 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
         {aEntityId: entityB.id, bEntityId: entityA.id, impulse: 2}, // Duplicate
       ]);
 
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
 
       // Clear collisions after each frame to simulate new collision detection
       adapter.setCollisions([]);
@@ -296,7 +296,7 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
 
     // Update physics system multiple times
     for (let i = 0; i < 3; i++) {
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
     }
 
     // Verify consistent collision ordering
@@ -322,7 +322,7 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
       {aEntityId: 'entity-b', bEntityId: 'entity-c', impulse: 3},
     ]);
 
-    physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
 
     // Should get identical deduplication results
     const uniquePairs = new Set<string>();

@@ -195,7 +195,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle extreme positions without crashing
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
 
         // Verify position coordinates remain finite
@@ -219,7 +219,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
       // Physics system should not crash with NaN positions
       expect(() => {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }).not.toThrow();
 
       // After processing, the system should either fix or maintain valid state
@@ -251,7 +251,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle infinite positions without crashing
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
       }
     });
@@ -274,7 +274,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
       // Should handle extreme velocities without system failure
       expect(() => {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }).not.toThrow();
 
       // Velocities should remain finite
@@ -309,7 +309,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should not crash with problematic velocities
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
       }
     });
@@ -420,7 +420,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle invalid rotations without crashing
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
       }
     });
@@ -448,7 +448,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle non-normalized quaternions
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
 
         // Rotation values should remain valid numbers
@@ -496,7 +496,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle extreme collision impulses
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
 
         if (collisionEvent) {
@@ -515,7 +515,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([]);
 
       expect(() => {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
   forceSystem.execute([], 16);
       }).not.toThrow();
     });
@@ -527,7 +527,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
       expect(() => {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
   forceSystem.execute([], 16);
       }).not.toThrow();
     });
@@ -541,7 +541,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
       expect(() => {
-        physicsSystem.update(0); // Zero delta time
+        (physicsSystem as any).execute([], 0); // Zero delta time
   forceSystem.execute([], 0);
       }).not.toThrow();
     });
@@ -555,7 +555,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
       expect(() => {
-        physicsSystem.update(-16); // Negative delta time
+        (physicsSystem as any).execute([], -16); // Negative delta time
   forceSystem.execute([], -16);
       }).not.toThrow();
     });

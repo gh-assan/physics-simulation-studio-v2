@@ -66,7 +66,7 @@ describe('Rigid Body Performance Thresholds', () => {
     // Run multiple physics steps to get average
     const STEP_COUNT = 10;
     for (let i = 0; i < STEP_COUNT; i++) {
-      physicsSystem.update(16); // 16ms delta time (60fps)
+      (physicsSystem as any).execute([], 16); // 16ms delta time (60fps)
     }
 
     const endTime = performance.now();
@@ -115,7 +115,7 @@ describe('Rigid Body Performance Thresholds', () => {
     // Run physics updates
     const FRAME_COUNT = 60; // 1 second at 60fps
     for (let i = 0; i < FRAME_COUNT; i++) {
-      physicsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
     }
 
     // In production, we would verify stable memory usage
@@ -123,7 +123,7 @@ describe('Rigid Body Performance Thresholds', () => {
     expect(physicsSystem).toBeDefined();
 
     // Verify consistent behavior across frames
-    expect(() => physicsSystem.update(16)).not.toThrow();
+  expect(() => (physicsSystem as any).execute([], 16)).not.toThrow();
   });
 
   it('should handle collision event deduplication efficiently', () => {
@@ -179,7 +179,7 @@ describe('Rigid Body Performance Thresholds', () => {
 
     // Measure system update time
     const startTime = performance.now();
-    physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
     metricsSystem.update(16);
     const endTime = performance.now();
 

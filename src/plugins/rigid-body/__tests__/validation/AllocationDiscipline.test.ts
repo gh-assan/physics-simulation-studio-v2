@@ -136,7 +136,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     // Run initial frames to allow for any setup allocations
     const warmupFrames = 10;
     for (let frame = 0; frame < warmupFrames; frame++) {
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       debugSystem.update(16);
       metricsSystem.update(16);
     }
@@ -169,7 +169,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
       adapter.setActiveBodies(updatedBodies);
 
       // Update systems - should not allocate in steady state
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
       debugSystem.update(16);
       metricsSystem.update(16);
     }
@@ -308,7 +308,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
     // Run warmup frames
     for (let frame = 0; frame < 5; frame++) {
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
     }
 
     // Reset call count after warmup
@@ -320,7 +320,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     // Run many physics steps
     const stepCount = 200;
     for (let step = 0; step < stepCount; step++) {
-      physicsSystem.update(16);
+  (physicsSystem as any).execute([], 16);
     }
 
     // Verify physics step allocation discipline

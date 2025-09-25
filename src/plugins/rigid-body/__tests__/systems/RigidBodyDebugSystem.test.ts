@@ -24,7 +24,7 @@ describe('RigidBodyDebugSystem (gating & overlays)', () => {
   });
 
   it('does nothing when no DebugFlags present', () => {
-    system.update(16);
+  (system as any).execute([], 16);
     expect((system as any).lastOverlayCount || 0).toBe(0);
   });
 
@@ -32,7 +32,7 @@ describe('RigidBodyDebugSystem (gating & overlays)', () => {
     const e = new Entity();
     e.addComponent(new DebugFlags());
     (world.getEntities as jest.Mock).mockReturnValue([e]);
-    system.update(16);
+  (system as any).execute([], 16);
     expect((system as any).lastOverlayCount || 0).toBe(0);
   });
 
@@ -44,7 +44,7 @@ describe('RigidBodyDebugSystem (gating & overlays)', () => {
     e.addComponent(pb);
     e.addComponent(new Position(0, 0, 0));
     (world.getEntities as jest.Mock).mockReturnValue([e]);
-    system.update(16);
+  (system as any).execute([], 16);
     expect((system as any).lastOverlayCount).toBeGreaterThan(0);
     // Should emit a debug snapshot event (to be added) summarizing overlays
     const debugEvents = (eventBus.getDiagnosticsSnapshot?.() || []).filter(d => d.event === 'rigid-body-debug');
@@ -60,11 +60,11 @@ describe('RigidBodyDebugSystem (gating & overlays)', () => {
     e.addComponent(pb);
     e.addComponent(new Position(0, 0, 0));
     (world.getEntities as jest.Mock).mockReturnValue([e]);
-    system.update(16);
+  (system as any).execute([], 16);
     expect((system as any).lastOverlayCount).toBeGreaterThan(0);
     // toggle off
     flags.showVelocity = false;
-    system.update(16);
+  (system as any).execute([], 16);
     expect((system as any).lastOverlayCount).toBe(0);
   });
 });

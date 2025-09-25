@@ -57,7 +57,7 @@ describe('RigidBody Integration: force -> physics -> collision -> metrics', () =
     // Frame loop simulation
     for (let frame = 0; frame < 5; frame++) {
       // Force application first frame will consume impulse
-  forceSystem.execute([], 16);
+    forceSystem.execute([], 16);
 
       // Simulate gravity by decreasing y until 0, then keep at 0
       if (fPos.y > 0) {

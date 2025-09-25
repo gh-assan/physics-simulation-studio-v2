@@ -1,0 +1,6 @@
+{
+  "id": "rigid-body",
+  "main": "./src/plugins/rigid-body/index.ts",
+  "exportName": "RigidBodyPlugin",
+  "displayName": "Rigid Body Physics"
+}

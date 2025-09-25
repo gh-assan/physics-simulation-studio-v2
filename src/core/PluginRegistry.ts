@@ -35,7 +35,21 @@ export class PluginRegistry {
   }
 
   public async autoRegisterPlugins(): Promise<void> {
-    if (!this.manifestLoader) return; // No loader injected (e.g., tests mocking)
+    if (!this.manifestLoader) {
+      // Fallback: attempt to register RigidBodyPlugin directly for backwards compatibility
+      try {
+        const { RigidBodyPlugin } = await import('@plugins/rigid-body');
+        // Get physics engine from studio to pass to plugin constructor
+        const physicsEngine = (this.studio as any).physics;
+        const ecsWorld = (this.studio as any).world;
+        const plugin = new RigidBodyPlugin(physicsEngine, ecsWorld);
+        this.registerPlugin(plugin);
+      } catch (error) {
+        // Log fallback errors but continue - this is temporary compatibility behavior
+        this.studio.logger.warn('PluginRegistry: fallback registration failed', error);
+      }
+      return;
+    }
     const manifests = await this.manifestLoader.loadManifests();
     for (const manifest of manifests) {
       await this.loadFromManifest(manifest);

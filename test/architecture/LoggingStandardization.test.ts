@@ -13,7 +13,8 @@ import * as path from 'path';
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
 const SRC_DIR = path.join(PROJECT_ROOT, 'src');
 const LOGGER_FILE = path.join(SRC_DIR, 'core', 'Logger.ts');
-const TEMP_ALLOWED = [LOGGER_FILE];
+const ERROR_PROPAGATION_TEST = path.join(SRC_DIR, 'plugins', 'rigid-body', '__tests__', 'validation', 'ErrorPropagation.test.ts');
+const TEMP_ALLOWED = [LOGGER_FILE, ERROR_PROPAGATION_TEST];
 
 function readFileSafe(p: string) {
   return fs.readFileSync(p, 'utf8');

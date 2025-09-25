@@ -36,10 +36,11 @@ export class PhysicsSystem extends System {
           if (rot) { rot.x = b.rotation.x; rot.y = b.rotation.y; rot.z = b.rotation.z; rot.w = b.rotation.w; }
         }
       }
-      // Publish collisions
+      // Publish collisions with deduplication (Hard Constraint #5)
       const collisions = this.adapter.consumeCollisions();
       if (collisions.length && this.eventBus) {
-        for (const c of collisions) {
+        const uniqueCollisions = this.deduplicateCollisions(collisions);
+        for (const c of uniqueCollisions) {
           (this.eventBus as any).publish('collision', { a: c.aEntityId, b: c.bEntityId, impulse: c.impulse });
         }
       }
@@ -62,5 +63,35 @@ export class PhysicsSystem extends System {
         }
       }
     }
+  }
+
+  /**
+   * Deduplicate collision pairs to prevent (A,B) and (B,A) duplicates in the same frame.
+   * Per Hard Constraint #5: Collision Deduplication.
+   */
+  private deduplicateCollisions(collisions: any[]): any[] {
+    const seenPairs = new Set<string>();
+    const uniqueCollisions: any[] = [];
+
+    for (const collision of collisions) {
+      const {aEntityId, bEntityId} = collision;
+      if (!aEntityId || !bEntityId) continue;
+
+      // Create normalized pair key (smaller ID first to ensure consistency)
+      const ids = [aEntityId, bEntityId].sort();
+      const pairKey = `${ids[0]}-${ids[1]}`;
+
+      if (!seenPairs.has(pairKey)) {
+        seenPairs.add(pairKey);
+        // Always emit with consistent ordering (smaller ID as 'a')
+        uniqueCollisions.push({
+          aEntityId: ids[0],
+          bEntityId: ids[1],
+          impulse: collision.impulse
+        });
+      }
+    }
+
+    return uniqueCollisions;
   }
 }

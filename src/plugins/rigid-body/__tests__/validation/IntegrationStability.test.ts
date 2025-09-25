@@ -195,20 +195,12 @@ class IntegrationStabilityValidator {
 
     // Run simulation for specified iterations
     for (let i = 0; i < iterations; i++) {
-      // Update systems (prefer execute signature: (entities, delta))
-      if (systems.physics) {
-        if (typeof systems.physics.execute === 'function') {
-          systems.physics.execute(entities, this.timestep);
-        } else if (typeof systems.physics.update === 'function') {
-          systems.physics.update(this.timestep);
-        }
+      // Unified execute-only update path
+      if (systems.physics && typeof systems.physics.execute === 'function') {
+        systems.physics.execute(entities, this.timestep);
       }
-      if (systems.force) {
-        if (typeof systems.force.execute === 'function') {
-          systems.force.execute(entities, this.timestep);
-        } else if (typeof systems.force.update === 'function') {
-          systems.force.update(this.timestep);
-        }
+      if (systems.force && typeof systems.force.execute === 'function') {
+        systems.force.execute(entities, this.timestep);
       }
 
       // Check stability every 100 iterations to avoid performance impact
@@ -298,19 +290,16 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
     eventBus = new ApplicationEventBus();
     adapter = new PhysicsQueryAdapter();
 
-    // Mock systems with execute (new API) while retaining backward-compatible update shim
+    // Mock systems with execute (new API only)
     physicsSystem = {
       execute: jest.fn(),
       name: 'PhysicsSystem',
     };
-    // Backward compatibility: some validation logic may still call update directly
-    physicsSystem.update = (dt: number) => physicsSystem.execute(entities, dt);
 
     forceSystem = {
       execute: jest.fn(),
       name: 'ForceApplicationSystem',
     };
-    forceSystem.update = (dt: number) => forceSystem.execute(entities, dt);
   });
 
   afterEach(() => {
@@ -383,8 +372,6 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
           position.y += velocity.linearY * 0.016;
         }
       });
-      // Keep update shim aligned with replaced execute mock
-      physicsSystem.update = (dt: number) => physicsSystem.execute(entities, dt);
 
       const result = await validator.runStabilityTest(
         entities,

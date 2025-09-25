@@ -13,20 +13,18 @@ describe('System Method Conformity (Task 15)', () => {
     await studio.start();
   });
 
-  it('migrated systems expose own execute() (incremental one-by-one migration)', () => {
-    // Incremental strategy: only assert for systems that have been migrated so far.
-    // Update this list with each one-by-one migration commit; final commit will remove whitelist and require all.
-  const migrated = ['ForceApplicationSystem', 'PhysicsSystem', 'MetricsSamplerSystem', 'RigidBodyDebugSystem', 'InputSystem'];
+  it('ALL systems expose their own execute() and no longer define update()', () => {
     const systems = studio.world.getSystems();
     const offenders: string[] = [];
+
     for (const sys of systems as any[]) {
       const name = sys.constructor.name;
-      if (!migrated.includes(name)) continue; // not migrated yet
-      const hasExecuteOwn = typeof sys.execute === 'function' && Object.prototype.hasOwnProperty.call(sys, 'execute');
-      if (!hasExecuteOwn) offenders.push(name + ':missingExecuteOwn');
+      const hasOwnExecute = typeof sys.execute === 'function' && Object.prototype.hasOwnProperty.call(sys, 'execute');
+      if (!hasOwnExecute) offenders.push(`${name}:missingExecuteOwn`);
       const hasOwnUpdate = Object.prototype.hasOwnProperty.call(sys, 'update');
-      if (hasOwnUpdate) offenders.push(name + ':stillHasUpdate');
+      if (hasOwnUpdate) offenders.push(`${name}:stillHasUpdate`);
     }
+
     expect(offenders).toEqual([]);
   });
 });

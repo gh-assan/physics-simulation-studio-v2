@@ -182,14 +182,13 @@ class ErrorPropagationValidator {
    */
   testSystemRobustness(system: any, entities: Entity[]): boolean {
     try {
-      // Try to run system update with invalid entities
-      if (system && typeof system.update === 'function') {
-        system.update(16); // 16ms timestep
+      // Execute-only path (Task 15 unified contract)
+      if (system && typeof system.execute === 'function') {
+        system.execute(entities, 16); // 16ms timestep
       }
       return true;
     } catch (error) {
-      // System crashed - not graceful error handling
-      return false;
+      return false; // System crashed - not graceful error handling
     }
   }
 }
@@ -226,14 +225,14 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
     eventBus = new ApplicationEventBus();
     adapter = new PhysicsQueryAdapter();
 
-    // Mock systems with basic update methods
+    // Mock systems with execute method only (Task 15 unified API)
     physicsSystem = {
-      update: jest.fn(),
+      execute: jest.fn(),
       name: 'PhysicsSystem',
     };
 
     forceSystem = {
-      update: jest.fn(),
+      execute: jest.fn(),
       name: 'ForceApplicationSystem',
       applyForce: jest.fn(),
     };
@@ -576,18 +575,18 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
 
     it('correctly tests system robustness', () => {
       const mockSystem = {
-        update: jest.fn(),
+        execute: jest.fn(),
         name: 'TestSystem',
       };
 
       // Test with normal system
       let robust = validator.testSystemRobustness(mockSystem, entities);
       expect(robust).toBe(true);
-      expect(mockSystem.update).toHaveBeenCalled();
+      expect(mockSystem.execute).toHaveBeenCalled();
 
       // Test with system that throws
       const throwingSystem = {
-        update: jest.fn(() => {
+        execute: jest.fn(() => {
           throw new Error('System failure');
         }),
         name: 'ThrowingSystem',

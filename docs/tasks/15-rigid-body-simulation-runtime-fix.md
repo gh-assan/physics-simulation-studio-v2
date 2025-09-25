@@ -45,7 +45,7 @@ Rationale: Maintain existing reliable timing site (graphics callback) and introd
 Adjustments:
 - Introduce optional `phase: 'pre' | 'post'` metadata on systems (lightweight property).
 - Update `Studio` loop to: run pre-phase -> physics.step() -> populate adapter -> run post-phase -> render.
-- Refactor systems to implement `execute()` (remove/rename `update`).
+- Refactor systems to implement `execute()` (remove/rename `update`). (do not)
 - Extend `RigidBodyCreationService` to create Rapier bodies + colliders at spawn (cube/sphere/cylinder) storing reference on `PhysicsBody.rapierBody`.
 - Wire a shared `PhysicsQueryAdapter` instance into `PhysicsSystem` so post-step sync updates ECS Position/Rotation components and emits deduplicated collisions.
 - Maintain pause semantics: Paused => no pre-phase, no physics step, no post-phase (render loop early return). Single-step triggers exactly one frame sequence.

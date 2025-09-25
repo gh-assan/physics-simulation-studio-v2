@@ -208,7 +208,7 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
         });
 
         // Apply force through system
-        forceSystem.update(16); // 16ms frame
+  forceSystem.execute([], 16); // 16ms frame
 
         // Verify force was applied
         expect(appliedForce).toBeTruthy();
@@ -352,7 +352,7 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
       forces.addImpulse({x: 10, y: 0, z: 0});
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
-      forceSystem.update(16);
+  forceSystem.execute([], 16);
 
       // Verify the entity still has the same mass after force application
       expect(body.mass).toBe(testMass);

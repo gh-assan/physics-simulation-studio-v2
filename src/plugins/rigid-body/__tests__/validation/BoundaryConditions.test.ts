@@ -335,7 +335,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
       // System should handle large forces without crashing
       expect(() => {
-        forceSystem.update(16);
+  forceSystem.execute([], 16);
       }).not.toThrow();
 
       // Resulting velocities should be finite (or clamped)
@@ -377,7 +377,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should not crash with problematic forces
         expect(() => {
-          forceSystem.update(16);
+          forceSystem.execute([], 16);
         }).not.toThrow();
 
         // System should handle invalid inputs gracefully
@@ -516,7 +516,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
       expect(() => {
         physicsSystem.update(16);
-        forceSystem.update(16);
+  forceSystem.execute([], 16);
       }).not.toThrow();
     });
 
@@ -528,7 +528,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
       expect(() => {
         physicsSystem.update(16);
-        forceSystem.update(16);
+  forceSystem.execute([], 16);
       }).not.toThrow();
     });
 
@@ -542,7 +542,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
       expect(() => {
         physicsSystem.update(0); // Zero delta time
-        forceSystem.update(0);
+  forceSystem.execute([], 0);
       }).not.toThrow();
     });
 
@@ -556,7 +556,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
       expect(() => {
         physicsSystem.update(-16); // Negative delta time
-        forceSystem.update(-16);
+  forceSystem.execute([], -16);
       }).not.toThrow();
     });
   });

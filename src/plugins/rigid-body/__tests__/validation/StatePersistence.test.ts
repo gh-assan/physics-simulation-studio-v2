@@ -382,7 +382,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
       expect(pausedState.forcesQueue?.queueLength).toBe(3);
 
       // Apply forces after resume
-      forceSystem.update(16);
+  forceSystem.execute([], 16);
 
       // Capture state after force application
       const postForceState = validator.captureEntityState(entity);

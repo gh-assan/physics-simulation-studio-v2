@@ -252,7 +252,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
       // Run simulation to ensure components are used
       for (let frame = 0; frame < 10; frame++) {
         physicsSystem.update(16);
-        forceSystem.update(16);
+  forceSystem.execute([], 16);
       }
 
       // Remove all entities
@@ -373,7 +373,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue(entities);
 
       // Apply forces
-      forceSystem.update(16);
+  forceSystem.execute([], 16);
 
       // Forces should be cleared after application
       expect(forces.impulses.length).toBe(0);
@@ -420,7 +420,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
       // For now, we verify the system handles empty entity lists gracefully
       expect(() => {
         physicsSystem.update(16);
-        forceSystem.update(16);
+  forceSystem.execute([], 16);
       }).not.toThrow();
     });
   });
@@ -444,7 +444,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
         // Run simulation
         for (let frame = 0; frame < 20; frame++) {
           physicsSystem.update(16);
-          forceSystem.update(16);
+          forceSystem.execute([], 16);
         }
 
         // Remove all entities
@@ -485,7 +485,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
 
         for (let frame = 0; frame < measurementFrames; frame++) {
           physicsSystem.update(16);
-          forceSystem.update(16);
+          forceSystem.execute([], 16);
         }
 
         const endTime = performance.now();
@@ -535,7 +535,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
       // Run extensive simulation
       for (let frame = 0; frame < 50; frame++) {
         physicsSystem.update(16);
-        forceSystem.update(16);
+  forceSystem.execute([], 16);
       }
 
       // Remove all entities

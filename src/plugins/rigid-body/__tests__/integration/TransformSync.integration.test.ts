@@ -1,6 +1,6 @@
-import { Studio } from '@studio/Studio';
-import { Position } from '@plugins/rigid-body/components/Position';
 import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Studio } from '@studio/Studio';
 
 // Task16: Verifies that after starting simulation, an entity with a real rapierBody
 // has its ECS Position synchronized to the Rapier body's translation via PhysicsSystem pipeline.
@@ -29,7 +29,7 @@ describe('Integration: Transform Sync (Rapier -> ECS)', () => {
 
     const gm: any = (studio as any).graphics;
     const cbs = Array.isArray(gm.renderCallbacks) ? gm.renderCallbacks.slice() : [];
-    for (let i = 0; i < 180; i++) cbs.forEach((cb: any) => cb(1/60));
+    for (let i = 0; i < 180; i++) cbs.forEach((cb: any) => cb(1 / 60));
 
     const endY = pos.y;
     expect(endY).toBeLessThan(startY);

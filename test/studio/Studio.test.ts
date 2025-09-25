@@ -1,5 +1,5 @@
-import { Studio } from '@studio/Studio';
 import { PhysicsEngine } from '@core/PhysicsEngine';
+import { Studio } from '@studio/Studio';
 
 // Mock the core modules to avoid initialization issues in tests
 jest.mock('@core/GraphicsManager');

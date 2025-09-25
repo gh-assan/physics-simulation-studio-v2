@@ -2,16 +2,15 @@ import { ISimulationPlugin } from '../interfaces/ISimulationPlugin';
 import { IStudio } from '../interfaces/IStudio';
 import { World } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
-import { IPluginManifestLoader } from '@interfaces/IPluginManifestLoader';
-import { IPluginManifest } from '@interfaces/IPluginManifest';
 
 export class PluginRegistry {
   private plugins: ISimulationPlugin[] = [];
   private studio: IStudio;
   private physicsWorld: World;
   private creationServices: IEntityCreationService[] = [];
+  private ready = false;
 
-  constructor(studio: IStudio, physicsWorld: World, private manifestLoader?: IPluginManifestLoader, private dynamicImporter: (spec: string) => Promise<any> = (spec) => import(spec)) {
+  constructor(studio: IStudio, physicsWorld: World) {
     this.studio = studio;
     this.physicsWorld = physicsWorld;
   }
@@ -34,46 +33,29 @@ export class PluginRegistry {
     return this.creationServices;
   }
 
-  public async autoRegisterPlugins(): Promise<void> {
-    if (!this.manifestLoader) {
-      // Fallback: attempt to register RigidBodyPlugin directly for backwards compatibility
-      try {
-        const { RigidBodyPlugin } = await import('@plugins/rigid-body');
-        // Get physics engine from studio to pass to plugin constructor
-        const physicsEngine = (this.studio as any).physics;
-        const ecsWorld = (this.studio as any).world;
-        const plugin = new RigidBodyPlugin(physicsEngine, ecsWorld);
-        this.registerPlugin(plugin);
-      } catch (error) {
-        // Log fallback errors but continue - this is temporary compatibility behavior
-        this.studio.logger.warn('PluginRegistry: fallback registration failed', error);
-      }
+  // autoRegisterPlugins removed (Task 14) – static registration only.
+
+  /** Register plugins using statically generated descriptors (Task 14). */
+  public registerGenerated(descriptors: Array<{ id: string; displayName: string; exportName: string; factory: (deps: any) => ISimulationPlugin; }>): void {
+    if (this.ready) {
+      this.studio.logger.warn?.('PluginRegistry: registerGenerated called after readiness established; ignoring');
       return;
     }
-    const manifests = await this.manifestLoader.loadManifests();
-    for (const manifest of manifests) {
-      await this.loadFromManifest(manifest);
+    for (const d of descriptors) {
+      try {
+        const physicsEngine = (this.studio as any).physics;
+        const ecsWorld = (this.studio as any).world;
+        const instance = d.factory({ physicsEngine, world: ecsWorld, studio: this.studio });
+        this.registerPlugin(instance);
+      } catch (e) {
+        throw new Error(`Failed to register generated plugin '${d.id}': ${(e as Error).message}`);
+      }
     }
+    this.ready = true;
   }
 
-  private async loadFromManifest(manifest: IPluginManifest): Promise<void> {
-    if (!manifest.main) {
-      throw new Error(`Plugin manifest '${manifest.id}' missing required 'main' field`);
-    }
-    if (!this.manifestLoader) {
-      throw new Error('No manifest loader available to resolve entry');
-    }
-    const entry = await this.manifestLoader.resolveEntry(manifest);
-    if (!manifest.exportName) {
-      throw new Error(`Plugin manifest '${manifest.id}' exportName required (heuristic fallback removed)`);
-    }
-  const moduleExports = await this.dynamicImporter(entry);
-    const exportName = manifest.exportName;
-    const PluginCtor = moduleExports[exportName];
-    if (!PluginCtor) {
-      throw new Error(`Export '${exportName}' not found for plugin '${manifest.id}' at ${entry}`);
-    }
-    const instance: ISimulationPlugin = new PluginCtor();
-    this.registerPlugin(instance);
-  }
+  /** Return whether static/dynamic registration has completed */
+  public isReady(): boolean { return this.ready; }
+
+  // loadFromManifest removed.
 }

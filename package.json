@@ -29,7 +29,8 @@
     "postinstall": "npm run ai-protocol-startup",
     "log-learning": "node scripts/log-learning.js",
     "show-learning": "cat AI_LEARNING_POSTMORTEM.md",
-    "generate-plugins": "node scripts/generate-plugin-discovery.js"
+    "gen:plugins": "node scripts/generate-plugin-index.js",
+    "prebuild": "npm run gen:plugins"
   },
   "repository": {
     "type": "git",

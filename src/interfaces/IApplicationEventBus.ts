@@ -27,4 +27,6 @@ export interface IStudioEventMap {
   'force-applied': { entityId: string; applied: { x: number; y: number; z: number }; count: number };
   // Rigid-body plugin: lightweight debug snapshot summarizing overlay counts
   'rigid-body-debug': { overlays: number };
+  // Input system: generic command issued from UI (keyboard/gamepad/UI button)
+  'input-command': { command: string };
 }

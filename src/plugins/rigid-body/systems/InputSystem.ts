@@ -2,10 +2,17 @@
 import { World } from '@core/World';
 import { System } from '@core/System';
 import { PhysicsBody } from '../components/PhysicsBody';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
 
 export class InputSystem extends System {
-  constructor(private world: World) {
+  constructor(private world: World, private eventBus: ApplicationEventBus) {
     super();
+    // Subscribe to generic input-command events so UI can publish without direct coupling.
+    this.eventBus.subscribe('input-command' as any, (evt: { command: string }) => {
+      if (evt && typeof evt.command === 'string') {
+        this.handleInput(evt.command);
+      }
+    });
   }
 
   // Unified Task 15 system contract: instance-owned execute() (even if inert per-frame)

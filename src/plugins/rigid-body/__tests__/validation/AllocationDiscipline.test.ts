@@ -137,7 +137,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     const warmupFrames = 10;
     for (let frame = 0; frame < warmupFrames; frame++) {
   (physicsSystem as any).execute([], 16);
-    debugSystem.update(16);
+    (debugSystem as any).execute([], 16);
     (metricsSystem as any).execute([], 16);
     }
 
@@ -170,7 +170,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
       // Update systems - should not allocate in steady state
   (physicsSystem as any).execute([], 16);
-    debugSystem.update(16);
+    (debugSystem as any).execute([], 16);
     (metricsSystem as any).execute([], 16);
     }
 
@@ -206,7 +206,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     // Run debug system for many frames with all flags disabled
     const frameCount = 100;
     for (let frame = 0; frame < frameCount; frame++) {
-      debugSystem.update(16);
+  (debugSystem as any).execute([], 16);
     }
 
     // Verify zero or minimal allocation growth when debug is disabled
@@ -221,7 +221,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
     // Run a few more frames to confirm no events
     for (let frame = 0; frame < 10; frame++) {
-      debugSystem.update(16);
+  (debugSystem as any).execute([], 16);
     }
 
     expect(debugEvents.length).toBe(0);

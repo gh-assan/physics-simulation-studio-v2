@@ -139,7 +139,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
 
       // Update systems
   (physicsSystem as any).execute([], 16);
-    debugSystem.update(16);
+    (debugSystem as any).execute([], 16);
     (metricsSystem as any).execute([], 16);
 
       // Simulate performance stats publication
@@ -184,7 +184,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
 
     // Run a few more frames with debug enabled
     for (let frame = 0; frame < 3; frame++) {
-      debugSystem.update(16);
+  (debugSystem as any).execute([], 16);
     }
 
     // Debug events should now show overlay activity for velocity display

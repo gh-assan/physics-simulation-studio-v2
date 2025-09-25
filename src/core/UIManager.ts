@@ -16,6 +16,13 @@ export class UIManager implements IUIManager {
   constructor() {
     this.pane = new Pane();
     this.setupInitialUI();
+    // DOM level start button (non-tweakpane) wiring if present - dispatch custom event
+    if (typeof document !== 'undefined') {
+      const btn = document.getElementById('start-sim-btn');
+      btn?.addEventListener('click', () => {
+        window.dispatchEvent(new Event('studio-start-simulation'));
+      });
+    }
   }
 
   private setupInitialUI(): void {
@@ -110,6 +117,18 @@ export class UIManager implements IUIManager {
       paused: api.isPaused(),
       timeScale: api.getTimeScale(),
     };
+
+    // Start Simulation button (explicit start trigger via DOM custom event)
+    this.simulationFolder
+      .addButton({ title: 'Start Simulation' })
+      .on('click', () => {
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new Event('studio-start-simulation'));
+        } else {
+          // Non-DOM environment fallback (tests may hit this path)
+            api.resume();
+        }
+      });
 
     // Play/Pause toggle
     this.simulationFolder

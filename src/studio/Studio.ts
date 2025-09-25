@@ -103,8 +103,14 @@ export class Studio implements IStudio {
 
     // Static plugin registration path (Task 14) - unconditional, tests should use real PluginRegistry now.
     try {
-      this.pluginRegistry.registerGenerated(GENERATED_PLUGINS);
-      this.logger.info(`Studio: Registered ${GENERATED_PLUGINS.length} static plugins.`);
+      // Narrow structural typing: allow optional presence without any-cast
+      const maybeRegistry: { registerGenerated?: (plugins: any[]) => void } = this.pluginRegistry;
+      if (typeof maybeRegistry.registerGenerated === 'function') {
+        maybeRegistry.registerGenerated(GENERATED_PLUGINS);
+        this.logger.info(`Studio: Registered ${GENERATED_PLUGINS.length} static plugins.`);
+      } else {
+        this.logger.info('Studio: Plugin registry missing registerGenerated – skipping static registration.');
+      }
     } catch (e) {
       this.logger.error('Studio: Static plugin registration failed', e);
     }
@@ -119,7 +125,7 @@ export class Studio implements IStudio {
       }
     } catch {/* ignore service wiring errors */ }
 
-    // Setup UI
+    // Setup UI (DOM buttons will dispatch custom events rather than using global any-cast hooks)
     this.setupUI();
     this.logger.info('Studio: UI initialized.');
 
@@ -191,6 +197,24 @@ export class Studio implements IStudio {
       this.graphics.flashCollision(ids);
     });
     this.logger.info('Studio: Graphics manager started.');
+
+    // Simulation start trigger (explicit UI start button)
+    this.eventBus.subscribe('simulation-start', () => {
+      if (this.isPausedState) {
+        this.resume();
+      } else {
+        // If already running, still emit resumed semantics for idempotence diagnostics
+        this.eventBus.publish('application-resumed', {});
+      }
+    });
+    // Bridge DOM custom event -> event bus (for plain HTML button). Avoid any casts.
+    if (typeof window !== 'undefined') {
+      window.addEventListener('studio-start-simulation', () => {
+        // Diagnostic log for test visibility (logger handles filtering)
+        this.logger.info('Studio: Received studio-start-simulation DOM event');
+        this.eventBus.publish('simulation-start', {});
+      });
+    }
 
     this.logger.info('Studio: Application started.');
 
@@ -306,6 +330,7 @@ export class Studio implements IStudio {
   public getPerformanceMetrics(): typeof this.performanceMetrics {
     return { ...this.performanceMetrics };
   }
+
 
   // Enable a lightweight performance stats panel appended to body or provided container
   public enablePerformanceStatsPanel(container?: HTMLElement): { dispose: () => void } {

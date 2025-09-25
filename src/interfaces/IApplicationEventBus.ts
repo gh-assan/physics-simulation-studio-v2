@@ -13,6 +13,8 @@ export interface IStudioEventMap {
   'physics-settings-changed': { gravity?: any; timestep?: any };
   'application-paused': {};
   'application-resumed': {};
+  // Emitted when user explicitly starts the simulation from UI (before that it may be paused)
+  'simulation-start': {};
   'time-scale-changed': { scale: number };
   'single-step': {};
   'entity-selected': { id: string | null };

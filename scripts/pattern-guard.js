@@ -15,9 +15,7 @@ const ALLOW_CONSOLE_IN = new Set([
 
 const FORBIDDEN_NODE_IMPORTS = ['fs', 'path', 'child_process', 'os'];
 // Allow specific infrastructure file to use Node APIs (server/dev tooling only)
-const NODE_IMPORT_ALLOW = new Set([
-  path.join(SRC_DIR, 'infrastructure', 'NodePluginManifestLoader.ts')
-]);
+const NODE_IMPORT_ALLOW = new Set([]); // No infrastructure Node plugin loader after Task 14
 const THREE_NEW_ALLOWED = new Set([
   path.join(SRC_DIR, 'core', 'GraphicsManager.ts'),
   path.join(SRC_DIR, 'core', 'VisualEffectsSystem.ts'),

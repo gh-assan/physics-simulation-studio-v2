@@ -16,6 +16,7 @@ import { ILogger } from '@interfaces/ILogger';
 import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
+import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -100,9 +101,13 @@ export class Studio implements IStudio {
       // Continue without physics for basic rendering
     }
 
-    // Enable plugin loading now that we've fixed the error handling
-    await this.pluginRegistry.autoRegisterPlugins();
-    this.logger.info('Studio: Plugin auto-registration completed.');
+    // Static plugin registration path (Task 14) - unconditional, tests should use real PluginRegistry now.
+    try {
+      this.pluginRegistry.registerGenerated(GENERATED_PLUGINS);
+      this.logger.info(`Studio: Registered ${GENERATED_PLUGINS.length} static plugins.`);
+    } catch (e) {
+      this.logger.error('Studio: Static plugin registration failed', e);
+    }
 
     // Wire first available entity creation service into UIManager
     try {

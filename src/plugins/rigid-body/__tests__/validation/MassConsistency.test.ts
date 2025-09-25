@@ -10,16 +10,16 @@
  *
  * Validates that mass is correctly factored into all physics calculations.
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {ForcesQueue} from '@plugins/rigid-body/components/ForcesQueue';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
-import {ForceApplicationSystem} from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { ForceApplicationSystem } from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
 
 // Mass-aware physics simulator for validation
 class MassAwarePhysicsValidator {
@@ -66,9 +66,9 @@ class MassAwarePhysicsValidator {
     tolerance = 0.01
   ): boolean {
     const momentumBefore = this.calculateMomentum(mass1, velocity1Before) +
-                          this.calculateMomentum(mass2, velocity2Before);
+      this.calculateMomentum(mass2, velocity2Before);
     const momentumAfter = this.calculateMomentum(mass1, velocity1After) +
-                         this.calculateMomentum(mass2, velocity2After);
+      this.calculateMomentum(mass2, velocity2After);
 
     return Math.abs(momentumBefore - momentumAfter) <= tolerance;
   }
@@ -117,10 +117,10 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
     it('validates objects of different masses fall at same rate', () => {
       // Create objects with different masses
       const testCases = [
-        {mass: 0.5, id: 'light'},
-        {mass: 1.0, id: 'medium'},
-        {mass: 2.0, id: 'heavy'},
-        {mass: 5.0, id: 'super-heavy'}
+        { mass: 0.5, id: 'light' },
+        { mass: 1.0, id: 'medium' },
+        { mass: 2.0, id: 'heavy' },
+        { mass: 5.0, id: 'super-heavy' }
       ];
 
       const entities: Entity[] = [];
@@ -178,10 +178,10 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
     it('validates acceleration is inversely proportional to mass', () => {
       const testForce = 10.0; // Newtons
       const testCases = [
-        {mass: 1.0, expectedAcceleration: 10.0},
-        {mass: 2.0, expectedAcceleration: 5.0},
-        {mass: 5.0, expectedAcceleration: 2.0},
-        {mass: 10.0, expectedAcceleration: 1.0}
+        { mass: 1.0, expectedAcceleration: 10.0 },
+        { mass: 2.0, expectedAcceleration: 5.0 },
+        { mass: 5.0, expectedAcceleration: 2.0 },
+        { mass: 10.0, expectedAcceleration: 1.0 }
       ];
 
       for (const testCase of testCases) {
@@ -197,7 +197,7 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
         entity.addComponent(forces);
 
         // Apply force impulse
-        forces.addImpulse({x: testForce, y: 0, z: 0});
+        forces.addImpulse({ x: testForce, y: 0, z: 0 });
 
         (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
@@ -208,7 +208,7 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
         });
 
         // Apply force through system
-  forceSystem.execute([], 16); // 16ms frame
+        forceSystem.execute([], 16); // 16ms frame
 
         // Verify force was applied
         expect(appliedForce).toBeTruthy();
@@ -236,9 +236,9 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
     it('validates impulse response varies with mass', () => {
       const testImpulse = 5.0; // N⋅s
       const testCases = [
-        {mass: 1.0, expectedVelocityChange: 5.0},
-        {mass: 2.0, expectedVelocityChange: 2.5},
-        {mass: 0.5, expectedVelocityChange: 10.0}
+        { mass: 1.0, expectedVelocityChange: 5.0 },
+        { mass: 2.0, expectedVelocityChange: 2.5 },
+        { mass: 0.5, expectedVelocityChange: 10.0 }
       ];
 
       for (const testCase of testCases) {
@@ -298,7 +298,7 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
       });
 
       // Process collision
-  (physicsSystem as any).execute([], 16);
+      (physicsSystem as any).execute([], 16);
 
       // Verify collision was detected
       expect(collisionEvent).toBeTruthy();
@@ -349,10 +349,10 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
       expect(body.mass).toBe(testMass);
 
       // Apply force and verify mass consistency
-      forces.addImpulse({x: 10, y: 0, z: 0});
+      forces.addImpulse({ x: 10, y: 0, z: 0 });
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
-  forceSystem.execute([], 16);
+      forceSystem.execute([], 16);
 
       // Verify the entity still has the same mass after force application
       expect(body.mass).toBe(testMass);
@@ -360,11 +360,11 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
       // Verify physics system can access mass parameter
       adapter.setActiveBodies([{
         entityId: entity.id,
-        translation: {x: position.x, y: position.y, z: position.z},
-        rotation: {x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w}
+        translation: { x: position.x, y: position.y, z: position.z },
+        rotation: { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w }
       }]);
 
-  (physicsSystem as any).execute([], 16);
+      (physicsSystem as any).execute([], 16);
 
       // Mass should remain consistent after physics update
       expect(body.mass).toBe(testMass);
@@ -416,9 +416,9 @@ describe('Rigid Body Plugin - Mass Consistency Validation', () => {
 
     it('validates mass ratios in collision scenarios', () => {
       const massRatios = [
-        {light: 0.1, heavy: 10.0, ratio: 100},
-        {light: 1.0, heavy: 2.0, ratio: 2},
-        {light: 0.5, heavy: 1.5, ratio: 3}
+        { light: 0.1, heavy: 10.0, ratio: 100 },
+        { light: 1.0, heavy: 2.0, ratio: 2 },
+        { light: 0.5, heavy: 1.5, ratio: 3 }
       ];
 
       for (const testCase of massRatios) {

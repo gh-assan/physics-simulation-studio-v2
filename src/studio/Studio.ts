@@ -15,8 +15,8 @@ import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { ILogger } from '@interfaces/ILogger';
 import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
-import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';
+import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -136,11 +136,11 @@ export class Studio implements IStudio {
       const velocityRenderer = new VelocityVectorRenderer(this.graphics, this.world);
       this.renderOrchestrator.registerRenderer(velocityRenderer);
     } catch {/* ignore visualization registration errors in test env */ }
-  // Set up visual effects boundary & delegate before render callbacks
-  this.visualEffectsSystem = new VisualEffectsSystem(this.graphics);
-  this.graphics.attachVisualEffects(this.visualEffectsSystem);
+    // Set up visual effects boundary & delegate before render callbacks
+    this.visualEffectsSystem = new VisualEffectsSystem(this.graphics);
+    this.graphics.attachVisualEffects(this.visualEffectsSystem);
 
-  this.graphics.addRenderCallback((_ignored) => {
+    this.graphics.addRenderCallback((_ignored) => {
       const currentTime = performance.now();
       let rawDelta = (currentTime - this.lastFrameTime) / 1000;
       if (rawDelta <= 0) rawDelta = 0.000001; // guard
@@ -179,8 +179,8 @@ export class Studio implements IStudio {
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
-  // Advance visual effects (collision flashes etc.)
-  this.visualEffectsSystem?.update();
+      // Advance visual effects (collision flashes etc.)
+      this.visualEffectsSystem?.update();
 
       if (wasSingleStep && this.isPausedState) {
         // remain paused after single step
@@ -218,7 +218,18 @@ export class Studio implements IStudio {
 
     this.logger.info('Studio: Application started.');
 
-  // Initialize interaction system (raycaster & pointer are encapsulated inside InteractionSystem; Studio should not construct THREE.Raycaster directly)
+    // Development-only debug handle to inspect studio & call methods manually (no any-casts)
+    try {
+      if (typeof window !== 'undefined') {
+        // Declare a narrowed type guard approach
+        const w = window as unknown as { __studio?: Studio };
+        if (!w.__studio) {
+          w.__studio = this;
+        }
+      }
+    } catch { /* ignore debug exposure errors */ }
+
+    // Initialize interaction system (raycaster & pointer are encapsulated inside InteractionSystem; Studio should not construct THREE.Raycaster directly)
     try {
       this.interactionSystem = InteractionSystem.createWithThree({
         graphics: this.graphics,
@@ -294,6 +305,7 @@ export class Studio implements IStudio {
     this.graphics.stop();
     this.logger.info('Studio: Application paused');
     this.eventBus.publish('application-paused', {});
+    try { this.ui.updatePausedState?.(true); } catch { /* ignore */ }
   }
 
   public resume(): void {
@@ -301,6 +313,7 @@ export class Studio implements IStudio {
     this.graphics.start();
     this.logger.info('Studio: Application resumed');
     this.eventBus.publish('application-resumed', {});
+    try { this.ui.updatePausedState?.(false); } catch { /* ignore */ }
   }
 
   public isPaused(): boolean {

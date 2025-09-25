@@ -1,8 +1,8 @@
 
-import { World } from '@core/World';
-import { System } from '@core/System';
-import { PhysicsBody } from '../components/PhysicsBody';
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { System } from '@core/System';
+import { World } from '@core/World';
+import { PhysicsBody } from '../components/PhysicsBody';
 
 export class InputSystem extends System {
   constructor(private world: World, private eventBus: ApplicationEventBus) {

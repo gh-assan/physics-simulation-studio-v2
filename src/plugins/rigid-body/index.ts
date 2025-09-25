@@ -35,8 +35,8 @@ export class RigidBodyPlugin implements ISimulationPlugin {
       new ForceApplicationSystem(context.world as any, context.eventBus as any),
       new PhysicsSystem(this.physicsEngine, context.world),
       new RigidBodyDebugSystem(context.world as any, context.eventBus as any),
-  new MetricsSamplerSystem(context.world as any, context.eventBus as any),
-  new InputSystem(context.world as any, context.eventBus as any),
+      new MetricsSamplerSystem(context.world as any, context.eventBus as any),
+      new InputSystem(context.world as any, context.eventBus as any),
     ];
     for (const system of this.systems) context.world.addSystem(system);
   }

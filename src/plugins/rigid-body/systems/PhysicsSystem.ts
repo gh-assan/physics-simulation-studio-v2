@@ -1,12 +1,12 @@
 
-import { PhysicsEngine } from '@core/PhysicsEngine';
-import { World } from '@core/World';
-import { System } from '@core/System';
-import { PhysicsQueryAdapter } from '../physics/PhysicsQueryAdapter';
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { PhysicsEngine } from '@core/PhysicsEngine';
+import { System } from '@core/System';
+import { World } from '@core/World';
+import { PhysicsBody } from '../components/PhysicsBody';
 import { Position } from '../components/Position';
 import { Rotation } from '../components/Rotation';
-import { PhysicsBody } from '../components/PhysicsBody';
+import { PhysicsQueryAdapter } from '../physics/PhysicsQueryAdapter';
 
 export class PhysicsSystem extends System {
   constructor(
@@ -46,20 +46,20 @@ export class PhysicsSystem extends System {
       }
     }
     // Simple placeholder damping application on PhysicsBody velocity fields if present
-  const entities = this.world.getEntities();
+    const entities = this.world.getEntities();
     const dtSeconds = (deltaTime || 0) / 1000;
     if (dtSeconds > 0) {
       for (const ent of entities) {
-  const physicsBody: any = ent.getComponent?.(PhysicsBody as any);
+        const physicsBody: any = ent.getComponent?.(PhysicsBody as any);
         if (physicsBody && (physicsBody.linearDamping > 0 || physicsBody.angularDamping > 0)) {
           const linearFactor = Math.max(0, 1 - physicsBody.linearDamping * dtSeconds);
-            if (physicsBody.vx !== undefined) physicsBody.vx *= linearFactor;
-            if (physicsBody.vy !== undefined) physicsBody.vy *= linearFactor;
-            if (physicsBody.vz !== undefined) physicsBody.vz *= linearFactor;
+          if (physicsBody.vx !== undefined) physicsBody.vx *= linearFactor;
+          if (physicsBody.vy !== undefined) physicsBody.vy *= linearFactor;
+          if (physicsBody.vz !== undefined) physicsBody.vz *= linearFactor;
           const angularFactor = Math.max(0, 1 - physicsBody.angularDamping * dtSeconds);
-            if (physicsBody.avx !== undefined) physicsBody.avx *= angularFactor;
-            if (physicsBody.avy !== undefined) physicsBody.avy *= angularFactor;
-            if (physicsBody.avz !== undefined) physicsBody.avz *= angularFactor;
+          if (physicsBody.avx !== undefined) physicsBody.avx *= angularFactor;
+          if (physicsBody.avy !== undefined) physicsBody.avy *= angularFactor;
+          if (physicsBody.avz !== undefined) physicsBody.avz *= angularFactor;
         }
       }
     }
@@ -74,7 +74,7 @@ export class PhysicsSystem extends System {
     const uniqueCollisions: any[] = [];
 
     for (const collision of collisions) {
-      const {aEntityId, bEntityId} = collision;
+      const { aEntityId, bEntityId } = collision;
       if (!aEntityId || !bEntityId) continue;
 
       // Create normalized pair key (smaller ID first to ensure consistency)

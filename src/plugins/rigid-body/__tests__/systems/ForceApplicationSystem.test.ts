@@ -42,7 +42,7 @@ describe('ForceApplicationSystem', () => {
     (world.getEntities as jest.Mock).mockReturnValue([e]);
     const spy = jest.fn();
     eventBus.subscribe('force-applied' as any, spy as any);
-  system.execute([], 16);
+    system.execute([], 16);
     // Velocity should reflect sum
     expect((pb as any).vx).toBe(1);
     expect((pb as any).vy).toBe(2);
@@ -57,7 +57,7 @@ describe('ForceApplicationSystem', () => {
     const e1 = new Entity(); // no components
     const e2 = new Entity(); e2.addComponent(new PhysicsBody(1, 0.5, 0.1)); // missing force queue
     (world.getEntities as jest.Mock).mockReturnValue([e1, e2]);
-  system.execute([], 16);
+    system.execute([], 16);
     // Nothing to assert except it does not throw; test passes by reaching here.
   });
 });

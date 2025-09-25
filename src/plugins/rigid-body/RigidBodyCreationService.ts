@@ -1,17 +1,17 @@
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
+import { getLogger } from '@core/SharedLogger';
+import { World } from '@core/World';
+import RAPIER from '@dimforge/rapier3d-compat';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { PhysicsBody } from './components/PhysicsBody';
 import { Position } from './components/Position';
 import { Rotation } from './components/Rotation';
-import { PhysicsBody } from './components/PhysicsBody';
 import { Shape } from './components/Shape';
-import RAPIER from '@dimforge/rapier3d-compat';
-import { getLogger } from '@core/SharedLogger';
 
 export class RigidBodyCreationService implements IEntityCreationService {
   getName(): string { return 'RigidBodyEntityCreation'; }
   supports(kind: string): boolean {
-    return ['cube','sphere','cylinder'].includes(kind);
+    return ['cube', 'sphere', 'cylinder'].includes(kind);
   }
   createPhysicsObject(params: {
     shape: 'cube' | 'sphere' | 'cylinder';
@@ -28,7 +28,7 @@ export class RigidBodyCreationService implements IEntityCreationService {
     rotation: { x: number; y: number; z: number; w: number };
     world: World;
   }): Entity {
-  const count = params.spawnCount === null || params.spawnCount === undefined ? 1 : params.spawnCount;
+    const count = params.spawnCount === null || params.spawnCount === undefined ? 1 : params.spawnCount;
     if (count <= 0) throw new Error('RigidBodyCreation: spawnCount must be > 0');
 
     let first: Entity | null = null;

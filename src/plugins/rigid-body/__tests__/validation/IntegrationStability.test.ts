@@ -12,16 +12,13 @@
  *
  * Ensures robust long-term simulation behavior for production environments.
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Velocity} from '@plugins/rigid-body/components/Velocity';
-import {ForcesQueue} from '@plugins/rigid-body/components/ForcesQueue';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
-import {ForceApplicationSystem} from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Velocity } from '@plugins/rigid-body/components/Velocity';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
 
 // Integration stability validator for long-running simulation validation
 class IntegrationStabilityValidator {
@@ -165,7 +162,7 @@ class IntegrationStabilityValidator {
    */
   async runStabilityTest(
     entities: Entity[],
-    systems: {physics: any; force: any},
+    systems: { physics: any; force: any },
     iterations: number
   ): Promise<{
     stable: boolean;
@@ -185,12 +182,12 @@ class IntegrationStabilityValidator {
     // Store initial positions and velocities for drift calculation
     const initialPositions = entities.map(entity => {
       const pos = entity.getComponent(Position);
-      return pos ? {x: pos.x, y: pos.y} : {x: 0, y: 0};
+      return pos ? { x: pos.x, y: pos.y } : { x: 0, y: 0 };
     });
 
     const initialVelocities = entities.map(entity => {
       const vel = entity.getComponent(Velocity);
-      return vel ? {x: vel.linearX, y: vel.linearY} : {x: 0, y: 0};
+      return vel ? { x: vel.linearX, y: vel.linearY } : { x: 0, y: 0 };
     });
 
     // Run simulation for specified iterations
@@ -318,7 +315,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
 
       const result = await validator.runStabilityTest(
         entities,
-        {physics: physicsSystem, force: forceSystem},
+        { physics: physicsSystem, force: forceSystem },
         5000 // ~80 seconds of simulation time
       );
 
@@ -340,7 +337,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
 
       const result = await validator.runStabilityTest(
         entities,
-        {physics: physicsSystem, force: forceSystem},
+        { physics: physicsSystem, force: forceSystem },
         3000 // ~48 seconds of simulation time
       );
 
@@ -365,8 +362,8 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       const position = entity.getComponent(Position);
       const velocity = entity.getComponent(Velocity);
 
-  // Provide deterministic integration using execute
-  (physicsSystem as any).execute = jest.fn().mockImplementation((_entities: any[], _dt: number) => {
+      // Provide deterministic integration using execute
+      (physicsSystem as any).execute = jest.fn().mockImplementation((_entities: any[], _dt: number) => {
         if (position && velocity) {
           position.x += velocity.linearX * 0.016; // Simple integration for testing (seconds)
           position.y += velocity.linearY * 0.016;
@@ -375,7 +372,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
 
       const result = await validator.runStabilityTest(
         entities,
-        {physics: physicsSystem, force: forceSystem},
+        { physics: physicsSystem, force: forceSystem },
         10000 // ~160 seconds of simulation time
       );
 
@@ -404,7 +401,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
 
       const result = await validator.runStabilityTest(
         entities,
-        {physics: physicsSystem, force: forceSystem},
+        { physics: physicsSystem, force: forceSystem },
         2000 // ~32 seconds of simulation time
       );
 
@@ -430,7 +427,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
 
       const result = await validator.runStabilityTest(
         entities,
-        {physics: physicsSystem, force: forceSystem},
+        { physics: physicsSystem, force: forceSystem },
         1500 // ~24 seconds of simulation time
       );
 
@@ -459,7 +456,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
 
       const result = await validator.runStabilityTest(
         entities,
-        {physics: physicsSystem, force: forceSystem},
+        { physics: physicsSystem, force: forceSystem },
         2000
       );
 
@@ -498,7 +495,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
 
         const result = await validator.runStabilityTest(
           entities,
-          {physics: physicsSystem, force: forceSystem},
+          { physics: physicsSystem, force: forceSystem },
           1000
         );
 
@@ -536,7 +533,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
 
       const result = await validator.runStabilityTest(
         entities,
-        {physics: physicsSystem, force: forceSystem},
+        { physics: physicsSystem, force: forceSystem },
         2000
       );
 
@@ -566,15 +563,15 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       entities.push(entity);
 
       // Simulate memory pressure by tracking update calls
-  const initialCallCount = (physicsSystem as any).execute.mock.calls.length;
+      const initialCallCount = (physicsSystem as any).execute.mock.calls.length;
 
       const result = await validator.runStabilityTest(
         entities,
-        {physics: physicsSystem, force: forceSystem},
+        { physics: physicsSystem, force: forceSystem },
         8000 // ~128 seconds of simulation time
       );
 
-  const finalCallCount = (physicsSystem as any).execute.mock.calls.length;
+      const finalCallCount = (physicsSystem as any).execute.mock.calls.length;
 
       expect(result.stable).toBe(true);
       expect(finalCallCount - initialCallCount).toBe(8000); // All updates should have occurred

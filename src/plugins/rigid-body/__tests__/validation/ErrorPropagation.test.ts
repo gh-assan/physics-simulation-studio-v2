@@ -12,16 +12,13 @@
  *
  * Ensures robust error handling for production environments.
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Velocity} from '@plugins/rigid-body/components/Velocity';
-import {ForcesQueue} from '@plugins/rigid-body/components/ForcesQueue';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
-import {ForceApplicationSystem} from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Velocity } from '@plugins/rigid-body/components/Velocity';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
 
 // Error propagation validator for robust error handling
 class ErrorPropagationValidator {
@@ -155,12 +152,12 @@ class ErrorPropagationValidator {
 
       if (physicsBody && position) {
         const hasValidMass = typeof physicsBody.mass === 'number' &&
-                            physicsBody.mass > 0 &&
-                            isFinite(physicsBody.mass);
+          physicsBody.mass > 0 &&
+          isFinite(physicsBody.mass);
         const hasValidPosition = typeof position.x === 'number' &&
-                                typeof position.y === 'number' &&
-                                isFinite(position.x) &&
-                                isFinite(position.y);
+          typeof position.y === 'number' &&
+          isFinite(position.x) &&
+          isFinite(position.y);
 
         if (hasValidMass && hasValidPosition) {
           validCount++;

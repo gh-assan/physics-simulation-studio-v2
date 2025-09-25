@@ -34,8 +34,8 @@ describe('Start Simulation UI Trigger', () => {
   let graphicsMock: any;
 
   beforeEach(async () => {
-  // Provide both legacy DOM button and tweakpane container so either path can work
-  document.body.innerHTML = '<div id="tp"></div><button id="start-sim-btn">Start Simulation</button>';
+    // Provide both legacy DOM button and tweakpane container so either path can work
+    document.body.innerHTML = '<div id="tp"></div><button id="start-sim-btn">Start Simulation</button>';
 
     const addRenderCallback = jest.fn();
     graphicsMock = {
@@ -51,17 +51,17 @@ describe('Start Simulation UI Trigger', () => {
     (require('@core/GraphicsManager') as any).GraphicsManager.mockImplementation(() => graphicsMock);
 
     studio = new Studio();
-  const startSpy = jest.fn();
-  await studio.start();
-  studio.pause();
-  (studio.eventBus as any).subscribe('simulation-start', startSpy); // subscribe after pause
+    const startSpy = jest.fn();
+    await studio.start();
+    studio.pause();
+    (studio.eventBus as any).subscribe('simulation-start', startSpy); // subscribe after pause
     graphicsMock.start.mockClear();
     // Store spy on instance for later assertion
     (studio as any)._testStartSpy = startSpy;
   });
 
   it('publishes simulation-start event and resumes when button clicked', () => {
-  const startSpy: jest.Mock = (studio as any)._testStartSpy;
+    const startSpy: jest.Mock = (studio as any)._testStartSpy;
 
     // Prefer clicking simulationFolder button if rendered; fallback to raw DOM button
     let clicked = false;
@@ -69,8 +69,8 @@ describe('Start Simulation UI Trigger', () => {
     window.dispatchEvent(new Event('studio-start-simulation'));
     clicked = true;
 
-  // Event should propagate via DOM bridge -> simulation-start (count increases)
-  expect(startSpy).toHaveBeenCalledTimes(1);
+    // Event should propagate via DOM bridge -> simulation-start (count increases)
+    expect(startSpy).toHaveBeenCalledTimes(1);
     // Since Studio was paused, start should be invoked to resume
     expect(graphicsMock.start).toHaveBeenCalledTimes(1);
   });

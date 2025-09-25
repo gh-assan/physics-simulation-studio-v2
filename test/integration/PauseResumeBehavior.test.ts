@@ -1,5 +1,5 @@
-import { Studio } from '@studio/Studio';
 import { Position } from '@plugins/rigid-body/components/Position';
+import { Studio } from '@studio/Studio';
 
 /**
  * Task 15 – Pause/Resume runtime behavior integration test (RED phase)

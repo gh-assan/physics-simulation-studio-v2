@@ -10,20 +10,20 @@
  *
  * This ensures debugging features have zero impact on production performance.
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {DebugFlags} from '@plugins/rigid-body/components/DebugFlags';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
-import {RigidBodyDebugSystem} from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { DebugFlags } from '@plugins/rigid-body/components/DebugFlags';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { RigidBodyDebugSystem } from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
 
 // Performance measurement utility for overhead validation
 class DebugOverheadMeter {
-  private measurements: {[operation: string]: number[]} = {};
+  private measurements: { [operation: string]: number[] } = {};
 
   public startMeasurement(operation: string): () => void {
     const startTime = performance.now();
@@ -120,14 +120,14 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
     // Update systems - debug should be inactive
-  (debugSystem as any).execute([], 16);
+    (debugSystem as any).execute([], 16);
 
     // Verify debug system reports no overlays when disabled
     expect(debugSystem.lastOverlayCount).toBe(0);
 
     // Test with debug flags enabled
     disabledFlags.showVelocity = true;
-  (debugSystem as any).execute([], 16);
+    (debugSystem as any).execute([], 16);
 
     // Now debug should be active and report overlays
     expect(debugSystem.lastOverlayCount).toBeGreaterThan(0);
@@ -160,7 +160,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     const baselineRuns = 50;
     for (let i = 0; i < baselineRuns; i++) {
       const endMeasurement = overheadMeter.startMeasurement('baseline');
-  (physicsSystem as any).execute([], 16);
+      (physicsSystem as any).execute([], 16);
       endMeasurement();
     }
 
@@ -168,8 +168,8 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     const debugDisabledRuns = 50;
     for (let i = 0; i < debugDisabledRuns; i++) {
       const endMeasurement = overheadMeter.startMeasurement('debug-disabled');
-  (physicsSystem as any).execute([], 16);
-  (debugSystem as any).execute([], 16); // Debug system runs but should be inert
+      (physicsSystem as any).execute([], 16);
+      (debugSystem as any).execute([], 16); // Debug system runs but should be inert
       endMeasurement();
     }
 
@@ -205,7 +205,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     });
 
     // Update debug system with disabled flags
-  (debugSystem as any).execute([], 16);
+    (debugSystem as any).execute([], 16);
 
     // Verify no debug events were published when all flags disabled
     expect(debugEvents.length).toBe(0);
@@ -213,7 +213,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
 
     // Enable one flag and verify events are published
     debugFlags.showVelocity = true;
-  (debugSystem as any).execute([], 16);
+    (debugSystem as any).execute([], 16);
 
     expect(debugEvents.length).toBe(1);
     expect(debugSystem.lastOverlayCount).toBeGreaterThan(0);
@@ -236,18 +236,18 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
     // Update with all flags disabled
-  (debugSystem as any).execute([], 16);
+    (debugSystem as any).execute([], 16);
     expect(debugSystem.lastOverlayCount).toBe(0);
 
     // Enable velocity flag only
     debugFlags.showVelocity = true;
-  (debugSystem as any).execute([], 16);
+    (debugSystem as any).execute([], 16);
     expect(debugSystem.lastOverlayCount).toBe(1);
 
     // Disable velocity, enable AABB (when implemented)
     debugFlags.showVelocity = false;
     debugFlags.showAabb = true;
-  (debugSystem as any).execute([], 16);
+    (debugSystem as any).execute([], 16);
     // Currently only velocity is implemented, so count should be 0
     expect(debugSystem.lastOverlayCount).toBe(0);
   });
@@ -277,7 +277,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     (world.getEntities as jest.Mock).mockReturnValue(entities);
 
     // Update debug system
-  (debugSystem as any).execute([], 16);
+    (debugSystem as any).execute([], 16);
 
     // Verify selective debug processing based on individual entity debug flags
     const entitiesWithDebugEnabled = Math.ceil(20 / 3); // Every third entity
@@ -321,7 +321,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     const runs = 30;
     for (let i = 0; i < runs; i++) {
       const endMeasurement = overheadMeter.startMeasurement('all-debug-disabled');
-  (debugSystem as any).execute([], 16);
+      (debugSystem as any).execute([], 16);
       endMeasurement();
     }
 
@@ -329,7 +329,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     (world.getEntities as jest.Mock).mockReturnValue(entitiesPartialDebug);
     for (let i = 0; i < runs; i++) {
       const endMeasurement = overheadMeter.startMeasurement('partial-debug-enabled');
-  (debugSystem as any).execute([], 16);
+      (debugSystem as any).execute([], 16);
       endMeasurement();
     }
 

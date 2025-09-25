@@ -1,8 +1,8 @@
-import { InputSystem } from '@plugins/rigid-body/systems/InputSystem';
-import { World } from '@core/World';
-import { Entity } from '@core/Entity';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { InputSystem } from '@plugins/rigid-body/systems/InputSystem';
 
 // Mock the World class
 jest.mock('@core/World');
@@ -34,7 +34,7 @@ describe('InputSystem', () => {
     world.getEntities.mockReturnValue([entity]);
 
     // Simulate input (e.g., pressing a key)
-  inputSystem.handleInput('moveForward');
+    inputSystem.handleInput('moveForward');
 
     expect(mockRapierBody.applyImpulse).toHaveBeenCalledWith({ x: 0, y: 0, z: -0.1 }, true);
   });

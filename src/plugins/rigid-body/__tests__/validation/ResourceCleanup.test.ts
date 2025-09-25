@@ -12,17 +12,17 @@
  *
  * Ensures robust resource management for long-running simulations.
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {Velocity} from '@plugins/rigid-body/components/Velocity';
-import {ForcesQueue} from '@plugins/rigid-body/components/ForcesQueue';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
-import {ForceApplicationSystem} from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { Velocity } from '@plugins/rigid-body/components/Velocity';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { ForceApplicationSystem } from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
 
 // Resource cleanup validator for memory and reference management
 class ResourceCleanupValidator {
@@ -251,8 +251,8 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
 
       // Run simulation to ensure components are used
       for (let frame = 0; frame < 10; frame++) {
-  (physicsSystem as any).execute([], 16);
-  forceSystem.execute([], 16);
+        (physicsSystem as any).execute([], 16);
+        forceSystem.execute([], 16);
       }
 
       // Remove all entities
@@ -373,7 +373,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue(entities);
 
       // Apply forces
-  forceSystem.execute([], 16);
+      forceSystem.execute([], 16);
 
       // Forces should be cleared after application
       expect(forces.impulses.length).toBe(0);
@@ -405,7 +405,7 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
 
       // Run simulation to generate events
       for (let frame = 0; frame < 5; frame++) {
-  (physicsSystem as any).execute([], 16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Remove all entities
@@ -419,8 +419,8 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
       // In a real implementation, we'd verify event listeners were cleaned up
       // For now, we verify the system handles empty entity lists gracefully
       expect(() => {
-  (physicsSystem as any).execute([], 16);
-  forceSystem.execute([], 16);
+        (physicsSystem as any).execute([], 16);
+        forceSystem.execute([], 16);
       }).not.toThrow();
     });
   });
@@ -534,8 +534,8 @@ describe('Rigid Body Plugin - Resource Cleanup Validation', () => {
 
       // Run extensive simulation
       for (let frame = 0; frame < 50; frame++) {
-  (physicsSystem as any).execute([], 16);
-  forceSystem.execute([], 16);
+        (physicsSystem as any).execute([], 16);
+        forceSystem.execute([], 16);
       }
 
       // Remove all entities

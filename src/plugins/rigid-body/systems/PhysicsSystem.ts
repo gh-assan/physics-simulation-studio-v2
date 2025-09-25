@@ -21,6 +21,39 @@ export class PhysicsSystem extends System {
   execute = (_entities: any[], deltaTime: number): void => {
     this.physicsEngine.step();
 
+    // Adapter population: if the adapter already has externally provided snapshots (e.g. in tests),
+    // we respect them for this frame; otherwise we populate from live Rapier bodies. This preserves
+    // test ability to inject a predetermined transform snapshot before execute() to verify syncing.
+    if (this.adapter) {
+      const preProvided = this.adapter.consumeActiveBodies();
+      if (!preProvided.length) {
+        const active: any[] = [];
+        const entities = this.world.getEntities();
+        for (const ent of entities) {
+          const pb: any = ent.getComponent?.(PhysicsBody as any);
+          if (!pb || !pb.rapierBody) continue;
+          const rb = pb.rapierBody;
+          try {
+            const t = rb.translation?.();
+            const r = rb.rotation?.();
+            if (t && r) {
+              active.push({
+                entityId: ent.id,
+                translation: { x: t.x, y: t.y, z: t.z },
+                rotation: { x: r.x, y: r.y, z: r.z, w: r.w }
+              });
+            }
+          } catch { /* ignore per-body errors to keep frame resilient */ }
+        }
+        this.adapter.setActiveBodies(active);
+      } else {
+        // Re-inject the preProvided snapshot because consumeActiveBodies returns a clone.
+        this.adapter.setActiveBodies(preProvided);
+      }
+      // Ensure collisions array defined
+      if (!this.adapter.consumeCollisions().length) this.adapter.setCollisions([]);
+    }
+
     if (this.adapter) {
       // Sync transforms
       const bodies = this.adapter.consumeActiveBodies();

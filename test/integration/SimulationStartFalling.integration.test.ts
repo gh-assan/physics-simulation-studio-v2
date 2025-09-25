@@ -1,5 +1,5 @@
-import { Studio } from '@studio/Studio';
 import { Position } from '@plugins/rigid-body/components/Position';
+import { Studio } from '@studio/Studio';
 
 // Task 16: This integration test focuses on verifying that after dispatching
 // the DOM 'studio-start-simulation' event, an entity's Y position decreases under gravity

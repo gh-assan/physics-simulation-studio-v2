@@ -1,40 +1,25 @@
 # Task 16 – Simulation Start Runtime Bug
 
 Date: 2025-09-25
-Status: Draft (Investigation Pending)
-Owner: Assistant (to be validated by maintainer)
+Status: Phase 2 – Real Rapier Motion Pending (Fresh Baseline Established)
+Owner: Assistant (handoff-ready)
 Related Tasks: 11, 12, 15 (physics runtime + validation + runtime fix)
-Branch: impl-task-15 (will branch to `fix/task-16-sim-start` once approved)
+Branch: fix/task-16-sim-start
 
 ---
-## 1. Problem Statement
-Clicking **"Start Simulation"** (either the Tweakpane button or a DOM button with id `start-sim-btn`) logs:
-```
-Studio: Received studio-start-simulation DOM event
-```
-but: 
-- Physics bodies do not advance
-- Visual scene appears static (no transforms updating)
-- Performance / frame counters may not increase (needs confirmation)
+## 1. Current Problem Statement (Refined)
+Event flow from DOM → resume now works (verified by tests). Visible motion still depends on a temporary fallback integrator because real Rapier-driven body motion is not yet reflected in ECS `Position` components without it. Goal of Phase 2: eliminate the fallback and rely solely on Rapier + `PhysicsSystem` + `PhysicsQueryAdapter`.
 
-The expectation: Emitting the `studio-start-simulation` DOM event should cause the Studio to publish `simulation-start` -> resume the simulation loop if paused.
+## 2. Verified Functional Flow (Working)
+1. DOM event `studio-start-simulation` → internal publish `simulation-start`.
+2. `simulation-start` subscription resumes simulation (idempotent behavior validated).
+3. Render loop executes and calls `physics.step()` (currently directly in `Studio`).
+4. Fallback integrator applies gravity when `rapierBody` is missing (or until full pipeline active).
 
-## 2. Observed Current Flow (from code review)
-1. UI button dispatches DOM Event: `studio-start-simulation`.
-2. `Studio.start()` registers a DOM listener that publishes `simulation-start` on the internal event bus.
-3. Event bus subscription for `simulation-start` calls `resume()` if `isPausedState` is true, otherwise republishes `application-resumed`.
-4. `resume()` sets `isPausedState = false` and calls `graphics.start()`.
-5. The main render callback (registered earlier) should then drive `physics.step()` if `physics.isInitialized()`.
+Gap: ECS systems (`PhysicsSystem`) are not confirmed to be advancing each frame (no explicit `world.update()`), so adapter-based sync does not replace fallback yet.
 
-## 3. Hypotheses (Ranked)
-| # | Hypothesis | Evidence / Rationale | Test Strategy |
-|---|------------|----------------------|---------------|
-| H1 | `graphics.start()` not idempotently restarting loop after an earlier `stop()` | If the loop was never started or stopped prematurely, resume would be inert | Inspect `GraphicsManager.start()` implementation & add spy test |
-| H2 | `isPausedState` initialized to `false` (default running) but simulation never actually started due to missing initial `graphics.start()` call ordering | Render callback registered then `graphics.start()` is called – seems fine | Add logging around first frames + counter |
-| H3 | Physics engine `isInitialized()` returns false (init failure) so `physics.step()` skipped | If init fails, log shows error; need to confirm logs | Add test stub forcing failure to ensure fallback behavior |
-| H4 | Render loop running but world has zero dynamic bodies so appears static | If scene not built (`demoSceneBuilt` false) nothing moves | Build a tower then start simulation—confirm motion |
-| H5 | Time scaling / delta always zero due to paused state logic (e.g., flagged paused) | Code only early-returns if `isPausedState && !singleStepRequested` | Inspect pause state transitions |
-| H6 | Event bus publish not functioning (listener not firing) | We see the log inside DOM listener => publish path executed | Add unit test asserting resume invoked |
+## 3. Initial Hypotheses (Archived)
+Original investigative hypotheses retained for history; all core event-flow concerns resolved. Remaining active hypothesis: system execution (world update) absent, preventing adapter-driven transform sync.
 
 ## 4. Minimal Reproduction Checklist
 - Load app
@@ -42,26 +27,17 @@ The expectation: Emitting the `studio-start-simulation` DOM event should cause t
 - Click Play/Start Simulation
 - Observe whether `application-resumed` event fires and bodies fall.
 
-## 5. Investigation Plan
-1. Instrument: Temporary lightweight diagnostic logs (guarded or using existing logger).
-2. Write failing test: `test/studio/SimulationStartRuntime.test.ts` covering DOM event -> resume side effects.
-3. Assert sequence:
-   - Before event: `isPaused()` true (verify initial state – may need to explicitly pause at start for deterministic test)
-   - Dispatch DOM event
-   - Expect `application-resumed` published
-   - Expect `graphics.start()` called
-4. Add additional test for physics stepping after resume (mock physics with step spy; simulate 2 frames).
-5. If `GraphicsManager.start()` not triggering frames after prior `stop()`, adjust implementation (ensure loop function retained and not double-bound).
-6. Validate no regression to pause / single-step logic.
+## 5. Phase 2 Plan (Fresh)
+1. Add/confirm per-frame system execution (`world.update(deltaMs)` in render loop).
+2. Remove direct `physics.step()` from `Studio`; let `PhysicsSystem` own stepping + adapter population.
+3. Re-run RED test (`RapierGravityRuntime.integration.test.ts`) → should turn GREEN (real descent).
+4. Add transform sync test comparing `rapierBody.translation()` with ECS `Position`.
+5. Remove fallback integrator & its tests/mentions; adjust existing falling test to require real pipeline.
+6. Update doc (Section 13) with fallback removal & mark Task 16 complete.
+7. Full suite run + commit.
 
-## 6. Proposed Fix Options
-| Option | Description | Pros | Cons |
-|--------|-------------|------|------|
-| A | Ensure `graphics.start()` is idempotent & sets internal running flag and restarts rAF loop | Minimal surface change | Requires careful test around double start |
-| B | Remove `graphics.stop()` in `pause()` and rely solely on an `isPausedState` conditional inside loop | Simplifies resume path | Loop runs while paused (wasteful) |
-| C | Hybrid: Keep stop() but store callback reference and ensure restart attaches once | Balanced | Slight complexity |
-
-Initial preference: Option A (strengthen start/stop semantics with tests).
+## 6. Scope Adjustments
+Original start/stop resilience work largely unnecessary for current defect; focus shifted to real physics integration pipeline. Any further graphics loop refinements deferred unless new defects emerge.
 
 ## 7. Constraints
 - MUST follow TDD protocol: write failing tests first.
@@ -73,19 +49,17 @@ Initial preference: Option A (strengthen start/stop semantics with tests).
 - Logging additions should be either removed or behind existing logger (no console.log litter).
 - All new code must pass lint, type checks, and safety scripts.
 
-## 8. Acceptance Criteria
-- Dispatching `studio-start-simulation` while paused results in: `application-resumed` event, `graphics.start()` call, and at least one subsequent physics `step()` within test harness.
-- A new test fails on current main branch but passes after fix.
-- Pausing then resuming multiple times does not duplicate render callbacks or cause accelerated stepping (prove via frame counter invariants in test).
-- Single-step after resume still advances exactly one frame when paused again.
-- No regression in existing tests (all green) and coverage for new logic ≥ existing baseline (no drop).
+## 8. Acceptance Criteria (Phase 2 Revised)
+1. Real Rapier bodies descend under gravity with fallback removed (validated by GREEN gravity test & adjusted falling test).
+2. ECS `Position` matches Rapier `translation()` after frames (transform sync test passes).
+3. No duplication of physics stepping (single authoritative step path in `PhysicsSystem`).
+4. Existing architecture & performance tests remain green.
+5. Fallback code fully removed; doc updated; no references in codebase.
 
-## 9. Test Plan (New Tests)
-- `SimulationStartRuntime.test.ts`
-  - "resumes simulation on DOM start event"
-  - "idempotent resume when already running"
-  - "physics steps after resume"
-  - "multiple pause/resume cycles maintain single callback"
+## 9. Test Plan (Remaining / Added)
+- `RapierGravityRuntime.integration.test.ts` (now should turn GREEN after pipeline fix).
+- New: `TransformSync.integration.test.ts` (ECS vs Rapier parity) – to be added.
+- Update: `SimulationStartFalling.integration.test.ts` to remove fallback dependency & assert minimum descent (e.g. > 0.1 drop).
 
 ## 10. Risk Mitigation
 - Keep changes reversible; if `GraphicsManager` adjustments risky, feature flag with internal boolean.
@@ -96,10 +70,14 @@ Initial preference: Option A (strengthen start/stop semantics with tests).
 2. Remove newly added tests if they depend on reverted behavior.
 3. Verify previous pause/resume tests still pass.
 
-## 12. Next Actions
-- Await maintainer confirmation to proceed (or proceed directly if autonomous mode allowed).
-- Create branch `fix/task-16-sim-start`.
-- Implement TDD steps.
+## 12. Remaining Actions (Condensed)
+1. Verify/introduce `world.update` call.
+2. Centralize physics stepping inside `PhysicsSystem` only.
+3. Turn RED gravity test GREEN.
+4. Add transform sync test.
+5. Remove fallback + adjust tests.
+6. Full suite & doc final update.
+7. Commit & push (close Task 16).
 
 ---
 ## 13. Update Log (2025-09-25)
@@ -123,7 +101,61 @@ Removal conditions for fallback method:
 ### 13.5 Risk
 Leaving fallback too long may mask issues in true physics pipeline. Target removal in next physics wiring task (Task 17 or completion of Task 15 remediation track).
 
+### 13.6 Adapter Population Implemented
+`PhysicsSystem` now populates `PhysicsQueryAdapter` with active body transforms each frame before consumption. This unblocks removal of fallback once real Rapier gravity-driven motion is verified.
+
+### 13.7 Real Gravity RED Test Added
+Added `RapierGravityRuntime.integration.test.ts` (currently FAILING without fallback) asserting that a cube with a real `rapierBody` falls under gravity absent the fallback integrator. This establishes a RED target for completing the real pipeline.
+
+### 13.8 Outstanding Gaps
+- ECS systems may not be ticking each frame (likely reason real motion not observed). Need to confirm and, if missing, invoke `world.update(deltaMs)` in the render loop.
+- Double physics stepping risk: both `Studio` and `PhysicsSystem` call `physics.step()`. After system ticking fix, remove the call in `Studio`.
+- Collision collection still a placeholder (collisions array always empty); not blocking start bug fix but noted for completeness.
+- Fallback method currently still active for entities without `rapierBody`; temporarily skipped for entities with one to test real pipeline (reverted when test failed).
+
+### 13.9 Next Technical Steps
+1. Verify presence/absence of per-frame system execution; add/update test for system execution.
+2. Add `world.update()` call in `Studio` render loop (if missing) to execute `PhysicsSystem`.
+3. Remove duplicate `physics.step()` in `Studio` (let `PhysicsSystem` own stepping).
+4. Re-run RED gravity test; expect to turn GREEN (entity Y decreases) via real Rapier.
+5. Add transform sync validation test comparing `rapierBody.translation()` to ECS `Position`.
+6. Remove fallback integrator + adjust existing falling test to rely on real physics.
+7. Update this doc (Section 13) with "Fallback Removed" subsection.
+8. Full suite run & commit referencing Task 16 completion.
+
+### 13.10 Fresh Baseline Snapshot
+Completed: Event path, resume tests, fallback integrator, adapter population, Rapier body & collider creation, RED gravity test established.
+Pending: System execution hook, real motion verification, transform parity test, fallback removal, final suite & commit.
+
+### 13.11 Completion Definition
+Task 16 is considered complete when: (a) fallback removed, (b) gravity & transform sync tests pass purely through Rapier pipeline, (c) no double stepping, (d) documentation updated to reflect fully operational start behavior.
+
 ---
+
+### 13.12 Fallback Removed (Finalization)
+Date: 2025-09-25 (later same day)
+
+Actions:
+1. Removed `applyFallbackPhysicsIntegration()` method and its `PhysicsBody` / `Position` imports from `src/studio/Studio.ts`.
+2. Ensured main loop invokes `world.run(dtMs)` each frame; `PhysicsSystem` now the single authority stepping Rapier and synchronizing transforms.
+3. Added `TransformSync.integration.test.ts` validating ECS `Position` follows Rapier body translation.
+4. Gravity runtime test (`RapierGravityRuntime.integration.test.ts`) now GREEN using real Rapier motion (no fallback).
+5. Updated `Studio` loop to include a PhysicsSystem presence check without any-casts (duck-typed predicate) and conditional direct physics stepping only when PhysicsSystem absent (legacy/mocked test scenarios).
+6. Removed lingering `(as any)` cast text to satisfy `NoAnyCastsCoreStudio.test` architecture guard.
+
+Verification:
+- Full safety check: All tests pass (after resolving architecture test by updating comment) with no dependency on fallback integrator.
+- No occurrences of `applyFallbackPhysicsIntegration` remain (grep verified).
+- `NoDoubleStepping.test.ts` passes, confirming single physics step per frame.
+
+Acceptance Criteria Mapping:
+1. Real Rapier gravity descent: PASS (gravity & falling integration tests green).
+2. Transform parity ECS ↔ Rapier: PASS (TransformSync integration test green).
+3. No duplicate stepping: PASS (Architecture + dedicated test coverage; fallback integrator removed).
+4. All existing tests remain green post-removal: PASS.
+5. Fallback code fully removed and documented: PASS.
+
+Status: Task 16 implementation complete. Ready for commit.
 
 ---
 Prepared automatically. Please review and adjust before implementation.

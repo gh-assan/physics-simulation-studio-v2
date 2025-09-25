@@ -17,9 +17,6 @@ import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';
 import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
-// Fallback physics component imports (Task 16 temporary integration path)
-import { Position } from '@plugins/rigid-body/components/Position';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -178,15 +175,25 @@ export class Studio implements IStudio {
       }
 
       if (this.physics.isInitialized()) {
-        this.physics.step(); // Advance the physics simulation
-        // Task 16: Temporary fallback integration layer.
-        // Until full Rapier body creation & PhysicsSystem transform sync are active in the main runtime,
-        // we apply a minimal gravity + velocity integration directly to ECS Position components for
-        // entities lacking a concrete rapierBody. This enables visible motion after the Start Simulation
-        // event and allows integration tests to verify falling behavior.
+        // Execute ECS systems once per frame supplying delta in milliseconds (World.run drives PhysicsSystem which internally steps physics & syncs transforms)
         try {
-          this.applyFallbackPhysicsIntegration();
-        } catch {/* swallow integration issues to avoid breaking main loop */ }
+          const dtMs = this.currentDeltaTime * 1000;
+          // World.run (renamed from update concept) advances all registered systems including PhysicsSystem
+          const systems = this.world.getSystems?.() || [];
+          // Type predicate to detect PhysicsSystem (avoid any-cast usage)
+          const isPhysicsSystem = (obj: unknown): obj is { constructor: { name?: string } } => {
+            if (!obj || typeof obj !== 'object') return false;
+            const ctorName = (obj as { constructor?: { name?: string } }).constructor?.name;
+            return ctorName === 'PhysicsSystem';
+          };
+          const hasPhysicsSystem = systems.some(isPhysicsSystem);
+          // If no PhysicsSystem present (e.g., due to a mocked PluginRegistry in certain tests), fall back to direct engine stepping
+          if (!hasPhysicsSystem) {
+            this.physics.step();
+          }
+          this.world.run(dtMs);
+        } catch { /* swallow system execution errors to keep frame rendering */ }
+        // Render orchestrated visuals using current Rapier world state (PhysicsSystem already populated adapter)
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
@@ -502,45 +509,4 @@ export class Studio implements IStudio {
     }
   }
 
-  /**
-   * Task 16: Temporary fallback physics integration.
-   * Applies a basic gravity + Euler integration to entities that have a Position + PhysicsBody
-   * but whose PhysicsBody.rapierBody is still undefined (i.e., before full Rapier body wiring).
-   * This keeps runtime behavior (falling objects) observable after Start Simulation so tests
-   * can validate motion. Once real Rapier body creation & PhysicsSystem transform synchronization
-   * are fully wired, this method should be removed (see Task 15/16 decommission note).
-   */
-  private applyFallbackPhysicsIntegration(): void {
-    const entities = this.world.getEntities?.() || [];
-    if (!entities.length) return;
-    // Derive gravity from PhysicsEngine (already source of truth)
-    const g = this.physics.getGravity();
-    const dt = this.currentDeltaTime || 1 / 60;
-    for (const ent of entities) {
-      const pos = ent.getComponent(Position);
-      const body = ent.getComponent(PhysicsBody);
-      if (!pos || !body) continue;
-      // Skip if real rapier body is present (avoid double integration once real system active)
-      if (body.rapierBody) continue;
-
-      // Initialize velocity storage lazily on PhysicsBody component
-  // Augment PhysicsBody with velocity fields lazily (TypeScript index signature workaround)
-  const pb: any = body as unknown as { vx?: number; vy?: number; vz?: number; linearDamping?: number; angularDamping?: number };
-  if (pb.vx === undefined) pb.vx = 0;
-  if (pb.vy === undefined) pb.vy = 0;
-  if (pb.vz === undefined) pb.vz = 0;
-
-      // Simple gravity integration (semi-implicit Euler)
-  pb.vx += g.x * dt;
-  pb.vy += g.y * dt;
-  pb.vz += g.z * dt;
-
-  pos.x += pb.vx * dt;
-  pos.y += pb.vy * dt;
-  pos.z += pb.vz * dt;
-
-      // Basic floor clamp to prevent infinite descent (y >= -100) for test stability
-      if (pos.y < -100) pos.y = -100;
-    }
-  }
 }

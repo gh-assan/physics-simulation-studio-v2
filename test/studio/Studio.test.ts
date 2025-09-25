@@ -67,12 +67,16 @@ describe('Studio Application Loop', () => {
     expect(metrics).toHaveProperty('totalFrames');
   });
 
-  it('should call physics.step() in the main loop', async () => {
+  it('should advance simulation via world.run (PhysicsSystem owns stepping)', async () => {
     await studio.start();
-    // Simulate one animation frame
+    const worldRun = (studio.world as any).run || jest.fn();
+    if (!(studio.world as any).run) {
+      (studio.world as any).run = jest.fn();
+    } else {
+      jest.spyOn(studio.world as any, 'run');
+    }
     const renderCallback = (studio.graphics.addRenderCallback as jest.Mock).mock.calls[0][0];
-    renderCallback(0.016); // Simulate a delta time
-
-    expect(mockPhysicsEngine.step).toHaveBeenCalled();
+    renderCallback(0.016);
+    expect((studio.world as any).run).toHaveBeenCalled();
   });
 });

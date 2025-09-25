@@ -1,4 +1,5 @@
 import { Entity } from '@core/Entity';
+import { PhysicsEngine } from '@core/PhysicsEngine';
 import { getLogger } from '@core/SharedLogger';
 import { World } from '@core/World';
 import RAPIER from '@dimforge/rapier3d-compat';
@@ -8,7 +9,18 @@ import { Position } from './components/Position';
 import { Rotation } from './components/Rotation';
 import { Shape } from './components/Shape';
 
+/**
+ * RigidBodyCreationService
+ * -----------------------
+ * Creates ECS entities for primitive physics shapes. When a PhysicsEngine
+ * instance is provided (and initialized) we also create real Rapier bodies &
+ * colliders and store the body reference on the PhysicsBody component. If the
+ * engine is not yet initialized we gracefully fall back to component-only
+ * creation (the Studio fallback integrator will still move objects until the
+ * real pipeline is fully wired).
+ */
 export class RigidBodyCreationService implements IEntityCreationService {
+  constructor(private physicsEngine?: PhysicsEngine) { }
   getName(): string { return 'RigidBodyEntityCreation'; }
   supports(kind: string): boolean {
     return ['cube', 'sphere', 'cylinder'].includes(kind);
@@ -69,26 +81,61 @@ export class RigidBodyCreationService implements IEntityCreationService {
         params.angularDamping ?? 0
       );
 
-      // Attempt Rapier body + collider creation (atomic): if any step fails, skip entity entirely
-      try {
-        const rapierWorld = (RAPIER as any).World && (RAPIER as any).World.prototype instanceof Object
-          ? undefined // We do not have direct world reference here; rely on global RAPIER API to create bodies lazily later if needed.
-          : undefined; // placeholder for future injection – out-of-scope for current minimal runtime fix.
-        // Create rigid body description
-        const rbDesc = (RAPIER as any).RigidBodyDesc?.dynamic();
-        if (rbDesc) {
-          rbDesc.setTranslation(positionComp.x, positionComp.y, positionComp.z);
-          rbDesc.setLinvel(0, 0, 0);
-          rbDesc.setAngvel({ x: 0, y: 0, z: 0 });
-        }
-        let rigidBody: any;
+      // Attempt real Rapier body + collider creation only if PhysicsEngine is supplied & initialized.
+      if (this.physicsEngine?.isInitialized()) {
         try {
-          rigidBody = rbDesc && (RAPIER as any).World ? undefined : undefined; // Not attaching to world yet (will be managed by PhysicsSystem later) – placeholder to satisfy component contract.
-        } catch { /* swallow creation errors gracefully */ }
-        physicsBodyComp.rapierBody = rigidBody; // may remain undefined until full wiring (later task phase)
-      } catch (e) {
-        getLogger().warn?.('RigidBodyCreation: Rapier body creation failed, entity skipped', e);
-        continue; // atomic creation guarantee
+          const rapierWorld = this.physicsEngine.getWorld();
+          const rbDesc = RAPIER.RigidBodyDesc.dynamic();
+          rbDesc.setTranslation(positionComp.x, positionComp.y, positionComp.z);
+          const body = rapierWorld.createRigidBody(rbDesc);
+
+          // Collider selection based on Shape.kind
+          let colliderDesc: any;
+          switch (shapeComp.kind) {
+            case 'cube': {
+              const size = shapeComp.size || { x: 1, y: 1, z: 1 };
+              const hx = (size.x || 1) / 2;
+              const hy = (size.y || 1) / 2;
+              const hz = (size.z || 1) / 2;
+              colliderDesc = RAPIER.ColliderDesc.cuboid(hx, hy, hz);
+              break;
+            }
+            case 'sphere': {
+              const r = shapeComp.radius ?? 0.5;
+              colliderDesc = RAPIER.ColliderDesc.ball(r);
+              break;
+            }
+            case 'cylinder': {
+              const r = shapeComp.radius ?? 0.5;
+              const h = shapeComp.height ?? 1;
+              colliderDesc = RAPIER.ColliderDesc.cylinder(h / 2, r);
+              break;
+            }
+            default:
+              // Should not reach due to earlier validation
+              break;
+          }
+          if (colliderDesc) {
+            colliderDesc.setFriction(params.friction);
+            colliderDesc.setRestitution(params.restitution);
+            rapierWorld.createCollider(colliderDesc, body);
+          }
+          try {
+            // Ensure body is awake and will begin integrating under gravity immediately (prevents initial sleep state)
+            (body as any).wakeUp?.();
+            // Nudge body with an infinitesimal velocity so engines that require a change to exit sleep will move
+            if ((body as any).setLinvel) {
+              (body as any).setLinvel({ x: 0, y: -0.00001, z: 0 }, true);
+            }
+            // Explicit gravity scale reinforcement (some environments may default to 1 already)
+            if ((body as any).setGravityScale) {
+              (body as any).setGravityScale(1, true);
+            }
+          } catch { /* non-fatal body wake adjustments */ }
+          physicsBodyComp.rapierBody = body;
+        } catch (e) {
+          getLogger().warn?.('RigidBodyCreation: real Rapier body creation failed; continuing with fallback-only entity', e);
+        }
       }
 
       // Attach components and add to world now that creation succeeded

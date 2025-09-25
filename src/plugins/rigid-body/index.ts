@@ -15,14 +15,16 @@ import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { IParameterSchema } from '@interfaces/IParameterSchema';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
+import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
   private creationService: IEntityCreationService;
+  private adapter: PhysicsQueryAdapter | undefined;
   constructor(private physicsEngine: PhysicsEngine, private ecsWorld: ECSWorld) {
     // Systems are now lazily created during register() when the true event bus is available.
     // This avoids constructing systems with invalid placeholder dependencies.
-    this.creationService = new RigidBodyCreationService();
+    this.creationService = new RigidBodyCreationService(physicsEngine);
   }
 
   getName(): string {
@@ -30,10 +32,12 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   }
 
   register(rapierWorld: RapierWorld, context: IStudio): void {
+    // Lazy create adapter at registration time so PhysicsSystem can both populate and consume it.
+    this.adapter = new PhysicsQueryAdapter();
     // Construct systems in explicit order: force application -> physics -> debug -> metrics -> input
     this.systems = [
       new ForceApplicationSystem(context.world as any, context.eventBus as any),
-      new PhysicsSystem(this.physicsEngine, context.world),
+      new PhysicsSystem(this.physicsEngine, context.world, this.adapter, context.eventBus as any),
       new RigidBodyDebugSystem(context.world as any, context.eventBus as any),
       new MetricsSamplerSystem(context.world as any, context.eventBus as any),
       new InputSystem(context.world as any, context.eventBus as any),

@@ -139,8 +139,8 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
 
       // Update systems
   (physicsSystem as any).execute([], 16);
-      debugSystem.update(16);
-      metricsSystem.update(16);
+    debugSystem.update(16);
+    (metricsSystem as any).execute([], 16);
 
       // Simulate performance stats publication
       eventBus.publish('performance-stats', {

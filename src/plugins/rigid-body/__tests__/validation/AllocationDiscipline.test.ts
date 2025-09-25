@@ -137,8 +137,8 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     const warmupFrames = 10;
     for (let frame = 0; frame < warmupFrames; frame++) {
   (physicsSystem as any).execute([], 16);
-      debugSystem.update(16);
-      metricsSystem.update(16);
+    debugSystem.update(16);
+    (metricsSystem as any).execute([], 16);
     }
 
     // Start tracking allocations after warmup
@@ -170,8 +170,8 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
       // Update systems - should not allocate in steady state
   (physicsSystem as any).execute([], 16);
-      debugSystem.update(16);
-      metricsSystem.update(16);
+    debugSystem.update(16);
+    (metricsSystem as any).execute([], 16);
     }
 
     // Verify allocation discipline
@@ -251,7 +251,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     // Run for multiple sampling intervals
     const totalFrames = 90; // 3 sampling intervals (sampleEvery = 30)
     for (let frame = 0; frame < totalFrames; frame++) {
-      metricsSystem.update(16);
+  (metricsSystem as any).execute([], 16);
 
       // Publish performance stats every frame (as Studio would)
       eventBus.publish('performance-stats', {

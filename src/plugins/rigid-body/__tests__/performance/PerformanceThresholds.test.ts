@@ -80,7 +80,7 @@ describe('Rigid Body Performance Thresholds', () => {
     const received: any[] = [];
     eventBus.subscribe('performance-stats' as any, p => received.push(p));
 
-    metricsSystem.update(16);
+  (metricsSystem as any).execute([], 16);
     eventBus.publish('performance-stats' as any, {
       fps: 60,
       frameTime: 16.6,
@@ -180,7 +180,7 @@ describe('Rigid Body Performance Thresholds', () => {
     // Measure system update time
     const startTime = performance.now();
   (physicsSystem as any).execute([], 16);
-    metricsSystem.update(16);
+  (metricsSystem as any).execute([], 16);
     const endTime = performance.now();
 
     const systemUpdateTime = endTime - startTime;

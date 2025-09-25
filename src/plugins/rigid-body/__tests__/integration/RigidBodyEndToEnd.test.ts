@@ -76,7 +76,7 @@ describe('RigidBody Integration: force -> physics -> collision -> metrics', () =
       }
 
   (physicsSystem as any).execute([], 16);
-      metricsSystem.update(16);
+  (metricsSystem as any).execute([], 16);
       // Simulate Studio's performance-stats publication each frame
       eventBus.publish('performance-stats' as any, { fps: 60, frameTime: 16.6, totalFrames: frame + 1 });
     }

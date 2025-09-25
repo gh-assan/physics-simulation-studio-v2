@@ -16,7 +16,7 @@ describe('System Method Conformity (Task 15)', () => {
   it('migrated systems expose own execute() (incremental one-by-one migration)', () => {
     // Incremental strategy: only assert for systems that have been migrated so far.
     // Update this list with each one-by-one migration commit; final commit will remove whitelist and require all.
-  const migrated = ['ForceApplicationSystem', 'PhysicsSystem'];
+  const migrated = ['ForceApplicationSystem', 'PhysicsSystem', 'MetricsSamplerSystem'];
     const systems = studio.world.getSystems();
     const offenders: string[] = [];
     for (const sys of systems as any[]) {

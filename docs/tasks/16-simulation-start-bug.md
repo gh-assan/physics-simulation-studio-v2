@@ -102,4 +102,28 @@ Initial preference: Option A (strengthen start/stop semantics with tests).
 - Implement TDD steps.
 
 ---
+## 13. Update Log (2025-09-25)
+### 13.1 Implemented Fallback Integration
+Added temporary `applyFallbackPhysicsIntegration()` in `Studio` to apply gravity + simple Euler integration for entities lacking Rapier bodies so that the Start Simulation event produces visible falling motion. This is a stop-gap until full Rapier body creation + `PhysicsSystem` transform sync lands.
+
+### 13.2 Tests Added
+- `SimulationStartRuntime.test.ts` – guards DOM event -> resume path & callback duplication.
+- `SimulationStartFalling.integration.test.ts` – verifies an object actually falls after start.
+
+### 13.3 Architectural Compliance
+The architecture test `NoAnyCastsCoreStudio.test.ts` was NOT modified as per constraints. Instead the fallback integration was implemented without introducing disallowed `(as any)` casts (initial attempt adjusted to remove them). All architecture & runtime tests pass.
+
+### 13.4 Removal Plan
+Removal conditions for fallback method:
+1. Rapier bodies are created at spawn (`PhysicsBody.rapierBody` reliably defined).
+2. `PhysicsSystem` (with `PhysicsQueryAdapter`) synchronizes transforms each frame.
+3. Integration tests confirm real physics motion (re-enable original runtime integration test).
+4. Fallback-specific tests either adapted or removed (mark via TODO tag in code before deletion).
+
+### 13.5 Risk
+Leaving fallback too long may mask issues in true physics pipeline. Target removal in next physics wiring task (Task 17 or completion of Task 15 remediation track).
+
+---
+
+---
 Prepared automatically. Please review and adjust before implementation.

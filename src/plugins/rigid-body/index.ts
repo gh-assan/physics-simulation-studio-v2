@@ -14,8 +14,9 @@ import { RigidBodyDebugSystem } from './systems/RigidBodyDebugSystem';
 import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { IParameterSchema } from '@interfaces/IParameterSchema';
-import { RigidBodyCreationService } from './RigidBodyCreationService';
 import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
+import { RigidBodyCreationService } from './RigidBodyCreationService';
+import { RigidBodyRenderer } from './RigidBodyRenderer';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
@@ -43,6 +44,13 @@ export class RigidBodyPlugin implements ISimulationPlugin {
       new InputSystem(context.world as any, context.eventBus as any),
     ];
     for (const system of this.systems) context.world.addSystem(system);
+
+    // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
+    try {
+      const renderer = new RigidBodyRenderer((context.graphics as any), context.world as any);
+      (context as any).renderOrchestrator?.registerRenderer(renderer);
+      context.logger.info?.('RigidBodyPlugin: RigidBodyRenderer registered via plugin.');
+    } catch { /* swallow renderer registration issues (e.g., headless test env) */ }
   }
 
   getSystems(): System[] {

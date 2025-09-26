@@ -21,45 +21,34 @@ export class PhysicsSystem extends System {
   execute = (_entities: any[], deltaTime: number): void => {
     this.physicsEngine.step();
 
-    // Adapter population: if the adapter already has externally provided snapshots (e.g. in tests),
-    // we respect them for this frame; otherwise we populate from live Rapier bodies. This preserves
-    // test ability to inject a predetermined transform snapshot before execute() to verify syncing.
+    // 1. Rebuild active bodies snapshot (no reuse of previous frame caches)
     if (this.adapter) {
-      const preProvided = this.adapter.consumeActiveBodies();
-      if (!preProvided.length) {
-        const active: any[] = [];
-        const entities = this.world.getEntities();
-        for (const ent of entities) {
-          const pb: any = ent.getComponent?.(PhysicsBody as any);
-          if (!pb || !pb.rapierBody) continue;
+      const active: any[] = [];
+      const entities = this.world.getEntities();
+      for (const ent of entities) {
+        const pb: any = ent.getComponent?.(PhysicsBody as any);
+        if (!pb || !pb.rapierBody) continue;
+        try {
           const rb = pb.rapierBody;
-          try {
-            const t = rb.translation?.();
-            const r = rb.rotation?.();
-            if (t && r) {
-              active.push({
-                entityId: ent.id,
-                translation: { x: t.x, y: t.y, z: t.z },
-                rotation: { x: r.x, y: r.y, z: r.z, w: r.w }
-              });
+          const tRaw = rb.translation?.();
+          const rRaw = rb.rotation?.();
+            if (tRaw && rRaw) {
+              // Copy primitives immediately (avoid holding onto internal objects)
+              const t = { x: +tRaw.x, y: +tRaw.y, z: +tRaw.z };
+              const r = { x: +rRaw.x, y: +rRaw.y, z: +rRaw.z, w: +rRaw.w };
+              active.push({ entityId: ent.id, translation: t, rotation: r });
             }
-          } catch { /* ignore per-body errors to keep frame resilient */ }
-        }
-        this.adapter.setActiveBodies(active);
-      } else {
-        // Re-inject the preProvided snapshot because consumeActiveBodies returns a clone.
-        this.adapter.setActiveBodies(preProvided);
+        } catch { /* ignore per-body errors */ }
       }
-      // Ensure collisions array defined
+      this.adapter.setActiveBodies(active);
       if (!this.adapter.consumeCollisions().length) this.adapter.setCollisions([]);
     }
 
+    // 2. Sync snapshot -> ECS components
     if (this.adapter) {
-      // Sync transforms
       const bodies = this.adapter.consumeActiveBodies();
       if (bodies.length) {
-        const entities = this.world.getEntities();
-        const map = new Map(entities.map(e => [e.id, e] as const));
+        const map = new Map(this.world.getEntities().map(e => [e.id, e] as const));
         for (const b of bodies) {
           const ent = map.get(b.entityId);
           if (!ent) continue;
@@ -69,7 +58,7 @@ export class PhysicsSystem extends System {
           if (rot) { rot.x = b.rotation.x; rot.y = b.rotation.y; rot.z = b.rotation.z; rot.w = b.rotation.w; }
         }
       }
-      // Publish collisions with deduplication (Hard Constraint #5)
+      // Publish collisions (unchanged logic)
       const collisions = this.adapter.consumeCollisions();
       if (collisions.length && this.eventBus) {
         const uniqueCollisions = this.deduplicateCollisions(collisions);
@@ -78,21 +67,22 @@ export class PhysicsSystem extends System {
         }
       }
     }
-    // Simple placeholder damping application on PhysicsBody velocity fields if present
+
+    // 3. Apply damping (unchanged semantics)
     const entities = this.world.getEntities();
     const dtSeconds = (deltaTime || 0) / 1000;
     if (dtSeconds > 0) {
       for (const ent of entities) {
-        const physicsBody: any = ent.getComponent?.(PhysicsBody as any);
-        if (physicsBody && (physicsBody.linearDamping > 0 || physicsBody.angularDamping > 0)) {
-          const linearFactor = Math.max(0, 1 - physicsBody.linearDamping * dtSeconds);
-          if (physicsBody.vx !== undefined) physicsBody.vx *= linearFactor;
-          if (physicsBody.vy !== undefined) physicsBody.vy *= linearFactor;
-          if (physicsBody.vz !== undefined) physicsBody.vz *= linearFactor;
-          const angularFactor = Math.max(0, 1 - physicsBody.angularDamping * dtSeconds);
-          if (physicsBody.avx !== undefined) physicsBody.avx *= angularFactor;
-          if (physicsBody.avy !== undefined) physicsBody.avy *= angularFactor;
-          if (physicsBody.avz !== undefined) physicsBody.avz *= angularFactor;
+        const body: any = ent.getComponent?.(PhysicsBody as any);
+        if (body && (body.linearDamping > 0 || body.angularDamping > 0)) {
+          const linearFactor = Math.max(0, 1 - body.linearDamping * dtSeconds);
+          if (body.vx !== undefined) body.vx *= linearFactor;
+          if (body.vy !== undefined) body.vy *= linearFactor;
+          if (body.vz !== undefined) body.vz *= linearFactor;
+          const angularFactor = Math.max(0, 1 - body.angularDamping * dtSeconds);
+          if (body.avx !== undefined) body.avx *= angularFactor;
+          if (body.avy !== undefined) body.avy *= angularFactor;
+          if (body.avz !== undefined) body.avz *= angularFactor;
         }
       }
     }

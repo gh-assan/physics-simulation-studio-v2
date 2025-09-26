@@ -131,7 +131,7 @@ export class Studio implements IStudio {
 
     // Start the main update/render loop with enhanced timing
     this.lastFrameTime = performance.now();
-    // Register auxiliary visualization renderers
+    // Register auxiliary visualization renderers (only generic or cross-plugin visuals here)
     try {
       const velocityRenderer = new VelocityVectorRenderer(this.graphics, this.world);
       this.renderOrchestrator.registerRenderer(velocityRenderer);
@@ -219,18 +219,24 @@ export class Studio implements IStudio {
     // Simulation start trigger (explicit UI start button)
     this.eventBus.subscribe('simulation-start', () => {
       if (this.isPausedState) {
+        // Ensure running state; resume() itself publishes application-resumed
         this.resume();
       } else {
-        // If already running, still emit resumed semantics for idempotence diagnostics
+        // Idempotent semantics: still announce resumed so listeners relying on it fire
         this.eventBus.publish('application-resumed', {});
       }
     });
-    // Bridge DOM custom event -> event bus (for plain HTML button). Avoid any casts.
+
+    // Bridge DOM custom event -> event bus (plain HTML button). Single definitive listener (no duplication).
     if (typeof window !== 'undefined') {
       window.addEventListener('studio-start-simulation', () => {
-        // Diagnostic log for test visibility (logger handles filtering)
         this.logger.info('Studio: Received studio-start-simulation DOM event');
-        this.eventBus.publish('simulation-start', {});
+        if (this.isPausedState) {
+          this.resume(); // emits application-resumed
+        } else {
+          this.eventBus.publish('application-resumed', {}); // idempotent notification
+        }
+        this.eventBus.publish('simulation-start', {}); // semantic start event
       });
     }
 

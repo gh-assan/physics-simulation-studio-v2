@@ -38,20 +38,21 @@ describe('PhysicsSystem', () => {
     expect(physicsEngine.step).toHaveBeenCalled();
   });
 
-  it('syncs transforms from physics engine bodies to ECS components', () => {
+  it('syncs transforms from underlying rapier bodies to ECS components', () => {
     const e = new Entity();
     const pos = new Position(0, 0, 0);
     const rot = new Rotation(0, 0, 0, 1);
-    const body = new PhysicsBody(1, 0.5, 0.1);
+    // Provide a rapierBody stub with translation()/rotation()
+    const rapierBody = {
+      translation: () => ({ x: 5, y: 2, z: -3 }),
+      rotation: () => ({ x: 0, y: 0, z: 0, w: 1 })
+    };
+    const body = new PhysicsBody(1, 0.5, 0.1, rapierBody as any);
     e.addComponent(pos); e.addComponent(rot); e.addComponent(body);
     (world.getEntities as jest.Mock).mockReturnValue([e]);
-    adapter.setActiveBodies([
-      { entityId: e.id, translation: { x: 5, y: 2, z: -3 }, rotation: { x: 0, y: 0, z: 0, w: 1 } }
-    ]);
     (physicsSystem as any).execute([], 16);
-    expect(pos.x).toBe(5);
-    expect(pos.y).toBe(2);
-    expect(pos.z).toBe(-3);
+    expect({ x: pos.x, y: pos.y, z: pos.z }).toEqual({ x: 5, y: 2, z: -3 });
+    expect({ x: rot.x, y: rot.y, z: rot.z, w: rot.w }).toEqual({ x: 0, y: 0, z: 0, w: 1 });
   });
 
   it('publishes collision events from physics engine collisions', () => {

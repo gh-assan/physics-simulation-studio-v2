@@ -7,6 +7,7 @@ import { PhysicsBody } from '../components/PhysicsBody';
 import { Position } from '../components/Position';
 import { Rotation } from '../components/Rotation';
 import { PhysicsQueryAdapter } from '../physics/PhysicsQueryAdapter';
+import { Velocity } from '../components/Velocity';
 
 export class PhysicsSystem extends System {
   constructor(
@@ -32,12 +33,12 @@ export class PhysicsSystem extends System {
           const rb = pb.rapierBody;
           const tRaw = rb.translation?.();
           const rRaw = rb.rotation?.();
-            if (tRaw && rRaw) {
-              // Copy primitives immediately (avoid holding onto internal objects)
-              const t = { x: +tRaw.x, y: +tRaw.y, z: +tRaw.z };
-              const r = { x: +rRaw.x, y: +rRaw.y, z: +rRaw.z, w: +rRaw.w };
-              active.push({ entityId: ent.id, translation: t, rotation: r });
-            }
+          if (tRaw && rRaw) {
+            // Copy primitives immediately (avoid holding onto internal objects)
+            const t = { x: +tRaw.x, y: +tRaw.y, z: +tRaw.z };
+            const r = { x: +rRaw.x, y: +rRaw.y, z: +rRaw.z, w: +rRaw.w };
+            active.push({ entityId: ent.id, translation: t, rotation: r });
+          }
         } catch { /* ignore per-body errors */ }
       }
       this.adapter.setActiveBodies(active);
@@ -68,21 +69,59 @@ export class PhysicsSystem extends System {
       }
     }
 
-    // 3. Apply damping (unchanged semantics)
+    // 3. Gravity & velocity synchronization + damping
     const entities = this.world.getEntities();
     const dtSeconds = (deltaTime || 0) / 1000;
+    // Gravity retrieval: even if the underlying Rapier world is not initialized yet, we still
+    // honor the configured gravity so that the ECS fallback path (entities without rapierBody)
+    // can exhibit acceleration. Previous logic suppressed gravity until initialization which
+    // prevented the intended fallback simulation behavior and broke GravityInfluence test.
+    // If getGravity is absent (mocked engines), default to zero.
+    const gravity = (typeof (this.physicsEngine as any).getGravity === 'function')
+      ? (this.physicsEngine as any).getGravity()
+      : { x: 0, y: 0, z: 0 };
     if (dtSeconds > 0) {
       for (const ent of entities) {
-        const body: any = ent.getComponent?.(PhysicsBody as any);
-        if (body && (body.linearDamping > 0 || body.angularDamping > 0)) {
-          const linearFactor = Math.max(0, 1 - body.linearDamping * dtSeconds);
-          if (body.vx !== undefined) body.vx *= linearFactor;
-          if (body.vy !== undefined) body.vy *= linearFactor;
-          if (body.vz !== undefined) body.vz *= linearFactor;
-          const angularFactor = Math.max(0, 1 - body.angularDamping * dtSeconds);
-          if (body.avx !== undefined) body.avx *= angularFactor;
-          if (body.avy !== undefined) body.avy *= angularFactor;
-          if (body.avz !== undefined) body.avz *= angularFactor;
+        const pb: any = ent.getComponent?.(PhysicsBody as any);
+        const vel: any = ent.getComponent?.(Velocity as any);
+
+        // (a) Sync velocity from Rapier body when available (authoritative source)
+        if (pb?.rapierBody && vel) {
+          try {
+            const lv = pb.rapierBody.linvel?.();
+            if (lv) {
+              vel.linearX = +lv.x || 0;
+              vel.linearY = +lv.y || 0;
+              vel.linearZ = +lv.z || 0;
+            }
+          } catch { /* ignore velocity sync errors */ }
+        }
+
+        // (b) Apply gravity only if NO rapier body present (pure ECS fallback)
+  if (!pb?.rapierBody && vel && (gravity.x || gravity.y || gravity.z)) {
+          vel.linearX += gravity.x * dtSeconds;
+          vel.linearY += gravity.y * dtSeconds;
+            // Typically z gravity is 0; still integrate for completeness
+          vel.linearZ += gravity.z * dtSeconds;
+          // Integrate position for non-Rapier entities
+          const pos: any = ent.getComponent?.(Position as any);
+          if (pos) {
+            pos.x += vel.linearX * dtSeconds;
+            pos.y += vel.linearY * dtSeconds;
+            pos.z += vel.linearZ * dtSeconds;
+          }
+        }
+
+        // (c) Damping for legacy velocity fields on PhysicsBody (unchanged semantics)
+        if (pb && (pb.linearDamping > 0 || pb.angularDamping > 0)) {
+          const linearFactor = Math.max(0, 1 - pb.linearDamping * dtSeconds);
+          if (pb.vx !== undefined) pb.vx *= linearFactor;
+          if (pb.vy !== undefined) pb.vy *= linearFactor;
+          if (pb.vz !== undefined) pb.vz *= linearFactor;
+          const angularFactor = Math.max(0, 1 - pb.angularDamping * dtSeconds);
+          if (pb.avx !== undefined) pb.avx *= angularFactor;
+          if (pb.avy !== undefined) pb.avy *= angularFactor;
+          if (pb.avz !== undefined) pb.avz *= angularFactor;
         }
       }
     }

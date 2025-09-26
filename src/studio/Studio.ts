@@ -16,7 +16,6 @@ import { ILogger } from '@interfaces/ILogger';
 import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';
-import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -132,10 +131,7 @@ export class Studio implements IStudio {
     // Start the main update/render loop with enhanced timing
     this.lastFrameTime = performance.now();
     // Register auxiliary visualization renderers (only generic or cross-plugin visuals here)
-    try {
-      const velocityRenderer = new VelocityVectorRenderer(this.graphics, this.world);
-      this.renderOrchestrator.registerRenderer(velocityRenderer);
-    } catch {/* ignore visualization registration errors in test env */ }
+    // VelocityVectorRenderer now registered within its owning plugin (RigidBodyPlugin) to avoid upward dependency.
     // Set up visual effects boundary & delegate before render callbacks
     this.visualEffectsSystem = new VisualEffectsSystem(this.graphics);
     this.graphics.attachVisualEffects(this.visualEffectsSystem);

@@ -62,15 +62,48 @@ jest.mock('three/examples/jsm/controls/OrbitControls', () => ({
   })),
 }));
 
-// Filter noisy known warnings while preserving others
+// Filter & aggregate noisy known warnings while preserving meaningful ones
 const originalWarn = console.warn;
+const warnCounts: Record<string, number> = {};
+const AGGREGATE_REPEAT_THRESHOLD = 3;
+const suppressedPatterns: { test: (msg: string) => boolean; aggregate?: boolean; full?: boolean }[] = [
+  { test: m => m.includes('Multiple instances of Three.js being imported'), full: true },
+  { test: m => m.includes('deprecated parameters for the initialization function'), full: true },
+  // Fully suppress RigidBodyCreation fallback spam (still debuggable with SHOW_TEST_LOGS=1)
+  { test: m => m.startsWith('RigidBodyCreation: real Rapier body creation failed'), full: true },
+  // Suppress TypeScript estree unsupported version warning (common noise; controlled by dependency alignment)
+  { test: m => m.includes('@typescript-eslint/typescript-estree') && m.includes('not officially supported'), full: true },
+];
+
 console.warn = (...args: any[]) => {
   const first = args[0];
   if (typeof first === 'string') {
-    if (first.includes('Multiple instances of Three.js being imported')) return;
-    if (first.includes('deprecated parameters for the initialization function')) return;
+    const pattern = suppressedPatterns.find(p => p.test(first));
+    if (pattern) {
+      if (process.env.SHOW_TEST_LOGS === '1') {
+        return originalWarn(...args);
+      }
+      // Full suppression path (no aggregation)
+      if (pattern.full) return;
+      // (Currently no aggregate patterns after refinement; keep logic for future use)
+    }
   }
   originalWarn(...args);
+};
+
+// Patch console.error for synthetic test errors pattern if not showing logs.
+// We'll allow real errors (with stack traces that do not match our simple tokens) to pass through.
+const originalError = console.error;
+console.error = (...args: any[]) => {
+  if (process.env.SHOW_TEST_LOGS === '1') return originalError(...args);
+  const first = args[0];
+  if (typeof first === 'string') {
+    if (/^Test error [0-9]+$/.test(first) || first === 'This error should not be counted') {
+      // Swallow synthetic noise
+      return;
+    }
+  }
+  originalError(...args);
 };
 
 // Conditional log silencing: keep errors and (filtered) warnings; silence info/debug/log unless SHOW_TEST_LOGS=1

@@ -48,7 +48,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     for (const system of this.systems) context.world.addSystem(system);
 
   // Task 17: Ensure ground plane exists (idempotent)
-  try { ensureGroundPlane(context.world as any); } catch { /* non-fatal */ }
+  try { ensureGroundPlane(context.world as any, this.physicsEngine); } catch { /* non-fatal */ }
 
     // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
     try {

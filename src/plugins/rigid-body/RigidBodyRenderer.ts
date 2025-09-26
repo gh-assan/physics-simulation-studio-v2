@@ -1,11 +1,11 @@
-import { IRenderer } from '@interfaces/IRenderer';
 import { GraphicsManager } from '@core/GraphicsManager';
 import { World as ECSWorld } from '@core/World'; // Renamed to avoid conflict with Rapier's World
+import { World as RapierWorld } from '@dimforge/rapier3d-compat';
+import { IRenderer } from '@interfaces/IRenderer';
+import * as THREE from 'three';
+import { PhysicsBody } from './components/PhysicsBody';
 import { Position } from './components/Position';
 import { Rotation } from './components/Rotation';
-import * as THREE from 'three';
-import { World as RapierWorld } from '@dimforge/rapier3d-compat';
-import { PhysicsBody } from './components/PhysicsBody';
 
 export class RigidBodyRenderer implements IRenderer {
   private created: Set<string> = new Set();
@@ -15,7 +15,7 @@ export class RigidBodyRenderer implements IRenderer {
   // Test hook (added by Task 17). Returns hex color string if present.
   public __test_getColor = (id: string): string | undefined => this.colors.get(id);
 
-  constructor(private graphicsManager: GraphicsManager, private world: ECSWorld) {}
+  constructor(private graphicsManager: GraphicsManager, private world: ECSWorld) { }
 
   update(rapierWorld: RapierWorld, scene: THREE.Scene, deltaTime: number): void {
     const entities = this.world.getEntities();
@@ -107,7 +107,7 @@ export class RigidBodyRenderer implements IRenderer {
     }
 
     // Optional invariant (test mode): size(created) should never exceed entity count
-  if (typeof process !== 'undefined' && process?.env?.NODE_ENV === 'test') {
+    if (typeof process !== 'undefined' && process?.env?.NODE_ENV === 'test') {
       const entityIds = new Set(entities.map(e => e.id));
       for (const id of this.created) {
         if (!entityIds.has(id) && !this.warned.has(id)) {

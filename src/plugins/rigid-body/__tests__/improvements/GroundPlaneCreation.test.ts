@@ -4,12 +4,12 @@
  * with PhysicsBody mass = Infinity (design decision for static ground) OR an isStatic flag once implemented.
  * Currently will fail until ground creation logic is added inside plugin initialization flow.
  */
-import { World } from '@core/World';
-import { RigidBodyPlugin } from '../../index';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { getLogger } from '@core/SharedLogger';
-import { Position } from '../../components/Position';
+import { World } from '@core/World';
 import { PhysicsBody } from '../../components/PhysicsBody';
+import { Position } from '../../components/Position';
+import { RigidBodyPlugin } from '../../index';
 
 // Minimal stub for studio context pieces the plugin expects
 const stubStudio = (world: World, physics: PhysicsEngine) => ({

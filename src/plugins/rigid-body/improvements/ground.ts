@@ -1,11 +1,11 @@
 import { Entity } from '@core/Entity';
+import { PhysicsEngine } from '@core/PhysicsEngine';
 import { World } from '@core/World';
+import RAPIER from '@dimforge/rapier3d-compat';
+import { PhysicsBody } from '../components/PhysicsBody';
 import { Position } from '../components/Position';
 import { Rotation } from '../components/Rotation';
 import { Shape } from '../components/Shape';
-import { PhysicsBody } from '../components/PhysicsBody';
-import { PhysicsEngine } from '@core/PhysicsEngine';
-import RAPIER from '@dimforge/rapier3d-compat';
 
 /**
  * ensureGroundPlane
@@ -45,8 +45,9 @@ export function ensureGroundPlane(world: World, physicsEngine?: PhysicsEngine): 
         const halfY = (size.y || 0.2) / 2;
         const halfZ = (size.z || 200) / 2;
         const rbDesc = RAPIER.RigidBodyDesc.fixed();
-        // Center collider so top sits at y=0 (positioned at -halfY)
-        rbDesc.setTranslation(0, -halfY, 0);
+        // Position collider so its top surface sits below y=0 to give dynamic bodies an initial fall gap (~0.25 units)
+        const gap = 0.25;
+        rbDesc.setTranslation(0, -halfY - gap, 0);
         const rb = rapierWorld.createRigidBody(rbDesc);
         const colDesc = RAPIER.ColliderDesc.cuboid(halfX, halfY, halfZ)
           .setFriction(0.9)

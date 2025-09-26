@@ -2,11 +2,11 @@
  * Task 17 - Y Clamp Safeguard Test (RED FIRST)
  * Ensures entities below ground are clamped to >= 0 after PhysicsSystem step, with single warning behavior (event-based optional).
  */
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { PhysicsBody } from '../../components/PhysicsBody';
 import { Position } from '../../components/Position';
 import { Rotation } from '../../components/Rotation';
-import { PhysicsBody } from '../../components/PhysicsBody';
 import { PhysicsSystem } from '../../systems/PhysicsSystem';
 
 interface TestablePhysicsSystem extends PhysicsSystem {
@@ -15,7 +15,7 @@ interface TestablePhysicsSystem extends PhysicsSystem {
 
 // Minimal physics engine stub compatible with PhysicsSystem expectations
 class StubPhysicsEngine {
-  step(): void {}
+  step(): void { }
   isInitialized(): boolean { return true; }
   getGravity() { return { x: 0, y: -9.81, z: 0 }; }
 }
@@ -41,8 +41,8 @@ describe('Task17: Y Clamp Safeguard', () => {
     const pos2 = e.getComponent(Position as any) as Position;
     expect(pos2.y).toBeGreaterThanOrEqual(0);
 
-  const testSys = sys as unknown as TestablePhysicsSystem;
-  const clampCount = testSys.__test_getClampCount(e.id);
+    const testSys = sys as unknown as TestablePhysicsSystem;
+    const clampCount = testSys.__test_getClampCount(e.id);
     expect(clampCount).toBe(1); // only first penetration increments counter
   });
 });

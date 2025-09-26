@@ -1,10 +1,10 @@
-import { RigidBodyRenderer } from '@plugins/rigid-body/RigidBodyRenderer';
+import { Entity } from '@core/Entity';
 import { GraphicsManager } from '@core/GraphicsManager';
 import { World as ECSWorld } from '@core/World';
-import { Entity } from '@core/Entity';
+import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { World as RapierWorld } from '@dimforge/rapier3d-compat';
+import { RigidBodyRenderer } from '@plugins/rigid-body/RigidBodyRenderer';
 import * as THREE from 'three';
 
 jest.mock('@core/World');
@@ -43,10 +43,10 @@ describe('RigidBodyRenderer physics-graphics sync', () => {
   it('adds mesh once then updates transform without adding again', () => {
     // Frame 1
     renderer.update(mockRapierWorld, threeScene, 16);
-  expect(graphicsManager.addMesh).toHaveBeenCalledTimes(1);
-  // Implementation now may perform an immediate update; allow 0 or 1 update calls on first frame.
-  const firstFrameUpdateCalls = (graphicsManager.updateMesh as unknown as jest.Mock).mock.calls.length;
-  expect([0,1]).toContain(firstFrameUpdateCalls);
+    expect(graphicsManager.addMesh).toHaveBeenCalledTimes(1);
+    // Implementation now may perform an immediate update; allow 0 or 1 update calls on first frame.
+    const firstFrameUpdateCalls = (graphicsManager.updateMesh as unknown as jest.Mock).mock.calls.length;
+    expect([0, 1]).toContain(firstFrameUpdateCalls);
 
     // Mutate components to simulate physics step
     const pos = entity.getComponent(Position)!;
@@ -56,11 +56,11 @@ describe('RigidBodyRenderer physics-graphics sync', () => {
 
     // Frame 2
     renderer.update(mockRapierWorld, threeScene, 16);
-  // Should not add a new mesh (still exactly one add)
-  expect(graphicsManager.addMesh).toHaveBeenCalledTimes(1);
-  // Should have at least one cumulative update call now
-  const totalUpdateCalls = (graphicsManager.updateMesh as unknown as jest.Mock).mock.calls.length;
-  expect(totalUpdateCalls).toBeGreaterThanOrEqual(1);
+    // Should not add a new mesh (still exactly one add)
+    expect(graphicsManager.addMesh).toHaveBeenCalledTimes(1);
+    // Should have at least one cumulative update call now
+    const totalUpdateCalls = (graphicsManager.updateMesh as unknown as jest.Mock).mock.calls.length;
+    expect(totalUpdateCalls).toBeGreaterThanOrEqual(1);
     expect(graphicsManager.updateMesh).toHaveBeenCalledWith(
       entity.id,
       { x: 1, y: 2, z: 3 },

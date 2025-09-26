@@ -1,3 +1,4 @@
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Studio } from '@studio/Studio';
 
@@ -23,7 +24,7 @@ describe('Integration: Simulation start triggers falling motion (Task 16)', () =
     studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
     const entities = studio.world.getEntities();
     const e = entities.find(ent => {
-      const pb:any = ent.getComponent?.(require('@plugins/rigid-body/components/PhysicsBody').PhysicsBody);
+      const pb: any = ent.getComponent(PhysicsBody as any);
       return ent.getComponent(Position) && pb && pb.mass !== Infinity;
     });
     expect(e).toBeDefined();

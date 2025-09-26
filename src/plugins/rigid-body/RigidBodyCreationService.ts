@@ -5,11 +5,11 @@ import { World } from '@core/World';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { PhysicsBody } from './components/PhysicsBody';
-import { generateSingleMass } from './improvements/massRandomizer';
-import { RIGID_BODY_MASS_MIN, RIGID_BODY_MASS_MAX, RIGID_BODY_DEFAULT_SEED, MASS_RANDOMIZE_FLAG } from './improvements/config';
 import { Position } from './components/Position';
 import { Rotation } from './components/Rotation';
 import { Shape } from './components/Shape';
+import { MASS_RANDOMIZE_FLAG, RIGID_BODY_DEFAULT_SEED, RIGID_BODY_MASS_MAX, RIGID_BODY_MASS_MIN } from './improvements/config';
+import { generateSingleMass } from './improvements/massRandomizer';
 
 /**
  * RigidBodyCreationService
@@ -77,10 +77,10 @@ export class RigidBodyCreationService implements IEntityCreationService {
       // Conditional random mass assignment (Task 17)
       let resolvedMass = params.mass;
       try {
-  if (typeof process !== 'undefined' && process?.env?.[MASS_RANDOMIZE_FLAG] === '1') {
+        if (typeof process !== 'undefined' && process?.env?.[MASS_RANDOMIZE_FLAG] === '1') {
           const globalIndex = ((RigidBodyCreationService as any)._rbMassCounter = ((RigidBodyCreationService as any)._rbMassCounter || 0) + 1);
           const seedBase = (typeof process !== 'undefined' && process?.env?.RIGID_BODY_RNG_SEED) || RIGID_BODY_DEFAULT_SEED;
-            // derive per-entity seed to keep order sensitivity explicit
+          // derive per-entity seed to keep order sensitivity explicit
           const derivedSeed = `${seedBase}:${globalIndex}`;
           resolvedMass = generateSingleMass(derivedSeed, RIGID_BODY_MASS_MIN, RIGID_BODY_MASS_MAX, 3);
         }
@@ -147,7 +147,8 @@ export class RigidBodyCreationService implements IEntityCreationService {
             (body as any).wakeUp?.();
             // Nudge body with an infinitesimal velocity so engines that require a change to exit sleep will move
             if ((body as any).setLinvel) {
-              (body as any).setLinvel({ x: 0, y: -0.00001, z: 0 }, true);
+              // Provide a small initial downward velocity so early frames show motion prior to accumulation
+              (body as any).setLinvel({ x: 0, y: -0.05, z: 0 }, true);
             }
             // Explicit gravity scale reinforcement (some environments may default to 1 already)
             if ((body as any).setGravityScale) {

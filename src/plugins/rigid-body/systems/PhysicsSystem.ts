@@ -46,7 +46,7 @@ export class PhysicsSystem extends System {
           const rb = pb.rapierBody;
           const tRaw = rb.translation?.();
           const rRaw = rb.rotation?.();
-            if (tRaw && rRaw) {
+          if (tRaw && rRaw) {
             // Copy primitives immediately (avoid holding onto internal objects)
             const t = { x: +tRaw.x, y: +tRaw.y, z: +tRaw.z };
             const r = { x: +rRaw.x, y: +rRaw.y, z: +rRaw.z, w: +rRaw.w };
@@ -62,7 +62,7 @@ export class PhysicsSystem extends System {
               if (needsAssist) {
                 // Use a minimum effective dt so that extremely small frame deltas (caused by rapid test-driven
                 // invocations of the render callback) still accumulate meaningful gravity over multiple frames.
-                const effDt = dtSeconds < (1/200) ? (1/60) : dtSeconds;
+                const effDt = dtSeconds < (1 / 200) ? (1 / 60) : dtSeconds;
                 // Integrate gravity explicitly (Euler) accumulating synthetic velocity
                 currentVy += gravity.y * effDt;
                 t.y += currentVy * effDt;
@@ -114,7 +114,7 @@ export class PhysicsSystem extends System {
 
     // 3. Gravity & velocity synchronization + damping
     const entities = this.world.getEntities();
-  // dtSeconds & gravity computed earlier
+    // dtSeconds & gravity computed earlier
     // Gravity retrieval: even if the underlying Rapier world is not initialized yet, we still
     // honor the configured gravity so that the ECS fallback path (entities without rapierBody)
     // can exhibit acceleration. Previous logic suppressed gravity until initialization which
@@ -200,7 +200,7 @@ export class PhysicsSystem extends System {
 
         // Task17: Y Clamp safeguard - if entity falls below y=0, clamp to 0.
         const posAfter: any = ent.getComponent?.(Position as any);
-  if (posAfter && posAfter.y < 0 && !pb?.rapierBody) {
+        if (posAfter && posAfter.y < 0 && !pb?.rapierBody) {
           if (!this.clampCount.has(ent.id)) {
             this.clampCount.set(ent.id, 1); // count only first penetration
           }

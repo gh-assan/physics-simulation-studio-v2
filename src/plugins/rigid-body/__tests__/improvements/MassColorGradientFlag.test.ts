@@ -3,11 +3,11 @@
  * Verifies that when RB_MASS_COLORING is enabled, renderer produces different
  * colors for entities with distinct masses, and when disabled all colors are identical.
  */
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { PhysicsBody } from '../../components/PhysicsBody';
 import { Position } from '../../components/Position';
 import { Rotation } from '../../components/Rotation';
-import { PhysicsBody } from '../../components/PhysicsBody';
 import { RigidBodyRenderer } from '../../RigidBodyRenderer';
 
 // Augment type locally for test hook instead of using @ts-ignore
@@ -16,9 +16,9 @@ interface TestableRigidBodyRenderer extends RigidBodyRenderer {
 }
 
 class MockGraphicsManager {
-  addMesh(): void {}
-  updateMesh(): void {}
-  removeMesh(): void {}
+  addMesh(): void { }
+  updateMesh(): void { }
+  removeMesh(): void { }
 }
 
 function makeEntity(mass: number): Entity {
@@ -38,8 +38,8 @@ describe('Task17: Mass Color Gradient Flag', () => {
     const renderer = new RigidBodyRenderer(gm as any, world);
     masses.forEach(m => world.addEntity(makeEntity(m)));
     renderer.update({} as any, {} as any, 16);
-  const testRenderer = renderer as TestableRigidBodyRenderer;
-  const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || '');
+    const testRenderer = renderer as TestableRigidBodyRenderer;
+    const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || '');
     const unique = new Set(colors.filter(Boolean));
     expect(unique.size).toBe(1); // all same when disabled
   });
@@ -51,8 +51,8 @@ describe('Task17: Mass Color Gradient Flag', () => {
     const renderer = new RigidBodyRenderer(gm as any, world);
     masses.forEach(m => world.addEntity(makeEntity(m)));
     renderer.update({} as any, {} as any, 16);
-  const testRenderer = renderer as TestableRigidBodyRenderer;
-  const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || '');
+    const testRenderer = renderer as TestableRigidBodyRenderer;
+    const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || '');
     const unique = new Set(colors.filter(Boolean));
     expect(unique.size).toBeGreaterThan(2); // at least 3 distinct buckets
     delete (process as any).env.RB_MASS_COLORING;

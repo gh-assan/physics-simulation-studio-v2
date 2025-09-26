@@ -14,10 +14,10 @@ import { RigidBodyDebugSystem } from './systems/RigidBodyDebugSystem';
 import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { IParameterSchema } from '@interfaces/IParameterSchema';
+import { ensureGroundPlane } from './improvements/ground';
 import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
 import { RigidBodyRenderer } from './RigidBodyRenderer';
-import { ensureGroundPlane } from './improvements/ground';
 import { VelocityVectorRenderer } from './VelocityVectorRenderer';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
@@ -47,8 +47,8 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     ];
     for (const system of this.systems) context.world.addSystem(system);
 
-  // Task 17: Ensure ground plane exists (idempotent)
-  try { ensureGroundPlane(context.world as any, this.physicsEngine); } catch { /* non-fatal */ }
+    // Task 17: Ensure ground plane exists (idempotent)
+    try { ensureGroundPlane(context.world as any, this.physicsEngine); } catch { /* non-fatal */ }
 
     // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
     try {

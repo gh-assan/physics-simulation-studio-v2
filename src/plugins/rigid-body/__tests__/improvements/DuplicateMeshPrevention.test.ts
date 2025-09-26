@@ -3,8 +3,8 @@
  * Ensures RigidBodyRenderer only calls addMesh once per entity even across multiple update cycles.
  * Will fail until renderer gains internal guard logic or GraphicsManager mock integration is enhanced.
  */
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
+import { World } from '@core/World';
 import { Position } from '../../components/Position';
 import { Rotation } from '../../components/Rotation';
 import { RigidBodyRenderer } from '../../RigidBodyRenderer';

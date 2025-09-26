@@ -27,7 +27,7 @@ describe('Rapier Gravity Runtime (Task16)', () => {
     // Arrange: create one cube at height
     studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
     const entity = studio.world.getEntities().find(e => {
-      const pb:any = e.getComponent(PhysicsBody as any);
+      const pb: any = e.getComponent(PhysicsBody as any);
       return e.getComponent(Position) && pb && pb.mass !== Infinity;
     });
     expect(entity).toBeDefined();

@@ -19,7 +19,7 @@ import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
 import { RigidBodyRenderer } from './RigidBodyRenderer';
 import { VelocityVectorRenderer } from './VelocityVectorRenderer';
-import { RigidBodySceneBuilder } from './RigidBodySceneBuilder';
+import { RigidBodySceneBuilder, __setRigidBodySceneBuilderContext } from './RigidBodySceneBuilder';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
@@ -65,6 +65,11 @@ export class RigidBodyPlugin implements ISimulationPlugin {
       (context as any).renderOrchestrator?.registerRenderer(velocityRenderer);
       context.logger.info?.('RigidBodyPlugin: VelocityVectorRenderer registered via plugin.');
     } catch { /* swallow velocity renderer issues */ }
+
+    // Bind scene builder context lazily here (ensures UI/world/graphics available)
+    try {
+      __setRigidBodySceneBuilderContext({ ui: (context as any).ui, world: (context as any).world, graphics: (context as any).graphics, physicsEngine: this.physicsEngine });
+    } catch { /* ignore context binding errors */ }
   }
 
   getSystems(): System[] {

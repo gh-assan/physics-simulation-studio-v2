@@ -16,6 +16,7 @@ import { ILogger } from '@interfaces/ILogger';
 import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';
+import { SceneType, SceneBuildParams, SceneBuildResult } from '@interfaces/ISceneBuilder';
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -488,6 +489,31 @@ export class Studio implements IStudio {
     }
     this.demoSceneBuilt = true;
     this.eventBus.publish('demo-scene-built', { total: count });
+  }
+
+  // Task 18: New generic scene build API delegating to plugin-provided scene builder abstraction.
+  public async buildScene(scene: SceneType | string, params: SceneBuildParams): Promise<SceneBuildResult> {
+    // Guard: ensure plugin registry initialized
+    if (!this._pluginRegistry) {
+      return { success: false, entityCount: 0, error: 'PluginRegistry not initialized' };
+    }
+    const builder = this._pluginRegistry.getActiveSceneBuilder?.();
+    if (!builder || !builder.canBuildScene(scene)) {
+      return { success: false, entityCount: 0, message: 'Unsupported scene type' };
+    }
+    try {
+      const result = await builder.buildScene(scene, params);
+      if (result.success) {
+        // Maintain legacy event for transition period (tower) only while buildTower still present
+        if (scene === SceneType.TOWER || scene === 'tower') {
+          this.eventBus.publish('demo-scene-built', { total: result.entityCount });
+        }
+      }
+      return result;
+    } catch (e) {
+      this.logger.error?.('Studio: buildScene failed', e);
+      return { success: false, entityCount: 0, error: (e as Error).message };
+    }
   }
 
   private updatePerformanceMetrics(deltaTime: number): void {

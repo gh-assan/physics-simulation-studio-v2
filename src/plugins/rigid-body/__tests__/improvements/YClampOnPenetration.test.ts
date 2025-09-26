@@ -9,6 +9,10 @@ import { Rotation } from '../../components/Rotation';
 import { PhysicsBody } from '../../components/PhysicsBody';
 import { PhysicsSystem } from '../../systems/PhysicsSystem';
 
+interface TestablePhysicsSystem extends PhysicsSystem {
+  __test_getClampCount(id: string): number | undefined;
+}
+
 // Minimal physics engine stub compatible with PhysicsSystem expectations
 class StubPhysicsEngine {
   step(): void {}
@@ -37,8 +41,8 @@ describe('Task17: Y Clamp Safeguard', () => {
     const pos2 = e.getComponent(Position as any) as Position;
     expect(pos2.y).toBeGreaterThanOrEqual(0);
 
-    // @ts-ignore test hook for clamp count (will be added)
-    const clampCount = sys.__test_getClampCount(e.id);
+  const testSys = sys as unknown as TestablePhysicsSystem;
+  const clampCount = testSys.__test_getClampCount(e.id);
     expect(clampCount).toBe(1); // only first penetration increments counter
   });
 });

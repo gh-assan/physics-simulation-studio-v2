@@ -10,6 +10,11 @@ import { Rotation } from '../../components/Rotation';
 import { PhysicsBody } from '../../components/PhysicsBody';
 import { RigidBodyRenderer } from '../../RigidBodyRenderer';
 
+// Augment type locally for test hook instead of using @ts-ignore
+interface TestableRigidBodyRenderer extends RigidBodyRenderer {
+  __test_getColor(id: string): string | undefined;
+}
+
 class MockGraphicsManager {
   addMesh(): void {}
   updateMesh(): void {}
@@ -33,8 +38,8 @@ describe('Task17: Mass Color Gradient Flag', () => {
     const renderer = new RigidBodyRenderer(gm as any, world);
     masses.forEach(m => world.addEntity(makeEntity(m)));
     renderer.update({} as any, {} as any, 16);
-    // @ts-ignore access test hook (will be added in implementation)
-    const colors: string[] = masses.map((_, i) => renderer.__test_getColor(world.getEntities()[i].id));
+  const testRenderer = renderer as TestableRigidBodyRenderer;
+  const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || '');
     const unique = new Set(colors.filter(Boolean));
     expect(unique.size).toBe(1); // all same when disabled
   });
@@ -46,8 +51,8 @@ describe('Task17: Mass Color Gradient Flag', () => {
     const renderer = new RigidBodyRenderer(gm as any, world);
     masses.forEach(m => world.addEntity(makeEntity(m)));
     renderer.update({} as any, {} as any, 16);
-    // @ts-ignore test hook
-    const colors: string[] = masses.map((_, i) => renderer.__test_getColor(world.getEntities()[i].id));
+  const testRenderer = renderer as TestableRigidBodyRenderer;
+  const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || '');
     const unique = new Set(colors.filter(Boolean));
     expect(unique.size).toBeGreaterThan(2); // at least 3 distinct buckets
     delete (process as any).env.RB_MASS_COLORING;

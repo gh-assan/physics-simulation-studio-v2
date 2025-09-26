@@ -66,11 +66,13 @@ jest.mock('three/examples/jsm/controls/OrbitControls', () => ({
 const originalWarn = console.warn;
 const warnCounts: Record<string, number> = {};
 const AGGREGATE_REPEAT_THRESHOLD = 3;
-const suppressedPatterns: { test: (msg: string) => boolean; aggregate?: boolean }[] = [
-  { test: m => m.includes('Multiple instances of Three.js being imported') },
-  { test: m => m.includes('deprecated parameters for the initialization function') },
-  // RigidBodyCreation fallback warnings can appear many times when Rapier is intentionally not initialized in tests
-  { test: m => m.startsWith('RigidBodyCreation: real Rapier body creation failed'), aggregate: true },
+const suppressedPatterns: { test: (msg: string) => boolean; aggregate?: boolean; full?: boolean }[] = [
+  { test: m => m.includes('Multiple instances of Three.js being imported'), full: true },
+  { test: m => m.includes('deprecated parameters for the initialization function'), full: true },
+  // Fully suppress RigidBodyCreation fallback spam (still debuggable with SHOW_TEST_LOGS=1)
+  { test: m => m.startsWith('RigidBodyCreation: real Rapier body creation failed'), full: true },
+  // Suppress TypeScript estree unsupported version warning (common noise; controlled by dependency alignment)
+  { test: m => m.includes('@typescript-eslint/typescript-estree') && m.includes('not officially supported'), full: true },
 ];
 
 console.warn = (...args: any[]) => {
@@ -78,28 +80,30 @@ console.warn = (...args: any[]) => {
   if (typeof first === 'string') {
     const pattern = suppressedPatterns.find(p => p.test(first));
     if (pattern) {
-      if (!pattern.aggregate) {
-        // Fully suppress single (non-aggregated) noisy warning
-        return;
-      }
-      // Aggregation path
-      warnCounts[first] = (warnCounts[first] || 0) + 1;
-      const count = warnCounts[first];
       if (process.env.SHOW_TEST_LOGS === '1') {
-        // When explicitly showing logs, emit original every time
         return originalWarn(...args);
       }
-      // Emit first few occurrences, then summarize
-      if (count <= AGGREGATE_REPEAT_THRESHOLD) {
-        return originalWarn(...args);
-      } else if (count === AGGREGATE_REPEAT_THRESHOLD + 1) {
-        return originalWarn(`${first} (repeated ${count - AGGREGATE_REPEAT_THRESHOLD} more times; further repeats suppressed)`);
-      }
-      // Beyond summary line: suppress
-      return;
+      // Full suppression path (no aggregation)
+      if (pattern.full) return;
+      // (Currently no aggregate patterns after refinement; keep logic for future use)
     }
   }
   originalWarn(...args);
+};
+
+// Patch console.error for synthetic test errors pattern if not showing logs.
+// We'll allow real errors (with stack traces that do not match our simple tokens) to pass through.
+const originalError = console.error;
+console.error = (...args: any[]) => {
+  if (process.env.SHOW_TEST_LOGS === '1') return originalError(...args);
+  const first = args[0];
+  if (typeof first === 'string') {
+    if (/^Test error [0-9]+$/.test(first) || first === 'This error should not be counted') {
+      // Swallow synthetic noise
+      return;
+    }
+  }
+  originalError(...args);
 };
 
 // Conditional log silencing: keep errors and (filtered) warnings; silence info/debug/log unless SHOW_TEST_LOGS=1

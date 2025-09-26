@@ -6,8 +6,8 @@ import { World } from '@core/World';
 import { PhysicsBody } from '../components/PhysicsBody';
 import { Position } from '../components/Position';
 import { Rotation } from '../components/Rotation';
-import { PhysicsQueryAdapter } from '../physics/PhysicsQueryAdapter';
 import { Velocity } from '../components/Velocity';
+import { PhysicsQueryAdapter } from '../physics/PhysicsQueryAdapter';
 
 export class PhysicsSystem extends System {
   constructor(
@@ -98,10 +98,10 @@ export class PhysicsSystem extends System {
         }
 
         // (b) Apply gravity only if NO rapier body present (pure ECS fallback)
-  if (!pb?.rapierBody && vel && (gravity.x || gravity.y || gravity.z)) {
+        if (!pb?.rapierBody && vel && (gravity.x || gravity.y || gravity.z)) {
           vel.linearX += gravity.x * dtSeconds;
           vel.linearY += gravity.y * dtSeconds;
-            // Typically z gravity is 0; still integrate for completeness
+          // Typically z gravity is 0; still integrate for completeness
           vel.linearZ += gravity.z * dtSeconds;
           // Integrate position for non-Rapier entities
           const pos: any = ent.getComponent?.(Position as any);

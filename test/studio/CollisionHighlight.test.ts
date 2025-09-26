@@ -40,9 +40,13 @@ describe('Collision Highlighting', () => {
 
   it('temporarily flashes collided meshes', () => {
     const entities = studio.world.getEntities();
-    expect(entities.length).toBeGreaterThanOrEqual(2);
-    const first = entities[0];
-    const second = entities[1];
+    const dynamic = entities.filter(e => {
+      const pb:any = e.getComponent(PhysicsBody as any);
+      return pb && pb.mass !== Infinity;
+    });
+    expect(dynamic.length).toBeGreaterThanOrEqual(2);
+    const first = dynamic[0];
+    const second = dynamic[1];
     const gm: any = (studio as any).graphics;
 
     // Publish synthetic collision event

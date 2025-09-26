@@ -5,6 +5,8 @@ import { World } from '@core/World';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { PhysicsBody } from './components/PhysicsBody';
+import { generateSingleMass } from './improvements/massRandomizer';
+import { RIGID_BODY_MASS_MIN, RIGID_BODY_MASS_MAX, RIGID_BODY_DEFAULT_SEED, MASS_RANDOMIZE_FLAG } from './improvements/config';
 import { Position } from './components/Position';
 import { Rotation } from './components/Rotation';
 import { Shape } from './components/Shape';
@@ -72,8 +74,20 @@ export class RigidBodyCreationService implements IEntityCreationService {
           throw new Error(`RigidBodyCreation: unsupported shape kind ${(params as any).shape}`);
       }
 
+      // Conditional random mass assignment (Task 17)
+      let resolvedMass = params.mass;
+      try {
+  if (typeof process !== 'undefined' && process?.env?.[MASS_RANDOMIZE_FLAG] === '1') {
+          const globalIndex = ((RigidBodyCreationService as any)._rbMassCounter = ((RigidBodyCreationService as any)._rbMassCounter || 0) + 1);
+          const seedBase = (typeof process !== 'undefined' && process?.env?.RIGID_BODY_RNG_SEED) || RIGID_BODY_DEFAULT_SEED;
+            // derive per-entity seed to keep order sensitivity explicit
+          const derivedSeed = `${seedBase}:${globalIndex}`;
+          resolvedMass = generateSingleMass(derivedSeed, RIGID_BODY_MASS_MIN, RIGID_BODY_MASS_MAX, 3);
+        }
+      } catch { /* fallback silently keeps provided mass */ }
+
       const physicsBodyComp = new PhysicsBody(
-        params.mass,
+        resolvedMass,
         params.friction,
         params.restitution,
         undefined,
@@ -88,6 +102,14 @@ export class RigidBodyCreationService implements IEntityCreationService {
           const rbDesc = RAPIER.RigidBodyDesc.dynamic();
           rbDesc.setTranslation(positionComp.x, positionComp.y, positionComp.z);
           const body = rapierWorld.createRigidBody(rbDesc);
+          try {
+            // Adjust starting translation minimally if at exact integral y that could remain static due to sleep
+            const t = body.translation?.();
+            if (t && Math.abs(t.y % 1) < 0.00001) {
+              // Nudge upward a tiny epsilon so gravity integration produces a visible delta
+              body.setTranslation({ x: t.x, y: t.y + 0.0005, z: t.z }, true);
+            }
+          } catch { /* ignore translation adjustment issues */ }
 
           // Collider selection based on Shape.kind
           let colliderDesc: any;

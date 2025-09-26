@@ -22,7 +22,10 @@ describe('Integration: Simulation start triggers falling motion (Task 16)', () =
     // Build a minimal tower (1 block) at some height
     studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
     const entities = studio.world.getEntities();
-    const e = entities.find(ent => ent.getComponent(Position));
+    const e = entities.find(ent => {
+      const pb:any = ent.getComponent?.(require('@plugins/rigid-body/components/PhysicsBody').PhysicsBody);
+      return ent.getComponent(Position) && pb && pb.mass !== Infinity;
+    });
     expect(e).toBeDefined();
     const pos = e!.getComponent(Position)!;
     const initialY = pos.y;

@@ -17,6 +17,7 @@ import { IParameterSchema } from '@interfaces/IParameterSchema';
 import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
 import { RigidBodyRenderer } from './RigidBodyRenderer';
+import { ensureGroundPlane } from './improvements/ground';
 import { VelocityVectorRenderer } from './VelocityVectorRenderer';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
@@ -45,6 +46,9 @@ export class RigidBodyPlugin implements ISimulationPlugin {
       new InputSystem(context.world as any, context.eventBus as any),
     ];
     for (const system of this.systems) context.world.addSystem(system);
+
+  // Task 17: Ensure ground plane exists (idempotent)
+  try { ensureGroundPlane(context.world as any); } catch { /* non-fatal */ }
 
     // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
     try {

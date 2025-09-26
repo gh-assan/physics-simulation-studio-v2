@@ -140,10 +140,16 @@ export class GraphicsManager implements IGraphicsManager {
     } else {
       geometry = new THREE.SphereGeometry();
     }
-    const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+    // Use consistent color palette instead of hard-coded green
+    const material = new THREE.MeshLambertMaterial({
+      color: this.getRandomColor(),
+      transparent: false
+    });
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(position.x, position.y, position.z);
     mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
     this.scene.add(mesh);
     this.meshes.set(id, mesh);
   }
@@ -162,6 +168,10 @@ export class GraphicsManager implements IGraphicsManager {
       mesh.position.set(position.x, position.y, position.z);
       mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
     }
+  }
+
+  public hasMesh(id: string): boolean {
+    return this.meshes.has(id);
   }
 
   // New physics object management methods

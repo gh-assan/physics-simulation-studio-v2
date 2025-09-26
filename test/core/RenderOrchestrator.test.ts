@@ -34,6 +34,7 @@ describe('RenderOrchestrator', () => {
       addMesh: jest.fn(),
       removeMesh: jest.fn(),
       updateMesh: jest.fn(),
+      hasMesh: jest.fn(),
       // New physics object methods
       removeTestObjects: jest.fn(),
       createPhysicsObject: jest.fn(),

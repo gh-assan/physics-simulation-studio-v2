@@ -20,6 +20,7 @@ export interface IStudioEventMap {
   'entity-selected': { id: string | null };
   'scene-reset': {};
   'demo-scene-built': { total: number };
+  'tower-cleared': { count: number };
   'collision': { a?: string; b?: string };
   'drag-started': { entityId: string };
   'drag-updated': { entityId: string; screenX: number; screenY: number };

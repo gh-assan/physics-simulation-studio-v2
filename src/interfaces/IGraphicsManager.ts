@@ -14,6 +14,7 @@ export interface IGraphicsManager extends IHighlighting {
   addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: 'cube' | 'sphere'): void;
   removeMesh(id: string): void;
   updateMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void;
+  hasMesh(id: string): boolean;
 
   // Physics object management methods
   removeTestObjects(): void;

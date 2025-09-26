@@ -13,6 +13,7 @@ import { VisualEffectsSystem } from '@core/VisualEffectsSystem';
 import { World } from '@core/World';
 import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { ILogger } from '@interfaces/ILogger';
+import { ISceneBuilder, SceneBuildResult, SceneBuildParameters } from '@interfaces/ISceneBuilder';
 import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';
@@ -107,6 +108,17 @@ export class Studio implements IStudio {
       if (typeof maybeRegistry.registerGenerated === 'function') {
         maybeRegistry.registerGenerated(GENERATED_PLUGINS);
         this.logger.info(`Studio: Registered ${GENERATED_PLUGINS.length} static plugins.`);
+
+        // Automatically set the first registered plugin as active for scene building
+        try {
+          const plugins = this.pluginRegistry.getPlugins();
+          if (plugins.length > 0) {
+            this.pluginRegistry.setActivePlugin(plugins[0].getName());
+            this.logger.info(`Studio: Set "${plugins[0].getName()}" as active plugin for scene building.`);
+          }
+        } catch (activeError) {
+          this.logger.warn('Studio: Failed to set active plugin:', activeError);
+        }
       } else {
         this.logger.info('Studio: Plugin registry missing registerGenerated – skipping static registration.');
       }
@@ -459,35 +471,78 @@ export class Studio implements IStudio {
     this.eventBus.publish('scene-reset', {});
   }
 
-  // Demo scene builder: constructs a tower of blocks using the rigid-body plugin components via UIManager API.
-  public buildTower(params: { rows: number; blocksPerRow: number; spacing: number; jitter?: number }): void {
-    const { rows, blocksPerRow, spacing, jitter = 0 } = params;
-    if (rows <= 0 || blocksPerRow <= 0) return;
-    let count = 0;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < blocksPerRow; c++) {
-        const x = (c - (blocksPerRow - 1) / 2) * spacing + (Math.random() * 2 - 1) * jitter;
-        const y = r * spacing * 1.1 + 0.5; // slight vertical spacing
-        const z = (Math.random() * 2 - 1) * jitter;
-        const entity = this.ui.createPhysicsObject({
-          shape: 'cube',
-          size: { x: 1, y: 1, z: 1 },
-          mass: 1,
-          friction: 0.5,
-          restitution: 0.1,
-          position: { x, y, z },
-          rotation: { x: 0, y: 0, z: 0, w: 1 },
-          world: this.world,
-        });
-        // Eagerly create a matching mesh so selection/highlight visuals are available immediately
-        try {
-          this.graphics.createPhysicsObject(entity.id, 'cube', { x, y, z }, { width: 1, height: 1, depth: 1 });
-        } catch { /* ignore if graphics creation fails in test environment */ }
-        count++;
+  // Generic scene builder: delegates to the active plugin's scene builder for proper separation of concerns.
+  public async buildScene(sceneType: string, parameters: SceneBuildParameters): Promise<SceneBuildResult> {
+    try {
+      // Get the active plugin's scene builder
+      const sceneBuilder = this.pluginRegistry.getActiveSceneBuilder();
+
+      if (!sceneBuilder) {
+        const activePlugin = this.pluginRegistry.getActivePlugin();
+        if (!activePlugin) {
+          return {
+            success: false,
+            entityCount: 0,
+            error: 'No active plugin set. Please set an active plugin first.'
+          };
+        } else {
+          return {
+            success: false,
+            entityCount: 0,
+            error: `Active plugin "${activePlugin.getName()}" does not support scene building.`
+          };
+        }
       }
+
+      // Check if the scene builder supports the requested scene type
+      if (!sceneBuilder.canBuildScene(sceneType)) {
+        return {
+          success: false,
+          entityCount: 0,
+          error: `Unsupported scene type: ${sceneType}. Active plugin "${sceneBuilder.getName()}" cannot build this scene type.`
+        };
+      }
+
+      // Delegate to the plugin's scene builder
+      const result = await sceneBuilder.buildScene(sceneType, parameters);
+
+      // Update demo scene built flag for backwards compatibility
+      if (result.success && sceneType === 'tower') {
+        this.demoSceneBuilt = true;
+      }
+
+      return result;
+    } catch (error) {
+      this.logger.error?.('Studio: buildScene delegation failed', error);
+      return {
+        success: false,
+        entityCount: 0,
+        error: `Scene building failed: ${(error as Error).message}`
+      };
     }
-    this.demoSceneBuilt = true;
-    this.eventBus.publish('demo-scene-built', { total: count });
+  }
+
+  // Demo scene builder: delegates to the rigid-body plugin's tower builder for proper separation of concerns.
+  // DEPRECATED: Use buildScene() instead. This method is maintained for backwards compatibility.
+  public buildTower(params: { rows: number; blocksPerRow: number; spacing: number; jitter?: number }, options: { reset?: boolean } = {}): void {
+    // Convert legacy buildTower parameters to generic buildScene parameters
+    const { rows, blocksPerRow, spacing, jitter } = params;
+    const { reset = true } = options;
+
+    const blockCount = rows * blocksPerRow;
+
+    // Delegate to the new generic buildScene method
+    this.buildScene('tower', {
+      blockCount,
+      reset,
+      // Include original tower-specific parameters for plugins that need them
+      rows,
+      blocksPerRow,
+      spacing,
+      jitter
+    }).catch(error => {
+      this.logger.error?.('Studio: buildTower delegation to buildScene failed', error);
+    });
   }
 
   private updatePerformanceMetrics(deltaTime: number): void {

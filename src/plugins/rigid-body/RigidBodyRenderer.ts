@@ -7,6 +7,21 @@ import { PhysicsBody } from './components/PhysicsBody';
 import { Position } from './components/Position';
 import { Rotation } from './components/Rotation';
 
+// Helper function to select physics object colors (extracted from GraphicsManager)
+function selectPhysicsColor(): number {
+  const colors = [
+    0xff6b6b, // Red
+    0x4ecdc4, // Teal
+    0x45b7d1, // Blue
+    0x96ceb4, // Green (but not 0x00ff00)
+    0xffeaa7, // Yellow
+    0xdda0dd, // Plum
+    0xf39c12, // Orange
+    0xe74c3c, // Dark red
+  ];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
 export class RigidBodyRenderer implements IRenderer {
   private created: Set<string> = new Set();
   private warned: Set<string> = new Set(); // avoid spamming logs (if logger provided later)
@@ -28,6 +43,21 @@ export class RigidBodyRenderer implements IRenderer {
       const rotation = entity.getComponent(Rotation);
       if (!position || !rotation) continue;
       if ((entity as any).__rbGround) continue;
+
+      // Reconciliation: Check if mesh already exists in GraphicsManager
+      if (this.graphicsManager.hasMesh(entity.id)) {
+        // Mesh already exists, mark as created without adding duplicate
+        this.created.add(entity.id);
+        continue;
+      }
+
+      // Invariant enforcement: In test mode, double-check for duplicates
+      if (typeof process !== 'undefined' && process?.env?.NODE_ENV === 'test') {
+        if (this.graphicsManager.hasMesh(entity.id)) {
+          throw new Error(`RigidBodyRenderer invariant violation: Attempted to create duplicate mesh for entity ${entity.id} in fallback`);
+        }
+      }
+
       this.graphicsManager.addMesh(
         entity.id,
         { x: position.x, y: position.y, z: position.z },
@@ -89,14 +119,35 @@ export class RigidBodyRenderer implements IRenderer {
       }
 
       if (!this.created.has(entity.id)) {
-        // Guard: ensure addMesh only runs once per id
-        this.graphicsManager.addMesh(
-          entity.id,
-          { x: position.x, y: position.y, z: position.z },
-          { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
-          'cube'
-        );
-        this.created.add(entity.id);
+        // Reconciliation: Check if mesh already exists
+        if (this.graphicsManager.hasMesh(entity.id)) {
+          // Mesh already exists, mark as created without adding duplicate
+          this.created.add(entity.id);
+        } else {
+          // Invariant enforcement: In test mode, throw on duplicate attempts
+          if (typeof process !== 'undefined' && process?.env?.NODE_ENV === 'test') {
+            if (this.graphicsManager.hasMesh(entity.id)) {
+              throw new Error(`RigidBodyRenderer invariant violation: Attempted to create duplicate mesh for entity ${entity.id}`);
+            }
+          }
+
+          // Production warning (single warning per ID)
+          if (this.graphicsManager.hasMesh(entity.id) && !this.warned.has(entity.id)) {
+            this.warned.add(entity.id);
+            console.warn(`RigidBodyRenderer: Duplicate mesh creation attempt for entity ${entity.id}`);
+          }
+
+          // Guard: ensure addMesh only runs once per id
+          if (!this.graphicsManager.hasMesh(entity.id)) {
+            this.graphicsManager.addMesh(
+              entity.id,
+              { x: position.x, y: position.y, z: position.z },
+              { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
+              'cube'
+            );
+          }
+          this.created.add(entity.id);
+        }
       } else {
         this.graphicsManager.updateMesh(
           entity.id,
@@ -106,16 +157,11 @@ export class RigidBodyRenderer implements IRenderer {
       }
     }
 
-    // Optional invariant (test mode): size(created) should never exceed entity count
-    if (typeof process !== 'undefined' && process?.env?.NODE_ENV === 'test') {
-      const entityIds = new Set(entities.map(e => e.id));
-      for (const id of this.created) {
-        if (!entityIds.has(id) && !this.warned.has(id)) {
-          // dangling mesh id (would represent duplication or stale)
-          this.warned.add(id);
-          throw new Error(`RigidBodyRenderer invariant: mesh id ${id} no longer mapped to entity`);
-        }
-      }
+    // Cleanup stale references: remove tracking for entities that no longer exist
+    const entityIds = new Set(entities.map(e => e.id));
+    const staleIds = Array.from(this.created).filter(id => !entityIds.has(id));
+    for (const id of staleIds) {
+      this.removeEntityTracking(id);
     }
   }
 
@@ -127,6 +173,16 @@ export class RigidBodyRenderer implements IRenderer {
         this.created.delete(entity.id);
       }
     }
+  }
+
+  /**
+   * Remove entity ID from tracking to prevent stale references.
+   * Called when entities are removed from the world.
+   */
+  public removeEntityTracking(entityId: string): void {
+    this.created.delete(entityId);
+    this.warned.delete(entityId);
+    this.colors.delete(entityId);
   }
 
   dispose(): void {

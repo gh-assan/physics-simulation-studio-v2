@@ -2,6 +2,7 @@ import { ISimulationPlugin } from '../interfaces/ISimulationPlugin';
 import { IStudio } from '../interfaces/IStudio';
 import { World } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { ISceneBuilder } from '@interfaces/ISceneBuilder';
 
 export class PluginRegistry {
   private plugins: ISimulationPlugin[] = [];
@@ -9,6 +10,7 @@ export class PluginRegistry {
   private physicsWorld: World;
   private creationServices: IEntityCreationService[] = [];
   private ready = false;
+  private activePlugin: ISimulationPlugin | null = null;
 
   constructor(studio: IStudio, physicsWorld: World) {
     this.studio = studio;
@@ -56,6 +58,48 @@ export class PluginRegistry {
 
   /** Return whether static/dynamic registration has completed */
   public isReady(): boolean { return this.ready; }
+
+  /** Set the active plugin by name, or null to clear */
+  public setActivePlugin(pluginName: string | null): void {
+    if (pluginName === null) {
+      this.activePlugin = null;
+      return;
+    }
+    const plugin = this.plugins.find(p => p.getName() === pluginName);
+    if (!plugin) {
+      throw new Error(`Plugin "${pluginName}" not found in registry`);
+    }
+    this.activePlugin = plugin;
+  }
+
+  /** Get the currently active plugin */
+  public getActivePlugin(): ISimulationPlugin | null {
+    return this.activePlugin;
+  }
+
+  /** Get list of all registered plugin names */
+  public getPluginNames(): string[] {
+    return this.plugins.map(p => p.getName());
+  }
+
+  /** Check if the active plugin supports scene building */
+  public canActivePluginBuildScenes(): boolean {
+    return this.activePlugin !== null && this.isSceneBuilder(this.activePlugin);
+  }
+
+  /** Get the active plugin as a scene builder, or null if not supported */
+  public getActiveSceneBuilder(): ISceneBuilder | null {
+    if (this.activePlugin && this.isSceneBuilder(this.activePlugin)) {
+      return this.activePlugin as ISceneBuilder;
+    }
+    return null;
+  }
+
+  /** Type guard to check if a plugin implements ISceneBuilder */
+  private isSceneBuilder(plugin: ISimulationPlugin): plugin is ISceneBuilder {
+    return typeof (plugin as any).canBuildScene === 'function' &&
+           typeof (plugin as any).buildScene === 'function';
+  }
 
   // loadFromManifest removed.
 }

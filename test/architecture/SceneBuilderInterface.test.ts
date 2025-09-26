@@ -7,9 +7,7 @@
  * Phase 1 of Task 18: Generic Scene Building Architecture
  */
 
-import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
-import { ISceneBuilder } from '@interfaces/ISceneBuilder';
-import { SceneType } from '@interfaces/ISceneBuilder';
+import { ISceneBuilder, SceneType } from '@interfaces/ISceneBuilder';
 
 describe('ISceneBuilder Interface', () => {
   describe('interface contract', () => {

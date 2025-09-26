@@ -1,8 +1,8 @@
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { System } from '@core/System';
 import { World as ECSWorld } from '@core/World';
-import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
 import { ISceneBuilder, SceneBuildParameters, SceneBuildResult } from '@interfaces/ISceneBuilder';
+import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
 import { IStudio } from '@interfaces/IStudio';
 
 import { rigidBodyParameterSchema } from './parameterSchema';

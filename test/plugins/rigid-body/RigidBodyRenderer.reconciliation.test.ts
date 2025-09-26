@@ -5,12 +5,12 @@
  * checks and prevents duplicate mesh creation in Task 18.
  */
 
-import { RigidBodyRenderer } from '@plugins/rigid-body/RigidBodyRenderer';
+import { Entity } from '@core/Entity';
 import { GraphicsManager } from '@core/GraphicsManager';
 import { World as ECSWorld } from '@core/World';
-import { Entity } from '@core/Entity';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { RigidBodyRenderer } from '@plugins/rigid-body/RigidBodyRenderer';
 
 describe('RigidBodyRenderer Reconciliation', () => {
   let renderer: RigidBodyRenderer;

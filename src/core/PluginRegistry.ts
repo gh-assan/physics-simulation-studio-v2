@@ -1,8 +1,8 @@
-import { ISimulationPlugin } from '../interfaces/ISimulationPlugin';
-import { IStudio } from '../interfaces/IStudio';
 import { World } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { ISceneBuilder } from '@interfaces/ISceneBuilder';
+import { ISimulationPlugin } from '../interfaces/ISimulationPlugin';
+import { IStudio } from '../interfaces/IStudio';
 
 export class PluginRegistry {
   private plugins: ISimulationPlugin[] = [];
@@ -98,7 +98,7 @@ export class PluginRegistry {
   /** Type guard to check if a plugin implements ISceneBuilder */
   private isSceneBuilder(plugin: ISimulationPlugin): plugin is ISceneBuilder {
     return typeof (plugin as any).canBuildScene === 'function' &&
-           typeof (plugin as any).buildScene === 'function';
+      typeof (plugin as any).buildScene === 'function';
   }
 
   // loadFromManifest removed.

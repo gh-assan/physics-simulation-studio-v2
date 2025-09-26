@@ -5,11 +5,11 @@
  * capabilities via the ISceneBuilder interface for Task 18 architectural refactor.
  */
 
-import { RigidBodySceneBuilder } from '@plugins/rigid-body/RigidBodySceneBuilder';
 import { GraphicsManager } from '@core/GraphicsManager';
 import { World as ECSWorld } from '@core/World';
-import { IStudio } from '@interfaces/IStudio';
 import { SceneType } from '@interfaces/ISceneBuilder';
+import { IStudio } from '@interfaces/IStudio';
+import { RigidBodySceneBuilder } from '@plugins/rigid-body/RigidBodySceneBuilder';
 
 // Mock studio implementation
 class MockStudio implements IStudio {

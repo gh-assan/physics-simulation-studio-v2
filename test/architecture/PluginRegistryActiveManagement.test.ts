@@ -8,11 +8,11 @@
  */
 
 import { PluginRegistry } from '@core/PluginRegistry';
-import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
-import { ISceneBuilder } from '@interfaces/ISceneBuilder';
-import { World } from '@dimforge/rapier3d-compat';
-import { IStudio } from '@interfaces/IStudio';
 import { System } from '@core/System';
+import { World } from '@dimforge/rapier3d-compat';
+import { ISceneBuilder } from '@interfaces/ISceneBuilder';
+import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
+import { IStudio } from '@interfaces/IStudio';
 
 // Mock implementations
 class MockStudio implements IStudio {
@@ -32,9 +32,9 @@ class MockStudio implements IStudio {
 }
 
 class MockPlugin implements ISimulationPlugin {
-  constructor(private name: string) {}
+  constructor(private name: string) { }
   getName() { return this.name; }
-  register() {}
+  register() { }
   getSystems(): System[] { return []; }
   getParameterSchema() { return null; }
 }

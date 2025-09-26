@@ -13,7 +13,7 @@ import { VisualEffectsSystem } from '@core/VisualEffectsSystem';
 import { World } from '@core/World';
 import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { ILogger } from '@interfaces/ILogger';
-import { ISceneBuilder, SceneBuildResult, SceneBuildParameters } from '@interfaces/ISceneBuilder';
+import { SceneBuildParameters, SceneBuildResult } from '@interfaces/ISceneBuilder';
 import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';

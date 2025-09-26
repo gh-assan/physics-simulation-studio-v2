@@ -7,19 +7,16 @@
  * Part of Task 18 architectural refactor.
  */
 
-import { Studio } from '@studio/Studio';
-import { PluginRegistry } from '@core/PluginRegistry';
-import { GraphicsManager } from '@core/GraphicsManager';
-import { World as ECSWorld } from '@core/World';
-import { ISceneBuilder, SceneType } from '@interfaces/ISceneBuilder';
+import { ISceneBuilder } from '@interfaces/ISceneBuilder';
 import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
+import { Studio } from '@studio/Studio';
 
 // Mock scene builder plugin
 class MockSceneBuilderPlugin implements ISceneBuilder {
   private buildCount = 0;
 
   getName(): string { return 'mock-scene-builder'; }
-  register(): void {}
+  register(): void { }
   getSystems() { return []; }
   getParameterSchema() { return null; }
 
@@ -62,7 +59,7 @@ class MockSceneBuilderPlugin implements ISceneBuilder {
 // Mock non-scene-builder plugin
 class MockRegularPlugin implements ISimulationPlugin {
   getName(): string { return 'mock-regular'; }
-  register(): void {}
+  register(): void { }
   getSystems() { return []; }
   getParameterSchema() { return null; }
 }

@@ -8,18 +8,17 @@
  * Part of Task 18 architectural refactor to eliminate core-plugin coupling.
  */
 
-import { ISceneBuilder, SceneType, SceneBuildResult, SceneBuildParameters } from '@interfaces/ISceneBuilder';
-import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
-import { IGraphicsManager } from '@interfaces/IGraphicsManager';
-import { World as ECSWorld } from '@core/World';
 import { Entity } from '@core/Entity';
-import { IStudio } from '@interfaces/IStudio';
 import { System } from '@core/System';
+import { World as ECSWorld } from '@core/World';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { IGraphicsManager } from '@interfaces/IGraphicsManager';
+import { ISceneBuilder, SceneBuildParameters, SceneBuildResult, SceneType } from '@interfaces/ISceneBuilder';
+import { IStudio } from '@interfaces/IStudio';
 import { RigidBodyTowerBuilder } from './RigidBodyTowerBuilder';
+import { PhysicsBody } from './components/PhysicsBody';
 import { Position } from './components/Position';
 import { Rotation } from './components/Rotation';
-import { PhysicsBody } from './components/PhysicsBody';
 
 export class RigidBodySceneBuilder implements ISceneBuilder {
   private towerBuilder: RigidBodyTowerBuilder;
@@ -45,9 +44,9 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
   // ISceneBuilder implementation
   canBuildScene(sceneType: string): boolean {
     return sceneType === SceneType.TOWER ||
-           sceneType === SceneType.EMPTY ||
-           sceneType === 'tower' ||
-           sceneType === 'empty';
+      sceneType === SceneType.EMPTY ||
+      sceneType === 'tower' ||
+      sceneType === 'empty';
   }
 
   async buildScene(sceneType: string, parameters: SceneBuildParameters): Promise<SceneBuildResult> {

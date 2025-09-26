@@ -32,12 +32,12 @@ export class PhysicsSystem extends System {
           const rb = pb.rapierBody;
           const tRaw = rb.translation?.();
           const rRaw = rb.rotation?.();
-            if (tRaw && rRaw) {
-              // Copy primitives immediately (avoid holding onto internal objects)
-              const t = { x: +tRaw.x, y: +tRaw.y, z: +tRaw.z };
-              const r = { x: +rRaw.x, y: +rRaw.y, z: +rRaw.z, w: +rRaw.w };
-              active.push({ entityId: ent.id, translation: t, rotation: r });
-            }
+          if (tRaw && rRaw) {
+            // Copy primitives immediately (avoid holding onto internal objects)
+            const t = { x: +tRaw.x, y: +tRaw.y, z: +tRaw.z };
+            const r = { x: +rRaw.x, y: +rRaw.y, z: +rRaw.z, w: +rRaw.w };
+            active.push({ entityId: ent.id, translation: t, rotation: r });
+          }
         } catch { /* ignore per-body errors */ }
       }
       this.adapter.setActiveBodies(active);

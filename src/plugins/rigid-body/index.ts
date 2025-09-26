@@ -17,6 +17,7 @@ import { IParameterSchema } from '@interfaces/IParameterSchema';
 import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
 import { RigidBodyRenderer } from './RigidBodyRenderer';
+import { VelocityVectorRenderer } from './VelocityVectorRenderer';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
@@ -47,10 +48,17 @@ export class RigidBodyPlugin implements ISimulationPlugin {
 
     // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
     try {
-      const renderer = new RigidBodyRenderer((context.graphics as any), context.world as any);
-      (context as any).renderOrchestrator?.registerRenderer(renderer);
+      const rbRenderer = new RigidBodyRenderer((context.graphics as any), context.world as any);
+      (context as any).renderOrchestrator?.registerRenderer(rbRenderer);
       context.logger.info?.('RigidBodyPlugin: RigidBodyRenderer registered via plugin.');
     } catch { /* swallow renderer registration issues (e.g., headless test env) */ }
+
+    // Register velocity vector renderer (moved out of Studio to avoid plugin-layer import in core/studio)
+    try {
+      const velocityRenderer = new VelocityVectorRenderer((context.graphics as any), context.world as any);
+      (context as any).renderOrchestrator?.registerRenderer(velocityRenderer);
+      context.logger.info?.('RigidBodyPlugin: VelocityVectorRenderer registered via plugin.');
+    } catch { /* swallow velocity renderer issues */ }
   }
 
   getSystems(): System[] {

@@ -19,11 +19,13 @@ import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
 import { RigidBodyRenderer } from './RigidBodyRenderer';
 import { VelocityVectorRenderer } from './VelocityVectorRenderer';
+import { RigidBodySceneBuilder } from './RigidBodySceneBuilder';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
   private creationService: IEntityCreationService;
   private adapter: PhysicsQueryAdapter | undefined;
+  private sceneBuilder: RigidBodySceneBuilder | undefined;
   constructor(private physicsEngine: PhysicsEngine, private ecsWorld: ECSWorld) {
     // Systems are now lazily created during register() when the true event bus is available.
     // This avoids constructing systems with invalid placeholder dependencies.
@@ -75,5 +77,11 @@ export class RigidBodyPlugin implements ISimulationPlugin {
 
   getEntityCreationService(): IEntityCreationService | null {
     return this.creationService;
+  }
+
+  // Task 18: expose scene builder lazily so PluginRegistry can auto-select it.
+  getSceneBuilder(): RigidBodySceneBuilder | undefined {
+    if (!this.sceneBuilder) this.sceneBuilder = new RigidBodySceneBuilder();
+    return this.sceneBuilder;
   }
 }

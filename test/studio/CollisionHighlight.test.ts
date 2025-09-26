@@ -1,9 +1,9 @@
-import { Studio } from '@studio/Studio';
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { Entity } from '@core/Entity';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Studio } from '@studio/Studio';
 
 /**
  * Collision Highlight Spec:
@@ -34,21 +34,25 @@ describe('Collision Highlighting', () => {
     (studio.ui as any).setEntityCreationService(svc);
     studio.buildTower({ rows: 1, blocksPerRow: 2, spacing: 1.2 });
     if (studio.physics.isInitialized()) {
-      studio.renderOrchestrator.update(studio.physics.getWorld(), 1/60);
+      studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
     }
   });
 
   it('temporarily flashes collided meshes', () => {
     const entities = studio.world.getEntities();
-    expect(entities.length).toBeGreaterThanOrEqual(2);
-    const first = entities[0];
-    const second = entities[1];
+    const dynamic = entities.filter(e => {
+      const pb: any = e.getComponent(PhysicsBody as any);
+      return pb && pb.mass !== Infinity;
+    });
+    expect(dynamic.length).toBeGreaterThanOrEqual(2);
+    const first = dynamic[0];
+    const second = dynamic[1];
     const gm: any = (studio as any).graphics;
 
     // Publish synthetic collision event
     studio.eventBus.publish('collision', { a: first.id, b: second.id });
     if (studio.physics.isInitialized()) {
-      studio.renderOrchestrator.update(studio.physics.getWorld(), 1/60);
+      studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
     }
 
     const m1 = gm.getMesh(first.id);
@@ -60,7 +64,7 @@ describe('Collision Highlighting', () => {
 
     // Advance one frame => should clear
     if (studio.physics.isInitialized()) {
-      studio.renderOrchestrator.update(studio.physics.getWorld(), 1/60);
+      studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
     }
     const m1After = gm.getMesh(first.id);
     const m2After = gm.getMesh(second.id);
@@ -71,13 +75,13 @@ describe('Collision Highlighting', () => {
     studio.eventBus.publish('collision', { a: first.id, b: second.id });
     studio.eventBus.publish('collision', { a: first.id, b: second.id });
     if (studio.physics.isInitialized()) {
-      studio.renderOrchestrator.update(studio.physics.getWorld(), 1/60);
+      studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
     }
     const m1Mid = gm.getMesh(first.id);
     expect(m1Mid.userData.__collisionFlash).toBe(true);
     // One frame -> still set? (since we only clear if no frame triggered after timer) We'll require two frames now
     if (studio.physics.isInitialized()) {
-      studio.renderOrchestrator.update(studio.physics.getWorld(), 1/60);
+      studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
     }
     const m1Last = gm.getMesh(first.id);
     expect(m1Last.userData.__collisionFlash).toBeUndefined();

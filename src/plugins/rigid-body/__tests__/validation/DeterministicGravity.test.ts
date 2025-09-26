@@ -9,14 +9,14 @@
  *
  * This ensures Hard Constraint #3: Deterministic Harness
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
 
 // Fixed timestep harness for deterministic testing
 class FixedTimestepHarness {
@@ -136,13 +136,13 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
       adapter.setActiveBodies([
         {
           entityId: entity.id,
-          translation: {x: 0, y: position.y, z: 0},
-          rotation: {x: 0, y: 0, z: 0, w: 1},
+          translation: { x: 0, y: position.y, z: 0 },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
         },
       ]);
 
       // Update physics system with fixed timestep
-      physicsSystem.update(deltaTime);
+      (physicsSystem as any).execute([], deltaTime);
     }
 
     // Calculate expected final position
@@ -193,12 +193,12 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
         adapter.setActiveBodies([
           {
             entityId: entity.id,
-            translation: {x: 0, y: position.y, z: 0},
-            rotation: {x: 0, y: 0, z: 0, w: 1},
+            translation: { x: 0, y: position.y, z: 0 },
+            rotation: { x: 0, y: 0, z: 0, w: 1 },
           },
         ]);
 
-        physicsSystem.update(deltaTime);
+        (physicsSystem as any).execute([], deltaTime);
       }
 
       finalPositions.push(position.y);
@@ -219,13 +219,13 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
   it('validates deterministic multi-body gravity simulation', () => {
     // Create multiple entities with different initial conditions
     const entityConfigs = [
-      {height: 30, mass: 1.0, id: 'entity-1'},
-      {height: 45, mass: 2.0, id: 'entity-2'},
-      {height: 60, mass: 0.5, id: 'entity-3'},
+      { height: 30, mass: 1.0, id: 'entity-1' },
+      { height: 45, mass: 2.0, id: 'entity-2' },
+      { height: 60, mass: 0.5, id: 'entity-3' },
     ];
 
     const entities: Entity[] = [];
-    const initialPositions: {[id: string]: number} = {};
+    const initialPositions: { [id: string]: number } = {};
 
     for (const config of entityConfigs) {
       const entity = new Entity();
@@ -268,14 +268,14 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
 
           activeBodies.push({
             entityId: entity.id,
-            translation: {x: 0, y: position.y, z: 0},
-            rotation: {x: 0, y: 0, z: 0, w: 1},
+            translation: { x: 0, y: position.y, z: 0 },
+            rotation: { x: 0, y: 0, z: 0, w: 1 },
           });
         }
       }
 
       adapter.setActiveBodies(activeBodies);
-      physicsSystem.update(deltaTime);
+      (physicsSystem as any).execute([], deltaTime);
     }
 
     // Verify each entity reached expected deterministic position
@@ -321,7 +321,7 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
     // Track collision events
     const collisionEvents: any[] = [];
     eventBus.subscribe('collision', event => {
-      collisionEvents.push({frame: timestepHarness.getCurrentFrame(), event});
+      collisionEvents.push({ frame: timestepHarness.getCurrentFrame(), event });
     });
 
     // Run simulation until collision
@@ -341,27 +341,27 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
       adapter.setActiveBodies([
         {
           entityId: fallingEntity.id,
-          translation: {x: 0, y: fallingPos.y, z: 0},
-          rotation: {x: 0, y: 0, z: 0, w: 1},
+          translation: { x: 0, y: fallingPos.y, z: 0 },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
         },
         {
           entityId: groundEntity.id,
-          translation: {x: 0, y: 0, z: 0},
-          rotation: {x: 0, y: 0, z: 0, w: 1},
+          translation: { x: 0, y: 0, z: 0 },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
         },
       ]);
 
       // Trigger collision when entities meet
       if (fallingPos.y === 0 && collisionFrame === -1) {
         adapter.setCollisions([
-          {aEntityId: fallingEntity.id, bEntityId: groundEntity.id, impulse: 5},
+          { aEntityId: fallingEntity.id, bEntityId: groundEntity.id, impulse: 5 },
         ]);
         collisionFrame = frame;
       } else {
         adapter.setCollisions([]);
       }
 
-      physicsSystem.update(deltaTime);
+      (physicsSystem as any).execute([], deltaTime);
 
       // Stop simulation after collision
       if (collisionFrame !== -1 && frame > collisionFrame + 2) {
@@ -383,10 +383,10 @@ describe('Rigid Body Plugin - Deterministic Gravity Validation', () => {
   it('validates epsilon tolerance handling for edge cases', () => {
     // Test scenarios that might produce floating-point precision issues
     const testCases = [
-      {height: 0.1, frames: 1}, // Very small height
-      {height: 1000, frames: 100}, // Very large height
-      {height: Math.PI, frames: 7}, // Irrational initial value
-      {height: 33.333333, frames: 13}, // Repeating decimal
+      { height: 0.1, frames: 1 }, // Very small height
+      { height: 1000, frames: 100 }, // Very large height
+      { height: Math.PI, frames: 7 }, // Irrational initial value
+      { height: 33.333333, frames: 13 }, // Repeating decimal
     ];
 
     for (const testCase of testCases) {

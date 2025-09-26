@@ -17,7 +17,8 @@ export class RigidBodyDebugSystem extends System {
     this.eventBus.subscribe('rigid-body-debug' as any, () => { });
   }
 
-  update(delta: number): void {
+  // Task 15 migration: instance-owned execute() enabling unified system loop contract
+  execute = (_entities: any[], _delta: number): void => {
     const entities = this.world.getEntities();
     if (!entities || entities.length === 0) {
       this.handleDeactivation();
@@ -33,23 +34,18 @@ export class RigidBodyDebugSystem extends System {
         const pb = e.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
         const pos = e.getComponent(Position as any) as Position | undefined;
         if (pb && pos) {
-          // One overlay per entity with velocity shown (arrow)
-          overlayCount += 1;
+          overlayCount += 1; // One overlay per velocity flag
         }
       }
-      // Hooks for future flags (AABB, center) could add counts here.
     }
-
     if (!anyFlagsActive) {
       this.handleDeactivation();
       return;
     }
-
     this.previousActive = true;
     this.lastOverlayCount = overlayCount;
-    // Emit debug snapshot event so tests can observe subscription.
     this.eventBus.publish('rigid-body-debug' as any, { overlays: overlayCount });
-  }
+  };
 
   private handleDeactivation() {
     if (this.previousActive) {

@@ -8,17 +8,17 @@
  *
  * This test ensures memory discipline per Task 12 Hard Constraint #6
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {DebugFlags} from '@plugins/rigid-body/components/DebugFlags';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {MetricsSamplerSystem} from '@plugins/rigid-body/systems/MetricsSamplerSystem';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
-import {RigidBodyDebugSystem} from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { DebugFlags } from '@plugins/rigid-body/components/DebugFlags';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { MetricsSamplerSystem } from '@plugins/rigid-body/systems/MetricsSamplerSystem';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { RigidBodyDebugSystem } from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
 
 // Mock allocation counter utility
 class AllocationCounter {
@@ -99,7 +99,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     metricsSystem = new MetricsSamplerSystem(
       world as any,
       eventBus as any,
-      {sampleEvery: 30} // Longer interval to minimize event allocations
+      { sampleEvery: 30 } // Longer interval to minimize event allocations
     );
   });
 
@@ -128,17 +128,17 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     // Set up active bodies in adapter
     const activeBodies = entities.map(entity => ({
       entityId: entity.id,
-      translation: {x: 0, y: 5, z: 0},
-      rotation: {x: 0, y: 0, z: 0, w: 1},
+      translation: { x: 0, y: 5, z: 0 },
+      rotation: { x: 0, y: 0, z: 0, w: 1 },
     }));
     adapter.setActiveBodies(activeBodies);
 
     // Run initial frames to allow for any setup allocations
     const warmupFrames = 10;
     for (let frame = 0; frame < warmupFrames; frame++) {
-      physicsSystem.update(16);
-      debugSystem.update(16);
-      metricsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
+      (debugSystem as any).execute([], 16);
+      (metricsSystem as any).execute([], 16);
     }
 
     // Start tracking allocations after warmup
@@ -162,16 +162,16 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
         const pos = entity.getComponent(Position);
         return {
           entityId: entity.id,
-          translation: {x: pos?.x || 0, y: pos?.y || 0, z: pos?.z || 0},
-          rotation: {x: 0, y: 0, z: 0, w: 1},
+          translation: { x: pos?.x || 0, y: pos?.y || 0, z: pos?.z || 0 },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
         };
       });
       adapter.setActiveBodies(updatedBodies);
 
       // Update systems - should not allocate in steady state
-      physicsSystem.update(16);
-      debugSystem.update(16);
-      metricsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
+      (debugSystem as any).execute([], 16);
+      (metricsSystem as any).execute([], 16);
     }
 
     // Verify allocation discipline
@@ -206,7 +206,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     // Run debug system for many frames with all flags disabled
     const frameCount = 100;
     for (let frame = 0; frame < frameCount; frame++) {
-      debugSystem.update(16);
+      (debugSystem as any).execute([], 16);
     }
 
     // Verify zero or minimal allocation growth when debug is disabled
@@ -221,7 +221,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
     // Run a few more frames to confirm no events
     for (let frame = 0; frame < 10; frame++) {
-      debugSystem.update(16);
+      (debugSystem as any).execute([], 16);
     }
 
     expect(debugEvents.length).toBe(0);
@@ -251,7 +251,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     // Run for multiple sampling intervals
     const totalFrames = 90; // 3 sampling intervals (sampleEvery = 30)
     for (let frame = 0; frame < totalFrames; frame++) {
-      metricsSystem.update(16);
+      (metricsSystem as any).execute([], 16);
 
       // Publish performance stats every frame (as Studio would)
       eventBus.publish('performance-stats', {
@@ -294,8 +294,8 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
       const pos = entity.getComponent(Position);
       return {
         entityId: entity.id,
-        translation: {x: pos?.x || 0, y: pos?.y || 0, z: pos?.z || 0},
-        rotation: {x: 0, y: 0, z: 0, w: 1},
+        translation: { x: pos?.x || 0, y: pos?.y || 0, z: pos?.z || 0 },
+        rotation: { x: 0, y: 0, z: 0, w: 1 },
       };
     });
     adapter.setActiveBodies(activeBodies);
@@ -308,7 +308,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
     // Run warmup frames
     for (let frame = 0; frame < 5; frame++) {
-      physicsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
     }
 
     // Reset call count after warmup
@@ -320,7 +320,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     // Run many physics steps
     const stepCount = 200;
     for (let step = 0; step < stepCount; step++) {
-      physicsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
     }
 
     // Verify physics step allocation discipline

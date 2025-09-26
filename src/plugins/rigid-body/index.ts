@@ -14,15 +14,18 @@ import { RigidBodyDebugSystem } from './systems/RigidBodyDebugSystem';
 import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { IParameterSchema } from '@interfaces/IParameterSchema';
+import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
+import { RigidBodyRenderer } from './RigidBodyRenderer';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
   private creationService: IEntityCreationService;
+  private adapter: PhysicsQueryAdapter | undefined;
   constructor(private physicsEngine: PhysicsEngine, private ecsWorld: ECSWorld) {
     // Systems are now lazily created during register() when the true event bus is available.
     // This avoids constructing systems with invalid placeholder dependencies.
-    this.creationService = new RigidBodyCreationService();
+    this.creationService = new RigidBodyCreationService(physicsEngine);
   }
 
   getName(): string {
@@ -30,15 +33,24 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   }
 
   register(rapierWorld: RapierWorld, context: IStudio): void {
+    // Lazy create adapter at registration time so PhysicsSystem can both populate and consume it.
+    this.adapter = new PhysicsQueryAdapter();
     // Construct systems in explicit order: force application -> physics -> debug -> metrics -> input
     this.systems = [
       new ForceApplicationSystem(context.world as any, context.eventBus as any),
-      new PhysicsSystem(this.physicsEngine, context.world),
+      new PhysicsSystem(this.physicsEngine, context.world, this.adapter, context.eventBus as any),
       new RigidBodyDebugSystem(context.world as any, context.eventBus as any),
       new MetricsSamplerSystem(context.world as any, context.eventBus as any),
-      new InputSystem(context.world),
+      new InputSystem(context.world as any, context.eventBus as any),
     ];
     for (const system of this.systems) context.world.addSystem(system);
+
+    // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
+    try {
+      const renderer = new RigidBodyRenderer((context.graphics as any), context.world as any);
+      (context as any).renderOrchestrator?.registerRenderer(renderer);
+      context.logger.info?.('RigidBodyPlugin: RigidBodyRenderer registered via plugin.');
+    } catch { /* swallow renderer registration issues (e.g., headless test env) */ }
   }
 
   getSystems(): System[] {

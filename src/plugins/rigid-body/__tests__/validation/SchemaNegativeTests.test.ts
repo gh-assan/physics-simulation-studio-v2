@@ -10,14 +10,14 @@
  *
  * Ensures robust input validation and graceful error handling.
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
 
 describe('Rigid Body Plugin - Schema Negative Tests', () => {
   let world: World;
@@ -207,13 +207,13 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       adapter.setActiveBodies([
         {
           entityId: entity.id,
-          translation: {x: 0, y: 10, z: 0},
-          rotation: {x: 0, y: 0, z: 0, w: 1},
+          translation: { x: 0, y: 10, z: 0 },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
         },
       ]);
 
       expect(() => {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }).not.toThrow();
 
       expect(physicsEngine.step).toHaveBeenCalled();

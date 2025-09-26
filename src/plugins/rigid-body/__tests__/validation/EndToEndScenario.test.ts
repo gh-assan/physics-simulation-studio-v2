@@ -9,17 +9,17 @@
  *
  * This ensures all major plugin features work together correctly.
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {DebugFlags} from '@plugins/rigid-body/components/DebugFlags';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {MetricsSamplerSystem} from '@plugins/rigid-body/systems/MetricsSamplerSystem';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
-import {RigidBodyDebugSystem} from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { DebugFlags } from '@plugins/rigid-body/components/DebugFlags';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { MetricsSamplerSystem } from '@plugins/rigid-body/systems/MetricsSamplerSystem';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { RigidBodyDebugSystem } from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
 
 describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
   let world: World;
@@ -59,7 +59,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
     metricsSystem = new MetricsSamplerSystem(
       world as any,
       eventBus as any,
-      {sampleEvery: 2}
+      { sampleEvery: 2 }
     );
   });
 
@@ -118,29 +118,29 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
       adapter.setActiveBodies([
         {
           entityId: falling.id,
-          translation: {x: fallingPos.x, y: fallingPos.y, z: fallingPos.z},
-          rotation: {x: 0, y: 0, z: 0, w: 1},
+          translation: { x: fallingPos.x, y: fallingPos.y, z: fallingPos.z },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
         },
         {
           entityId: ground.id,
-          translation: {x: groundPos.x, y: groundPos.y, z: groundPos.z},
-          rotation: {x: 0, y: 0, z: 0, w: 1},
+          translation: { x: groundPos.x, y: groundPos.y, z: groundPos.z },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
         },
       ]);
 
       // Trigger collision when falling object hits ground
       if (fallingPos.y === 0 && collisionEvents.length === 0) {
         adapter.setCollisions([
-          {aEntityId: falling.id, bEntityId: ground.id, impulse: 5},
+          { aEntityId: falling.id, bEntityId: ground.id, impulse: 5 },
         ]);
       } else {
         adapter.setCollisions([]);
       }
 
       // Update systems
-      physicsSystem.update(16);
-      debugSystem.update(16);
-      metricsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
+      (debugSystem as any).execute([], 16);
+      (metricsSystem as any).execute([], 16);
 
       // Simulate performance stats publication
       eventBus.publish('performance-stats', {
@@ -159,7 +159,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
       })
     );
     // Verify both entities are present in the collision
-    const {a, b} = collisionEvents[0];
+    const { a, b } = collisionEvents[0];
     expect([a, b]).toContain(falling.id);
     expect([a, b]).toContain(ground.id);
 
@@ -184,7 +184,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
 
     // Run a few more frames with debug enabled
     for (let frame = 0; frame < 3; frame++) {
-      debugSystem.update(16);
+      (debugSystem as any).execute([], 16);
     }
 
     // Debug events should now show overlay activity for velocity display
@@ -209,13 +209,13 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
     adapter.setActiveBodies([
       {
         entityId: entity1.id,
-        translation: {x: 0, y: 0, z: 0},
-        rotation: {x: 0, y: 0, z: 0, w: 1},
+        translation: { x: 0, y: 0, z: 0 },
+        rotation: { x: 0, y: 0, z: 0, w: 1 },
       },
       {
         entityId: entity2.id,
-        translation: {x: 1, y: 1, z: 1},
-        rotation: {x: 0, y: 0, z: 0, w: 1},
+        translation: { x: 1, y: 1, z: 1 },
+        rotation: { x: 0, y: 0, z: 0, w: 1 },
       },
     ]);
 
@@ -281,13 +281,13 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
       adapter.setActiveBodies([
         {
           entityId: falling.id,
-          translation: {x: 0, y: position.y, z: 0},
-          rotation: {x: 0, y: 0, z: 0, w: 1},
+          translation: { x: 0, y: position.y, z: 0 },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
         },
       ]);
 
       // Update physics with fixed timestep
-      physicsSystem.update(fixedDeltaTime);
+      (physicsSystem as any).execute([], fixedDeltaTime);
     }
 
     // Verify deterministic outcome

@@ -25,7 +25,7 @@ describe('MetricsSamplerSystem', () => {
     const received: any[] = [];
     eventBus.subscribe('performance-stats' as any, p => received.push(p));
     // Simulate two updates (< sampleEvery)
-    system.update(16); system.update(16);
+    (system as any).execute([], 16); (system as any).execute([], 16);
     // Manually publish a baseline performance-stats event as studio would
     eventBus.publish('performance-stats' as any, { fps: 60, frameTime: 16.6, totalFrames: 120 });
     expect(received[0].bodyCount).toBeUndefined();
@@ -39,7 +39,7 @@ describe('MetricsSamplerSystem', () => {
     const received: any[] = [];
     eventBus.subscribe('performance-stats' as any, p => received.push(p));
     // Advance updates to reach sampling interval (sampleEvery=3)
-    system.update(16); system.update(16); system.update(16);
+    (system as any).execute([], 16); (system as any).execute([], 16); (system as any).execute([], 16);
     // Publish base stats (Studio behavior) after sampling pass
     eventBus.publish('performance-stats' as any, { fps: 55, frameTime: 18, totalFrames: 300 });
     const enriched = received.pop();

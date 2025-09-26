@@ -13,6 +13,8 @@ export interface IStudioEventMap {
   'physics-settings-changed': { gravity?: any; timestep?: any };
   'application-paused': {};
   'application-resumed': {};
+  // Emitted when user explicitly starts the simulation from UI (before that it may be paused)
+  'simulation-start': {};
   'time-scale-changed': { scale: number };
   'single-step': {};
   'entity-selected': { id: string | null };
@@ -27,4 +29,6 @@ export interface IStudioEventMap {
   'force-applied': { entityId: string; applied: { x: number; y: number; z: number }; count: number };
   // Rigid-body plugin: lightweight debug snapshot summarizing overlay counts
   'rigid-body-debug': { overlays: number };
+  // Input system: generic command issued from UI (keyboard/gamepad/UI button)
+  'input-command': { command: string };
 }

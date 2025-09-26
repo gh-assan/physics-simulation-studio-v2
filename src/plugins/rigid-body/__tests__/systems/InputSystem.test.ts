@@ -1,7 +1,8 @@
-import { InputSystem } from '@plugins/rigid-body/systems/InputSystem';
-import { World } from '@core/World';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { Entity } from '@core/Entity';
+import { World } from '@core/World';
 import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { InputSystem } from '@plugins/rigid-body/systems/InputSystem';
 
 // Mock the World class
 jest.mock('@core/World');
@@ -9,6 +10,7 @@ jest.mock('@core/World');
 describe('InputSystem', () => {
   let world: jest.Mocked<World>;
   let inputSystem: InputSystem;
+  let eventBus: ApplicationEventBus;
 
   beforeEach(() => {
     // Clear all mocks before each test
@@ -18,10 +20,11 @@ describe('InputSystem', () => {
     world = new World() as jest.Mocked<World>;
     world.getEntities.mockReturnValue([]);
 
-    inputSystem = new InputSystem(world);
+    eventBus = new ApplicationEventBus();
+    inputSystem = new InputSystem(world, eventBus);
   });
 
-  it('should apply a force to a physics body when input is received', () => {
+  it('should apply a force to a physics body when input is received directly', () => {
     const mockRapierBody = {
       applyImpulse: jest.fn(),
     };
@@ -33,6 +36,15 @@ describe('InputSystem', () => {
     // Simulate input (e.g., pressing a key)
     inputSystem.handleInput('moveForward');
 
+    expect(mockRapierBody.applyImpulse).toHaveBeenCalledWith({ x: 0, y: 0, z: -0.1 }, true);
+  });
+
+  it('should apply a force when an input-command event is published', () => {
+    const mockRapierBody = { applyImpulse: jest.fn() };
+    const entity = new Entity();
+    entity.addComponent(new PhysicsBody(1, 0.5, 0.1, mockRapierBody));
+    world.getEntities.mockReturnValue([entity]);
+    eventBus.publish('input-command' as any, { command: 'moveForward' });
     expect(mockRapierBody.applyImpulse).toHaveBeenCalledWith({ x: 0, y: 0, z: -0.1 }, true);
   });
 });

@@ -11,17 +11,17 @@
  *
  * Ensures robust state management for reliable simulation control.
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {Velocity} from '@plugins/rigid-body/components/Velocity';
-import {ForcesQueue} from '@plugins/rigid-body/components/ForcesQueue';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
-import {ForceApplicationSystem} from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { Velocity } from '@plugins/rigid-body/components/Velocity';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { ForceApplicationSystem } from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
 
 // State persistence validator for pause/resume testing
 class StatePersistenceValidator {
@@ -60,7 +60,7 @@ class StatePersistenceValidator {
       } : null,
       forcesQueue: forces ? {
         queueLength: forces.impulses.length,
-        queueContents: forces.impulses.map(imp => ({...imp}))
+        queueContents: forces.impulses.map(imp => ({ ...imp }))
       } : null
     };
   }
@@ -174,8 +174,8 @@ class StatePersistenceValidator {
 // Type definitions for state management
 interface EntityStateSnapshot {
   entityId: string;
-  position: {x: number, y: number, z: number} | null;
-  rotation: {x: number, y: number, z: number, w: number} | null;
+  position: { x: number, y: number, z: number } | null;
+  rotation: { x: number, y: number, z: number, w: number } | null;
   physicsBody: {
     mass: number,
     friction: number,
@@ -265,7 +265,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Run simulation for several frames
       for (let i = 0; i < 5; i++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Simulate pause (no system updates)
@@ -276,7 +276,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Resume simulation
       for (let i = 0; i < 3; i++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Capture final state
@@ -314,7 +314,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
       for (let cycle = 0; cycle < 3; cycle++) {
         // Run simulation
         for (let frame = 0; frame < 10; frame++) {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }
 
         // Capture state during "pause"
@@ -361,9 +361,9 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
       entity.addComponent(forces);
 
       // Add forces to queue
-      forces.addImpulse({x: 10, y: 0, z: 0});
-      forces.addImpulse({x: 0, y: 5, z: 0});
-      forces.addImpulse({x: 0, y: 0, z: 3});
+      forces.addImpulse({ x: 10, y: 0, z: 0 });
+      forces.addImpulse({ x: 0, y: 5, z: 0 });
+      forces.addImpulse({ x: 0, y: 0, z: 3 });
 
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
@@ -382,7 +382,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
       expect(pausedState.forcesQueue?.queueLength).toBe(3);
 
       // Apply forces after resume
-      forceSystem.update(16);
+      forceSystem.execute([], 16);
 
       // Capture state after force application
       const postForceState = validator.captureEntityState(entity);
@@ -423,7 +423,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Run simulation
       for (let frame = 0; frame < 15; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Simulate pause and capture states
@@ -445,7 +445,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Resume simulation
       for (let frame = 0; frame < 10; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Final consistency check
@@ -542,7 +542,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([continuousEntity]);
 
       for (let frame = 0; frame < 20; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       const continuousState = validator.captureEntityState(continuousEntity);
@@ -553,7 +553,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Run first half
       for (let frame = 0; frame < 10; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       // Pause (capture state to verify it doesn't change)
@@ -561,7 +561,7 @@ describe('Rigid Body Plugin - State Persistence Validation', () => {
 
       // Resume and complete
       for (let frame = 0; frame < 10; frame++) {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }
 
       const pausedResumedState = validator.captureEntityState(pausedEntity);

@@ -15,8 +15,8 @@ import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { ILogger } from '@interfaces/ILogger';
 import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
-import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';
+import { VelocityVectorRenderer } from '@plugins/rigid-body/VelocityVectorRenderer';
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -103,8 +103,14 @@ export class Studio implements IStudio {
 
     // Static plugin registration path (Task 14) - unconditional, tests should use real PluginRegistry now.
     try {
-      this.pluginRegistry.registerGenerated(GENERATED_PLUGINS);
-      this.logger.info(`Studio: Registered ${GENERATED_PLUGINS.length} static plugins.`);
+      // Narrow structural typing: allow optional presence without any-cast
+      const maybeRegistry: { registerGenerated?: (plugins: any[]) => void } = this.pluginRegistry;
+      if (typeof maybeRegistry.registerGenerated === 'function') {
+        maybeRegistry.registerGenerated(GENERATED_PLUGINS);
+        this.logger.info(`Studio: Registered ${GENERATED_PLUGINS.length} static plugins.`);
+      } else {
+        this.logger.info('Studio: Plugin registry missing registerGenerated – skipping static registration.');
+      }
     } catch (e) {
       this.logger.error('Studio: Static plugin registration failed', e);
     }
@@ -119,22 +125,22 @@ export class Studio implements IStudio {
       }
     } catch {/* ignore service wiring errors */ }
 
-    // Setup UI
+    // Setup UI (DOM buttons will dispatch custom events rather than using global any-cast hooks)
     this.setupUI();
     this.logger.info('Studio: UI initialized.');
 
     // Start the main update/render loop with enhanced timing
     this.lastFrameTime = performance.now();
-    // Register auxiliary visualization renderers
+    // Register auxiliary visualization renderers (only generic or cross-plugin visuals here)
     try {
       const velocityRenderer = new VelocityVectorRenderer(this.graphics, this.world);
       this.renderOrchestrator.registerRenderer(velocityRenderer);
     } catch {/* ignore visualization registration errors in test env */ }
-  // Set up visual effects boundary & delegate before render callbacks
-  this.visualEffectsSystem = new VisualEffectsSystem(this.graphics);
-  this.graphics.attachVisualEffects(this.visualEffectsSystem);
+    // Set up visual effects boundary & delegate before render callbacks
+    this.visualEffectsSystem = new VisualEffectsSystem(this.graphics);
+    this.graphics.attachVisualEffects(this.visualEffectsSystem);
 
-  this.graphics.addRenderCallback((_ignored) => {
+    this.graphics.addRenderCallback((_ignored) => {
       const currentTime = performance.now();
       let rawDelta = (currentTime - this.lastFrameTime) / 1000;
       if (rawDelta <= 0) rawDelta = 0.000001; // guard
@@ -169,12 +175,30 @@ export class Studio implements IStudio {
       }
 
       if (this.physics.isInitialized()) {
-        this.physics.step(); // Advance the physics simulation
+        // Execute ECS systems once per frame supplying delta in milliseconds (World.run drives PhysicsSystem which internally steps physics & syncs transforms)
+        try {
+          const dtMs = this.currentDeltaTime * 1000;
+          // World.run (renamed from update concept) advances all registered systems including PhysicsSystem
+          const systems = this.world.getSystems?.() || [];
+          // Type predicate to detect PhysicsSystem (avoid any-cast usage)
+          const isPhysicsSystem = (obj: unknown): obj is { constructor: { name?: string } } => {
+            if (!obj || typeof obj !== 'object') return false;
+            const ctorName = (obj as { constructor?: { name?: string } }).constructor?.name;
+            return ctorName === 'PhysicsSystem';
+          };
+          const hasPhysicsSystem = systems.some(isPhysicsSystem);
+          // If no PhysicsSystem present (e.g., due to a mocked PluginRegistry in certain tests), fall back to direct engine stepping
+          if (!hasPhysicsSystem) {
+            this.physics.step();
+          }
+          this.world.run(dtMs);
+        } catch { /* swallow system execution errors to keep frame rendering */ }
+        // Render orchestrated visuals using current Rapier world state (PhysicsSystem already populated adapter)
         this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
       }
 
-  // Advance visual effects (collision flashes etc.)
-  this.visualEffectsSystem?.update();
+      // Advance visual effects (collision flashes etc.)
+      this.visualEffectsSystem?.update();
 
       if (wasSingleStep && this.isPausedState) {
         // remain paused after single step
@@ -192,9 +216,44 @@ export class Studio implements IStudio {
     });
     this.logger.info('Studio: Graphics manager started.');
 
+    // Simulation start trigger (explicit UI start button)
+    this.eventBus.subscribe('simulation-start', () => {
+      if (this.isPausedState) {
+        // Ensure running state; resume() itself publishes application-resumed
+        this.resume();
+      } else {
+        // Idempotent semantics: still announce resumed so listeners relying on it fire
+        this.eventBus.publish('application-resumed', {});
+      }
+    });
+
+    // Bridge DOM custom event -> event bus (plain HTML button). Single definitive listener (no duplication).
+    if (typeof window !== 'undefined') {
+      window.addEventListener('studio-start-simulation', () => {
+        this.logger.info('Studio: Received studio-start-simulation DOM event');
+        if (this.isPausedState) {
+          this.resume(); // emits application-resumed
+        } else {
+          this.eventBus.publish('application-resumed', {}); // idempotent notification
+        }
+        this.eventBus.publish('simulation-start', {}); // semantic start event
+      });
+    }
+
     this.logger.info('Studio: Application started.');
 
-  // Initialize interaction system (raycaster & pointer are encapsulated inside InteractionSystem; Studio should not construct THREE.Raycaster directly)
+    // Development-only debug handle to inspect studio & call methods manually (no any-casts)
+    try {
+      if (typeof window !== 'undefined') {
+        // Declare a narrowed type guard approach
+        const w = window as unknown as { __studio?: Studio };
+        if (!w.__studio) {
+          w.__studio = this;
+        }
+      }
+    } catch { /* ignore debug exposure errors */ }
+
+    // Initialize interaction system (raycaster & pointer are encapsulated inside InteractionSystem; Studio should not construct THREE.Raycaster directly)
     try {
       this.interactionSystem = InteractionSystem.createWithThree({
         graphics: this.graphics,
@@ -270,6 +329,7 @@ export class Studio implements IStudio {
     this.graphics.stop();
     this.logger.info('Studio: Application paused');
     this.eventBus.publish('application-paused', {});
+    try { this.ui.updatePausedState?.(true); } catch { /* ignore */ }
   }
 
   public resume(): void {
@@ -277,6 +337,7 @@ export class Studio implements IStudio {
     this.graphics.start();
     this.logger.info('Studio: Application resumed');
     this.eventBus.publish('application-resumed', {});
+    try { this.ui.updatePausedState?.(false); } catch { /* ignore */ }
   }
 
   public isPaused(): boolean {
@@ -306,6 +367,7 @@ export class Studio implements IStudio {
   public getPerformanceMetrics(): typeof this.performanceMetrics {
     return { ...this.performanceMetrics };
   }
+
 
   // Enable a lightweight performance stats panel appended to body or provided container
   public enablePerformanceStatsPanel(container?: HTMLElement): { dispose: () => void } {
@@ -452,4 +514,5 @@ export class Studio implements IStudio {
       this.performanceMetrics.fps = avgFps;
     }
   }
+
 }

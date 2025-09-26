@@ -57,7 +57,7 @@ describe('RigidBody Integration: force -> physics -> collision -> metrics', () =
     // Frame loop simulation
     for (let frame = 0; frame < 5; frame++) {
       // Force application first frame will consume impulse
-      forceSystem.update(16);
+      forceSystem.execute([], 16);
 
       // Simulate gravity by decreasing y until 0, then keep at 0
       if (fPos.y > 0) {
@@ -75,8 +75,8 @@ describe('RigidBody Integration: force -> physics -> collision -> metrics', () =
         adapter.setCollisions([]);
       }
 
-      physicsSystem.update(16);
-      metricsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
+      (metricsSystem as any).execute([], 16);
       // Simulate Studio's performance-stats publication each frame
       eventBus.publish('performance-stats' as any, { fps: 60, frameTime: 16.6, totalFrames: frame + 1 });
     }

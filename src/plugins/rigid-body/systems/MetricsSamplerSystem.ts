@@ -19,14 +19,15 @@ export class MetricsSamplerSystem extends System {
     super();
     this.sampleEvery = options.sampleEvery ?? 30;
   }
-
-  update(delta: number): void {
+  // Task 15 migration: instance-owned execute() replacing prototype update()
+  // Arrow ensures hasOwnProperty(execute) === true for conformity test.
+  execute = (_entities: any[], _delta: number): void => {
     this.frameCounter++;
     if (this.frameCounter >= this.sampleEvery) {
       this.frameCounter = 0;
       this.prepareEnrichment();
     }
-  }
+  };
 
   private prepareEnrichment(): void {
     if (this.pendingEnrich) return; // already waiting

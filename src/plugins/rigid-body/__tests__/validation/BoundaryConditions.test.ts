@@ -13,17 +13,17 @@
  * Ensures the physics simulation gracefully handles edge cases without
  * crashing or producing invalid results.
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {Velocity} from '@plugins/rigid-body/components/Velocity';
-import {ForcesQueue} from '@plugins/rigid-body/components/ForcesQueue';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
-import {ForceApplicationSystem} from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { Velocity } from '@plugins/rigid-body/components/Velocity';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { ForceApplicationSystem } from '@plugins/rigid-body/systems/ForceApplicationSystem';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
 
 // Boundary condition validator for edge case testing
 class BoundaryConditionValidator {
@@ -39,41 +39,41 @@ class BoundaryConditionValidator {
    */
   public isPositionInBounds(x: number, y: number, z: number, maxCoordinate = 1e6): boolean {
     return Math.abs(x) <= maxCoordinate &&
-           Math.abs(y) <= maxCoordinate &&
-           Math.abs(z) <= maxCoordinate;
+      Math.abs(y) <= maxCoordinate &&
+      Math.abs(z) <= maxCoordinate;
   }
 
   /**
    * Generate extreme test values
    */
-  public getExtremeValues(): Array<{value: any, description: string}> {
+  public getExtremeValues(): Array<{ value: any, description: string }> {
     return [
-      {value: 0, description: 'zero'},
-      {value: -0, description: 'negative zero'},
-      {value: Infinity, description: 'positive infinity'},
-      {value: -Infinity, description: 'negative infinity'},
-      {value: NaN, description: 'NaN'},
-      {value: 1e-100, description: 'extremely small positive'},
-      {value: -1e-100, description: 'extremely small negative'},
-      {value: 1e100, description: 'extremely large positive'},
-      {value: -1e100, description: 'extremely large negative'},
-      {value: Number.MAX_VALUE, description: 'maximum float value'},
-      {value: Number.MIN_VALUE, description: 'minimum positive float value'},
-      {value: -Number.MAX_VALUE, description: 'maximum negative float value'}
+      { value: 0, description: 'zero' },
+      { value: -0, description: 'negative zero' },
+      { value: Infinity, description: 'positive infinity' },
+      { value: -Infinity, description: 'negative infinity' },
+      { value: NaN, description: 'NaN' },
+      { value: 1e-100, description: 'extremely small positive' },
+      { value: -1e-100, description: 'extremely small negative' },
+      { value: 1e100, description: 'extremely large positive' },
+      { value: -1e100, description: 'extremely large negative' },
+      { value: Number.MAX_VALUE, description: 'maximum float value' },
+      { value: Number.MIN_VALUE, description: 'minimum positive float value' },
+      { value: -Number.MAX_VALUE, description: 'maximum negative float value' }
     ];
   }
 
   /**
    * Generate invalid values for testing
    */
-  public getInvalidValues(): Array<{value: any, description: string}> {
+  public getInvalidValues(): Array<{ value: any, description: string }> {
     return [
-      {value: undefined, description: 'undefined'},
-      {value: null, description: 'null'},
-      {value: 'string', description: 'string'},
-      {value: {}, description: 'object'},
-      {value: [], description: 'array'},
-      {value: function() {}, description: 'function'}
+      { value: undefined, description: 'undefined' },
+      { value: null, description: 'null' },
+      { value: 'string', description: 'string' },
+      { value: {}, description: 'object' },
+      { value: [], description: 'array' },
+      { value: function () { }, description: 'function' }
     ];
   }
 }
@@ -174,11 +174,11 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
   describe('extreme position handling', () => {
     it('handles very large position coordinates', () => {
       const extremePositions = [
-        {x: 1e6, y: 1e6, z: 1e6},
-        {x: -1e6, y: -1e6, z: -1e6},
-        {x: 1e9, y: 0, z: 0},
-        {x: 0, y: 1e9, z: 0},
-        {x: 0, y: 0, z: 1e9}
+        { x: 1e6, y: 1e6, z: 1e6 },
+        { x: -1e6, y: -1e6, z: -1e6 },
+        { x: 1e9, y: 0, z: 0 },
+        { x: 0, y: 1e9, z: 0 },
+        { x: 0, y: 0, z: 1e9 }
       ];
 
       for (const pos of extremePositions) {
@@ -195,7 +195,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle extreme positions without crashing
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
 
         // Verify position coordinates remain finite
@@ -219,7 +219,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
       // Physics system should not crash with NaN positions
       expect(() => {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }).not.toThrow();
 
       // After processing, the system should either fix or maintain valid state
@@ -229,12 +229,12 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
     it('handles infinite position coordinates', () => {
       const infinitePositions = [
-        {x: Infinity, y: 0, z: 0},
-        {x: -Infinity, y: 0, z: 0},
-        {x: 0, y: Infinity, z: 0},
-        {x: 0, y: -Infinity, z: 0},
-        {x: 0, y: 0, z: Infinity},
-        {x: 0, y: 0, z: -Infinity}
+        { x: Infinity, y: 0, z: 0 },
+        { x: -Infinity, y: 0, z: 0 },
+        { x: 0, y: Infinity, z: 0 },
+        { x: 0, y: -Infinity, z: 0 },
+        { x: 0, y: 0, z: Infinity },
+        { x: 0, y: 0, z: -Infinity }
       ];
 
       for (const pos of infinitePositions) {
@@ -251,7 +251,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle infinite positions without crashing
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
       }
     });
@@ -274,7 +274,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
       // Should handle extreme velocities without system failure
       expect(() => {
-        physicsSystem.update(16);
+        (physicsSystem as any).execute([], 16);
       }).not.toThrow();
 
       // Velocities should remain finite
@@ -285,12 +285,12 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
     it('handles NaN and infinite velocities', () => {
       const problematicVelocities = [
-        {linearX: NaN, linearY: 0, linearZ: 0},
-        {linearX: Infinity, linearY: 0, linearZ: 0},
-        {linearX: -Infinity, linearY: 0, linearZ: 0},
-        {linearX: 0, linearY: NaN, linearZ: 0},
-        {linearX: 0, linearY: Infinity, linearZ: 0},
-        {linearX: 0, linearY: 0, linearZ: NaN}
+        { linearX: NaN, linearY: 0, linearZ: 0 },
+        { linearX: Infinity, linearY: 0, linearZ: 0 },
+        { linearX: -Infinity, linearY: 0, linearZ: 0 },
+        { linearX: 0, linearY: NaN, linearZ: 0 },
+        { linearX: 0, linearY: Infinity, linearZ: 0 },
+        { linearX: 0, linearY: 0, linearZ: NaN }
       ];
 
       for (const vel of problematicVelocities) {
@@ -309,7 +309,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should not crash with problematic velocities
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
       }
     });
@@ -329,13 +329,13 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
       entity.addComponent(forces);
 
       // Apply extremely large force
-      forces.addImpulse({x: 1e10, y: 1e10, z: 1e10});
+      forces.addImpulse({ x: 1e10, y: 1e10, z: 1e10 });
 
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
       // System should handle large forces without crashing
       expect(() => {
-        forceSystem.update(16);
+        forceSystem.execute([], 16);
       }).not.toThrow();
 
       // Resulting velocities should be finite (or clamped)
@@ -351,12 +351,12 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
     it('handles NaN and infinite forces', () => {
       const problematicForces = [
-        {x: NaN, y: 0, z: 0},
-        {x: Infinity, y: 0, z: 0},
-        {x: -Infinity, y: 0, z: 0},
-        {x: 0, y: NaN, z: 0},
-        {x: 0, y: Infinity, z: 0},
-        {x: 0, y: 0, z: NaN}
+        { x: NaN, y: 0, z: 0 },
+        { x: Infinity, y: 0, z: 0 },
+        { x: -Infinity, y: 0, z: 0 },
+        { x: 0, y: NaN, z: 0 },
+        { x: 0, y: Infinity, z: 0 },
+        { x: 0, y: 0, z: NaN }
       ];
 
       for (const force of problematicForces) {
@@ -377,7 +377,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should not crash with problematic forces
         expect(() => {
-          forceSystem.update(16);
+          forceSystem.execute([], 16);
         }).not.toThrow();
 
         // System should handle invalid inputs gracefully
@@ -396,14 +396,14 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
   describe('rotation boundary conditions', () => {
     it('handles invalid quaternion values', () => {
       const invalidRotations = [
-        {x: NaN, y: 0, z: 0, w: 1},
-        {x: 0, y: NaN, z: 0, w: 1},
-        {x: 0, y: 0, z: NaN, w: 1},
-        {x: 0, y: 0, z: 0, w: NaN},
-        {x: Infinity, y: 0, z: 0, w: 1},
-        {x: 0, y: Infinity, z: 0, w: 1},
-        {x: 0, y: 0, z: Infinity, w: 1},
-        {x: 0, y: 0, z: 0, w: Infinity}
+        { x: NaN, y: 0, z: 0, w: 1 },
+        { x: 0, y: NaN, z: 0, w: 1 },
+        { x: 0, y: 0, z: NaN, w: 1 },
+        { x: 0, y: 0, z: 0, w: NaN },
+        { x: Infinity, y: 0, z: 0, w: 1 },
+        { x: 0, y: Infinity, z: 0, w: 1 },
+        { x: 0, y: 0, z: Infinity, w: 1 },
+        { x: 0, y: 0, z: 0, w: Infinity }
       ];
 
       for (const rot of invalidRotations) {
@@ -420,7 +420,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle invalid rotations without crashing
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
       }
     });
@@ -428,10 +428,10 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
     it('handles non-normalized quaternions', () => {
       // Quaternions with magnitude != 1
       const unnormalizedRotations = [
-        {x: 2, y: 2, z: 2, w: 2}, // Magnitude = 4
-        {x: 0.1, y: 0.1, z: 0.1, w: 0.1}, // Magnitude < 1
-        {x: 10, y: 0, z: 0, w: 0}, // Very large magnitude
-        {x: 0, y: 0, z: 0, w: 0} // Zero quaternion
+        { x: 2, y: 2, z: 2, w: 2 }, // Magnitude = 4
+        { x: 0.1, y: 0.1, z: 0.1, w: 0.1 }, // Magnitude < 1
+        { x: 10, y: 0, z: 0, w: 0 }, // Very large magnitude
+        { x: 0, y: 0, z: 0, w: 0 } // Zero quaternion
       ];
 
       for (const rot of unnormalizedRotations) {
@@ -448,7 +448,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle non-normalized quaternions
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
 
         // Rotation values should remain valid numbers
@@ -496,7 +496,7 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
 
         // System should handle extreme collision impulses
         expect(() => {
-          physicsSystem.update(16);
+          (physicsSystem as any).execute([], 16);
         }).not.toThrow();
 
         if (collisionEvent) {
@@ -515,8 +515,8 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([]);
 
       expect(() => {
-        physicsSystem.update(16);
-        forceSystem.update(16);
+        (physicsSystem as any).execute([], 16);
+        forceSystem.execute([], 16);
       }).not.toThrow();
     });
 
@@ -527,8 +527,8 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
       expect(() => {
-        physicsSystem.update(16);
-        forceSystem.update(16);
+        (physicsSystem as any).execute([], 16);
+        forceSystem.execute([], 16);
       }).not.toThrow();
     });
 
@@ -541,8 +541,8 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
       expect(() => {
-        physicsSystem.update(0); // Zero delta time
-        forceSystem.update(0);
+        (physicsSystem as any).execute([], 0); // Zero delta time
+        forceSystem.execute([], 0);
       }).not.toThrow();
     });
 
@@ -555,8 +555,8 @@ describe('Rigid Body Plugin - Boundary Condition Validation', () => {
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
       expect(() => {
-        physicsSystem.update(-16); // Negative delta time
-        forceSystem.update(-16);
+        (physicsSystem as any).execute([], -16); // Negative delta time
+        forceSystem.execute([], -16);
       }).not.toThrow();
     });
   });

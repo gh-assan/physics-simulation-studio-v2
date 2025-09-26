@@ -1,8 +1,8 @@
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { Pane } from 'tweakpane';
 import { IUIManager } from '../interfaces/IUIManager';
 import { Entity } from './Entity';
 import { World } from './World';
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 
 export class UIManager implements IUIManager {
   private pane: Pane;
@@ -16,6 +16,13 @@ export class UIManager implements IUIManager {
   constructor() {
     this.pane = new Pane();
     this.setupInitialUI();
+    // DOM level start button (non-tweakpane) wiring if present - dispatch custom event
+    if (typeof document !== 'undefined') {
+      const btn = document.getElementById('start-sim-btn');
+      btn?.addEventListener('click', () => {
+        window.dispatchEvent(new Event('studio-start-simulation'));
+      });
+    }
   }
 
   private setupInitialUI(): void {
@@ -31,11 +38,11 @@ export class UIManager implements IUIManager {
     return this.pane;
   }
 
-  public setupPluginSelection(plugins: Array<{getName(): string}>, onPluginChange: (pluginName: string) => void): void {
+  public setupPluginSelection(plugins: Array<{ getName(): string }>, onPluginChange: (pluginName: string) => void): void {
     if (plugins.length === 0) return;
 
     // Create dropdown options from plugin names
-    const pluginOptions: {[key: string]: string} = {};
+    const pluginOptions: { [key: string]: string } = {};
     plugins.forEach(plugin => {
       const name = plugin.getName();
       pluginOptions[name] = name;
@@ -51,7 +58,7 @@ export class UIManager implements IUIManager {
     });
   }
 
-  public setupApplicationSettings(settings: {theme: string, backgroundColor: string}, onSettingsChange: (settings: any) => void): void {
+  public setupApplicationSettings(settings: { theme: string, backgroundColor: string }, onSettingsChange: (settings: any) => void): void {
     // Theme selection
     this.settingsFolder.addBinding(settings, 'theme', {
       label: 'Theme',
@@ -109,7 +116,20 @@ export class UIManager implements IUIManager {
     const state = {
       paused: api.isPaused(),
       timeScale: api.getTimeScale(),
+      status: api.isPaused() ? 'Paused' : 'Running'
     };
+
+    // Start Simulation button (explicit start trigger via DOM custom event). Does NOT directly resume; relies on Studio listener.
+    this.simulationFolder
+      .addButton({ title: 'Start Simulation' })
+      .on('click', () => {
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new Event('studio-start-simulation'));
+        } else {
+          // Non-DOM environment fallback
+          api.resume();
+        }
+      });
 
     // Play/Pause toggle
     this.simulationFolder
@@ -121,7 +141,12 @@ export class UIManager implements IUIManager {
           api.resume();
         }
         state.paused = api.isPaused();
+        state.status = state.paused ? 'Paused' : 'Running';
+        this.updateSimulationStatusDisplay(state.status);
       });
+
+    // Read-only status display (bind to status string)
+    this.simulationFolder.addBinding(state, 'status', { label: 'Status', readonly: true });
 
     // Time scale slider (0.1x to 4x)
     this.simulationFolder
@@ -146,8 +171,8 @@ export class UIManager implements IUIManager {
   }
 
   public setupPhysicsSettings(api: {
-    getGravity(): { x:number;y:number;z:number };
-    setGravity(g: { x:number;y:number;z:number }): void;
+    getGravity(): { x: number; y: number; z: number };
+    setGravity(g: { x: number; y: number; z: number }): void;
     getTimestep(): number;
     setTimestep(dt: number): void;
   }): void {
@@ -167,20 +192,50 @@ export class UIManager implements IUIManager {
     this.physicsFolder.addBinding(state, 'gy', { label: 'Gravity Y', min: -50, max: 50, step: 0.1 }).on('change', updateGravity);
     this.physicsFolder.addBinding(state, 'gz', { label: 'Gravity Z', min: -50, max: 50, step: 0.1 }).on('change', updateGravity);
 
-    this.physicsFolder.addBinding(state, 'timestep', { label: 'Timestep (s)', min: 1/240, max: 1/30, step: 0.0001 }).on('change', (ev: any) => {
+    this.physicsFolder.addBinding(state, 'timestep', { label: 'Timestep (s)', min: 1 / 240, max: 1 / 30, step: 0.0001 }).on('change', (ev: any) => {
       api.setTimestep(ev.value);
     });
   }
 
-  public setupDemoScenes(api: { buildTower(params: { rows:number; blocksPerRow:number; spacing:number; jitter?: number }): void }): void {
+  public setupDemoScenes(api: { buildTower(params: { rows: number; blocksPerRow: number; spacing: number; jitter?: number }): void }): void {
     if (!this.demoFolder) return;
     const state = { rows: 5, blocksPerRow: 5, spacing: 1.2, jitter: 0.05 };
-    this.demoFolder.addBinding(state, 'rows', { min:1, max:50, step:1 });
-    this.demoFolder.addBinding(state, 'blocksPerRow', { min:1, max:50, step:1 });
-    this.demoFolder.addBinding(state, 'spacing', { min:0.5, max:5, step:0.1 });
-    this.demoFolder.addBinding(state, 'jitter', { min:0, max:1, step:0.01 });
+    this.demoFolder.addBinding(state, 'rows', { min: 1, max: 50, step: 1 });
+    this.demoFolder.addBinding(state, 'blocksPerRow', { min: 1, max: 50, step: 1 });
+    this.demoFolder.addBinding(state, 'spacing', { min: 0.5, max: 5, step: 0.1 });
+    this.demoFolder.addBinding(state, 'jitter', { min: 0, max: 1, step: 0.01 });
     this.demoFolder.addButton({ title: 'Build Tower' }).on('click', () => {
       api.buildTower({ ...state });
     });
+  }
+
+  // External sync point so Studio can reflect pause/resume changes triggered elsewhere
+  public updatePausedState(paused: boolean): void {
+    try {
+      // Find the existing paused binding & status binding if present
+      const status = paused ? 'Paused' : 'Running';
+      this.updateSimulationStatusDisplay(status);
+    } catch { /* silent */ }
+  }
+
+  private updateSimulationStatusDisplay(status: string): void {
+    if (typeof document === 'undefined') return;
+    let badge = document.getElementById('simulation-state-indicator');
+    if (!badge) {
+      badge = document.createElement('div');
+      badge.id = 'simulation-state-indicator';
+      badge.style.position = 'fixed';
+      badge.style.left = '8px';
+      badge.style.bottom = '8px';
+      badge.style.padding = '4px 8px';
+      badge.style.font = '12px sans-serif';
+      badge.style.borderRadius = '4px';
+      badge.style.background = 'rgba(0,0,0,0.6)';
+      badge.style.color = '#fff';
+      badge.style.zIndex = '9999';
+      document.body.appendChild(badge);
+    }
+    badge.textContent = `Simulation: ${status}`;
+    badge.style.background = status === 'Running' ? 'rgba(0,128,0,0.7)' : 'rgba(128,0,0,0.7)';
   }
 }

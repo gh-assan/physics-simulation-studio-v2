@@ -1,17 +1,25 @@
 
-import { World } from '@core/World';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { System } from '@core/System';
+import { World } from '@core/World';
 import { PhysicsBody } from '../components/PhysicsBody';
 
 export class InputSystem extends System {
-  constructor(private world: World) {
+  constructor(private world: World, private eventBus: ApplicationEventBus) {
     super();
+    // Subscribe to generic input-command events so UI can publish without direct coupling.
+    this.eventBus.subscribe('input-command' as any, (evt: { command: string }) => {
+      if (evt && typeof evt.command === 'string') {
+        this.handleInput(evt.command);
+      }
+    });
   }
 
-  update(deltaTime: number): void {
-    // This system doesn't have a continuous update logic based on delta time
-    // Input is handled by the handleInput method
-  }
+  // Unified Task 15 system contract: instance-owned execute() (even if inert per-frame)
+  // Arrow so hasOwnProperty('execute') === true for conformity test.
+  execute = (_entities: any[], _delta: number): void => {
+    // Intentionally no-op: input is event-driven via handleInput().
+  };
 
   handleInput(input: string): void {
     const entities = this.world.getEntities();

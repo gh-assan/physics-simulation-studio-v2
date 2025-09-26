@@ -9,14 +9,14 @@
  *
  * This ensures Hard Constraint #11: Performance Guard Test
  */
-import {ApplicationEventBus} from '@core/ApplicationEventBus';
-import {Entity} from '@core/Entity';
-import {World} from '@core/World';
-import {PhysicsBody} from '@plugins/rigid-body/components/PhysicsBody';
-import {Position} from '@plugins/rigid-body/components/Position';
-import {Rotation} from '@plugins/rigid-body/components/Rotation';
-import {PhysicsQueryAdapter} from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import {PhysicsSystem} from '@plugins/rigid-body/systems/PhysicsSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
 
 // Mock performance timing utility
 class MockPerformanceTimer {
@@ -111,7 +111,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     for (let run = 0; run < testRuns; run++) {
       mockTimer.start();
-      physicsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
       const stepTime = mockTimer.end();
       measurements.push(stepTime);
     }
@@ -145,7 +145,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     for (let run = 0; run < testRuns; run++) {
       mockTimer.start();
-      physicsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
       const stepTime = mockTimer.end();
       measurements.push(stepTime);
     }
@@ -176,7 +176,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     // Measure physics step performance
     mockTimer.start();
-    physicsSystem.update(16);
+    (physicsSystem as any).execute([], 16);
     const stepTime = mockTimer.end();
 
     // This should fail the performance test
@@ -210,7 +210,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     for (let frame = 0; frame < frameCount; frame++) {
       mockTimer.start();
-      physicsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
       const stepTime = mockTimer.end();
       measurements.push(stepTime);
     }
@@ -269,7 +269,7 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
 
     for (let run = 0; run < testRuns; run++) {
       mockTimer.start();
-      physicsSystem.update(16);
+      (physicsSystem as any).execute([], 16);
       const stepTime = mockTimer.end();
       measurements.push(stepTime);
 
@@ -331,8 +331,8 @@ describe('Rigid Body Plugin - Performance Threshold Validation', () => {
       const pos = entity.getComponent(Position);
       return {
         entityId: entity.id,
-        translation: {x: pos?.x || 0, y: pos?.y || 0, z: pos?.z || 0},
-        rotation: {x: 0, y: 0, z: 0, w: 1},
+        translation: { x: pos?.x || 0, y: pos?.y || 0, z: pos?.z || 0 },
+        rotation: { x: 0, y: 0, z: 0, w: 1 },
       };
     });
     adapter.setActiveBodies(activeBodies);

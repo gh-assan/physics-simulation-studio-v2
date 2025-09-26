@@ -1,12 +1,12 @@
-import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { ApplicationEventBus } from '@core/ApplicationEventBus';
+import { Entity } from '@core/Entity';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { World } from '@core/World';
-import { Entity } from '@core/Entity';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
 import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
 
 describe('PhysicsSystem', () => {
   let physicsEngine: PhysicsEngine;
@@ -33,25 +33,26 @@ describe('PhysicsSystem', () => {
     physicsSystem = new PhysicsSystem(physicsEngine, world, adapter as any, eventBus as any);
   });
 
-  it('should call physicsEngine.step on system update', () => {
-    physicsSystem.update(16);
+  it('should call physicsEngine.step on system execute', () => {
+    (physicsSystem as any).execute([], 16);
     expect(physicsEngine.step).toHaveBeenCalled();
   });
 
-  it('syncs transforms from physics engine bodies to ECS components', () => {
+  it('syncs transforms from underlying rapier bodies to ECS components', () => {
     const e = new Entity();
-    const pos = new Position(0,0,0);
-    const rot = new Rotation(0,0,0,1);
-    const body = new PhysicsBody(1,0.5,0.1);
+    const pos = new Position(0, 0, 0);
+    const rot = new Rotation(0, 0, 0, 1);
+    // Provide a rapierBody stub with translation()/rotation()
+    const rapierBody = {
+      translation: () => ({ x: 5, y: 2, z: -3 }),
+      rotation: () => ({ x: 0, y: 0, z: 0, w: 1 })
+    };
+    const body = new PhysicsBody(1, 0.5, 0.1, rapierBody as any);
     e.addComponent(pos); e.addComponent(rot); e.addComponent(body);
     (world.getEntities as jest.Mock).mockReturnValue([e]);
-    adapter.setActiveBodies([
-      { entityId: e.id, translation: { x: 5, y: 2, z: -3 }, rotation: { x:0,y:0,z:0,w:1 } }
-    ]);
-    physicsSystem.update(16);
-    expect(pos.x).toBe(5);
-    expect(pos.y).toBe(2);
-    expect(pos.z).toBe(-3);
+    (physicsSystem as any).execute([], 16);
+    expect({ x: pos.x, y: pos.y, z: pos.z }).toEqual({ x: 5, y: 2, z: -3 });
+    expect({ x: rot.x, y: rot.y, z: rot.z, w: rot.w }).toEqual({ x: 0, y: 0, z: 0, w: 1 });
   });
 
   it('publishes collision events from physics engine collisions', () => {
@@ -62,7 +63,7 @@ describe('PhysicsSystem', () => {
     ]);
     const spy = jest.fn();
     (eventBus as any).subscribe && (eventBus as any).subscribe('collision', spy);
-    physicsSystem.update(16);
+    (physicsSystem as any).execute([], 16);
 
     // Verify collision event was published with consistent entity ordering
     expect(spy).toHaveBeenCalledTimes(1);
@@ -75,14 +76,14 @@ describe('PhysicsSystem', () => {
 
   it('applies linear & angular damping to velocities (conceptual - placeholder)', () => {
     const e = new Entity();
-    const pos = new Position(0,0,0);
-    const rot = new Rotation(0,0,0,1);
-    const body = new PhysicsBody(1,0.5,0.1, undefined, 0.5, 0.25);
+    const pos = new Position(0, 0, 0);
+    const rot = new Rotation(0, 0, 0, 1);
+    const body = new PhysicsBody(1, 0.5, 0.1, undefined, 0.5, 0.25);
     (body as any).vx = 10; (body as any).vy = 0; (body as any).vz = 0;
     (body as any).avx = 4; (body as any).avy = 0; (body as any).avz = 0;
     e.addComponent(pos); e.addComponent(rot); e.addComponent(body);
-  (world.getEntities as jest.Mock).mockReturnValue([e]);
-    physicsSystem.update(16);
+    (world.getEntities as jest.Mock).mockReturnValue([e]);
+    (physicsSystem as any).execute([], 16);
     expect((body as any).vx).toBeLessThan(10); // Should decay
     expect((body as any).avx).toBeLessThan(4);
   });

@@ -62,13 +62,42 @@ jest.mock('three/examples/jsm/controls/OrbitControls', () => ({
   })),
 }));
 
-// Filter noisy known warnings while preserving others
+// Filter & aggregate noisy known warnings while preserving meaningful ones
 const originalWarn = console.warn;
+const warnCounts: Record<string, number> = {};
+const AGGREGATE_REPEAT_THRESHOLD = 3;
+const suppressedPatterns: { test: (msg: string) => boolean; aggregate?: boolean }[] = [
+  { test: m => m.includes('Multiple instances of Three.js being imported') },
+  { test: m => m.includes('deprecated parameters for the initialization function') },
+  // RigidBodyCreation fallback warnings can appear many times when Rapier is intentionally not initialized in tests
+  { test: m => m.startsWith('RigidBodyCreation: real Rapier body creation failed'), aggregate: true },
+];
+
 console.warn = (...args: any[]) => {
   const first = args[0];
   if (typeof first === 'string') {
-    if (first.includes('Multiple instances of Three.js being imported')) return;
-    if (first.includes('deprecated parameters for the initialization function')) return;
+    const pattern = suppressedPatterns.find(p => p.test(first));
+    if (pattern) {
+      if (!pattern.aggregate) {
+        // Fully suppress single (non-aggregated) noisy warning
+        return;
+      }
+      // Aggregation path
+      warnCounts[first] = (warnCounts[first] || 0) + 1;
+      const count = warnCounts[first];
+      if (process.env.SHOW_TEST_LOGS === '1') {
+        // When explicitly showing logs, emit original every time
+        return originalWarn(...args);
+      }
+      // Emit first few occurrences, then summarize
+      if (count <= AGGREGATE_REPEAT_THRESHOLD) {
+        return originalWarn(...args);
+      } else if (count === AGGREGATE_REPEAT_THRESHOLD + 1) {
+        return originalWarn(`${first} (repeated ${count - AGGREGATE_REPEAT_THRESHOLD} more times; further repeats suppressed)`);
+      }
+      // Beyond summary line: suppress
+      return;
+    }
   }
   originalWarn(...args);
 };

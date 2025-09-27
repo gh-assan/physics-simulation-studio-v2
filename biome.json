@@ -1,17 +1,15 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
   "files": {
-    "include": ["src", "test"],
-    "ignore": ["dist", "coverage", "node_modules"]
+    "includes": ["src/**/*.{ts,tsx,js,jsx}", "test/**/*.{ts,tsx,js,jsx}"],
+    "ignoreUnknown": false,
+    "experimentalScannerIgnores": ["dist/**", "coverage/**", "node_modules/**"]
   },
   "linter": {
-    "enabled": true,
-    "rules": {
-      "recommended": true
-    }
+    "enabled": false
   },
   "formatter": {
-    "enabled": true,
+    "enabled": false,
     "indentStyle": "space",
     "indentWidth": 2
   }

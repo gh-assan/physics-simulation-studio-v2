@@ -3,7 +3,12 @@
   "files": {
     "includes": ["src/**/*.{ts,tsx,js,jsx}", "test/**/*.{ts,tsx,js,jsx}"],
     "ignoreUnknown": false,
-    "experimentalScannerIgnores": ["dist/**", "coverage/**", "node_modules/**"]
+    "experimentalScannerIgnores": [
+      "dist/**",
+      "coverage/**",
+      "node_modules/**",
+      "src/plugins/__generated__/plugin-descriptors.ts"
+    ]
   },
   "linter": {
     "enabled": true,
@@ -12,6 +17,10 @@
       "correctness": {
         "noUnusedVariables": "error",
         "noConstantCondition": "error"
+      },
+      "suspicious": {
+        "noDoubleEquals": "error",
+        "noDuplicateCase": "error"
       },
       "style": {}
     }

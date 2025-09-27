@@ -297,7 +297,8 @@ npm audit --audit-level=moderate
 **Phase 1: Quick Wins**
 - [x] Install knip: `npm i -D knip`
 - [x] Capture knip baseline: `npx knip --reporter json > knip-baseline.json`
-- [ ] Remove obvious dead code (Deferred – batch with future cleanup PR)
+- [x] Remove obvious dead code (initial pass: deleted `IFileSystemService.ts`, pruned `LoggerInstance` re-export, removed `MASS_COLOR_FLAG`)
+  - Remaining flagged types/exports (e.g., reflective interface scaffolding like `ISceneBuilderContract`, serialization contracts) intentionally retained pending broader refactors.
 - [x] Install type-coverage: `npm i -D type-coverage`
 - [x] Establish baseline: `npx type-coverage --detail > type-coverage-baseline.txt`
 - [ ] Run `npm audit --audit-level=high` and fix critical vulnerabilities (Deferred)
@@ -316,8 +317,14 @@ npm audit --audit-level=moderate
 - [x] Integrate ESLint security plugin interim
 - [ ] Semgrep baseline (deferred / evaluate necessity)
 
+**Phase 3.5: Editor & Workflow Enhancements (NEW)**
+- [x] Add VS Code extension recommendations (`.vscode/extensions.json`)
+- [x] Integrate Biome run into `safety-check` pipeline
+- [x] Add individual quality scripts: `quality:unused`, `quality:types`, `quality:deps`, `quality:security`
+- [x] Add GitHub Actions workflow `quality.yml` (non-fatal security audit for now)
+
 **Phase 4: Automation**
-- [ ] Integrate selected Biome rules into `safety-check`
+- [x] Integrate selected Biome rules into `safety-check` (done: `lint:biome` added)
 - [ ] Introduce pre-commit hook (lint + type-coverage quick check)
 - [ ] Add CI quality gates (fail on new unused exports / type regresses / cycles)
 
@@ -341,13 +348,14 @@ npm audit --audit-level=moderate
 ### 11. ✅ Immediate Next Steps (Actionable)
 
 1. (Done) Second correctness + initial suspicious rules
-2. Decide Semgrep vs stick with ESLint security until broader rule set matured
-3. Prune unused deps & exports (batch PR with clear before/after stats)
-4. Enforce architectural + coverage + lint gates in CI (fail on regression)
-5. Add performance/suspicious expansions (incrementally) – monitor noise
-6. Ratchet type coverage 90% → 93% (only after dead code purge)
-7. Optional: Introduce flake monitor script to detect intermittently failing tests
-8. Document “generator-stabilized” policy for any new generated sources
+2. Monitor CI `quality.yml` workflow stability (adjust to fail on quality deltas later)
+3. Decide Semgrep vs stick with ESLint security until broader rule set matured
+4. Prune unused deps & exports (batch PR with clear before/after stats)
+5. Enforce architectural + coverage + lint gates in CI (convert audits from informative → failing when stable)
+6. Add performance/complexity rule subset (start with warnings) – monitor noise
+7. Ratchet type coverage 90% → 93% (only after dead code purge)
+8. Optional: Introduce flake monitor script to detect intermittently failing tests
+9. Document “generator-stabilized” policy for any new generated sources
 
 **Stretch (after above):** Introduce performance/suspicious rule families gradually; wire minimal gating into CI.
 

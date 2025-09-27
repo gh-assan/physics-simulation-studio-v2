@@ -8,4 +8,4 @@ export function getLogger(): ILogger {
   return sharedLogger;
 }
 
-export { sharedLogger as LoggerInstance };
+// Removed obsolete re-export `LoggerInstance` flagged by knip as unused.

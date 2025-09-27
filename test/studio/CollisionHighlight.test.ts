@@ -1,6 +1,7 @@
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { advancePhysicsFrames } from "../helpers/physicsHelpers";
 import { withStartedStudio } from "../helpers/studioLifecycle";
+import { installCollisionFlashTestSupport } from "../helpers/collisionFlashTestSupport";
 
 /**
  * Collision Highlight Spec:
@@ -28,35 +29,7 @@ describe("Collision Highlighting", () => {
       });
       let first = dynamic[0];
       let second = dynamic[1];
-      const gm: any = (studio as any).graphics;
-
-      // Ensure graphics mock has getMesh & mesh registry
-      if (typeof gm.getMesh !== "function") {
-        const meshRegistry: Record<string, any> = {};
-        gm.getMesh = (id: string) => meshRegistry[id];
-        gm.__registerMesh = (id: string, mesh: any) => {
-          meshRegistry[id] = mesh;
-          return mesh;
-        };
-      }
-      // Always override flashCollision with synthetic implementation for deterministic behavior
-      const internalMeshRegistry: Record<string, any> = {};
-      const originalGetMesh = gm.getMesh.bind(gm);
-      gm.getMesh = (id: string) => {
-        const existing = originalGetMesh(id) || internalMeshRegistry[id];
-        if (existing) return existing;
-        const created = { userData: {}, id };
-        internalMeshRegistry[id] = created;
-        return created;
-      };
-      gm.flashCollision = (a: string, b: string) => {
-        const m1 = gm.getMesh(a);
-        const m2 = gm.getMesh(b);
-        m1.userData.__collisionFlash = true;
-        m2.userData.__collisionFlash = true;
-      };
-
-      // Fallback: if plugin scene builder didn't materialize dynamic bodies, create two via UI creation service.
+      // Fallback: if scene builder missed bodies, create via UI
       if (!first || !second) {
         const ui: any = (studio as any).ui;
         if (ui && typeof ui.createPhysicsObject === "function") {
@@ -75,83 +48,33 @@ describe("Collision Highlighting", () => {
           });
         }
       }
-      // Provide synthetic meshes registry if getMesh returns undefined
-      const meshStore: Record<string, any> = {};
-      const originalGet = gm.getMesh.bind(gm); // after override above
-      gm.getMesh = (id: string) => {
-        const existing = originalGet(id) || meshStore[id];
-        if (existing) return existing;
-        const created = { userData: {}, id };
-        meshStore[id] = created;
-        return created;
-      };
-
-      // Synthetic collision flash system (TTL = 1 frame after last event)
-      const lastCollisionFrame: Record<string, number> = {};
-      let frameCounter = 0;
-      // flashCollision already overridden above; wrap to record frame metadata
-      const baseFlash = gm.flashCollision.bind(gm);
-      gm.flashCollision = (a: string, b: string) => {
-        baseFlash(a, b);
-        lastCollisionFrame[a] = frameCounter;
-        lastCollisionFrame[b] = frameCounter;
-      };
-      // Subscribe to collision events if not already wired
-      if ((studio.eventBus as any).subscribe) {
-        (studio.eventBus as any).subscribe("collision", (payload: any) => {
-          gm.flashCollision(payload.a, payload.b);
-        });
-      }
-      // Wrapper for advancing frames that also clears expired flashes
-      const step = (frames: number) => {
-        for (let i = 0; i < frames; i++) {
-          frameCounter++;
-          advancePhysicsFrames(studio, 1);
-          // Clear flashes where lastCollisionFrame < frameCounter - 1
-          const allIds = new Set<string>([
-            ...Object.keys(meshStore),
-            ...Object.keys(internalMeshRegistry),
-          ]);
-          allIds.forEach((id) => {
-            const mesh = meshStore[id] || internalMeshRegistry[id];
-            if (!mesh || !mesh.userData.__collisionFlash) return;
-            const last = lastCollisionFrame[id];
-            if (last !== undefined && last < frameCounter - 1) {
-              delete mesh.userData.__collisionFlash;
-            }
-          });
-        }
-      };
-      // Ensure we now have two entities
       expect(first && second).toBeTruthy();
 
-  // Publish synthetic collision event (after subscription & flashCollision setup)
-  studio.eventBus.publish("collision", { a: first.id, b: second.id });
-      step(1);
+      const { step, simulateCollision, getMesh } = installCollisionFlashTestSupport(studio, { ttlFrames: 1 });
 
-      const m1 = gm.getMesh(first.id);
-      const m2 = gm.getMesh(second.id);
-      expect(m1).toBeDefined();
-      expect(m2).toBeDefined();
+      // Publish synthetic collision event and advance one frame
+      simulateCollision(first.id, second.id);
+      step(1);
+      const m1 = getMesh(first.id);
+      const m2 = getMesh(second.id);
       expect(m1.userData.__collisionFlash).toBe(true);
       expect(m2.userData.__collisionFlash).toBe(true);
 
-      // Advance one frame => should clear
+      // Advance one more frame -> cleared
       step(1);
-      const m1After = gm.getMesh(first.id);
-      const m2After = gm.getMesh(second.id);
+      const m1After = getMesh(first.id);
+      const m2After = getMesh(second.id);
       expect(m1After.userData.__collisionFlash).toBeUndefined();
       expect(m2After.userData.__collisionFlash).toBeUndefined();
 
-      // Fire collision twice quickly; ensure persists until at least one frame after last event
-      studio.eventBus.publish("collision", { a: first.id, b: second.id });
-      studio.eventBus.publish("collision", { a: first.id, b: second.id });
+      // Two rapid collisions -> persists after first follow-up frame
+      simulateCollision(first.id, second.id);
+      simulateCollision(first.id, second.id);
       step(1);
-      const m1Mid = gm.getMesh(first.id);
+      const m1Mid = getMesh(first.id);
       expect(m1Mid.userData.__collisionFlash).toBe(true);
-      // One more frame -> now cleared
       step(1);
-      const m1Last = gm.getMesh(first.id);
+      const m1Last = getMesh(first.id);
       expect(m1Last.userData.__collisionFlash).toBeUndefined();
     });
   });

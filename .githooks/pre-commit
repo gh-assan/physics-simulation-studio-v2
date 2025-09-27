@@ -58,6 +58,14 @@ if ! node scripts/knip-gate.js; then
 fi
 echo "✅ knip gate passed"
 
+# duplication gate: fail only on NEW duplicated blocks compared to baseline
+echo "🧬 duplication gate (new duplicated blocks)..."
+if ! node scripts/duplication-gate.js; then
+    echo "❌ New duplicated code blocks detected (duplication gate)." >&2
+    exit 1
+fi
+echo "✅ duplication gate passed"
+
 # Run unified safety-check (includes legacy lint, build, tests, coverage guard, pattern guard)
 echo "🔁 Running consolidated safety-check pipeline..."
 if ! npm run --silent safety-check; then

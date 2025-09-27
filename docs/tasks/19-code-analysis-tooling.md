@@ -326,9 +326,10 @@ npm audit --audit-level=moderate
 
 **Phase 4: Automation**
 - [x] Integrate selected Biome rules into `safety-check` (done: `lint:biome` added)
-- [ ] Introduce pre-commit hook (lint + type-coverage quick check)
+- [x] Introduce pre-commit hook enhancement (Biome quick check + knip gate before safety-check)
 - [ ] Add CI quality gates (fail on new unused exports / type regresses / cycles)
-  - Planned approach: maintain `knip-baseline.json`; compare fresh run and only fail on newly introduced unused exports to avoid legacy noise.
+  - Implemented locally: `scripts/knip-gate.js` ensures no NEW unused files.
+  - CI gating next: replicate gate logic in workflow & enforce when noise level stable.
 
 **Phase 5: Refinement (Updated)**
 - [ ] Prune unused dependencies & devDependencies (guided by knip)
@@ -363,3 +364,75 @@ npm audit --audit-level=moderate
 
 ---
 END OF REVISED TASK 19 RECOMMENDATIONS
+
+---
+### 12. 🧬 Duplication & Complexity (Incremental Addition)
+
+Added (Date: 2025-09-27, incremental after initial rollout):
+
+| Capability | Tool | Status | Notes |
+|------------|------|--------|-------|
+| Duplicate Code Detection | jscpd | ✅ Integrated | Baseline + gating script (new-only) |
+| Cognitive Complexity Warnings | eslint-plugin-sonarjs | ✅ Active | `sonarjs/cognitive-complexity` (warn @ 15) |
+| Identical Function Detection | sonarjs | ✅ Active | `sonarjs/no-identical-functions` (error) |
+
+Rationale: We treat existing duplication and high complexity as legacy debt; *we only fail builds or commits when NEW duplication appears* (same strategy as unused code). This avoids blocking unrelated work while preventing regression.
+
+Implementation Artifacts:
+1. `devDependencies`: `eslint-plugin-sonarjs`, `jscpd`
+2. ESLint config (`.eslintrc.json`) updated with:
+  - `plugins: ["security", "sonarjs"]`
+  - Rules: 
+    - `sonarjs/cognitive-complexity: ["warn", 15]`
+    - `sonarjs/no-identical-functions: "error"`
+3. `package.json` scripts:
+  - `dup:scan`: runs jscpd across `src` + `test` with JSON+HTML reporters
+  - `dup:baseline`: captures current report as `duplication-baseline.json`
+  - `dup:gate`: executes gating script
+4. Gate Script: `scripts/duplication-gate.js`
+  - Re-runs jscpd (JSON only) → loads baseline → fingerprints duplicate pairs → fails on any new fingerprint
+5. Baseline File: `duplication-baseline.json` (checked in after first capture)
+6. Pre-Commit Hook Update (`.githooks/pre-commit`): runs duplication gate after knip gate
+
+Fingerprint Strategy:
+```
+<fileA>:<startLine>-<endLine> | <fileB>:<startLine>-<endLine> (sorted lexicographically for order independence)
+```
+
+Why Not Enforce Absolute Threshold Yet:
+- Existing complexity hotspots (e.g., `PhysicsSystem.ts` cognitive complexity ~191) would create immediate blockers.
+- Incremental approach ensures *no further entropy* while allowing planned refactors to chip away.
+
+Refactor Targets (High Cognitive Complexity):
+- `RigidBodyCreationService` (61)
+- `RigidBodyRenderer` (52)
+- `Studio` orchestration logic (47)
+- `RigidBodySceneBuilder` (26)
+- `PhysicsSystem` (191) – candidate for decomposition into smaller systems or strategy objects.
+
+Planned Follow-ups:
+- Add HTML duplication report artifact to CI (non-blocking) for visibility.
+- Track duplication % trend (extract from `jscpd-report.json`).
+- After refactors reduce major offenders, optionally introduce a soft threshold (warn) then eventual failing threshold (error) for total duplication ratio.
+
+Usage Flow:
+```
+# Refresh scan (local exploration)
+npm run dup:scan
+
+# Establish / refresh baseline after intentional cleanup
+npm run dup:baseline
+
+# Gating (pre-commit & CI planned)
+npm run dup:gate
+```
+
+Risk Mitigation:
+- Gate only on NEW duplication → no legacy churn
+- Baseline versioned → deliberate updates require explicit audit
+- Report stored under `reports/duplication` for inspection
+
+Next CI Step:
+- Mirror duplication gate in `quality.yml` (pending stabilization and first accepted baseline)
+
+---

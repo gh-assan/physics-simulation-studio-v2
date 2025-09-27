@@ -3,7 +3,7 @@
 Status: IN PROGRESS (incremental rollout)  
 Owner: AI Assistant (handover to maintainer)  
 Created: 2025-09-27  
-Revised: 2025-09-27 (initial) / Progress Update: 2025-09-27
+Revised: 2025-09-27 (initial) / Progress Update: 2025-09-27 (mid-cycle stabilization)
 
 Goal: Provide **simple, high-impact** code quality tools for this TypeScript/Vite/Jest physics simulation project. Focus on modern, fast tools with minimal setup overhead and *incremental adoption to avoid overwhelming noise*.
 
@@ -13,18 +13,24 @@ Goal: Provide **simple, high-impact** code quality tools for this TypeScript/Vit
 | Area | Status | Notes |
 |------|--------|-------|
 | Biome Formatter | ✅ Enabled project-wide | Full formatting + import ordering sweep committed |
-| Biome Linter | ✅ Minimal rule active | Only `correctness.noUnusedVariables` (underscored intentional unused vars) |
-| Biome Full Rule Set | ⏳ Deferred | Will layer in 1 low-noise rule at a time (see Roadmap) |
+| Biome Linter | ✅ Minimal + incremental rules | `correctness.noUnusedVariables`, `correctness.noConstantCondition`, `suspicious.noDoubleEquals`, `suspicious.noDuplicateCase` |
+| Biome Full Rule Set | ⏳ Deferred | Will layer in 1–2 low-noise rule groups per cycle (performance/complexity later) |
 | ESLint (legacy) | ✅ Retained | Kept for continuity; Biome added additively, not replacing yet |
 | knip | ✅ Installed & baseline captured | `knip-baseline.json` created (deferred cleanup) |
-| type-coverage | ✅ Baseline captured | 92.50% coverage (`type-coverage-baseline.txt`) target >85% currently satisfied |
+| type-coverage | ✅ Threshold ratcheted | Actual ~92.5%; threshold raised from 85% → 90% |
 | dependency-cruiser | ✅ Initial check run | No circular dependencies detected; config present |
-| semgrep | ✅ Installed (not run) | Baseline scan deferred (to avoid noise during tooling transition) |
+| semgrep | ⏳ Deferred (not installed) | Pivoted to ESLint security plugin interim; Semgrep baseline deferred |
+| Security (ESLint plugin) | ✅ Minimal baseline | `eslint-plugin-security` integrated; noisy rule suppressed in tests |
 | Security (npm audit) | ⏳ Ad hoc only | Formal gating not yet added |
 | CI Integration | ⏳ Not yet | Will integrate after stabilizing minimal Biome rules |
 
-**Baseline Artifacts in Repo:**
-`knip-baseline.json`, `type-coverage-baseline.txt`, dependency-cruiser run (no cycles), full-format commit, unused variable cleanup commit.
+**Baseline / Quality Artifacts in Repo:**
+- `knip-baseline.json` (cleanup deferred)
+- `type-coverage.json` (threshold = 90, actual >92%)
+- Biome config (`biome.json`) with correctness + suspicious subset
+- Generator stabilization: `plugin-descriptors.ts` now emitted in Biome-stable format (no recurring diffs)
+- ESLint security plugin + test overrides
+- Full formatting + unused variable remediation commits
 
 **Rationale for Incremental Lint Rollout:** Starting Biome with all rule families (`correctness`, `performance`, `complexity`, etc.) would have produced high diagnostic volume and churn. Instead we: (1) normalized formatting/imports first, (2) enabled a *single* correctness rule to establish pipeline safety, (3) validated zero test regressions, (4) prepared a path to gradually add more rules with measured diff size.
 
@@ -81,23 +87,28 @@ npm i -D knip type-coverage dependency-cruiser semgrep
 # Initialize Biome config
 npx @biomejs/biome init
 ```
-Current minimal `biome.json` (active):
-```json
+Current `biome.json` (active subset):
+```jsonc
 {
   "linter": {
     "enabled": true,
     "rules": {
       "recommended": false,
-      "correctness": { "noUnusedVariables": "error" },
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noConstantCondition": "error"
+      },
+      "suspicious": {
+        "noDoubleEquals": "error",
+        "noDuplicateCase": "error"
+      },
       "style": {}
     }
   },
-  "formatter": {
-    "enabled": true
-  }
+  "formatter": { "enabled": true }
 }
 ```
-Target future (end-state) rule expansion (illustrative — will be phased, not all-at-once):
+Target (illustrative end-state – phased):
 ```jsonc
 {
   "linter": {
@@ -297,22 +308,25 @@ npm audit --audit-level=moderate
 - [ ] Enforce architecture rules in CI (Planned)
 
 **Phase 3: Security & Quality**
-- [x] Install semgrep
 - [x] Adopt Biome formatter (mechanical reformat complete)
-- [x] Enable minimal Biome linter rule (`noUnusedVariables`)
-- [ ] Add next Biome rule (candidate: `correctness.noConstantCondition`)
-- [ ] Semgrep baseline scan & triage
-- [ ] Add `quality:all` script (includes knip + type-coverage + depcruise)
+- [x] Enable unused variable rule
+- [x] Add second correctness rule (`noConstantCondition`)
+- [x] Add initial suspicious rules (`noDoubleEquals`, `noDuplicateCase`)
+- [x] Add `quality:all` script (biome + knip + type-coverage + depcruise)
+- [x] Integrate ESLint security plugin interim
+- [ ] Semgrep baseline (deferred / evaluate necessity)
 
 **Phase 4: Automation**
 - [ ] Integrate selected Biome rules into `safety-check`
 - [ ] Introduce pre-commit hook (lint + type-coverage quick check)
 - [ ] Add CI quality gates (fail on new unused exports / type regresses / cycles)
 
-**Phase 5: Refinement (New)**
-- [ ] Gradually prune unused dependencies (from knip baseline)
-- [ ] Raise type coverage target to 93% once stable
-- [ ] Replace legacy ESLint fully (when Biome rule set mature) OR keep as safety net intentionally
+**Phase 5: Refinement (Updated)**
+- [ ] Prune unused dependencies & devDependencies (guided by knip)
+- [ ] Remove unused exports / types (or justify & add inline comments)
+- [ ] Raise type coverage gate to 93% (after removing dead types)
+- [ ] Evaluate removal or minimization of legacy ESLint (keep only security / niche rules if any remain)
+- [ ] Introduce selective performance/complexity rules (e.g., `performance.noAccumulatingSpread`, eventual complexity guard)
 
 ---
 ### 10. 🔗 Key Resources
@@ -326,11 +340,14 @@ npm audit --audit-level=moderate
 ---
 ### 11. ✅ Immediate Next Steps (Actionable)
 
-1. Add second low-noise Biome rule (`correctness.noConstantCondition`) and fix any hits
-2. Run first semgrep baseline (`--config=p/security-audit --config=p/javascript`) → capture JSON → decide suppressions
-3. Add `quality:all` script bundling: `biome check . && knip && type-coverage --detail && depcruise src --output-type err`
-4. Decide strategy for dead code removal batch (scope & timing)
-5. Plan dependency pruning PR (group related removals to keep history clean)
+1. (Done) Second correctness + initial suspicious rules
+2. Decide Semgrep vs stick with ESLint security until broader rule set matured
+3. Prune unused deps & exports (batch PR with clear before/after stats)
+4. Enforce architectural + coverage + lint gates in CI (fail on regression)
+5. Add performance/suspicious expansions (incrementally) – monitor noise
+6. Ratchet type coverage 90% → 93% (only after dead code purge)
+7. Optional: Introduce flake monitor script to detect intermittently failing tests
+8. Document “generator-stabilized” policy for any new generated sources
 
 **Stretch (after above):** Introduce performance/suspicious rule families gradually; wire minimal gating into CI.
 

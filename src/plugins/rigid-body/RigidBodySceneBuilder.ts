@@ -28,6 +28,7 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
       return { success: false, entityCount: 0, error: 'Scene builder context not set' };
     }
     // Recreate ground plane only if absent (avoid duplicate on first build while still restoring after a reset)
+    let groundEnsured = false;
     try {
       if (_context.world) {
         const world = _context.world;
@@ -38,9 +39,18 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
         });
         if (!hasGround && _context.physicsEngine) {
           ensureGroundPlane(world, _context.physicsEngine);
+          groundEnsured = true;
         }
       }
-    } catch { /* ignore ground plane detection errors */ }
+    } catch {
+      // Fallback: attempt ensureGroundPlane unconditionally if detection failed
+      try {
+        if (_context.world && _context.physicsEngine) {
+          ensureGroundPlane(_context.world, _context.physicsEngine);
+          groundEnsured = true;
+        }
+      } catch { /* swallow secondary failure */ }
+    }
     if (rows <= 0 || blocksPerRow <= 0) {
       return { success: true, entityCount: 0, message: 'No blocks requested' };
     }

@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-09-27T22:32:54.852Z",
+    "detectionDate": "2025-09-27T23:09:01.989Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -29,14 +29,26 @@
             "newClones": 0
           },
           "test/helpers/__tests__/schemaHelpers.test.ts": {
-            "lines": 65,
-            "tokens": 741,
+            "lines": 115,
+            "tokens": 1049,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
             "duplicatedTokens": 0,
             "percentage": 0,
             "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/__tests__/rigidBodyFactories.test.ts": {
+            "lines": 86,
+            "tokens": 937,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 19,
+            "duplicatedTokens": 201,
+            "percentage": 22.09,
+            "percentageTokens": 21.45,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -65,8 +77,8 @@
             "newClones": 0
           },
           "test/helpers/__tests__/performanceHelpers.test.ts": {
-            "lines": 41,
-            "tokens": 476,
+            "lines": 54,
+            "tokens": 504,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -521,8 +533,8 @@
             "newClones": 0
           },
           "test/helpers/schemaHelpers.ts": {
-            "lines": 72,
-            "tokens": 593,
+            "lines": 86,
+            "tokens": 689,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -532,15 +544,27 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "test/helpers/rigidBodyFactories.ts": {
+            "lines": 89,
+            "tokens": 952,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 154,
+            "percentage": 20.22,
+            "percentageTokens": 16.18,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "test/helpers/rigidBodyDsl.ts": {
             "lines": 147,
             "tokens": 1253,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 1,
+            "duplicatedLines": 12,
+            "duplicatedTokens": 88,
+            "percentage": 8.16,
+            "percentageTokens": 7.02,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -569,8 +593,8 @@
             "newClones": 0
           },
           "test/helpers/performanceHelpers.ts": {
-            "lines": 47,
-            "tokens": 523,
+            "lines": 55,
+            "tokens": 529,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1280,11 +1304,11 @@
             "lines": 202,
             "tokens": 1723,
             "sources": 1,
-            "clones": 9,
-            "duplicatedLines": 68,
-            "duplicatedTokens": 742,
-            "percentage": 33.66,
-            "percentageTokens": 43.06,
+            "clones": 8,
+            "duplicatedLines": 62,
+            "duplicatedTokens": 672,
+            "percentage": 30.69,
+            "percentageTokens": 39,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1292,23 +1316,23 @@
             "lines": 732,
             "tokens": 6950,
             "sources": 1,
-            "clones": 25,
-            "duplicatedLines": 296,
-            "duplicatedTokens": 2879,
-            "percentage": 40.44,
-            "percentageTokens": 41.42,
+            "clones": 24,
+            "duplicatedLines": 290,
+            "duplicatedTokens": 2823,
+            "percentage": 39.62,
+            "percentageTokens": 40.62,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts": {
-            "lines": 270,
-            "tokens": 2596,
+            "lines": 285,
+            "tokens": 2505,
             "sources": 1,
-            "clones": 21,
-            "duplicatedLines": 220,
-            "duplicatedTokens": 2094,
-            "percentage": 81.48,
-            "percentageTokens": 80.66,
+            "clones": 18,
+            "duplicatedLines": 191,
+            "duplicatedTokens": 1727,
+            "percentage": 67.02,
+            "percentageTokens": 68.94,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1325,14 +1349,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts": {
-            "lines": 336,
-            "tokens": 2933,
+            "lines": 344,
+            "tokens": 2938,
             "sources": 1,
             "clones": 11,
             "duplicatedLines": 106,
             "duplicatedTokens": 922,
-            "percentage": 31.55,
-            "percentageTokens": 31.44,
+            "percentage": 30.81,
+            "percentageTokens": 31.38,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1340,11 +1364,11 @@
             "lines": 498,
             "tokens": 4030,
             "sources": 1,
-            "clones": 8,
-            "duplicatedLines": 77,
-            "duplicatedTokens": 804,
-            "percentage": 15.46,
-            "percentageTokens": 19.95,
+            "clones": 4,
+            "duplicatedLines": 44,
+            "duplicatedTokens": 449,
+            "percentage": 8.84,
+            "percentageTokens": 11.14,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1390,9 +1414,9 @@
             "sources": 1,
             "clones": 14,
             "duplicatedLines": 125,
-            "duplicatedTokens": 1294,
+            "duplicatedTokens": 1293,
             "percentage": 39.94,
-            "percentageTokens": 43.79,
+            "percentageTokens": 43.76,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1400,11 +1424,11 @@
             "lines": 443,
             "tokens": 3928,
             "sources": 1,
-            "clones": 6,
-            "duplicatedLines": 64,
-            "duplicatedTokens": 593,
-            "percentage": 14.45,
-            "percentageTokens": 15.1,
+            "clones": 5,
+            "duplicatedLines": 56,
+            "duplicatedTokens": 540,
+            "percentage": 12.64,
+            "percentageTokens": 13.75,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1412,11 +1436,11 @@
             "lines": 354,
             "tokens": 3191,
             "sources": 1,
-            "clones": 12,
-            "duplicatedLines": 115,
-            "duplicatedTokens": 1001,
-            "percentage": 32.49,
-            "percentageTokens": 31.37,
+            "clones": 11,
+            "duplicatedLines": 109,
+            "duplicatedTokens": 923,
+            "percentage": 30.79,
+            "percentageTokens": 28.93,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1433,14 +1457,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts": {
-            "lines": 612,
-            "tokens": 6733,
+            "lines": 540,
+            "tokens": 6132,
             "sources": 1,
-            "clones": 23,
-            "duplicatedLines": 205,
-            "duplicatedTokens": 2177,
-            "percentage": 33.5,
-            "percentageTokens": 32.33,
+            "clones": 14,
+            "duplicatedLines": 114,
+            "duplicatedTokens": 1192,
+            "percentage": 21.11,
+            "percentageTokens": 19.44,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1517,14 +1541,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts": {
-            "lines": 211,
-            "tokens": 2054,
+            "lines": 216,
+            "tokens": 2069,
             "sources": 1,
             "clones": 8,
             "duplicatedLines": 56,
             "duplicatedTokens": 574,
-            "percentage": 26.54,
-            "percentageTokens": 27.95,
+            "percentage": 25.93,
+            "percentageTokens": 27.74,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2550,14 +2574,14 @@
           }
         },
         "total": {
-          "lines": 18680,
-          "tokens": 175027,
-          "sources": 212,
-          "clones": 165,
-          "duplicatedLines": 1436,
-          "duplicatedTokens": 14189,
-          "percentage": 7.69,
-          "percentageTokens": 8.11,
+          "lines": 18896,
+          "tokens": 176682,
+          "sources": 214,
+          "clones": 158,
+          "duplicatedLines": 1371,
+          "duplicatedTokens": 13428,
+          "percentage": 7.26,
+          "percentageTokens": 7.6,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2660,14 +2684,14 @@
       }
     },
     "total": {
-      "lines": 19154,
-      "tokens": 179920,
-      "sources": 216,
-      "clones": 165,
-      "duplicatedLines": 1436,
-      "duplicatedTokens": 14189,
-      "percentage": 7.5,
-      "percentageTokens": 7.89,
+      "lines": 19370,
+      "tokens": 181575,
+      "sources": 218,
+      "clones": 158,
+      "duplicatedLines": 1371,
+      "duplicatedTokens": 13428,
+      "percentage": 7.08,
+      "percentageTokens": 7.4,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -3102,6 +3126,78 @@
           "line": 22,
           "column": 2,
           "position": 120
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "import { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\n\nexport",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/rigidBodyFactories.ts",
+        "start": 1,
+        "end": 7,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 7,
+          "column": 7,
+          "position": 66
+        }
+      },
+      "secondFile": {
+        "name": "test/helpers/__tests__/rigidBodyFactories.test.ts",
+        "start": 1,
+        "end": 7,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 7,
+          "column": 57,
+          "position": 66
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 13,
+      "fragment": "\n  mass?: number;\n  friction?: number;\n  restitution?: number;\n  position?: { x: number; y: number; z: number };\n  rotation?: { x: number; y: number; z: number; w: number };\n}\n\n/**\n * createRigidBody\n * Thin wrapper around the (mocked) UI entity creation service to reduce test duplication.\n * Defaults chosen to mirror common test setup values.\n */",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/rigidBodyDsl.ts",
+        "start": 17,
+        "end": 29,
+        "startLoc": {
+          "line": 17,
+          "column": 2,
+          "position": 131
+        },
+        "endLoc": {
+          "line": 29,
+          "column": 4,
+          "position": 219
+        }
+      },
+      "secondFile": {
+        "name": "test/helpers/rigidBodyFactories.ts",
+        "start": 7,
+        "end": 15,
+        "startLoc": {
+          "line": 7,
+          "column": 2,
+          "position": 73
+        },
+        "endLoc": {
+          "line": 15,
+          "column": 7,
+          "position": 161
         }
       }
     },
@@ -3791,37 +3887,37 @@
     },
     {
       "format": "typescript",
-      "lines": 7,
-      "fragment": "\nimport { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation",
+      "lines": 6,
+      "fragment": ";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 12,
-        "end": 18,
+        "start": 22,
+        "end": 27,
         "startLoc": {
-          "line": 12,
-          "column": 4,
-          "position": 1
+          "line": 22,
+          "column": 28,
+          "position": 13
         },
         "endLoc": {
-          "line": 18,
-          "column": 9,
-          "position": 71
+          "line": 27,
+          "column": 7,
+          "position": 67
         }
       },
       "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
-        "start": 12,
-        "end": 18,
+        "name": "test/helpers/__tests__/rigidBodyFactories.test.ts",
+        "start": 1,
+        "end": 7,
         "startLoc": {
-          "line": 12,
-          "column": 1,
-          "position": 2
+          "line": 1,
+          "column": 15,
+          "position": 11
         },
         "endLoc": {
-          "line": 18,
-          "column": 25,
-          "position": 72
+          "line": 7,
+          "column": 1,
+          "position": 65
         }
       }
     },
@@ -3832,17 +3928,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 31,
-        "end": 51,
+        "start": 44,
+        "end": 64,
         "startLoc": {
-          "line": 31,
+          "line": 44,
           "column": 2,
-          "position": 194
+          "position": 198
         },
         "endLoc": {
-          "line": 51,
+          "line": 64,
           "column": 1,
-          "position": 378
+          "position": 382
         }
       },
       "secondFile": {
@@ -3863,109 +3959,73 @@
     },
     {
       "format": "typescript",
-      "lines": 10,
-      "fragment": "],\n        message: /restitution must be in \\[0,1\\]/,\n        factory: (r: number) => () => {\n          new PhysicsBody(1.0, 0.5, r);\n        },\n      });\n      for (const c of cases) expect(() => c.run()).toThrow(c.message);\n    });\n\n    it(\"accepts valid restitution values in range [0.0, 1.0]\"",
+      "lines": 9,
+      "fragment": "],\n        message: /restitution must be in \\[0,1\\]/,\n        factory: (r: number) => () => {\n          new PhysicsBody(1.0, 0.5, r);\n        },\n      });\n    });\n\n    it(\"accepts valid restitution values in range [0.0, 1.0]\"",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 108,
-        "end": 117,
+        "start": 120,
+        "end": 128,
         "startLoc": {
-          "line": 108,
+          "line": 120,
           "column": 18,
-          "position": 959
+          "position": 916
         },
         "endLoc": {
-          "line": 117,
+          "line": 128,
           "column": 55,
-          "position": 1057
+          "position": 979
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 96,
-        "end": 105,
+        "start": 109,
+        "end": 117,
         "startLoc": {
-          "line": 96,
+          "line": 109,
           "column": 18,
-          "position": 814
+          "position": 812
         },
         "endLoc": {
-          "line": 105,
+          "line": 117,
           "column": 51,
-          "position": 912
+          "position": 875
         }
       }
     },
     {
       "format": "typescript",
       "lines": 7,
-      "fragment": ");\n        },\n      });\n      for (const c of cases) expect(() => c.run()).toThrow(c.message);\n    });\n\n    it(\"rejects friction values above maximum (> 1.0)\"",
+      "fragment": "],\n        message: /friction must be in \\[0,1\\]/,\n        factory: (f: number) => () => {\n          new PhysicsBody(1.0, f, 0.1);\n        },\n      });\n    ",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 142,
-        "end": 148,
+        "start": 162,
+        "end": 168,
         "startLoc": {
-          "line": 142,
-          "column": 4,
-          "position": 1326
+          "line": 162,
+          "column": 18,
+          "position": 1346
         },
         "endLoc": {
-          "line": 148,
-          "column": 48,
-          "position": 1382
+          "line": 168,
+          "column": 5,
+          "position": 1400
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 99,
-        "end": 105,
+        "start": 150,
+        "end": 156,
         "startLoc": {
-          "line": 99,
-          "column": 2,
-          "position": 856
-        },
-        "endLoc": {
-          "line": 105,
-          "column": 51,
-          "position": 912
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": "],\n        message: /friction must be in \\[0,1\\]/,\n        factory: (f: number) => () => {\n          new PhysicsBody(1.0, f, 0.1);\n        },\n      });\n      for (const c of cases) expect(() => c.run()).toThrow(c.message);\n    });\n\n    it(\"accepts valid friction values in range [0.0, 1.0]\"",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 151,
-        "end": 160,
-        "startLoc": {
-          "line": 151,
+          "line": 150,
           "column": 18,
-          "position": 1430
+          "position": 1206
         },
         "endLoc": {
-          "line": 160,
-          "column": 52,
-          "position": 1528
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 139,
-        "end": 105,
-        "startLoc": {
-          "line": 139,
-          "column": 18,
-          "position": 1284
-        },
-        "endLoc": {
-          "line": 105,
-          "column": 51,
-          "position": 912
+          "line": 156,
+          "column": 7,
+          "position": 1260
         }
       }
     },
@@ -4099,17 +4159,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 225,
-        "end": 230,
+        "start": 238,
+        "end": 243,
         "startLoc": {
-          "line": 225,
+          "line": 238,
           "column": 3,
-          "position": 2198
+          "position": 2104
         },
         "endLoc": {
-          "line": 230,
+          "line": 243,
           "column": 7,
-          "position": 2251
+          "position": 2157
         }
       }
     },
@@ -4136,16 +4196,16 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
         "start": 314,
-        "end": 230,
+        "end": 243,
         "startLoc": {
           "line": 314,
           "column": 2,
           "position": 2435
         },
         "endLoc": {
-          "line": 230,
+          "line": 243,
           "column": 7,
-          "position": 2251
+          "position": 2157
         }
       }
     },
@@ -4280,16 +4340,16 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
         "start": 12,
-        "end": 21,
+        "end": 29,
         "startLoc": {
           "line": 12,
           "column": 1,
           "position": 2
         },
         "endLoc": {
-          "line": 21,
-          "column": 71,
-          "position": 106
+          "line": 29,
+          "column": 72,
+          "position": 93
         }
       }
     },
@@ -4300,32 +4360,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 47,
-        "end": 53,
+        "start": 51,
+        "end": 57,
         "startLoc": {
-          "line": 47,
+          "line": 51,
           "column": 55,
           "position": 309
         },
         "endLoc": {
-          "line": 53,
+          "line": 57,
           "column": 3,
           "position": 363
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 24,
-        "end": 31,
+        "start": 37,
+        "end": 44,
         "startLoc": {
-          "line": 24,
+          "line": 37,
           "column": 44,
-          "position": 130
+          "position": 134
         },
         "endLoc": {
-          "line": 31,
+          "line": 44,
           "column": 1,
-          "position": 184
+          "position": 188
         }
       }
     },
@@ -4336,15 +4396,15 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 63,
-        "end": 78,
+        "start": 67,
+        "end": 82,
         "startLoc": {
-          "line": 63,
+          "line": 67,
           "column": 21,
           "position": 435
         },
         "endLoc": {
-          "line": 78,
+          "line": 82,
           "column": 1,
           "position": 569
         }
@@ -4372,32 +4432,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 83,
-        "end": 96,
+        "start": 87,
+        "end": 100,
         "startLoc": {
-          "line": 83,
+          "line": 87,
           "column": 2,
           "position": 603
         },
         "endLoc": {
-          "line": 96,
+          "line": 100,
           "column": 3,
           "position": 682
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 45,
-        "end": 58,
+        "start": 58,
+        "end": 71,
         "startLoc": {
-          "line": 45,
+          "line": 58,
           "column": 2,
-          "position": 339
+          "position": 343
         },
         "endLoc": {
-          "line": 58,
+          "line": 71,
           "column": 9,
-          "position": 418
+          "position": 422
         }
       }
     },
@@ -4408,30 +4468,30 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 140,
-        "end": 146,
+        "start": 144,
+        "end": 150,
         "startLoc": {
-          "line": 140,
+          "line": 144,
           "column": 3,
           "position": 1026
         },
         "endLoc": {
-          "line": 146,
+          "line": 150,
           "column": 2,
           "position": 1088
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 110,
-        "end": 116,
+        "start": 114,
+        "end": 120,
         "startLoc": {
-          "line": 110,
+          "line": 114,
           "column": 3,
           "position": 790
         },
         "endLoc": {
-          "line": 116,
+          "line": 120,
           "column": 16,
           "position": 852
         }
@@ -4444,32 +4504,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 311,
-        "end": 321,
+        "start": 319,
+        "end": 329,
         "startLoc": {
-          "line": 311,
+          "line": 319,
           "column": 2,
-          "position": 2690
+          "position": 2695
         },
         "endLoc": {
-          "line": 321,
+          "line": 329,
           "column": 54,
-          "position": 2750
+          "position": 2755
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 287,
-        "end": 297,
+        "start": 295,
+        "end": 305,
         "startLoc": {
-          "line": 287,
+          "line": 295,
           "column": 2,
-          "position": 2403
+          "position": 2408
         },
         "endLoc": {
-          "line": 297,
+          "line": 305,
           "column": 78,
-          "position": 2463
+          "position": 2468
         }
       }
     },
@@ -4531,17 +4591,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 15,
-        "end": 20,
+        "start": 23,
+        "end": 28,
         "startLoc": {
-          "line": 15,
+          "line": 23,
           "column": 14,
-          "position": 39
+          "position": 26
         },
         "endLoc": {
-          "line": 20,
+          "line": 28,
           "column": 14,
-          "position": 97
+          "position": 84
         }
       }
     },
@@ -5071,17 +5131,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 15,
-        "end": 20,
+        "start": 23,
+        "end": 28,
         "startLoc": {
-          "line": 15,
+          "line": 23,
           "column": 14,
-          "position": 39
+          "position": 26
         },
         "endLoc": {
-          "line": 20,
+          "line": 28,
           "column": 14,
-          "position": 97
+          "position": 84
         }
       }
     },
@@ -5107,17 +5167,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 28,
-        "end": 56,
+        "start": 41,
+        "end": 69,
         "startLoc": {
-          "line": 28,
+          "line": 41,
           "column": 14,
-          "position": 173
+          "position": 177
         },
         "endLoc": {
-          "line": 56,
+          "line": 69,
           "column": 3,
-          "position": 411
+          "position": 415
         }
       }
     },
@@ -5143,17 +5203,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 225,
-        "end": 230,
+        "start": 238,
+        "end": 243,
         "startLoc": {
-          "line": 225,
+          "line": 238,
           "column": 3,
-          "position": 2198
+          "position": 2104
         },
         "endLoc": {
-          "line": 230,
+          "line": 243,
           "column": 7,
-          "position": 2251
+          "position": 2157
         }
       }
     },
@@ -5180,16 +5240,16 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
         "start": 12,
-        "end": 21,
+        "end": 29,
         "startLoc": {
           "line": 12,
           "column": 1,
           "position": 2
         },
         "endLoc": {
-          "line": 21,
-          "column": 71,
-          "position": 106
+          "line": 29,
+          "column": 72,
+          "position": 93
         }
       }
     },
@@ -5215,15 +5275,15 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 24,
-        "end": 53,
+        "start": 37,
+        "end": 57,
         "startLoc": {
-          "line": 24,
+          "line": 37,
           "column": 44,
-          "position": 130
+          "position": 134
         },
         "endLoc": {
-          "line": 53,
+          "line": 57,
           "column": 10,
           "position": 366
         }
@@ -5252,14 +5312,14 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
         "start": 268,
-        "end": 96,
+        "end": 100,
         "startLoc": {
           "line": 268,
           "column": 26,
           "position": 2394
         },
         "endLoc": {
-          "line": 96,
+          "line": 100,
           "column": 62,
           "position": 684
         }
@@ -5288,16 +5348,16 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/EndToEndScenario.test.ts",
         "start": 281,
-        "end": 230,
+        "end": 243,
         "startLoc": {
           "line": 281,
           "column": 8,
           "position": 2631
         },
         "endLoc": {
-          "line": 230,
+          "line": 243,
           "column": 7,
-          "position": 2251
+          "position": 2157
         }
       }
     },
@@ -5324,23 +5384,23 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
         "start": 311,
-        "end": 230,
+        "end": 243,
         "startLoc": {
           "line": 311,
           "column": 8,
           "position": 2370
         },
         "endLoc": {
-          "line": 230,
+          "line": 243,
           "column": 7,
-          "position": 2251
+          "position": 2157
         }
       }
     },
     {
       "format": "typescript",
       "lines": 11,
-      "fragment": "\nimport { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { DebugFlags } from \"@plugins/rigid-body/components/DebugFlags\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { PhysicsQueryAdapter } from \"@plugins/rigid-body/physics/PhysicsQueryAdapter\";\nimport { PhysicsSystem } from \"@plugins/rigid-body/systems/PhysicsSystem\";\nimport { RigidBodyDebugSystem",
+      "fragment": "\nimport { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { DebugFlags } from \"@plugins/rigid-body/components/DebugFlags\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { PhysicsQueryAdapter } from \"@plugins/rigid-body/physics/PhysicsQueryAdapter\";\nimport { PhysicsSystem } from \"@plugins/rigid-body/systems/PhysicsSystem\";\nimport { ",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/DebugGating.test.ts",
@@ -5353,23 +5413,23 @@
         },
         "endLoc": {
           "line": 22,
-          "column": 21,
-          "position": 123
+          "column": 2,
+          "position": 122
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/EndToEndScenario.test.ts",
         "start": 11,
-        "end": 20,
+        "end": 21,
         "startLoc": {
           "line": 11,
           "column": 4,
           "position": 1
         },
         "endLoc": {
-          "line": 20,
-          "column": 13,
-          "position": 110
+          "line": 21,
+          "column": 1,
+          "position": 109
         }
       }
     },
@@ -5432,16 +5492,16 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
         "start": 268,
-        "end": 56,
+        "end": 69,
         "startLoc": {
           "line": 268,
           "column": 26,
           "position": 2394
         },
         "endLoc": {
-          "line": 56,
+          "line": 69,
           "column": 3,
-          "position": 411
+          "position": 415
         }
       }
     },
@@ -5647,15 +5707,15 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 24,
-        "end": 96,
+        "start": 37,
+        "end": 100,
         "startLoc": {
-          "line": 24,
+          "line": 37,
           "column": 44,
-          "position": 130
+          "position": 134
         },
         "endLoc": {
-          "line": 96,
+          "line": 100,
           "column": 62,
           "position": 684
         }
@@ -5719,17 +5779,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 247,
-        "end": 253,
+        "start": 255,
+        "end": 261,
         "startLoc": {
-          "line": 247,
+          "line": 255,
           "column": 2,
-          "position": 2015
+          "position": 2020
         },
         "endLoc": {
-          "line": 253,
+          "line": 261,
           "column": 7,
-          "position": 2067
+          "position": 2072
         }
       }
     },
@@ -5771,22 +5831,22 @@
     },
     {
       "format": "typescript",
-      "lines": 14,
-      "fragment": "\nimport { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { ForcesQueue } from \"@plugins/rigid-body/components/ForcesQueue\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Velocity } from \"@plugins/rigid-body/components/Velocity\";\nimport { PhysicsQueryAdapter } from \"@plugins/rigid-body/physics/PhysicsQueryAdapter\";\nimport { ForceApplicationSystem } from \"@plugins/rigid-body/systems/ForceApplicationSystem\";\nimport { PhysicsSystem } from \"@plugins/rigid-body/systems/PhysicsSystem\";\n\n// Boundary condition validator for edge case testing",
+      "lines": 13,
+      "fragment": "\nimport { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { ForcesQueue } from \"@plugins/rigid-body/components/ForcesQueue\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Velocity } from \"@plugins/rigid-body/components/Velocity\";\nimport { PhysicsQueryAdapter } from \"@plugins/rigid-body/physics/PhysicsQueryAdapter\";\nimport { ForceApplicationSystem } from \"@plugins/rigid-body/systems/ForceApplicationSystem\";\nimport { PhysicsSystem } from \"@plugins/rigid-body/systems/PhysicsSystem\";\n// Test helper factory to reduce repeated entity setup (Position/Rotation/PhysicsBody)",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
         "start": 15,
-        "end": 28,
+        "end": 27,
         "startLoc": {
           "line": 15,
           "column": 4,
           "position": 1
         },
         "endLoc": {
-          "line": 28,
-          "column": 54,
-          "position": 146
+          "line": 27,
+          "column": 87,
+          "position": 145
         }
       },
       "secondFile": {
@@ -5800,8 +5860,8 @@
         },
         "endLoc": {
           "line": 26,
-          "column": 56,
-          "position": 146
+          "column": 1,
+          "position": 145
         }
       }
     },
@@ -5812,17 +5872,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 88,
-        "end": 95,
+        "start": 90,
+        "end": 97,
         "startLoc": {
-          "line": 88,
+          "line": 90,
           "column": 52,
-          "position": 721
+          "position": 737
         },
         "endLoc": {
-          "line": 95,
+          "line": 97,
           "column": 27,
-          "position": 790
+          "position": 806
         }
       },
       "secondFile": {
@@ -5848,17 +5908,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 98,
-        "end": 122,
+        "start": 100,
+        "end": 124,
         "startLoc": {
-          "line": 98,
+          "line": 100,
           "column": 27,
-          "position": 812
+          "position": 828
         },
         "endLoc": {
-          "line": 122,
+          "line": 124,
           "column": 35,
-          "position": 1038
+          "position": 1054
         }
       },
       "secondFile": {
@@ -5879,73 +5939,37 @@
     },
     {
       "format": "typescript",
-      "lines": 9,
-      "fragment": "\n\n      entity.addComponent(position);\n      entity.addComponent(rotation);\n      entity.addComponent(body);\n\n      (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n      // Physics system should not crash with NaN positions",
+      "lines": 6,
+      "fragment": ";\n        (world.getEntities as jest.Mock).mockReturnValue([entity]);\n        expect(() => {\n          (physicsSystem as any).execute([], 16);\n        }).not.toThrow();\n      ",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 219,
-        "end": 227,
+        "start": 236,
+        "end": 241,
         "startLoc": {
-          "line": 219,
+          "line": 236,
           "column": 2,
-          "position": 2140
+          "position": 2351
         },
         "endLoc": {
-          "line": 227,
-          "column": 54,
-          "position": 2193
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/DeterministicGravity.test.ts",
-        "start": 177,
-        "end": 185,
-        "startLoc": {
-          "line": 177,
-          "column": 36,
-          "position": 1410
-        },
-        "endLoc": {
-          "line": 185,
-          "column": 28,
-          "position": 1463
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 13,
-      "fragment": ") {\n        const entity = new Entity();\n        const position = new Position(pos.x, pos.y, pos.z);\n        const rotation = new Rotation(0, 0, 0, 1);\n        const body = new PhysicsBody(1.0, 0.5, 0.1);\n\n        entity.addComponent(position);\n        entity.addComponent(rotation);\n        entity.addComponent(body);\n\n        (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n        // System should handle infinite positions without crashing",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 247,
-        "end": 259,
-        "startLoc": {
-          "line": 247,
-          "column": 18,
-          "position": 2430
-        },
-        "endLoc": {
-          "line": 259,
-          "column": 60,
-          "position": 2572
+          "line": 241,
+          "column": 7,
+          "position": 2414
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 191,
-        "end": 203,
+        "start": 197,
+        "end": 202,
         "startLoc": {
-          "line": 191,
-          "column": 17,
-          "position": 1794
+          "line": 197,
+          "column": 2,
+          "position": 1858
         },
         "endLoc": {
-          "line": 203,
-          "column": 59,
-          "position": 1936
+          "line": 202,
+          "column": 9,
+          "position": 1921
         }
       }
     },
@@ -5956,284 +5980,68 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 317,
-        "end": 325,
+        "start": 281,
+        "end": 289,
         "startLoc": {
-          "line": 317,
+          "line": 281,
           "column": 55,
-          "position": 3284
+          "position": 2960
         },
         "endLoc": {
-          "line": 325,
+          "line": 289,
           "column": 28,
-          "position": 3342
+          "position": 3018
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 259,
-        "end": 267,
+        "start": 237,
+        "end": 245,
         "startLoc": {
-          "line": 259,
-          "column": 60,
-          "position": 2573
+          "line": 237,
+          "column": 2,
+          "position": 2373
         },
         "endLoc": {
-          "line": 267,
+          "line": 245,
           "column": 28,
-          "position": 2631
+          "position": 2431
         }
       }
     },
     {
       "format": "typescript",
       "lines": 6,
-      "fragment": ", () => {\n      const entity = new Entity();\n      const position = new Position(0, 0, 0);\n      const rotation = new Rotation(0, 0, 0, 1);\n      const body = new PhysicsBody(1.0, 0.5, 0.1);\n      const forces",
+      "fragment": "\n        entity.addComponent(new Rotation(rot.x, rot.y, rot.z, rot.w));\n\n        (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n        // System should handle non-normalized quaternions",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 326,
-        "end": 331,
+        "start": 391,
+        "end": 396,
         "startLoc": {
-          "line": 326,
-          "column": 28,
-          "position": 3356
+          "line": 391,
+          "column": 2,
+          "position": 4464
         },
         "endLoc": {
-          "line": 331,
-          "column": 7,
-          "position": 3448
+          "line": 396,
+          "column": 51,
+          "position": 4520
         }
       },
       "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 268,
-        "end": 273,
-        "startLoc": {
-          "line": 268,
-          "column": 32,
-          "position": 2645
-        },
-        "endLoc": {
-          "line": 273,
-          "column": 9,
-          "position": 2737
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": " = new PhysicsBody(1.0, 0.5, 0.1);\n      const forces = new ForcesQueue();\n\n      entity.addComponent(position);\n      entity.addComponent(rotation);\n      entity.addComponent(body",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 330,
-        "end": 335,
-        "startLoc": {
-          "line": 330,
-          "column": 5,
-          "position": 3428
-        },
-        "endLoc": {
-          "line": 335,
-          "column": 5,
-          "position": 3483
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
-        "start": 409,
-        "end": 414,
-        "startLoc": {
-          "line": 409,
-          "column": 12,
-          "position": 3903
-        },
-        "endLoc": {
-          "line": 414,
-          "column": 12,
-          "position": 3958
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": ", 0.5, 0.1);\n      const forces = new ForcesQueue();\n\n      entity.addComponent(position);\n      entity.addComponent(rotation);\n      entity.addComponent(body);\n      entity.addComponent(forces);\n\n      // Apply extremely large force",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 330,
-        "end": 338,
-        "startLoc": {
-          "line": 330,
-          "column": 4,
-          "position": 3436
-        },
-        "endLoc": {
-          "line": 338,
-          "column": 31,
-          "position": 3498
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/MassConsistency.test.ts",
-        "start": 378,
-        "end": 386,
-        "startLoc": {
-          "line": 378,
-          "column": 9,
-          "position": 3059
-        },
-        "endLoc": {
-          "line": 386,
-          "column": 44,
-          "position": 3121
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": ") {\n        const entity = new Entity();\n        const position = new Position(0, 0, 0);\n        const rotation = new Rotation(0, 0, 0, 1);\n        const body = new PhysicsBody(1.0, 0.5, 0.1);\n        const forces",
-      "tokens": 0,
-      "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
         "start": 369,
         "end": 374,
         "startLoc": {
           "line": 369,
-          "column": 18,
-          "position": 3890
+          "column": 50,
+          "position": 4143
         },
         "endLoc": {
           "line": 374,
-          "column": 7,
-          "position": 3977
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/MassConsistency.test.ts",
-        "start": 201,
-        "end": 308,
-        "startLoc": {
-          "line": 201,
-          "column": 10,
-          "position": 1652
-        },
-        "endLoc": {
-          "line": 308,
-          "column": 9,
-          "position": 3198
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": ", 0.5, 0.1);\n        const forces = new ForcesQueue();\n\n        entity.addComponent(position);\n        entity.addComponent(rotation);\n        entity.addComponent(body);\n        entity.addComponent(forces);\n\n        forces",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 373,
-        "end": 381,
-        "startLoc": {
-          "line": 373,
-          "column": 4,
-          "position": 3965
-        },
-        "endLoc": {
-          "line": 381,
-          "column": 7,
-          "position": 4027
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/MassConsistency.test.ts",
-        "start": 205,
-        "end": 213,
-        "startLoc": {
-          "line": 205,
-          "column": 5,
-          "position": 1729
-        },
-        "endLoc": {
-          "line": 213,
-          "column": 23,
-          "position": 1791
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": ");\n        const body = new PhysicsBody(1.0, 0.5, 0.1);\n\n        entity.addComponent(position);\n        entity.addComponent(rotation);\n        entity.addComponent(body);\n\n        (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n        // System should handle invalid rotations without crashing",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 419,
-        "end": 428,
-        "startLoc": {
-          "line": 419,
-          "column": 2,
-          "position": 4576
-        },
-        "endLoc": {
-          "line": 428,
           "column": 59,
-          "position": 4652
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 194,
-        "end": 203,
-        "startLoc": {
-          "line": 194,
-          "column": 2,
-          "position": 1860
-        },
-        "endLoc": {
-          "line": 203,
-          "column": 59,
-          "position": 1936
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 13,
-      "fragment": ") {\n        const entity = new Entity();\n        const position = new Position(0, 0, 0);\n        const rotation = new Rotation(rot.x, rot.y, rot.z, rot.w);\n        const body = new PhysicsBody(1.0, 0.5, 0.1);\n\n        entity.addComponent(position);\n        entity.addComponent(rotation);\n        entity.addComponent(body);\n\n        (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n        // System should handle non-normalized quaternions",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 444,
-        "end": 456,
-        "startLoc": {
-          "line": 444,
-          "column": 22,
-          "position": 4868
-        },
-        "endLoc": {
-          "line": 456,
-          "column": 51,
-          "position": 5012
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/MassConsistency.test.ts",
-        "start": 201,
-        "end": 203,
-        "startLoc": {
-          "line": 201,
-          "column": 10,
-          "position": 1652
-        },
-        "endLoc": {
-          "line": 203,
-          "column": 59,
-          "position": 1936
+          "position": 4199
         }
       }
     },
@@ -6244,17 +6052,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 525,
-        "end": 532,
+        "start": 459,
+        "end": 466,
         "startLoc": {
-          "line": 525,
+          "line": 459,
           "column": 1,
-          "position": 5682
+          "position": 5143
         },
         "endLoc": {
-          "line": 532,
+          "line": 466,
           "column": 1,
-          "position": 5741
+          "position": 5202
         }
       },
       "secondFile": {
@@ -6280,104 +6088,68 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 536,
-        "end": 544,
+        "start": 470,
+        "end": 478,
         "startLoc": {
-          "line": 536,
+          "line": 470,
           "column": 7,
-          "position": 5790
+          "position": 5251
         },
         "endLoc": {
-          "line": 544,
+          "line": 478,
           "column": 26,
-          "position": 5857
+          "position": 5318
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 524,
-        "end": 532,
+        "start": 458,
+        "end": 466,
         "startLoc": {
-          "line": 524,
+          "line": 458,
           "column": 2,
-          "position": 5678
+          "position": 5139
         },
         "endLoc": {
-          "line": 532,
+          "line": 466,
           "column": 36,
-          "position": 5745
+          "position": 5206
         }
       }
     },
     {
       "format": "typescript",
       "lines": 7,
-      "fragment": ", 0, 0));\n      entity.addComponent(new Rotation(0, 0, 0, 1));\n      entity.addComponent(new PhysicsBody(1.0, 0.5, 0.1));\n\n      (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n      expect",
+      "fragment": ", () => {\n      const entity = createRigidBodyEntity(world as any, { position: { x: 0, y: 0, z: 0 } });\n\n      (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n      expect(() => {\n        (physicsSystem as any).execute([], -",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 546,
-        "end": 552,
+        "start": 489,
+        "end": 495,
         "startLoc": {
-          "line": 546,
-          "column": 2,
-          "position": 5891
-        },
-        "endLoc": {
-          "line": 552,
-          "column": 7,
-          "position": 5968
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/DebugGating.test.ts",
-        "start": 292,
-        "end": 221,
-        "startLoc": {
-          "line": 292,
-          "column": 2,
-          "position": 2668
-        },
-        "endLoc": {
-          "line": 221,
-          "column": 32,
-          "position": 2161
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": ", () => {\n      const entity = new Entity();\n      entity.addComponent(new Position(0, 0, 0));\n      entity.addComponent(new Rotation(0, 0, 0, 1));\n      entity.addComponent(new PhysicsBody(1.0, 0.5, 0.1));\n\n      (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n      expect(() => {\n        (physicsSystem as any).execute([], -",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 558,
-        "end": 567,
-        "startLoc": {
-          "line": 558,
+          "line": 489,
           "column": 30,
-          "position": 6032
+          "position": 5462
         },
         "endLoc": {
-          "line": 567,
+          "line": 495,
           "column": 2,
-          "position": 6166
+          "position": 5565
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
-        "start": 544,
-        "end": 553,
+        "start": 246,
+        "end": 484,
         "startLoc": {
-          "line": 544,
-          "column": 26,
-          "position": 5858
+          "line": 246,
+          "column": 32,
+          "position": 2445
         },
         "endLoc": {
-          "line": 553,
+          "line": 484,
           "column": 2,
-          "position": 5992
+          "position": 5422
         }
       }
     },
@@ -6511,10 +6283,10 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 82,
+        "start": 86,
         "end": 59,
         "startLoc": {
-          "line": 82,
+          "line": 86,
           "column": 57,
           "position": 600
         },
@@ -6691,17 +6463,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
-        "start": 325,
-        "end": 335,
+        "start": 333,
+        "end": 343,
         "startLoc": {
-          "line": 325,
+          "line": 333,
           "column": 2,
-          "position": 2781
+          "position": 2786
         },
         "endLoc": {
-          "line": 335,
+          "line": 343,
           "column": 3,
-          "position": 2927
+          "position": 2932
         }
       }
     },
@@ -6763,12 +6535,12 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 29,
+        "start": 42,
         "end": 276,
         "startLoc": {
-          "line": 29,
+          "line": 42,
           "column": 4,
-          "position": 182
+          "position": 186
         },
         "endLoc": {
           "line": 276,
@@ -6870,13 +6642,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 14,
+        "name": "test/helpers/__tests__/rigidBodyFactories.test.ts",
+        "start": 1,
         "end": 21,
         "startLoc": {
-          "line": 14,
+          "line": 1,
           "column": 15,
-          "position": 26
+          "position": 11
         },
         "endLoc": {
           "line": 21,
@@ -6979,12 +6751,12 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 29,
+        "start": 42,
         "end": 23,
         "startLoc": {
-          "line": 29,
+          "line": 42,
           "column": 4,
-          "position": 182
+          "position": 186
         },
         "endLoc": {
           "line": 23,
@@ -7051,12 +6823,12 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 29,
+        "start": 42,
         "end": 23,
         "startLoc": {
-          "line": 29,
+          "line": 42,
           "column": 4,
-          "position": 182
+          "position": 186
         },
         "endLoc": {
           "line": 23,
@@ -7088,16 +6860,16 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
         "start": 13,
-        "end": 19,
+        "end": 27,
         "startLoc": {
           "line": 13,
           "column": 1,
           "position": 3
         },
         "endLoc": {
-          "line": 19,
+          "line": 27,
           "column": 20,
-          "position": 84
+          "position": 71
         }
       }
     },

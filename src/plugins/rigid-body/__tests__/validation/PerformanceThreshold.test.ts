@@ -18,7 +18,6 @@ import { Rotation } from "@plugins/rigid-body/components/Rotation";
 import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
 import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 import {
-  allEqual,
   average,
   measureSteps,
   stats,

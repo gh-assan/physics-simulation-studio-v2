@@ -1,4 +1,5 @@
 import {
+  expectSchemaErrors,
   expectValidationError,
   generateSchemaTestCases,
 } from "../schemaHelpers";
@@ -79,6 +80,36 @@ describe("schemaHelpers", () => {
           throw new Error("wrong message");
         }, /expected/),
       ).toThrow(/Expected error message to match/);
+    });
+  });
+
+  describe("expectSchemaErrors", () => {
+    it("combines case generation + validation execution to reduce boilerplate", () => {
+      // This should not throw because all invalid values trigger expected errors
+      expect(() =>
+        expectSchemaErrors<number>({
+          field: "mass",
+          values: [0, -1, -0.5],
+          message: /mass must be > 0/,
+          factory: (mass: number) => () => {
+            if (mass <= 0) throw new Error("mass must be > 0");
+          },
+        }),
+      ).not.toThrow();
+    });
+
+    it("propagates validation failures from individual cases", () => {
+      expect(() =>
+        expectSchemaErrors<number>({
+          field: "restitution",
+          values: [1.1, 0.5], // 0.5 is valid and won't throw
+          message: /restitution must be in/,
+          factory: (r: number) => () => {
+            if (r > 1) throw new Error("restitution must be in [0,1]");
+            // 0.5 doesn't throw, which will make the test fail
+          },
+        }),
+      ).toThrow(); // Should fail because 0.5 doesn't throw expected error
     });
   });
 });

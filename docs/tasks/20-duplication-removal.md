@@ -402,24 +402,27 @@ npm run dup:baseline              # Regenerate baseline if needed
 ---
 
 ## 18. Phase 1 Progress Update (Post-Helper Introduction)
-Date: 2025-09-27 (Phase 1 partial)
+Date: 2025-09-27 (Phase 1 Complete + Complexity Reduction)
 
 ### Commit Reference
-`test(refactor): reduce test duplication with helpers (Task 20)` (hash recorded in git history on branch) introduced:
-- Added helpers: `studioLifecycle.ts`, `physicsHelpers.ts`, `rigidBodyDsl.ts`, deterministic `entityCreationService.ts`.
-- Refactored high-dup tests: `VelocityVectors`, `SelectionHighlight`, `CollisionHighlight` to use new helpers.
-- Introduced synthetic mini velocity renderer + collision flash logic (temporary — slated for extraction in Phase 2 complexity work).
+Multiple commits on branch `fix/task-16-sim-start` introduced:
+- Added helpers: `studioLifecycle.ts`, `physicsHelpers.ts`, `rigidBodyDsl.ts`, deterministic `entityCreationService.ts`
+- Complexity reduction: `miniVelocityVectorRenderer.ts`, `collisionFlashTestSupport.ts`, `selectionHighlightTestSupport.ts`
+- Refactored high-dup tests: `VelocityVectors`, `SelectionHighlight`, `CollisionHighlight` to use new helpers
+- Additional performance and schema helpers: `performanceHelpers.ts`, `schemaHelpers.ts`
 
-### Updated Metrics (Fresh Scan After Refactor)
-- Total Lines: 18,699
-- Duplicated Lines: 1,458
-- Duplication % (lines): **7.8%** (down from 8.4%)
-- Duplicated Tokens: 14,361 (8.17%)
+### Updated Metrics (Fresh Scan 2025-09-27)
+- Total Lines: 19,318 (up from 18,201 - added helper infrastructure)
+- Duplicated Lines: 1,381 (down from 1,528)
+- Duplication % (lines): **7.15%** (down from 8.4%) 
+- Duplicated Tokens: 13,563 (7.48%)
 - New Clones Introduced: 0 (gate satisfied)
+- Clone Groups: 159 (down from 175)
 
-### Delta vs Previous Baseline
-- Lines reduced (duplicated): -70
-- Percentage reduction: -0.6 percentage points
+### Delta vs Original Baseline
+- Lines reduced (duplicated): -147 lines (-9.6%)
+- Percentage reduction: **-1.25 percentage points**
+- **Target progress**: 8.4% → 7.15% → 5.0% (42% of the way to target)
 
 ### Notes
 - Early partial win before broader rigid-body validation harmonization.

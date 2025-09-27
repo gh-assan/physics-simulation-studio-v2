@@ -24,6 +24,8 @@ import { Velocity } from "@plugins/rigid-body/components/Velocity";
 import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
 import { ForceApplicationSystem } from "@plugins/rigid-body/systems/ForceApplicationSystem";
 import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
+// Test helper factory to reduce repeated entity setup (Position/Rotation/PhysicsBody)
+import { createRigidBodyEntity } from "../../../../../test/helpers/rigidBodyFactories";
 
 // Boundary condition validator for edge case testing
 class BoundaryConditionValidator {
@@ -189,23 +191,14 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       ];
 
       for (const pos of extremePositions) {
-        const entity = new Entity();
-        const position = new Position(pos.x, pos.y, pos.z);
-        const rotation = new Rotation(0, 0, 0, 1);
-        const body = new PhysicsBody(1.0, 0.5, 0.1);
-
-        entity.addComponent(position);
-        entity.addComponent(rotation);
-        entity.addComponent(body);
-
+        const entity = createRigidBodyEntity(world as any, {
+          position: pos,
+        });
+        const position = entity.getComponent(Position)!;
         (world.getEntities as jest.Mock).mockReturnValue([entity]);
-
-        // System should handle extreme positions without crashing
         expect(() => {
           (physicsSystem as any).execute([], 16);
         }).not.toThrow();
-
-        // Verify position coordinates remain finite
         expect(validator.isValidNumber(position.x)).toBe(true);
         expect(validator.isValidNumber(position.y)).toBe(true);
         expect(validator.isValidNumber(position.z)).toBe(true);
@@ -213,14 +206,9 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
     });
 
     it("handles NaN position coordinates gracefully", () => {
-      const entity = new Entity();
-      const position = new Position(NaN, NaN, NaN);
-      const rotation = new Rotation(0, 0, 0, 1);
-      const body = new PhysicsBody(1.0, 0.5, 0.1);
-
-      entity.addComponent(position);
-      entity.addComponent(rotation);
-      entity.addComponent(body);
+      const entity = createRigidBodyEntity(world as any, {
+        position: { x: NaN as any, y: NaN as any, z: NaN as any },
+      });
 
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
@@ -245,18 +233,8 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       ];
 
       for (const pos of infinitePositions) {
-        const entity = new Entity();
-        const position = new Position(pos.x, pos.y, pos.z);
-        const rotation = new Rotation(0, 0, 0, 1);
-        const body = new PhysicsBody(1.0, 0.5, 0.1);
-
-        entity.addComponent(position);
-        entity.addComponent(rotation);
-        entity.addComponent(body);
-
+        const entity = createRigidBodyEntity(world as any, { position: pos });
         (world.getEntities as jest.Mock).mockReturnValue([entity]);
-
-        // System should handle infinite positions without crashing
         expect(() => {
           (physicsSystem as any).execute([], 16);
         }).not.toThrow();
@@ -266,15 +244,10 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
 
   describe("extreme velocity handling", () => {
     it("handles very large velocities", () => {
-      const entity = new Entity();
-      const position = new Position(0, 0, 0);
-      const rotation = new Rotation(0, 0, 0, 1);
-      const body = new PhysicsBody(1.0, 0.5, 0.1);
+      const entity = createRigidBodyEntity(world as any, {
+        position: { x: 0, y: 0, z: 0 },
+      });
       const velocity = new Velocity(1e6, 1e6, 1e6, 0, 0, 0);
-
-      entity.addComponent(position);
-      entity.addComponent(rotation);
-      entity.addComponent(body);
       entity.addComponent(velocity);
 
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
@@ -301,15 +274,10 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       ];
 
       for (const vel of problematicVelocities) {
-        const entity = new Entity();
-        const position = new Position(0, 0, 0);
-        const rotation = new Rotation(0, 0, 0, 1);
-        const body = new PhysicsBody(1.0, 0.5, 0.1);
+        const entity = createRigidBodyEntity(world as any, {
+          position: { x: 0, y: 0, z: 0 },
+        });
         const velocity = new Velocity(vel.linearX, vel.linearY, vel.linearZ);
-
-        entity.addComponent(position);
-        entity.addComponent(rotation);
-        entity.addComponent(body);
         entity.addComponent(velocity);
 
         (world.getEntities as jest.Mock).mockReturnValue([entity]);
@@ -324,15 +292,11 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
 
   describe("extreme force application", () => {
     it("handles very large forces", () => {
-      const entity = new Entity();
-      const position = new Position(0, 0, 0);
-      const rotation = new Rotation(0, 0, 0, 1);
-      const body = new PhysicsBody(1.0, 0.5, 0.1);
+      const entity = createRigidBodyEntity(world as any, {
+        position: { x: 0, y: 0, z: 0 },
+      });
+      const body = entity.getComponent(PhysicsBody)!;
       const forces = new ForcesQueue();
-
-      entity.addComponent(position);
-      entity.addComponent(rotation);
-      entity.addComponent(body);
       entity.addComponent(forces);
 
       // Apply extremely large force
@@ -367,17 +331,12 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       ];
 
       for (const force of problematicForces) {
-        const entity = new Entity();
-        const position = new Position(0, 0, 0);
-        const rotation = new Rotation(0, 0, 0, 1);
-        const body = new PhysicsBody(1.0, 0.5, 0.1);
+        const entity = createRigidBodyEntity(world as any, {
+          position: { x: 0, y: 0, z: 0 },
+        });
+        const body = entity.getComponent(PhysicsBody)!;
         const forces = new ForcesQueue();
-
-        entity.addComponent(position);
-        entity.addComponent(rotation);
-        entity.addComponent(body);
         entity.addComponent(forces);
-
         forces.addImpulse(force);
 
         (world.getEntities as jest.Mock).mockReturnValue([entity]);
@@ -414,14 +373,11 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       ];
 
       for (const rot of invalidRotations) {
-        const entity = new Entity();
-        const position = new Position(0, 0, 0);
-        const rotation = new Rotation(rot.x, rot.y, rot.z, rot.w);
-        const body = new PhysicsBody(1.0, 0.5, 0.1);
-
-        entity.addComponent(position);
-        entity.addComponent(rotation);
-        entity.addComponent(body);
+        const entity = createRigidBodyEntity(world as any, {
+          position: { x: 0, y: 0, z: 0 },
+        });
+        // Replace rotation component with invalid values
+        entity.addComponent(new Rotation(rot.x, rot.y, rot.z, rot.w));
 
         (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
@@ -442,14 +398,10 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       ];
 
       for (const rot of unnormalizedRotations) {
-        const entity = new Entity();
-        const position = new Position(0, 0, 0);
-        const rotation = new Rotation(rot.x, rot.y, rot.z, rot.w);
-        const body = new PhysicsBody(1.0, 0.5, 0.1);
-
-        entity.addComponent(position);
-        entity.addComponent(rotation);
-        entity.addComponent(body);
+        const entity = createRigidBodyEntity(world as any, {
+          position: { x: 0, y: 0, z: 0 },
+        });
+        entity.addComponent(new Rotation(rot.x, rot.y, rot.z, rot.w));
 
         (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
@@ -459,30 +411,28 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
         }).not.toThrow();
 
         // Rotation values should remain valid numbers
-        expect(validator.isValidNumber(rotation.x)).toBe(true);
-        expect(validator.isValidNumber(rotation.y)).toBe(true);
-        expect(validator.isValidNumber(rotation.z)).toBe(true);
-        expect(validator.isValidNumber(rotation.w)).toBe(true);
+        const r = entity.getComponent(Rotation)!;
+        expect(validator.isValidNumber(r.x)).toBe(true);
+        expect(validator.isValidNumber(r.y)).toBe(true);
+        expect(validator.isValidNumber(r.z)).toBe(true);
+        expect(validator.isValidNumber(r.w)).toBe(true);
       }
     });
   });
 
   describe("collision boundary conditions", () => {
     it("handles collisions with extreme impulse values", () => {
-      const entity1 = new Entity();
-      const entity2 = new Entity();
+      const entity1 = createRigidBodyEntity(world as any, {
+        position: { x: 0, y: 0, z: 0 },
+      });
+      const entity2 = createRigidBodyEntity(world as any, {
+        position: { x: 1, y: 0, z: 0 },
+      });
 
       (entity1 as any).id = "entity1";
       (entity2 as any).id = "entity2";
 
       // Set up entities
-      entity1.addComponent(new Position(0, 0, 0));
-      entity1.addComponent(new Rotation(0, 0, 0, 1));
-      entity1.addComponent(new PhysicsBody(1.0, 0.5, 0.1));
-
-      entity2.addComponent(new Position(1, 0, 0));
-      entity2.addComponent(new Rotation(0, 0, 0, 1));
-      entity2.addComponent(new PhysicsBody(1.0, 0.5, 0.1));
 
       (world.getEntities as jest.Mock).mockReturnValue([entity1, entity2]);
 
@@ -542,10 +492,9 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
     });
 
     it("handles zero delta time", () => {
-      const entity = new Entity();
-      entity.addComponent(new Position(0, 0, 0));
-      entity.addComponent(new Rotation(0, 0, 0, 1));
-      entity.addComponent(new PhysicsBody(1.0, 0.5, 0.1));
+      const entity = createRigidBodyEntity(world as any, {
+        position: { x: 0, y: 0, z: 0 },
+      });
 
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
@@ -556,10 +505,9 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
     });
 
     it("handles negative delta time", () => {
-      const entity = new Entity();
-      entity.addComponent(new Position(0, 0, 0));
-      entity.addComponent(new Rotation(0, 0, 0, 1));
-      entity.addComponent(new PhysicsBody(1.0, 0.5, 0.1));
+      const entity = createRigidBodyEntity(world as any, {
+        position: { x: 0, y: 0, z: 0 },
+      });
 
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 

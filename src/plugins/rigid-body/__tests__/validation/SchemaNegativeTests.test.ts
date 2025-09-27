@@ -2,7 +2,16 @@
  * Schema Negative Tests - Parameter Validation
  *
  * Validates that the rigid body system properly rejects invalid parameter ranges:
- * - Mass parameters below minimum thresholds (< 0.01)
+ * - Mass p    it("rejects friction values below minimum (< 0.0)", () => {
+      expectSchemaErrors<number>({
+        field: "friction",
+        values: [-0.1, -1.0, -10.0, Number.NEGATIVE_INFINITY],
+        message: /friction must be in \[0,1\]/,
+        factory: (f: number) => () => {
+          new PhysicsBody(1.0, f, 0.1);
+        },
+      });
+    });elow minimum thresholds (< 0.01)
  * - Restitution values outside valid range (> 1.0 or < 0.0)
  * - Friction coefficients with invalid values (< 0.0)
  * - Position/rotation values that are NaN or infinite
@@ -11,7 +20,6 @@
  * Ensures robust input validation and graceful error handling.
  */
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
-import { Entity } from "@core/Entity";
 import { World } from "@core/World";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { Position } from "@plugins/rigid-body/components/Position";
@@ -22,7 +30,7 @@ import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 import { createRigidBodyEntity } from "../../../../../test/helpers/rigidBodyFactories";
 // Test helper DSL to eliminate duplication in invalid parameter loops
 import {
-  expectValidationError,
+  expectSchemaErrors,
   generateSchemaTestCases,
 } from "../../../../../test/helpers/schemaHelpers"; // relative path to test helpers root
 
@@ -96,7 +104,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
 
   describe("Restitution Parameter Validation", () => {
     it("rejects restitution values above maximum (> 1.0)", () => {
-      const cases = generateSchemaTestCases<number>({
+      expectSchemaErrors<number>({
         field: "restitution",
         values: [1.1, 2.0, 10.0, Number.POSITIVE_INFINITY],
         message: /restitution must be in \[0,1\]/,
@@ -104,11 +112,10 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
           new PhysicsBody(1.0, 0.5, r);
         },
       });
-      for (const c of cases) expect(() => c.run()).toThrow(c.message);
     });
 
     it("rejects restitution values below minimum (< 0.0)", () => {
-      const cases = generateSchemaTestCases<number>({
+      expectSchemaErrors<number>({
         field: "restitution",
         values: [-0.1, -1.0, Number.NEGATIVE_INFINITY],
         message: /restitution must be in \[0,1\]/,
@@ -116,7 +123,6 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
           new PhysicsBody(1.0, 0.5, r);
         },
       });
-      for (const c of cases) expect(() => c.run()).toThrow(c.message);
     });
 
     it("accepts valid restitution values in range [0.0, 1.0]", () => {
@@ -151,7 +157,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
     });
 
     it("rejects friction values above maximum (> 1.0)", () => {
-      const cases = generateSchemaTestCases<number>({
+      expectSchemaErrors<number>({
         field: "friction",
         values: [1.1, 2.0, 10.0, Number.POSITIVE_INFINITY],
         message: /friction must be in \[0,1\]/,
@@ -159,7 +165,6 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
           new PhysicsBody(1.0, f, 0.1);
         },
       });
-      for (const c of cases) expect(() => c.run()).toThrow(c.message);
     });
 
     it("accepts valid friction values in range [0.0, 1.0]", () => {

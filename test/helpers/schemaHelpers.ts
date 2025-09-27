@@ -70,3 +70,17 @@ export function expectValidationError(fn: () => any, pattern: RegExp): void {
     );
   }
 }
+
+/**
+ * Combines generateSchemaTestCases + validation execution to reduce common duplication pattern.
+ * Generates test cases for invalid values and validates they all throw expected errors.
+ * Saves ~3-4 lines per validation test by eliminating the for-loop + expect boilerplate.
+ */
+export function expectSchemaErrors<TValue, TContext = unknown>(
+  params: GenerateSchemaTestCasesParams<TValue, TContext>,
+): void {
+  const cases = generateSchemaTestCases(params);
+  for (const c of cases) {
+    expect(() => c.run()).toThrow(c.message);
+  }
+}

@@ -12,6 +12,8 @@
     "lint:css": "stylelint \"**/*.css\" --allow-empty-input",
     "clean": "gts clean",
     "format": "gts fix",
+    "quality:check": "biome check .",
+    "quality:fix": "biome check --write .",
     "prepare": "npm run build",
     "pretest": "npm run build",
     "posttest": "npm run lint",

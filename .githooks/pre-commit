@@ -42,8 +42,24 @@ fi
 
 echo "✅ TDD presence check passed"
 
-# Run unified safety-check (includes lint, build, tests, coverage guard, pattern guard)
-echo "� Running consolidated safety-check pipeline..."
+# Fast Biome sanity (avoid waiting for full pipeline if formatting wildly off)
+echo "🧹 Biome quick check..."
+if ! npx @biomejs/biome check . >/dev/null 2>&1; then
+    echo "❌ Biome formatting / lint issues detected. Run: npm run quality:fix" >&2
+    exit 1
+fi
+echo "✅ Biome clean"
+
+# knip gate: fail only on NEW unused files compared to baseline
+echo "🔍 knip gate (new unused files)..."
+if ! node scripts/knip-gate.js; then
+    echo "❌ New unused files detected (knip gate)." >&2
+    exit 1
+fi
+echo "✅ knip gate passed"
+
+# Run unified safety-check (includes legacy lint, build, tests, coverage guard, pattern guard)
+echo "🔁 Running consolidated safety-check pipeline..."
 if ! npm run --silent safety-check; then
     echo "❌ Safety check failed (see logs above)." >&2
     exit 1
@@ -52,6 +68,8 @@ fi
 echo "" 
 echo "✅ All quality gates passed" 
 echo "   • TDD presence"
+echo "   • Biome cleanliness"
+echo "   • No new unused files (knip gate)"
 echo "   • Lint & build"
 echo "   • Tests green"
 echo "   • Coverage thresholds met"

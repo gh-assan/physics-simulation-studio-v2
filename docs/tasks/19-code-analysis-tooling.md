@@ -299,6 +299,7 @@ npm audit --audit-level=moderate
 - [x] Capture knip baseline: `npx knip --reporter json > knip-baseline.json`
 - [x] Remove obvious dead code (initial pass: deleted `IFileSystemService.ts`, pruned `LoggerInstance` re-export, removed `MASS_COLOR_FLAG`)
   - Remaining flagged types/exports (e.g., reflective interface scaffolding like `ISceneBuilderContract`, serialization contracts) intentionally retained pending broader refactors.
+  - Fresh scan (`knip-fresh.json`) confirms removed file gone; next step will be adding a gating script to fail only on *new* unused exports vs baseline.
 - [x] Install type-coverage: `npm i -D type-coverage`
 - [x] Establish baseline: `npx type-coverage --detail > type-coverage-baseline.txt`
 - [ ] Run `npm audit --audit-level=high` and fix critical vulnerabilities (Deferred)
@@ -327,6 +328,7 @@ npm audit --audit-level=moderate
 - [x] Integrate selected Biome rules into `safety-check` (done: `lint:biome` added)
 - [ ] Introduce pre-commit hook (lint + type-coverage quick check)
 - [ ] Add CI quality gates (fail on new unused exports / type regresses / cycles)
+  - Planned approach: maintain `knip-baseline.json`; compare fresh run and only fail on newly introduced unused exports to avoid legacy noise.
 
 **Phase 5: Refinement (Updated)**
 - [ ] Prune unused dependencies & devDependencies (guided by knip)

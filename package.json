@@ -20,6 +20,7 @@
     "quality:deps": "depcruise src --output-type err",
     "quality:security": "npm audit --audit-level=high",
     "quality:all": "npm run quality:check && npm run quality:unused && npm run quality:types && npm run quality:deps",
+  "knip:gate": "node scripts/knip-gate.js",
     "lint:security": "eslint --ext .ts,.js src test --plugin security",
     "prepare": "npm run build",
     "pretest": "npm run build",

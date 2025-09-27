@@ -1,6 +1,6 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
-import { IGraphicsManager } from '../interfaces/IGraphicsManager';
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import { IGraphicsManager } from "../interfaces/IGraphicsManager";
 
 export class GraphicsManager implements IGraphicsManager {
   private scene: THREE.Scene;
@@ -9,25 +9,36 @@ export class GraphicsManager implements IGraphicsManager {
   private cameraControls!: OrbitControls;
   private meshes: Map<string, THREE.Mesh> = new Map();
   private highlightedId: string | null = null;
-  private originalMaterialCache: Map<string, THREE.Material | THREE.Material[]> = new Map();
+  private originalMaterialCache: Map<
+    string,
+    THREE.Material | THREE.Material[]
+  > = new Map();
   // Collision flash tracking
   // Delegated visual effects handler (optional). Allows extraction of collision flash logic.
-  private visualEffectsDelegate?: { flashCollision(ids: string[]): void; update(): void };
+  private visualEffectsDelegate?: {
+    flashCollision(ids: string[]): void;
+    update(): void;
+  };
   // Track whether infrastructure has been ensured already to guarantee idempotency
   private infrastructureEnsured = false;
 
   constructor() {
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    this.camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000,
+    );
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.setClearColor(0x202020);
 
     // Find the app container and append renderer
-    const appContainer = document.getElementById('app');
+    const appContainer = document.getElementById("app");
     if (appContainer) {
       // Clear loading message
-      appContainer.innerHTML = '';
+      appContainer.innerHTML = "";
       appContainer.appendChild(this.renderer.domElement);
     } else {
       document.body.appendChild(this.renderer.domElement);
@@ -50,7 +61,10 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   private setupCameraControls(): void {
-    this.cameraControls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.cameraControls = new OrbitControls(
+      this.camera,
+      this.renderer.domElement,
+    );
     this.cameraControls.enableDamping = true;
     this.cameraControls.dampingFactor = 0.05;
     this.cameraControls.enableZoom = true;
@@ -109,7 +123,7 @@ export class GraphicsManager implements IGraphicsManager {
       // Calculate deltaTime (if needed, for now just pass a dummy value)
       const deltaTime = 1 / 60; // Assuming 60 FPS for now
 
-      this.renderCallbacks.forEach(callback => callback(deltaTime));
+      this.renderCallbacks.forEach((callback) => callback(deltaTime));
 
       this.renderer.render(this.scene, this.camera);
     };
@@ -130,12 +144,17 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   public removeRenderCallback(callback: (deltaTime: number) => void): void {
-    this.renderCallbacks = this.renderCallbacks.filter(cb => cb !== callback);
+    this.renderCallbacks = this.renderCallbacks.filter((cb) => cb !== callback);
   }
 
-  public addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: 'cube' | 'sphere'): void {
+  public addMesh(
+    id: string,
+    position: { x: number; y: number; z: number },
+    rotation: { x: number; y: number; z: number; w: number },
+    geometryType: "cube" | "sphere",
+  ): void {
     let geometry: THREE.BufferGeometry;
-    if (geometryType === 'cube') {
+    if (geometryType === "cube") {
       geometry = new THREE.BoxGeometry();
     } else {
       geometry = new THREE.SphereGeometry();
@@ -156,7 +175,11 @@ export class GraphicsManager implements IGraphicsManager {
     }
   }
 
-  public updateMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
+  public updateMesh(
+    id: string,
+    position: { x: number; y: number; z: number },
+    rotation: { x: number; y: number; z: number; w: number },
+  ): void {
     const mesh = this.meshes.get(id);
     if (mesh) {
       mesh.position.set(position.x, position.y, position.z);
@@ -167,44 +190,45 @@ export class GraphicsManager implements IGraphicsManager {
   // New physics object management methods
   public removeTestObjects(): void {
     // Remove the static test objects
-    const testCube = this.meshes.get('test-cube');
-    const testSphere = this.meshes.get('test-sphere');
+    const testCube = this.meshes.get("test-cube");
+    const testSphere = this.meshes.get("test-sphere");
 
     if (testCube) {
       this.scene.remove(testCube);
-      this.meshes.delete('test-cube');
+      this.meshes.delete("test-cube");
     }
 
     if (testSphere) {
       this.scene.remove(testSphere);
-      this.meshes.delete('test-sphere');
+      this.meshes.delete("test-sphere");
     }
   }
 
-  public createPhysicsObject(id: string, type: 'cube' | 'sphere' | 'cylinder', position: { x: number; y: number; z: number }, size: any): THREE.Mesh {
+  public createPhysicsObject(
+    id: string,
+    type: "cube" | "sphere" | "cylinder",
+    position: { x: number; y: number; z: number },
+    size: any,
+  ): THREE.Mesh {
     let geometry: THREE.BufferGeometry;
 
     switch (type) {
-      case 'cube':
+      case "cube":
         geometry = new THREE.BoxGeometry(
           size.width || 1,
           size.height || 1,
-          size.depth || 1
+          size.depth || 1,
         );
         break;
-      case 'sphere':
-        geometry = new THREE.SphereGeometry(
-          size.radius || 0.5,
-          32,
-          32
-        );
+      case "sphere":
+        geometry = new THREE.SphereGeometry(size.radius || 0.5, 32, 32);
         break;
-      case 'cylinder':
+      case "cylinder":
         geometry = new THREE.CylinderGeometry(
           size.radius || 0.5,
           size.radius || 0.5,
           size.height || 1,
-          32
+          32,
         );
         break;
       default:
@@ -214,7 +238,7 @@ export class GraphicsManager implements IGraphicsManager {
     // Create material with physics-appropriate appearance
     const material = new THREE.MeshLambertMaterial({
       color: this.getRandomColor(),
-      transparent: false
+      transparent: false,
     });
 
     const mesh = new THREE.Mesh(geometry, material);
@@ -236,7 +260,11 @@ export class GraphicsManager implements IGraphicsManager {
     }
   }
 
-  public updateObjectTransform(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
+  public updateObjectTransform(
+    id: string,
+    position: { x: number; y: number; z: number },
+    rotation: { x: number; y: number; z: number; w: number },
+  ): void {
     const mesh = this.meshes.get(id);
     if (mesh) {
       mesh.position.set(position.x, position.y, position.z);
@@ -273,7 +301,10 @@ export class GraphicsManager implements IGraphicsManager {
     if (!this.originalMaterialCache.has(id)) {
       this.originalMaterialCache.set(id, mesh.material);
     }
-    const highlightMat = new THREE.MeshLambertMaterial({ color: 0xffff00, emissive: 0x333300 });
+    const highlightMat = new THREE.MeshLambertMaterial({
+      color: 0xffff00,
+      emissive: 0x333300,
+    });
     mesh.material = highlightMat;
     (mesh.userData ||= {}).__highlighted = true;
     this.highlightedId = id;
@@ -296,7 +327,10 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   /** Attach a visual effects delegate (one-time). */
-  public attachVisualEffects(delegate: { flashCollision(ids: string[]): void; update(): void }): void {
+  public attachVisualEffects(delegate: {
+    flashCollision(ids: string[]): void;
+    update(): void;
+  }): void {
     this.visualEffectsDelegate = delegate;
   }
 
@@ -318,36 +352,44 @@ export class GraphicsManager implements IGraphicsManager {
   public setBackgroundColor(hex: string): void {
     try {
       this.scene.background = new THREE.Color(hex);
-    } catch { /* ignore in non-Three test env */ }
+    } catch {
+      /* ignore in non-Three test env */
+    }
   }
 
   public ensureInfrastructure(): { added: number; total: number } {
     if (this.infrastructureEnsured) {
-      const totalExisting = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes(c.type)).length;
+      const totalExisting = this.scene.children.filter((c) =>
+        ["AmbientLight", "DirectionalLight", "GridHelper"].includes(c.type),
+      ).length;
       return { added: 0, total: totalExisting };
     }
     let added = 0;
     try {
-      const typesPresent = new Set(this.scene.children.map(c => c.type));
-      if (!typesPresent.has('AmbientLight')) {
+      const typesPresent = new Set(this.scene.children.map((c) => c.type));
+      if (!typesPresent.has("AmbientLight")) {
         const ambient = new THREE.AmbientLight(0xffffff, 0.6);
         this.scene.add(ambient);
         added++;
       }
-      if (!typesPresent.has('DirectionalLight')) {
+      if (!typesPresent.has("DirectionalLight")) {
         const dir = new THREE.DirectionalLight(0xffffff, 0.8);
         dir.position.set(50, 50, 50);
         this.scene.add(dir);
         added++;
       }
-      if (!typesPresent.has('GridHelper')) {
+      if (!typesPresent.has("GridHelper")) {
         const grid = new THREE.GridHelper(20, 20, 0x444444, 0x444444);
         this.scene.add(grid);
         added++;
       }
-    } catch { /* ignore if three unavailable */ }
+    } catch {
+      /* ignore if three unavailable */
+    }
     this.infrastructureEnsured = true; // mark as ensured regardless of partial adds
-    const total = this.scene.children.filter(c => ['AmbientLight', 'DirectionalLight', 'GridHelper'].includes(c.type)).length;
+    const total = this.scene.children.filter((c) =>
+      ["AmbientLight", "DirectionalLight", "GridHelper"].includes(c.type),
+    ).length;
     return { added, total };
   }
 }

@@ -1,19 +1,22 @@
-import { PhysicsEngine } from '@core/PhysicsEngine';
-import { World as ECSWorld } from '@core/World';
-import { IApplicationEventBus, IStudioEventMap } from '@interfaces/IApplicationEventBus';
-import { IGraphicsManager } from '@interfaces/IGraphicsManager';
-import { ILogger } from '@interfaces/ILogger';
-import { IStudio } from '@interfaces/IStudio';
-import { IUIManager } from '@interfaces/IUIManager';
-import { RigidBodyPlugin } from '@plugins/rigid-body/index';
-import { rigidBodyParameterSchema } from '@plugins/rigid-body/parameterSchema';
-import { ForceApplicationSystem } from '@plugins/rigid-body/systems/ForceApplicationSystem';
-import { InputSystem } from '@plugins/rigid-body/systems/InputSystem';
-import { MetricsSamplerSystem } from '@plugins/rigid-body/systems/MetricsSamplerSystem';
-import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
-import { RigidBodyDebugSystem } from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
+import { PhysicsEngine } from "@core/PhysicsEngine";
+import { World as ECSWorld } from "@core/World";
+import {
+  IApplicationEventBus,
+  IStudioEventMap,
+} from "@interfaces/IApplicationEventBus";
+import { IGraphicsManager } from "@interfaces/IGraphicsManager";
+import { ILogger } from "@interfaces/ILogger";
+import { IStudio } from "@interfaces/IStudio";
+import { IUIManager } from "@interfaces/IUIManager";
+import { RigidBodyPlugin } from "@plugins/rigid-body/index";
+import { rigidBodyParameterSchema } from "@plugins/rigid-body/parameterSchema";
+import { ForceApplicationSystem } from "@plugins/rigid-body/systems/ForceApplicationSystem";
+import { InputSystem } from "@plugins/rigid-body/systems/InputSystem";
+import { MetricsSamplerSystem } from "@plugins/rigid-body/systems/MetricsSamplerSystem";
+import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
+import { RigidBodyDebugSystem } from "@plugins/rigid-body/systems/RigidBodyDebugSystem";
 
-describe('RigidBodyPlugin', () => {
+describe("RigidBodyPlugin", () => {
   let plugin: RigidBodyPlugin;
   let mockECSWorld: jest.Mocked<ECSWorld>;
   let mockPhysicsEngine: jest.Mocked<PhysicsEngine>;
@@ -41,7 +44,9 @@ describe('RigidBodyPlugin', () => {
     };
 
     mockStudioContext = {
-      eventBus: eventBusStub as jest.Mocked<IApplicationEventBus<IStudioEventMap>>,
+      eventBus: eventBusStub as jest.Mocked<
+        IApplicationEventBus<IStudioEventMap>
+      >,
       graphics: {} as jest.Mocked<IGraphicsManager>,
       physics: mockPhysicsEngine,
       ui: {} as jest.Mocked<IUIManager>,
@@ -52,11 +57,11 @@ describe('RigidBodyPlugin', () => {
     plugin = new RigidBodyPlugin(mockPhysicsEngine, mockECSWorld);
   });
 
-  it('should return the correct plugin name', () => {
-    expect(plugin.getName()).toBe('Rigid Body Plugin');
+  it("should return the correct plugin name", () => {
+    expect(plugin.getName()).toBe("Rigid Body Plugin");
   });
 
-  it('should lazily register systems with the ECS world in correct order', () => {
+  it("should lazily register systems with the ECS world in correct order", () => {
     // Before register no systems should exist
     expect(plugin.getSystems().length).toBe(0);
     const mockRapierWorld = {} as any;
@@ -74,7 +79,7 @@ describe('RigidBodyPlugin', () => {
     }
   });
 
-  it('should return the rigid body parameter schema', () => {
+  it("should return the rigid body parameter schema", () => {
     expect(plugin.getParameterSchema()).toEqual(rigidBodyParameterSchema);
   });
 });

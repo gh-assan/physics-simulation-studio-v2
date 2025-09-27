@@ -1,8 +1,8 @@
-import { World } from '@dimforge/rapier3d-compat';
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
-import { ISceneBuilder } from '../interfaces/ISceneBuilder';
-import { ISimulationPlugin } from '../interfaces/ISimulationPlugin';
-import { IStudio } from '../interfaces/IStudio';
+import { World } from "@dimforge/rapier3d-compat";
+import { IEntityCreationService } from "@interfaces/IEntityCreationService";
+import { ISceneBuilder } from "../interfaces/ISceneBuilder";
+import { ISimulationPlugin } from "../interfaces/ISimulationPlugin";
+import { IStudio } from "../interfaces/IStudio";
 
 export class PluginRegistry {
   private plugins: ISimulationPlugin[] = [];
@@ -20,19 +20,25 @@ export class PluginRegistry {
   public registerPlugin(plugin: ISimulationPlugin): void {
     this.plugins.push(plugin);
     plugin.register(this.physicsWorld, this.studio); // Register the plugin with the world and studio
-    if (typeof plugin.getEntityCreationService === 'function') {
+    if (typeof plugin.getEntityCreationService === "function") {
       const svc = plugin.getEntityCreationService();
       if (svc) this.creationServices.push(svc);
     }
     // Scene builder resolution: auto-select first available
-    if (!this.sceneBuilder && typeof (plugin as any).getSceneBuilder === 'function') {
+    if (
+      !this.sceneBuilder &&
+      typeof (plugin as any).getSceneBuilder === "function"
+    ) {
       try {
         const builder = (plugin as any).getSceneBuilder();
-        if (builder && typeof builder.canBuildScene === 'function') {
+        if (builder && typeof builder.canBuildScene === "function") {
           this.sceneBuilder = builder as ISceneBuilder;
         }
       } catch (e) {
-        this.studio.logger.warn?.('PluginRegistry: error obtaining scene builder', e);
+        this.studio.logger.warn?.(
+          "PluginRegistry: error obtaining scene builder",
+          e,
+        );
       }
     }
   }
@@ -49,29 +55,48 @@ export class PluginRegistry {
   // autoRegisterPlugins removed (Task 14) – static registration only.
 
   /** Register plugins using statically generated descriptors (Task 14). */
-  public registerGenerated(descriptors: Array<{ id: string; displayName: string; exportName: string; factory: (deps: any) => ISimulationPlugin; }>): void {
+  public registerGenerated(
+    descriptors: Array<{
+      id: string;
+      displayName: string;
+      exportName: string;
+      factory: (deps: any) => ISimulationPlugin;
+    }>,
+  ): void {
     if (this.ready) {
-      this.studio.logger.warn?.('PluginRegistry: registerGenerated called after readiness established; ignoring');
+      this.studio.logger.warn?.(
+        "PluginRegistry: registerGenerated called after readiness established; ignoring",
+      );
       return;
     }
     for (const d of descriptors) {
       try {
         const physicsEngine = (this.studio as any).physics;
         const ecsWorld = (this.studio as any).world;
-        const instance = d.factory({ physicsEngine, world: ecsWorld, studio: this.studio });
+        const instance = d.factory({
+          physicsEngine,
+          world: ecsWorld,
+          studio: this.studio,
+        });
         this.registerPlugin(instance);
       } catch (e) {
-        throw new Error(`Failed to register generated plugin '${d.id}': ${(e as Error).message}`);
+        throw new Error(
+          `Failed to register generated plugin '${d.id}': ${(e as Error).message}`,
+        );
       }
     }
     this.ready = true;
   }
 
   /** Return whether static/dynamic registration has completed */
-  public isReady(): boolean { return this.ready; }
+  public isReady(): boolean {
+    return this.ready;
+  }
 
   /** Return the active scene builder if any (Task 18). */
-  public getActiveSceneBuilder(): ISceneBuilder | undefined { return this.sceneBuilder; }
+  public getActiveSceneBuilder(): ISceneBuilder | undefined {
+    return this.sceneBuilder;
+  }
 
   // loadFromManifest removed.
 }

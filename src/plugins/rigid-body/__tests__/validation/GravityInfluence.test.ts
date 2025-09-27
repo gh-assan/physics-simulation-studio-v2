@@ -1,23 +1,28 @@
-import { World } from '@core/World';
-import { PhysicsEngine } from '@core/PhysicsEngine';
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { PhysicsSystem } from '../../systems/PhysicsSystem';
-import { Position } from '../../components/Position';
-import { Velocity } from '../../components/Velocity';
-import { Entity } from '@core/Entity';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { PhysicsEngine } from "@core/PhysicsEngine";
+import { World } from "@core/World";
+import { Position } from "../../components/Position";
+import { Velocity } from "../../components/Velocity";
+import { PhysicsSystem } from "../../systems/PhysicsSystem";
 
 // This test focuses on the ECS fallback (non-Rapier body) gravity integration path added to PhysicsSystem.
 // It ensures velocity is altered by gravity over multiple frames and remains constant when gravity is zero.
 
-describe('RigidBody PhysicsSystem Gravity Influence (ECS fallback)', () => {
-  test('velocity accelerates under gravity and stays constant when gravity=0', () => {
+describe("RigidBody PhysicsSystem Gravity Influence (ECS fallback)", () => {
+  test("velocity accelerates under gravity and stays constant when gravity=0", () => {
     const physics = new PhysicsEngine();
     // Do not init Rapier; we are testing the non-rapier path.
     physics.setGravity({ x: 0, y: -10, z: 0 });
 
     const world = new World();
     const eventBus = new ApplicationEventBus();
-    const system = new PhysicsSystem(physics as any, world as any, undefined, eventBus as any);
+    const system = new PhysicsSystem(
+      physics as any,
+      world as any,
+      undefined,
+      eventBus as any,
+    );
 
     const e = new Entity();
     e.addComponent(new Position(0, 0, 0));

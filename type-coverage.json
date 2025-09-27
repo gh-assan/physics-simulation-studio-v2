@@ -1,0 +1,8 @@
+{
+  "atLeast": 90,
+  "detail": true,
+  "ignoreFiles": [
+    "**/*.test.ts",
+    "**/*.d.ts"
+  ]
+}

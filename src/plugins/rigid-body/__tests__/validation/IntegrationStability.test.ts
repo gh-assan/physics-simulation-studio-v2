@@ -12,13 +12,13 @@
  *
  * Ensures robust long-term simulation behavior for production environments.
  */
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { Entity } from '@core/Entity';
-import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Velocity } from '@plugins/rigid-body/components/Velocity';
-import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { ForcesQueue } from "@plugins/rigid-body/components/ForcesQueue";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Velocity } from "@plugins/rigid-body/components/Velocity";
+import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
 
 // Integration stability validator for long-running simulation validation
 class IntegrationStabilityValidator {
@@ -65,7 +65,10 @@ class IntegrationStabilityValidator {
    * Calculate total mechanical energy of an entity
    */
   calculateTotalEnergy(entity: Entity, gravity = -9.81): number {
-    return this.calculateKineticEnergy(entity) + this.calculatePotentialEnergy(entity, gravity);
+    return (
+      this.calculateKineticEnergy(entity) +
+      this.calculatePotentialEnergy(entity, gravity)
+    );
   }
 
   /**
@@ -80,14 +83,22 @@ class IntegrationStabilityValidator {
 
     // Check for NaN or infinite values
     if (!isFinite(position.x) || !isFinite(position.y)) return false;
-    if (!isFinite(velocity.linearX) || !isFinite(velocity.linearY)) return false;
+    if (!isFinite(velocity.linearX) || !isFinite(velocity.linearY))
+      return false;
     if (!isFinite(physicsBody.mass)) return false;
 
     // Check bounds
-    const positionMagnitude = Math.sqrt(position.x * position.x + position.y * position.y);
-    const velocityMagnitude = Math.sqrt(velocity.linearX * velocity.linearX + velocity.linearY * velocity.linearY);
+    const positionMagnitude = Math.sqrt(
+      position.x * position.x + position.y * position.y,
+    );
+    const velocityMagnitude = Math.sqrt(
+      velocity.linearX * velocity.linearX + velocity.linearY * velocity.linearY,
+    );
 
-    return positionMagnitude < this.maxPosition && velocityMagnitude < this.maxVelocity;
+    return (
+      positionMagnitude < this.maxPosition &&
+      velocityMagnitude < this.maxVelocity
+    );
   }
 
   /**
@@ -95,9 +106,12 @@ class IntegrationStabilityValidator {
    */
   isEnergyConserved(initialEnergy: number, currentEnergy: number): boolean {
     if (initialEnergy === 0 && currentEnergy === 0) return true;
-    if (initialEnergy === 0) return Math.abs(currentEnergy) < this.energyTolerance;
+    if (initialEnergy === 0)
+      return Math.abs(currentEnergy) < this.energyTolerance;
 
-    const energyChange = Math.abs((currentEnergy - initialEnergy) / initialEnergy);
+    const energyChange = Math.abs(
+      (currentEnergy - initialEnergy) / initialEnergy,
+    );
     return energyChange < this.energyTolerance;
   }
 
@@ -111,7 +125,7 @@ class IntegrationStabilityValidator {
     const central = new Entity();
     central.addComponent(new Position(0, 0));
     central.addComponent(new Velocity(0, 0));
-    central.addComponent(new PhysicsBody(100, 0, 1, 'static')); // Heavy static body
+    central.addComponent(new PhysicsBody(100, 0, 1, "static")); // Heavy static body
     central.addComponent(new ForcesQueue());
     entities.push(central);
 
@@ -130,7 +144,7 @@ class IntegrationStabilityValidator {
 
       entity.addComponent(new Position(x, y));
       entity.addComponent(new Velocity(vx, vy));
-      entity.addComponent(new PhysicsBody(1, 0, 1, 'dynamic'));
+      entity.addComponent(new PhysicsBody(1, 0, 1, "dynamic"));
       entity.addComponent(new ForcesQueue());
 
       entities.push(entity);
@@ -149,7 +163,7 @@ class IntegrationStabilityValidator {
     const bob = new Entity();
     bob.addComponent(new Position(100, 0)); // Displaced from equilibrium
     bob.addComponent(new Velocity(0, 0));
-    bob.addComponent(new PhysicsBody(1, 0.01, 0.9, 'dynamic')); // Low damping
+    bob.addComponent(new PhysicsBody(1, 0.01, 0.9, "dynamic")); // Low damping
     bob.addComponent(new ForcesQueue());
 
     entities.push(bob);
@@ -163,7 +177,7 @@ class IntegrationStabilityValidator {
   async runStabilityTest(
     entities: Entity[],
     systems: { physics: any; force: any },
-    iterations: number
+    iterations: number,
   ): Promise<{
     stable: boolean;
     energyConserved: boolean;
@@ -173,19 +187,21 @@ class IntegrationStabilityValidator {
     maxVelocityDrift: number;
   }> {
     // Calculate initial energies
-    const initialEnergies = entities.map(entity => this.calculateTotalEnergy(entity));
+    const initialEnergies = entities.map((entity) =>
+      this.calculateTotalEnergy(entity),
+    );
 
     let stable = true;
     let maxPositionDrift = 0;
     let maxVelocityDrift = 0;
 
     // Store initial positions and velocities for drift calculation
-    const initialPositions = entities.map(entity => {
+    const initialPositions = entities.map((entity) => {
       const pos = entity.getComponent(Position);
       return pos ? { x: pos.x, y: pos.y } : { x: 0, y: 0 };
     });
 
-    const initialVelocities = entities.map(entity => {
+    const initialVelocities = entities.map((entity) => {
       const vel = entity.getComponent(Velocity);
       return vel ? { x: vel.linearX, y: vel.linearY } : { x: 0, y: 0 };
     });
@@ -193,10 +209,10 @@ class IntegrationStabilityValidator {
     // Run simulation for specified iterations
     for (let i = 0; i < iterations; i++) {
       // Unified execute-only update path
-      if (systems.physics && typeof systems.physics.execute === 'function') {
+      if (systems.physics && typeof systems.physics.execute === "function") {
         systems.physics.execute(entities, this.timestep);
       }
-      if (systems.force && typeof systems.force.execute === 'function') {
+      if (systems.force && typeof systems.force.execute === "function") {
         systems.force.execute(entities, this.timestep);
       }
 
@@ -216,7 +232,7 @@ class IntegrationStabilityValidator {
           if (position) {
             const positionDrift = Math.sqrt(
               Math.pow(position.x - initialPositions[j].x, 2) +
-              Math.pow(position.y - initialPositions[j].y, 2)
+                Math.pow(position.y - initialPositions[j].y, 2),
             );
             maxPositionDrift = Math.max(maxPositionDrift, positionDrift);
           }
@@ -224,7 +240,7 @@ class IntegrationStabilityValidator {
           if (velocity) {
             const velocityDrift = Math.sqrt(
               Math.pow(velocity.linearX - initialVelocities[j].x, 2) +
-              Math.pow(velocity.linearY - initialVelocities[j].y, 2)
+                Math.pow(velocity.linearY - initialVelocities[j].y, 2),
             );
             maxVelocityDrift = Math.max(maxVelocityDrift, velocityDrift);
           }
@@ -233,7 +249,9 @@ class IntegrationStabilityValidator {
     }
 
     // Calculate final energies
-    const finalEnergies = entities.map(entity => this.calculateTotalEnergy(entity));
+    const finalEnergies = entities.map((entity) =>
+      this.calculateTotalEnergy(entity),
+    );
 
     // Check energy conservation
     let energyConserved = true;
@@ -250,15 +268,15 @@ class IntegrationStabilityValidator {
       finalEnergies,
       initialEnergies,
       maxPositionDrift,
-      maxVelocityDrift
+      maxVelocityDrift,
     };
   }
 }
 
-describe('Rigid Body Plugin - Integration Stability Validation', () => {
-  let world: any;
-  let eventBus: ApplicationEventBus;
-  let adapter: PhysicsQueryAdapter;
+describe("Rigid Body Plugin - Integration Stability Validation", () => {
+  let _world: any;
+  let _eventBus: ApplicationEventBus;
+  let _adapter: PhysicsQueryAdapter;
   let physicsSystem: any;
   let forceSystem: any;
   let entities: Entity[];
@@ -268,7 +286,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
     entities = [];
     validator = new IntegrationStabilityValidator();
 
-    world = {
+    _world = {
       addEntity: jest.fn(),
       getEntities: jest.fn().mockReturnValue(entities),
       getEntitiesWithComponents: jest.fn().mockReturnValue(entities),
@@ -284,18 +302,18 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       clear: jest.fn(),
     };
 
-    eventBus = new ApplicationEventBus();
-    adapter = new PhysicsQueryAdapter();
+    _eventBus = new ApplicationEventBus();
+    _adapter = new PhysicsQueryAdapter();
 
     // Mock systems with execute (new API only)
     physicsSystem = {
       execute: jest.fn(),
-      name: 'PhysicsSystem',
+      name: "PhysicsSystem",
     };
 
     forceSystem = {
       execute: jest.fn(),
-      name: 'ForceApplicationSystem',
+      name: "ForceApplicationSystem",
     };
   });
 
@@ -303,34 +321,34 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
     entities.length = 0;
   });
 
-  describe('numerical stability', () => {
-    it('maintains entity stability over extended simulation time', async () => {
+  describe("numerical stability", () => {
+    it("maintains entity stability over extended simulation time", async () => {
       // Create simple system with single entity
       const entity = new Entity();
       entity.addComponent(new Position(100, 100));
       entity.addComponent(new Velocity(5, -3));
-      entity.addComponent(new PhysicsBody(1, 0.1, 0.8, 'dynamic'));
+      entity.addComponent(new PhysicsBody(1, 0.1, 0.8, "dynamic"));
       entity.addComponent(new ForcesQueue());
       entities.push(entity);
 
       const result = await validator.runStabilityTest(
         entities,
         { physics: physicsSystem, force: forceSystem },
-        5000 // ~80 seconds of simulation time
+        5000, // ~80 seconds of simulation time
       );
 
       expect(result.stable).toBe(true);
-      expect(result.maxPositionDrift).toBeLessThan(validator['maxPosition']);
-      expect(result.maxVelocityDrift).toBeLessThan(validator['maxVelocity']);
+      expect(result.maxPositionDrift).toBeLessThan(validator["maxPosition"]);
+      expect(result.maxVelocityDrift).toBeLessThan(validator["maxVelocity"]);
     });
 
-    it('prevents numerical explosion in multi-body systems', async () => {
+    it("prevents numerical explosion in multi-body systems", async () => {
       // Create multiple interacting entities
       for (let i = 0; i < 5; i++) {
         const entity = new Entity();
         entity.addComponent(new Position(i * 50, i * 30));
         entity.addComponent(new Velocity(2 - i, 1 + i * 0.5));
-        entity.addComponent(new PhysicsBody(1 + i * 0.2, 0.1, 0.8, 'dynamic'));
+        entity.addComponent(new PhysicsBody(1 + i * 0.2, 0.1, 0.8, "dynamic"));
         entity.addComponent(new ForcesQueue());
         entities.push(entity);
       }
@@ -338,7 +356,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       const result = await validator.runStabilityTest(
         entities,
         { physics: physicsSystem, force: forceSystem },
-        3000 // ~48 seconds of simulation time
+        3000, // ~48 seconds of simulation time
       );
 
       expect(result.stable).toBe(true);
@@ -349,12 +367,12 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       }
     });
 
-    it('maintains precision with small timesteps over long durations', async () => {
+    it("maintains precision with small timesteps over long durations", async () => {
       // Test with high-precision requirements
       const entity = new Entity();
       entity.addComponent(new Position(0, 0));
       entity.addComponent(new Velocity(0.1, 0.1)); // Small velocities
-      entity.addComponent(new PhysicsBody(1, 0, 1, 'dynamic'));
+      entity.addComponent(new PhysicsBody(1, 0, 1, "dynamic"));
       entity.addComponent(new ForcesQueue());
       entities.push(entity);
 
@@ -363,17 +381,19 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       const velocity = entity.getComponent(Velocity);
 
       // Provide deterministic integration using execute
-      (physicsSystem as any).execute = jest.fn().mockImplementation((_entities: any[], _dt: number) => {
-        if (position && velocity) {
-          position.x += velocity.linearX * 0.016; // Simple integration for testing (seconds)
-          position.y += velocity.linearY * 0.016;
-        }
-      });
+      (physicsSystem as any).execute = jest
+        .fn()
+        .mockImplementation((_entities: any[], _dt: number) => {
+          if (position && velocity) {
+            position.x += velocity.linearX * 0.016; // Simple integration for testing (seconds)
+            position.y += velocity.linearY * 0.016;
+          }
+        });
 
       const result = await validator.runStabilityTest(
         entities,
         { physics: physicsSystem, force: forceSystem },
-        10000 // ~160 seconds of simulation time
+        10000, // ~160 seconds of simulation time
       );
 
       expect(result.stable).toBe(true);
@@ -386,8 +406,8 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
     });
   });
 
-  describe('energy conservation', () => {
-    it('conserves energy in isolated pendulum system', async () => {
+  describe("energy conservation", () => {
+    it("conserves energy in isolated pendulum system", async () => {
       const pendulumEntities = validator.createPendulumSystem();
       entities.push(...pendulumEntities);
 
@@ -402,7 +422,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       const result = await validator.runStabilityTest(
         entities,
         { physics: physicsSystem, force: forceSystem },
-        2000 // ~32 seconds of simulation time
+        2000, // ~32 seconds of simulation time
       );
 
       expect(result.stable).toBe(true);
@@ -414,41 +434,50 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       // Energy should be conserved within tolerance (in mock environment, energy should remain constant)
       for (let i = 0; i < result.initialEnergies.length; i++) {
         if (result.initialEnergies[i] > 0) {
-          const energyRatio = result.finalEnergies[i] / result.initialEnergies[i];
+          const energyRatio =
+            result.finalEnergies[i] / result.initialEnergies[i];
           expect(energyRatio).toBeGreaterThan(0.5); // More lenient for mock environment
           expect(energyRatio).toBeLessThan(2.0);
         }
       }
     });
 
-    it('maintains energy bounds in orbital system', async () => {
+    it("maintains energy bounds in orbital system", async () => {
       const orbitalEntities = validator.createOrbitalSystem();
       entities.push(...orbitalEntities);
 
       const result = await validator.runStabilityTest(
         entities,
         { physics: physicsSystem, force: forceSystem },
-        1500 // ~24 seconds of simulation time
+        1500, // ~24 seconds of simulation time
       );
 
       expect(result.stable).toBe(true);
 
       // Total system energy should remain bounded
-      const totalInitialEnergy = result.initialEnergies.reduce((sum, e) => sum + e, 0);
-      const totalFinalEnergy = result.finalEnergies.reduce((sum, e) => sum + e, 0);
+      const totalInitialEnergy = result.initialEnergies.reduce(
+        (sum, e) => sum + e,
+        0,
+      );
+      const totalFinalEnergy = result.finalEnergies.reduce(
+        (sum, e) => sum + e,
+        0,
+      );
 
       if (totalInitialEnergy > 0) {
-        const energyChange = Math.abs((totalFinalEnergy - totalInitialEnergy) / totalInitialEnergy);
+        const energyChange = Math.abs(
+          (totalFinalEnergy - totalInitialEnergy) / totalInitialEnergy,
+        );
         expect(energyChange).toBeLessThan(0.2); // 20% tolerance for complex system
       }
     });
 
-    it('handles energy dissipation in damped systems correctly', async () => {
+    it("handles energy dissipation in damped systems correctly", async () => {
       // Create system with damping
       const entity = new Entity();
       entity.addComponent(new Position(100, 0));
       entity.addComponent(new Velocity(10, 0));
-      entity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic')); // High damping
+      entity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic")); // High damping
       entity.addComponent(new ForcesQueue());
       entities.push(entity);
 
@@ -457,7 +486,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       const result = await validator.runStabilityTest(
         entities,
         { physics: physicsSystem, force: forceSystem },
-        2000
+        2000,
       );
 
       expect(result.stable).toBe(true);
@@ -470,15 +499,15 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
     });
   });
 
-  describe('long-term consistency', () => {
-    it('produces deterministic results across multiple runs', async () => {
+  describe("long-term consistency", () => {
+    it("produces deterministic results across multiple runs", async () => {
       const createTestSystem = () => {
         const testEntities: Entity[] = [];
 
         const entity = new Entity();
         entity.addComponent(new Position(50, 50));
         entity.addComponent(new Velocity(3, -2));
-        entity.addComponent(new PhysicsBody(1, 0.1, 0.9, 'dynamic'));
+        entity.addComponent(new PhysicsBody(1, 0.1, 0.9, "dynamic"));
         entity.addComponent(new ForcesQueue());
         testEntities.push(entity);
 
@@ -496,7 +525,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
         const result = await validator.runStabilityTest(
           entities,
           { physics: physicsSystem, force: forceSystem },
-          1000
+          1000,
         );
 
         results.push(result);
@@ -509,24 +538,22 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
 
       // Results should be consistent (within small tolerance)
       for (let i = 1; i < results.length; i++) {
-        const energyDiff = Math.abs(results[i].finalEnergies[0] - results[0].finalEnergies[0]);
+        const energyDiff = Math.abs(
+          results[i].finalEnergies[0] - results[0].finalEnergies[0],
+        );
         expect(energyDiff).toBeLessThan(0.1); // Small tolerance for determinism
       }
     });
 
-    it('maintains stability under continuous stress conditions', async () => {
+    it("maintains stability under continuous stress conditions", async () => {
       // Create stressful scenario with many entities and interactions
       for (let i = 0; i < 10; i++) {
         const entity = new Entity();
-        entity.addComponent(new Position(
-          Math.sin(i) * 100,
-          Math.cos(i) * 100
-        ));
-        entity.addComponent(new Velocity(
-          Math.cos(i * 0.7) * 5,
-          Math.sin(i * 0.7) * 5
-        ));
-        entity.addComponent(new PhysicsBody(1 + i * 0.1, 0.1, 0.8, 'dynamic'));
+        entity.addComponent(new Position(Math.sin(i) * 100, Math.cos(i) * 100));
+        entity.addComponent(
+          new Velocity(Math.cos(i * 0.7) * 5, Math.sin(i * 0.7) * 5),
+        );
+        entity.addComponent(new PhysicsBody(1 + i * 0.1, 0.1, 0.8, "dynamic"));
         entity.addComponent(new ForcesQueue());
         entities.push(entity);
       }
@@ -534,7 +561,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       const result = await validator.runStabilityTest(
         entities,
         { physics: physicsSystem, force: forceSystem },
-        2000
+        2000,
       );
 
       expect(result.stable).toBe(true);
@@ -553,12 +580,12 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       }
     });
 
-    it('handles extended simulation without memory degradation', async () => {
+    it("handles extended simulation without memory degradation", async () => {
       // Test for memory stability during long runs
       const entity = new Entity();
       entity.addComponent(new Position(0, 0));
       entity.addComponent(new Velocity(1, 1));
-      entity.addComponent(new PhysicsBody(1, 0.05, 0.95, 'dynamic'));
+      entity.addComponent(new PhysicsBody(1, 0.05, 0.95, "dynamic"));
       entity.addComponent(new ForcesQueue());
       entities.push(entity);
 
@@ -568,7 +595,7 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       const result = await validator.runStabilityTest(
         entities,
         { physics: physicsSystem, force: forceSystem },
-        8000 // ~128 seconds of simulation time
+        8000, // ~128 seconds of simulation time
       );
 
       const finalCallCount = (physicsSystem as any).execute.mock.calls.length;
@@ -581,10 +608,10 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
     });
   });
 
-  describe('integration stability validator functionality', () => {
-    it('correctly calculates kinetic energy', () => {
+  describe("integration stability validator functionality", () => {
+    it("correctly calculates kinetic energy", () => {
       const entity = new Entity();
-      entity.addComponent(new PhysicsBody(2, 0.5, 0.5, 'dynamic')); // mass = 2
+      entity.addComponent(new PhysicsBody(2, 0.5, 0.5, "dynamic")); // mass = 2
       entity.addComponent(new Velocity(3, 4)); // velocity = (3, 4), magnitude = 5
 
       const kineticEnergy = validator.calculateKineticEnergy(entity);
@@ -593,9 +620,9 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       expect(kineticEnergy).toBe(25);
     });
 
-    it('correctly calculates potential energy', () => {
+    it("correctly calculates potential energy", () => {
       const entity = new Entity();
-      entity.addComponent(new PhysicsBody(2, 0.5, 0.5, 'dynamic')); // mass = 2
+      entity.addComponent(new PhysicsBody(2, 0.5, 0.5, "dynamic")); // mass = 2
       entity.addComponent(new Position(0, 100)); // height = 100 pixels = 10 meters
 
       const potentialEnergy = validator.calculatePotentialEnergy(entity);
@@ -604,12 +631,12 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       expect(potentialEnergy).toBeCloseTo(196.2, 1);
     });
 
-    it('correctly validates entity stability', () => {
+    it("correctly validates entity stability", () => {
       // Stable entity
       const stableEntity = new Entity();
       stableEntity.addComponent(new Position(100, 100));
       stableEntity.addComponent(new Velocity(10, 10));
-      stableEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+      stableEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
 
       expect(validator.isEntityStable(stableEntity)).toBe(true);
 
@@ -617,12 +644,12 @@ describe('Rigid Body Plugin - Integration Stability Validation', () => {
       const unstableEntity = new Entity();
       unstableEntity.addComponent(new Position(50000, 50000)); // Beyond max position
       unstableEntity.addComponent(new Velocity(10, 10));
-      unstableEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+      unstableEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
 
       expect(validator.isEntityStable(unstableEntity)).toBe(false);
     });
 
-    it('correctly checks energy conservation', () => {
+    it("correctly checks energy conservation", () => {
       // Perfect conservation
       expect(validator.isEnergyConserved(100, 100)).toBe(true);
 

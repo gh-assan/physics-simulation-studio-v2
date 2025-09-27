@@ -1,17 +1,17 @@
-import { RenderOrchestrator } from '@core/RenderOrchestrator';
-import { World } from '@dimforge/rapier3d-compat';
-import { IGraphicsManager } from '@interfaces/IGraphicsManager';
-import { IRenderer } from '@interfaces/IRenderer';
-import * as THREE from 'three';
+import { RenderOrchestrator } from "@core/RenderOrchestrator";
+import { World } from "@dimforge/rapier3d-compat";
+import { IGraphicsManager } from "@interfaces/IGraphicsManager";
+import { IRenderer } from "@interfaces/IRenderer";
+import * as THREE from "three";
 
 // Mock Rapier's World for testing purposes
-jest.mock('@dimforge/rapier3d-compat', () => ({
+jest.mock("@dimforge/rapier3d-compat", () => ({
   World: jest.fn(() => ({
     step: jest.fn(),
   })),
 }));
 
-describe('RenderOrchestrator', () => {
+describe("RenderOrchestrator", () => {
   let mockGraphicsManager: IGraphicsManager;
   let renderOrchestrator: RenderOrchestrator;
   let mockPhysicsWorld: World;
@@ -19,7 +19,11 @@ describe('RenderOrchestrator', () => {
   let mockRenderer: IRenderer;
 
   beforeEach(() => {
-    mockScene = { add: jest.fn(), getObjectByName: jest.fn(), remove: jest.fn() } as unknown as THREE.Scene;
+    mockScene = {
+      add: jest.fn(),
+      getObjectByName: jest.fn(),
+      remove: jest.fn(),
+    } as unknown as THREE.Scene;
     mockPhysicsWorld = { step: jest.fn() } as unknown as World;
 
     mockGraphicsManager = {
@@ -57,14 +61,18 @@ describe('RenderOrchestrator', () => {
     renderOrchestrator = new RenderOrchestrator(mockGraphicsManager);
   });
 
-  it('should be initialized', () => {
+  it("should be initialized", () => {
     expect(renderOrchestrator).toBeDefined();
   });
 
-  it('should register and unregister renderers', () => {
+  it("should register and unregister renderers", () => {
     renderOrchestrator.registerRenderer(mockRenderer);
     renderOrchestrator.update(mockPhysicsWorld, 0);
-    expect(mockRenderer.update).toHaveBeenCalledWith(mockPhysicsWorld, mockScene, 0);
+    expect(mockRenderer.update).toHaveBeenCalledWith(
+      mockPhysicsWorld,
+      mockScene,
+      0,
+    );
 
     renderOrchestrator.unregisterRenderer(mockRenderer);
     (mockRenderer.update as jest.Mock).mockClear();
@@ -72,7 +80,7 @@ describe('RenderOrchestrator', () => {
     expect(mockRenderer.update).not.toHaveBeenCalled();
   });
 
-  it('should call update on all registered renderers', () => {
+  it("should call update on all registered renderers", () => {
     const mockRenderer1: IRenderer = {
       update: jest.fn(),
       clear: jest.fn(),
@@ -90,7 +98,15 @@ describe('RenderOrchestrator', () => {
 
     renderOrchestrator.update(mockPhysicsWorld, deltaTime);
 
-    expect(mockRenderer1.update).toHaveBeenCalledWith(mockPhysicsWorld, mockScene, deltaTime);
-    expect(mockRenderer2.update).toHaveBeenCalledWith(mockPhysicsWorld, mockScene, deltaTime);
+    expect(mockRenderer1.update).toHaveBeenCalledWith(
+      mockPhysicsWorld,
+      mockScene,
+      deltaTime,
+    );
+    expect(mockRenderer2.update).toHaveBeenCalledWith(
+      mockPhysicsWorld,
+      mockScene,
+      deltaTime,
+    );
   });
 });

@@ -1,10 +1,12 @@
-jest.mock('three', () => {
-  const originalThree = jest.requireActual('three');
+jest.mock("three", () => {
+  const originalThree = jest.requireActual("three");
   const mockThree: any = {
     ...originalThree,
     WebGLRenderer: jest.fn(() => ({
       setSize: jest.fn(),
-      domElement: (global as any).document?.createElement ? document.createElement('div') : { },
+      domElement: (global as any).document?.createElement
+        ? document.createElement("div")
+        : {},
       render: jest.fn(),
       setPixelRatio: jest.fn(),
       setClearColor: jest.fn(),
@@ -14,8 +16,14 @@ jest.mock('three', () => {
       const children: any[] = [];
       const sceneObj: any = {
         children,
-        add: jest.fn((obj: any) => { children.push(obj); obj.parent = sceneObj; }),
-        remove: jest.fn((obj: any) => { const i = children.indexOf(obj); if (i >= 0) children.splice(i,1); }),
+        add: jest.fn((obj: any) => {
+          children.push(obj);
+          obj.parent = sceneObj;
+        }),
+        remove: jest.fn((obj: any) => {
+          const i = children.indexOf(obj);
+          if (i >= 0) children.splice(i, 1);
+        }),
         getObjectByName: jest.fn(),
       };
       return sceneObj;
@@ -36,7 +44,7 @@ jest.mock('three', () => {
     MeshLambertMaterial: jest.fn(() => ({})),
     MeshBasicMaterial: jest.fn(() => ({})),
     Mesh: jest.fn(() => ({
-      position: { set: jest.fn(), x:0, y:0, z:0 },
+      position: { set: jest.fn(), x: 0, y: 0, z: 0 },
       quaternion: { set: jest.fn() },
       castShadow: false,
       receiveShadow: false,
@@ -53,7 +61,7 @@ jest.mock('three', () => {
   return mockThree;
 });
 
-jest.mock('three/examples/jsm/controls/OrbitControls', () => ({
+jest.mock("three/examples/jsm/controls/OrbitControls", () => ({
   OrbitControls: jest.fn(() => ({
     enableDamping: true,
     dampingFactor: 0.05,
@@ -64,23 +72,43 @@ jest.mock('three/examples/jsm/controls/OrbitControls', () => ({
 
 // Filter & aggregate noisy known warnings while preserving meaningful ones
 const originalWarn = console.warn;
-const warnCounts: Record<string, number> = {};
-const AGGREGATE_REPEAT_THRESHOLD = 3;
-const suppressedPatterns: { test: (msg: string) => boolean; aggregate?: boolean; full?: boolean }[] = [
-  { test: m => m.includes('Multiple instances of Three.js being imported'), full: true },
-  { test: m => m.includes('deprecated parameters for the initialization function'), full: true },
+const _warnCounts: Record<string, number> = {};
+const _AGGREGATE_REPEAT_THRESHOLD = 3;
+const suppressedPatterns: {
+  test: (msg: string) => boolean;
+  aggregate?: boolean;
+  full?: boolean;
+}[] = [
+  {
+    test: (m) => m.includes("Multiple instances of Three.js being imported"),
+    full: true,
+  },
+  {
+    test: (m) =>
+      m.includes("deprecated parameters for the initialization function"),
+    full: true,
+  },
   // Fully suppress RigidBodyCreation fallback spam (still debuggable with SHOW_TEST_LOGS=1)
-  { test: m => m.startsWith('RigidBodyCreation: real Rapier body creation failed'), full: true },
+  {
+    test: (m) =>
+      m.startsWith("RigidBodyCreation: real Rapier body creation failed"),
+    full: true,
+  },
   // Suppress TypeScript estree unsupported version warning (common noise; controlled by dependency alignment)
-  { test: m => m.includes('@typescript-eslint/typescript-estree') && m.includes('not officially supported'), full: true },
+  {
+    test: (m) =>
+      m.includes("@typescript-eslint/typescript-estree") &&
+      m.includes("not officially supported"),
+    full: true,
+  },
 ];
 
 console.warn = (...args: any[]) => {
   const first = args[0];
-  if (typeof first === 'string') {
-    const pattern = suppressedPatterns.find(p => p.test(first));
+  if (typeof first === "string") {
+    const pattern = suppressedPatterns.find((p) => p.test(first));
     if (pattern) {
-      if (process.env.SHOW_TEST_LOGS === '1') {
+      if (process.env.SHOW_TEST_LOGS === "1") {
         return originalWarn(...args);
       }
       // Full suppression path (no aggregation)
@@ -95,10 +123,13 @@ console.warn = (...args: any[]) => {
 // We'll allow real errors (with stack traces that do not match our simple tokens) to pass through.
 const originalError = console.error;
 console.error = (...args: any[]) => {
-  if (process.env.SHOW_TEST_LOGS === '1') return originalError(...args);
+  if (process.env.SHOW_TEST_LOGS === "1") return originalError(...args);
   const first = args[0];
-  if (typeof first === 'string') {
-    if (/^Test error [0-9]+$/.test(first) || first === 'This error should not be counted') {
+  if (typeof first === "string") {
+    if (
+      /^Test error [0-9]+$/.test(first) ||
+      first === "This error should not be counted"
+    ) {
       // Swallow synthetic noise
       return;
     }
@@ -107,7 +138,7 @@ console.error = (...args: any[]) => {
 };
 
 // Conditional log silencing: keep errors and (filtered) warnings; silence info/debug/log unless SHOW_TEST_LOGS=1
-if (process.env.SHOW_TEST_LOGS !== '1') {
+if (process.env.SHOW_TEST_LOGS !== "1") {
   const noop = () => {};
   console.info = noop;
   console.debug = noop;

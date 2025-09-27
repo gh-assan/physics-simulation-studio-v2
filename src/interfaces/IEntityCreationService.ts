@@ -1,5 +1,5 @@
-import { World } from '@core/World';
-import { Entity } from '@core/Entity';
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
 
 /**
  * IEntityCreationService
@@ -18,7 +18,7 @@ export interface IEntityCreationService {
    * (We keep params intentionally generic so UI/studio layers don't import component classes.)
    */
   createPhysicsObject(params: {
-    shape: 'cube' | 'sphere' | 'cylinder';
+    shape: "cube" | "sphere" | "cylinder";
     size?: any; // size interpretation is delegated to plugin implementation
     mass: number;
     friction: number;

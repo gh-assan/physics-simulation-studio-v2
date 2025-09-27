@@ -94,13 +94,14 @@ function validate(plugins) {
 }
 
 function generateSource(descriptors) {
-  const imports = descriptors
-    .map(d => `import { ${d.exportName} } from '@plugins/${d.folder}';`)
-    .join('\n');
+  // Produce deterministic, Biome-aligned import ordering: interface first, then plugins
+  const pluginImportLines = descriptors
+    .map(d => `import { ${d.exportName} } from "@plugins/${d.folder}";`);
+  const imports = [`import { IPluginDescriptor } from "@interfaces/IPluginDescriptor";`, ...pluginImportLines].join('\n');
   const body = descriptors
-    .map(d => `  {\n    id: '${d.id}',\n    displayName: '${d.displayName.replace(/'/g, "\\'")}',\n    exportName: '${d.exportName}',\n    factory: ({ physicsEngine, world }) => new ${d.exportName}(physicsEngine, world) as any\n  }`)
-    .join(',\n');
-  return `/* AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY\n   Run: npm run gen:plugins\n   Deterministic output: alphabetical by id.\n*/\n${imports}\nimport { IPluginDescriptor } from '@interfaces/IPluginDescriptor';\n\nexport const GENERATED_PLUGINS: IPluginDescriptor[] = [\n${body}\n];\n`;
+  .map(d => `  {\n    id: "${d.id}",\n    displayName: "${d.displayName.replace(/"/g, '\\"')}",\n    exportName: "${d.exportName}",\n    factory: ({ physicsEngine, world }) =>\n      new ${d.exportName}(physicsEngine, world) as any,\n  },`)
+    .join('\n');
+  return `/* AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY\n   Run: npm run gen:plugins\n   Deterministic output: alphabetical by id.\n*/\n${imports}\n\nexport const GENERATED_PLUGINS: IPluginDescriptor[] = [\n${body}\n];\n`;
 }
 
 function main() {

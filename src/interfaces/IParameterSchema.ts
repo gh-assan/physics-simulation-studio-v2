@@ -1,6 +1,6 @@
 export interface IParameterSchema {
   [key: string]: {
-    type: 'number' | 'boolean' | 'string' | 'color' | 'select';
+    type: "number" | "boolean" | "string" | "color" | "select";
     label: string;
     min?: number;
     max?: number;

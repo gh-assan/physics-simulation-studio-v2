@@ -1,1 +1,1 @@
-module.exports = { TestPlugin: class { } };
+module.exports = { TestPlugin: class {} };

@@ -1,5 +1,5 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import * as fs from "fs";
+import * as path from "path";
 
 /**
  * Architecture Test: Core & Studio must not depend on plugin implementation details.
@@ -19,10 +19,10 @@ import * as path from 'path';
  * regex with justification.
  */
 
-describe('Architecture: Core & Studio must not import plugin code', () => {
-  const projectRoot = path.resolve(__dirname, '../..');
-  const coreDir = path.join(projectRoot, 'src', 'core');
-  const studioDir = path.join(projectRoot, 'src', 'studio');
+describe("Architecture: Core & Studio must not import plugin code", () => {
+  const projectRoot = path.resolve(__dirname, "../..");
+  const coreDir = path.join(projectRoot, "src", "core");
+  const studioDir = path.join(projectRoot, "src", "studio");
 
   function gatherTsFiles(root: string): string[] {
     const out: string[] = [];
@@ -33,7 +33,7 @@ describe('Architecture: Core & Studio must not import plugin code', () => {
       for (const e of entries) {
         const full = path.join(current, e.name);
         if (e.isDirectory()) stack.push(full);
-        else if (e.isFile() && full.endsWith('.ts')) out.push(full);
+        else if (e.isFile() && full.endsWith(".ts")) out.push(full);
       }
     }
     return out;
@@ -49,24 +49,40 @@ describe('Architecture: Core & Studio must not import plugin code', () => {
 
   // Forbidden import matchers
   const patterns: { desc: string; regex: RegExp }[] = [
-    { desc: 'alias @plugins/...', regex: /from\s+['"]@plugins\// },
-    { desc: 'relative path entering plugins dir', regex: /from\s+['"][^'";]*\.\.\/[^'";]*plugins\// },
-    { desc: 'relative path directly to plugins dir', regex: /from\s+['"][^'";]*plugins\// },
+    { desc: "alias @plugins/...", regex: /from\s+['"]@plugins\// },
+    {
+      desc: "relative path entering plugins dir",
+      regex: /from\s+['"][^'";]*\.\.\/[^'";]*plugins\//,
+    },
+    {
+      desc: "relative path directly to plugins dir",
+      regex: /from\s+['"][^'";]*plugins\//,
+    },
   ];
 
-  test('no plugin-layer imports in core or studio', () => {
-    const violations: { file: string; line: number; content: string; pattern: string }[] = [];
-    files.forEach(f => {
-      const rel = f.replace(projectRoot + path.sep, '');
-      const content = fs.readFileSync(f, 'utf8');
+  test("no plugin-layer imports in core or studio", () => {
+    const violations: {
+      file: string;
+      line: number;
+      content: string;
+      pattern: string;
+    }[] = [];
+    files.forEach((f) => {
+      const rel = f.replace(projectRoot + path.sep, "");
+      const content = fs.readFileSync(f, "utf8");
       const lines = content.split(/\n/);
       lines.forEach((line, idx) => {
-        if (!line.includes('from')) return; // quick skip
+        if (!line.includes("from")) return; // quick skip
         // Skip allowlisted lines
-        if (allowlistPatterns.some(r => r.test(line))) return;
+        if (allowlistPatterns.some((r) => r.test(line))) return;
         for (const p of patterns) {
           if (p.regex.test(line)) {
-            violations.push({ file: rel, line: idx + 1, content: line.trim(), pattern: p.desc });
+            violations.push({
+              file: rel,
+              line: idx + 1,
+              content: line.trim(),
+              pattern: p.desc,
+            });
             break;
           }
         }
@@ -75,12 +91,12 @@ describe('Architecture: Core & Studio must not import plugin code', () => {
 
     if (violations.length) {
       const report = violations
-        .map(v => `${v.file}:${v.line} [${v.pattern}] => ${v.content}`)
-        .join('\n');
+        .map((v) => `${v.file}:${v.line} [${v.pattern}] => ${v.content}`)
+        .join("\n");
       throw new Error(
-        'Core/Studio must not import plugin implementations. Found violations:\n' +
-        report +
-        '\n\nRemediation: Move shared contracts to interfaces layer, or introduce extension points in PluginRegistry.'
+        "Core/Studio must not import plugin implementations. Found violations:\n" +
+          report +
+          "\n\nRemediation: Move shared contracts to interfaces layer, or introduce extension points in PluginRegistry.",
       );
     }
   });

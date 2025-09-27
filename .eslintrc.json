@@ -6,23 +6,39 @@
   },
   "parserOptions": {
     "ecmaVersion": 2020,
-    "project": ["./tsconfig.json", "./tsconfig.eslint.json"]
+    "project": [
+      "./tsconfig.json",
+      "./tsconfig.eslint.json"
+    ]
   },
+  "plugins": [
+    "security"
+  ],
   "rules": {
     "@typescript-eslint/no-explicit-any": "off",
     "@typescript-eslint/no-unused-vars": "off",
     "quotes": "off",
     "prettier/prettier": "off",
+    "security/detect-object-injection": "off",
+    "security/detect-non-literal-fs-filename": "warn",
+    "security/detect-eval-with-expression": "error",
     "no-restricted-imports": [
       "error",
       {
         "patterns": [
           {
-            "group": ["../../src/*", "../src/*", "./src/*", "../../../src/*"],
+            "group": [
+              "../../src/*",
+              "../src/*",
+              "./src/*",
+              "../../../src/*"
+            ],
             "message": "Use path aliases (@core, @interfaces, @studio, @plugins) instead of relative paths into src/."
           },
           {
-            "group": ["**/../../src/**"],
+            "group": [
+              "**/../../src/**"
+            ],
             "message": "Avoid deep relative traversal into src; use path aliases."
           }
         ]
@@ -31,14 +47,19 @@
   },
   "overrides": [
     {
-      "files": ["jest.config.js", "jest.setup.js"],
+      "files": [
+        "jest.config.js",
+        "jest.setup.js"
+      ],
       "rules": {
         "@typescript-eslint/no-unused-vars": "off",
         "@typescript-eslint/no-explicit-any": "off"
       }
     },
     {
-      "files": ["jest.setup.js"],
+      "files": [
+        "jest.setup.js"
+      ],
       "globals": {
         "jest": "readonly",
         "expect": "readonly",
@@ -47,18 +68,36 @@
       }
     },
     {
-      "files": ["jest.setup.ts", "vite.config.ts"],
+      "files": [
+        "jest.setup.ts",
+        "vite.config.ts"
+      ],
       "parserOptions": {
-        "project": ["./tsconfig.json"]
+        "project": [
+          "./tsconfig.json"
+        ]
       },
       "rules": {
         "n/no-unpublished-import": "off"
       }
     },
     {
-      "files": ["src/studio/systems/SceneSerializer.ts"],
+      "files": [
+        "src/studio/systems/SceneSerializer.ts"
+      ],
       "rules": {
         "n/no-unsupported-features/node-builtins": "off"
+      }
+    },
+    {
+      "files": [
+        "test/**/*.ts",
+        "src/**/*.test.ts",
+        "**/test/**/*.ts",
+        "test/architecture/**/*.test.ts"
+      ],
+      "rules": {
+        "security/detect-non-literal-fs-filename": "off"
       }
     }
   ],

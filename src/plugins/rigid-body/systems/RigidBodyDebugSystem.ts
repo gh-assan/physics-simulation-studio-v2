@@ -1,9 +1,9 @@
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { System } from '@core/System';
-import { World } from '@core/World';
-import { DebugFlags } from '../components/DebugFlags';
-import { PhysicsBody } from '../components/PhysicsBody';
-import { Position } from '../components/Position';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { System } from "@core/System";
+import { World } from "@core/World";
+import { DebugFlags } from "../components/DebugFlags";
+import { PhysicsBody } from "../components/PhysicsBody";
+import { Position } from "../components/Position";
 
 // Simple debug system: counts potential overlay primitives (e.g., velocity arrows) for entities.
 // Does not create real Three.js objects (keeps plugin isolated and allocation-light).
@@ -11,10 +11,13 @@ export class RigidBodyDebugSystem extends System {
   public lastOverlayCount = 0; // Exposed for tests
   private previousActive = false;
 
-  constructor(private world: World, private eventBus: ApplicationEventBus) {
+  constructor(
+    private world: World,
+    private eventBus: ApplicationEventBus,
+  ) {
     super();
     // Self-subscribe so diagnostics snapshot lists this event even if no external listeners.
-    this.eventBus.subscribe('rigid-body-debug' as any, () => { });
+    this.eventBus.subscribe("rigid-body-debug" as any, () => {});
   }
 
   // Task 15 migration: instance-owned execute() enabling unified system loop contract
@@ -31,7 +34,9 @@ export class RigidBodyDebugSystem extends System {
       if (!flags) continue;
       if (flags.showVelocity) {
         anyFlagsActive = true;
-        const pb = e.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
+        const pb = e.getComponent(PhysicsBody as any) as
+          | PhysicsBody
+          | undefined;
         const pos = e.getComponent(Position as any) as Position | undefined;
         if (pb && pos) {
           overlayCount += 1; // One overlay per velocity flag
@@ -44,7 +49,9 @@ export class RigidBodyDebugSystem extends System {
     }
     this.previousActive = true;
     this.lastOverlayCount = overlayCount;
-    this.eventBus.publish('rigid-body-debug' as any, { overlays: overlayCount });
+    this.eventBus.publish("rigid-body-debug" as any, {
+      overlays: overlayCount,
+    });
   };
 
   private handleDeactivation() {

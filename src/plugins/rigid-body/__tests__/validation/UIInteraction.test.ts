@@ -9,16 +9,17 @@
  *
  * This ensures the rigid body plugin integrates cleanly with Studio architecture.
  */
-import { Studio } from '@studio/Studio';
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { World } from '@core/World';
-import { Entity } from '@core/Entity';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { rigidBodyParameterSchema } from '@plugins/rigid-body/parameterSchema';
+
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { rigidBodyParameterSchema } from "@plugins/rigid-body/parameterSchema";
+import { Studio } from "@studio/Studio";
 
 // Mock dependencies to focus on UI interaction
-jest.mock('@core/GraphicsManager', () => ({
+jest.mock("@core/GraphicsManager", () => ({
   GraphicsManager: jest.fn().mockImplementation(() => ({
     addRenderCallback: jest.fn(),
     start: jest.fn(),
@@ -29,32 +30,36 @@ jest.mock('@core/GraphicsManager', () => ({
       add: jest.fn(),
     })),
     attachVisualEffects: jest.fn(),
-    createMesh: jest.fn(() => ({ name: 'test-mesh' })),
+    createMesh: jest.fn(() => ({ name: "test-mesh" })),
   })),
 }));
 
-jest.mock('@core/PhysicsEngine', () => ({
+jest.mock("@core/PhysicsEngine", () => ({
   PhysicsEngine: jest.fn().mockImplementation(() => ({
     init: jest.fn().mockResolvedValue(undefined),
     isInitialized: jest.fn(() => true),
-    getWorld: jest.fn(() => ({ /* mock physics world */ })),
+    getWorld: jest.fn(() => ({
+      /* mock physics world */
+    })),
     step: jest.fn(),
   })),
 }));
 
-jest.mock('@core/UIManager');
-jest.mock('@core/RenderOrchestrator', () => ({
-  RenderOrchestrator: jest.fn().mockImplementation(() => ({ update: jest.fn() }))
+jest.mock("@core/UIManager");
+jest.mock("@core/RenderOrchestrator", () => ({
+  RenderOrchestrator: jest
+    .fn()
+    .mockImplementation(() => ({ update: jest.fn() })),
 }));
-jest.mock('@core/VisibilityOrchestrator');
-jest.mock('@core/PluginRegistry', () => ({
+jest.mock("@core/VisibilityOrchestrator");
+jest.mock("@core/PluginRegistry", () => ({
   PluginRegistry: jest.fn().mockImplementation(() => ({
     autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-    getPlugins: jest.fn(() => [])
-  }))
+    getPlugins: jest.fn(() => []),
+  })),
 }));
 
-describe('Rigid Body Plugin - UI Interaction Validation', () => {
+describe("Rigid Body Plugin - UI Interaction Validation", () => {
   let studio: Studio;
   let eventBus: ApplicationEventBus;
   let world: World;
@@ -66,13 +71,13 @@ describe('Rigid Body Plugin - UI Interaction Validation', () => {
     world = studio.world;
   });
 
-  it('validates complete user-to-engine loop: spawn, select, modify parameter', async () => {
+  it("validates complete user-to-engine loop: spawn, select, modify parameter", async () => {
     // Step 1: Simulate UI action - spawn a cube via parameter schema
     const cubeParameters = {
       mass: 2.5,
       friction: 0.3,
       restitution: 0.8,
-      shape: 'cube',
+      shape: "cube",
       size: 1.5,
     };
 
@@ -82,7 +87,7 @@ describe('Rigid Body Plugin - UI Interaction Validation', () => {
     const physicsBody = new PhysicsBody(
       cubeParameters.mass,
       cubeParameters.friction,
-      cubeParameters.restitution
+      cubeParameters.restitution,
     );
 
     createdEntity.addComponent(position);
@@ -96,7 +101,7 @@ describe('Rigid Body Plugin - UI Interaction Validation', () => {
 
     // Step 2: Simulate UI selection using existing event
     const selectionEvents: any[] = [];
-    eventBus.subscribe('entity-selected', (event) => {
+    eventBus.subscribe("entity-selected", (event) => {
       selectionEvents.push(event);
     });
 
@@ -127,40 +132,42 @@ describe('Rigid Body Plugin - UI Interaction Validation', () => {
     // This should be rejected by schema validation
     expect(() => {
       if (invalidMass < rigidBodyParameterSchema.mass.min) {
-        throw new Error(`Mass ${invalidMass} is below minimum ${rigidBodyParameterSchema.mass.min}`);
+        throw new Error(
+          `Mass ${invalidMass} is below minimum ${rigidBodyParameterSchema.mass.min}`,
+        );
       }
     }).toThrow();
   });
 
-  it('validates schema parameter bounds enforcement', () => {
+  it("validates schema parameter bounds enforcement", () => {
     // Test all parameter bounds from schema
     const schema = rigidBodyParameterSchema;
 
     // Mass bounds
     expect(() => {
-      if (0.05 < schema.mass.min) throw new Error('Mass too low');
+      if (0.05 < schema.mass.min) throw new Error("Mass too low");
     }).toThrow();
 
     // Friction bounds
     expect(() => {
-      if (1.5 > schema.friction.max) throw new Error('Friction too high');
+      if (1.5 > schema.friction.max) throw new Error("Friction too high");
     }).toThrow();
 
     // Restitution bounds
     expect(() => {
-      if (1.2 > schema.restitution.max) throw new Error('Restitution too high');
+      if (1.2 > schema.restitution.max) throw new Error("Restitution too high");
     }).toThrow();
 
     // Shape options
-    expect(schema.shape.options).toContain('cube');
-    expect(schema.shape.options).toContain('sphere');
-    expect(schema.shape.options).toContain('cylinder');
+    expect(schema.shape.options).toContain("cube");
+    expect(schema.shape.options).toContain("sphere");
+    expect(schema.shape.options).toContain("cylinder");
 
     // Invalid shape should be rejected
-    expect(schema.shape.options).not.toContain('pyramid');
+    expect(schema.shape.options).not.toContain("pyramid");
   });
 
-  it('validates UI state consistency after parameter changes', async () => {
+  it("validates UI state consistency after parameter changes", async () => {
     // Create entity
     const entity = new Entity();
     const physicsBody = new PhysicsBody(1.0, 0.5, 0.1);
@@ -169,7 +176,7 @@ describe('Rigid Body Plugin - UI Interaction Validation', () => {
 
     // Select entity - this validates the selection mechanism
     const selectionEvents: any[] = [];
-    eventBus.subscribe('entity-selected', (event) => {
+    eventBus.subscribe("entity-selected", (event) => {
       selectionEvents.push(event);
     });
 
@@ -186,7 +193,7 @@ describe('Rigid Body Plugin - UI Interaction Validation', () => {
     expect(physicsBody.friction).not.toBe(oldFriction);
 
     // Verify the entity still exists and maintains component integrity
-    const retrievedEntity = world.getEntities().find(e => e.id === entity.id);
+    const retrievedEntity = world.getEntities().find((e) => e.id === entity.id);
     expect(retrievedEntity).toBeDefined();
 
     const retrievedPhysicsBody = retrievedEntity?.getComponent(PhysicsBody);

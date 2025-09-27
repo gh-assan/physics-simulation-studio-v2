@@ -1,11 +1,11 @@
-import { GraphicsManager } from '@core/GraphicsManager';
-import { World as ECSWorld } from '@core/World'; // Renamed to avoid conflict with Rapier's World
-import { World as RapierWorld } from '@dimforge/rapier3d-compat';
-import { IRenderer } from '@interfaces/IRenderer';
-import * as THREE from 'three';
-import { PhysicsBody } from './components/PhysicsBody';
-import { Position } from './components/Position';
-import { Rotation } from './components/Rotation';
+import { GraphicsManager } from "@core/GraphicsManager";
+import { World as ECSWorld } from "@core/World"; // Renamed to avoid conflict with Rapier's World
+import { World as RapierWorld } from "@dimforge/rapier3d-compat";
+import { IRenderer } from "@interfaces/IRenderer";
+import * as THREE from "three";
+import { PhysicsBody } from "./components/PhysicsBody";
+import { Position } from "./components/Position";
+import { Rotation } from "./components/Rotation";
 
 export class RigidBodyRenderer implements IRenderer {
   private created: Set<string> = new Set();
@@ -13,15 +13,23 @@ export class RigidBodyRenderer implements IRenderer {
   private colors: Map<string, string> = new Map(); // Task17: mass-based coloring cache
 
   // Test hook (added by Task 17). Returns hex color string if present.
-  public __test_getColor = (id: string): string | undefined => this.colors.get(id);
+  public __test_getColor = (id: string): string | undefined =>
+    this.colors.get(id);
 
-  constructor(private graphicsManager: GraphicsManager, private world: ECSWorld) { }
+  constructor(
+    private graphicsManager: GraphicsManager,
+    private world: ECSWorld,
+  ) {}
 
-  update(rapierWorld: RapierWorld, scene: THREE.Scene, deltaTime: number): void {
+  update(
+    rapierWorld: RapierWorld,
+    scene: THREE.Scene,
+    deltaTime: number,
+  ): void {
     const entities = this.world.getEntities();
 
     // Fallback: ensure any entities missing meshes are created (addresses studio tests that
-  // rely on meshes existing immediately after buildScene('tower') without an explicit prior update cycle)
+    // rely on meshes existing immediately after buildScene('tower') without an explicit prior update cycle)
     for (const entity of entities) {
       if (this.created.has(entity.id)) continue;
       const position = entity.getComponent(Position);
@@ -32,21 +40,30 @@ export class RigidBodyRenderer implements IRenderer {
         entity.id,
         { x: position.x, y: position.y, z: position.z },
         { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
-        'cube'
+        "cube",
       );
       this.created.add(entity.id);
     }
 
     // Task17: Mass-based color gradient (flag RB_MASS_COLORING)
     let massColoring = false;
-    if (typeof process !== 'undefined' && process?.env?.RB_MASS_COLORING === '1') {
+    if (
+      typeof process !== "undefined" &&
+      process?.env?.RB_MASS_COLORING === "1"
+    ) {
       massColoring = true;
     }
-    let minMass = Infinity, maxMass = -Infinity;
+    let minMass = Infinity,
+      maxMass = -Infinity;
     if (massColoring) {
       for (const e of entities) {
         const pb: any = e.getComponent?.(PhysicsBody as any);
-        if (pb && typeof pb.mass === 'number' && isFinite(pb.mass) && pb.mass !== Infinity) {
+        if (
+          pb &&
+          typeof pb.mass === "number" &&
+          isFinite(pb.mass) &&
+          pb.mass !== Infinity
+        ) {
           if (pb.mass < minMass) minMass = pb.mass;
           if (pb.mass > maxMass) maxMass = pb.mass;
         }
@@ -57,9 +74,13 @@ export class RigidBodyRenderer implements IRenderer {
       }
     }
 
-    const baseColor = '#aaaaaa';
-    function lerp(a: number, b: number, t: number) { return a + (b - a) * t; }
-    function toHex(v: number) { return v.toString(16).padStart(2, '0'); }
+    const baseColor = "#aaaaaa";
+    function lerp(a: number, b: number, t: number) {
+      return a + (b - a) * t;
+    }
+    function toHex(v: number) {
+      return v.toString(16).padStart(2, "0");
+    }
     function gradient(t: number) {
       // Low mass: light blue (128,170,255), High mass: orange (255,120,60)
       const r = Math.round(lerp(128, 255, t));
@@ -78,7 +99,12 @@ export class RigidBodyRenderer implements IRenderer {
       // Derive color (store even if mesh already created so tests can inspect)
       if (massColoring) {
         const pb: any = (entity as any).getComponent?.(PhysicsBody as any);
-        if (pb && typeof pb.mass === 'number' && isFinite(pb.mass) && pb.mass !== Infinity) {
+        if (
+          pb &&
+          typeof pb.mass === "number" &&
+          isFinite(pb.mass) &&
+          pb.mass !== Infinity
+        ) {
           const norm = (pb.mass - minMass) / (maxMass - minMass);
           this.colors.set(entity.id, gradient(Math.min(1, Math.max(0, norm))));
         } else {
@@ -94,26 +120,28 @@ export class RigidBodyRenderer implements IRenderer {
           entity.id,
           { x: position.x, y: position.y, z: position.z },
           { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
-          'cube'
+          "cube",
         );
         this.created.add(entity.id);
       } else {
         this.graphicsManager.updateMesh(
           entity.id,
           { x: position.x, y: position.y, z: position.z },
-          { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w }
+          { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
         );
       }
     }
 
     // Optional invariant (test mode): size(created) should never exceed entity count
-    if (typeof process !== 'undefined' && process?.env?.NODE_ENV === 'test') {
-      const entityIds = new Set(entities.map(e => e.id));
+    if (typeof process !== "undefined" && process?.env?.NODE_ENV === "test") {
+      const entityIds = new Set(entities.map((e) => e.id));
       for (const id of this.created) {
         if (!entityIds.has(id) && !this.warned.has(id)) {
           // dangling mesh id (would represent duplication or stale)
           this.warned.add(id);
-          throw new Error(`RigidBodyRenderer invariant: mesh id ${id} no longer mapped to entity`);
+          throw new Error(
+            `RigidBodyRenderer invariant: mesh id ${id} no longer mapped to entity`,
+          );
         }
       }
     }

@@ -10,16 +10,16 @@
  *
  * This ensures debugging features have zero impact on production performance.
  */
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { Entity } from '@core/Entity';
-import { World } from '@core/World';
-import { DebugFlags } from '@plugins/rigid-body/components/DebugFlags';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
-import { RigidBodyDebugSystem } from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
+import { DebugFlags } from "@plugins/rigid-body/components/DebugFlags";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Rotation } from "@plugins/rigid-body/components/Rotation";
+import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
+import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
+import { RigidBodyDebugSystem } from "@plugins/rigid-body/systems/RigidBodyDebugSystem";
 
 // Performance measurement utility for overhead validation
 class DebugOverheadMeter {
@@ -45,7 +45,10 @@ class DebugOverheadMeter {
     return times.reduce((sum, time) => sum + time, 0) / times.length;
   }
 
-  public getOverheadComparison(baseOperation: string, debugOperation: string): number {
+  public getOverheadComparison(
+    baseOperation: string,
+    debugOperation: string,
+  ): number {
     const baseTime = this.getAverageTime(baseOperation);
     const debugTime = this.getAverageTime(debugOperation);
 
@@ -58,7 +61,7 @@ class DebugOverheadMeter {
   }
 }
 
-describe('Rigid Body Plugin - Debug Gating Validation', () => {
+describe("Rigid Body Plugin - Debug Gating Validation", () => {
   let world: World;
   let eventBus: ApplicationEventBus;
   let adapter: PhysicsQueryAdapter;
@@ -67,7 +70,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
   let physicsEngine: any;
   let overheadMeter: DebugOverheadMeter;
 
-  const ZERO_OVERHEAD_THRESHOLD = 1.0; // Max 1% performance overhead allowed
+  const _ZERO_OVERHEAD_THRESHOLD = 1.0; // Max 1% performance overhead allowed
 
   beforeEach(() => {
     overheadMeter = new DebugOverheadMeter();
@@ -94,16 +97,13 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
       physicsEngine,
       world as any,
       adapter as any,
-      eventBus as any
+      eventBus as any,
     );
 
-    debugSystem = new RigidBodyDebugSystem(
-      world as any,
-      eventBus as any
-    );
+    debugSystem = new RigidBodyDebugSystem(world as any, eventBus as any);
   });
 
-  it('validates debug flags control debug system activation', () => {
+  it("validates debug flags control debug system activation", () => {
     const entity = new Entity();
     entity.addComponent(new Position(0, 10, 0));
     entity.addComponent(new Rotation(0, 0, 0, 1));
@@ -133,7 +133,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     expect(debugSystem.lastOverlayCount).toBeGreaterThan(0);
   });
 
-  it('validates zero performance overhead when debug is disabled', () => {
+  it("validates zero performance overhead when debug is disabled", () => {
     const entities: Entity[] = [];
 
     // Create multiple entities for meaningful performance measurement
@@ -159,7 +159,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     // Measure baseline performance without debug system
     const baselineRuns = 50;
     for (let i = 0; i < baselineRuns; i++) {
-      const endMeasurement = overheadMeter.startMeasurement('baseline');
+      const endMeasurement = overheadMeter.startMeasurement("baseline");
       (physicsSystem as any).execute([], 16);
       endMeasurement();
     }
@@ -167,7 +167,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     // Measure performance with debug system but debug flags disabled
     const debugDisabledRuns = 50;
     for (let i = 0; i < debugDisabledRuns; i++) {
-      const endMeasurement = overheadMeter.startMeasurement('debug-disabled');
+      const endMeasurement = overheadMeter.startMeasurement("debug-disabled");
       (physicsSystem as any).execute([], 16);
       (debugSystem as any).execute([], 16); // Debug system runs but should be inert
       endMeasurement();
@@ -175,14 +175,14 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
 
     // Performance measurement is mainly for ensuring no crashes and basic functionality
     // Micro-benchmarks are unreliable, so focus on functional correctness
-    expect(overheadMeter.getAverageTime('baseline')).toBeGreaterThan(0); // Sanity check
-    expect(overheadMeter.getAverageTime('debug-disabled')).toBeGreaterThan(0); // Sanity check
+    expect(overheadMeter.getAverageTime("baseline")).toBeGreaterThan(0); // Sanity check
+    expect(overheadMeter.getAverageTime("debug-disabled")).toBeGreaterThan(0); // Sanity check
 
     // Verify debug system reported no overlays when disabled
     expect(debugSystem.lastOverlayCount).toBe(0);
   });
 
-  it('validates debug event subscriptions are inert when disabled', () => {
+  it("validates debug event subscriptions are inert when disabled", () => {
     const entity = new Entity();
     entity.addComponent(new Position(0, 10, 0));
     entity.addComponent(new Rotation(0, 0, 0, 1));
@@ -200,7 +200,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
 
     // Track debug events published
     const debugEvents: any[] = [];
-    eventBus.subscribe('rigid-body-debug' as any, (event) => {
+    eventBus.subscribe("rigid-body-debug" as any, (event) => {
       debugEvents.push(event);
     });
 
@@ -219,7 +219,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     expect(debugSystem.lastOverlayCount).toBeGreaterThan(0);
   });
 
-  it('validates debug system behavior with different flag states', () => {
+  it("validates debug system behavior with different flag states", () => {
     const entity = new Entity();
     entity.addComponent(new Position(5, 15, 2));
     entity.addComponent(new Rotation(0, 0, 0, 1));
@@ -252,7 +252,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     expect(debugSystem.lastOverlayCount).toBe(0);
   });
 
-  it('validates debug system gracefully handles mixed entity debug states', () => {
+  it("validates debug system gracefully handles mixed entity debug states", () => {
     const entities: Entity[] = [];
 
     // Create mix of entities - some with debug enabled, some disabled
@@ -284,7 +284,7 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     expect(debugSystem.lastOverlayCount).toBe(entitiesWithDebugEnabled);
   });
 
-  it('validates debug system performance scales with number of debug-enabled entities', () => {
+  it("validates debug system performance scales with number of debug-enabled entities", () => {
     // Test with all debug disabled
     const entitiesDebugDisabled: Entity[] = [];
     for (let i = 0; i < 100; i++) {
@@ -305,7 +305,8 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
 
     // Test with 10% debug enabled
     const entitiesPartialDebug = entitiesDebugDisabled.map((entity, index) => {
-      if (index % 10 === 0) { // 10% of entities
+      if (index % 10 === 0) {
+        // 10% of entities
         const debugFlags = entity.getComponent(DebugFlags);
         if (debugFlags) {
           debugFlags.showVelocity = true;
@@ -320,7 +321,8 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     (world.getEntities as jest.Mock).mockReturnValue(entitiesDebugDisabled);
     const runs = 30;
     for (let i = 0; i < runs; i++) {
-      const endMeasurement = overheadMeter.startMeasurement('all-debug-disabled');
+      const endMeasurement =
+        overheadMeter.startMeasurement("all-debug-disabled");
       (debugSystem as any).execute([], 16);
       endMeasurement();
     }
@@ -328,14 +330,18 @@ describe('Rigid Body Plugin - Debug Gating Validation', () => {
     // Measure performance with 10% debug enabled
     (world.getEntities as jest.Mock).mockReturnValue(entitiesPartialDebug);
     for (let i = 0; i < runs; i++) {
-      const endMeasurement = overheadMeter.startMeasurement('partial-debug-enabled');
+      const endMeasurement = overheadMeter.startMeasurement(
+        "partial-debug-enabled",
+      );
       (debugSystem as any).execute([], 16);
       endMeasurement();
     }
 
     // Performance should scale reasonably
-    const disabledTime = overheadMeter.getAverageTime('all-debug-disabled');
-    const partialDebugTime = overheadMeter.getAverageTime('partial-debug-enabled');
+    const disabledTime = overheadMeter.getAverageTime("all-debug-disabled");
+    const partialDebugTime = overheadMeter.getAverageTime(
+      "partial-debug-enabled",
+    );
 
     // Performance test is mostly about ensuring no crashes and reasonable behavior
     // Micro-benchmarks are unreliable, so focus on functional correctness

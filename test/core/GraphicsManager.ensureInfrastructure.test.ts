@@ -1,7 +1,7 @@
-import { GraphicsManager } from '@core/GraphicsManager';
+import { GraphicsManager } from "@core/GraphicsManager";
 
-describe('GraphicsManager.ensureInfrastructure', () => {
-  it('is idempotent (second call adds nothing new)', () => {
+describe("GraphicsManager.ensureInfrastructure", () => {
+  it("is idempotent (second call adds nothing new)", () => {
     const gm = new GraphicsManager();
     const first = gm.ensureInfrastructure();
     const second = gm.ensureInfrastructure();

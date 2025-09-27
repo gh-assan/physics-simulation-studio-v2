@@ -1,6 +1,6 @@
-import { Entity } from '@core/Entity';
-import { World } from '@core/World';
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
+import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 
 /**
  * CompositeEntityCreationService
@@ -11,18 +11,18 @@ import { IEntityCreationService } from '@interfaces/IEntityCreationService';
  * and still create entities in a decoupled fashion.
  */
 export class CompositeEntityCreationService implements IEntityCreationService {
-  constructor(private readonly services: IEntityCreationService[]) { }
+  constructor(private readonly services: IEntityCreationService[]) {}
 
   getName(): string {
-    return 'CompositeEntityCreationService';
+    return "CompositeEntityCreationService";
   }
 
   supports(kind: string): boolean {
-    return this.services.some(s => s.supports(kind));
+    return this.services.some((s) => s.supports(kind));
   }
 
   createPhysicsObject(params: {
-    shape: 'cube' | 'sphere' | 'cylinder';
+    shape: "cube" | "sphere" | "cylinder";
     size?: any;
     mass: number;
     friction: number;
@@ -36,6 +36,8 @@ export class CompositeEntityCreationService implements IEntityCreationService {
         return svc.createPhysicsObject(params);
       }
     }
-    throw new Error(`No IEntityCreationService is available that supports shape '${params.shape}'.`);
+    throw new Error(
+      `No IEntityCreationService is available that supports shape '${params.shape}'.`,
+    );
   }
 }

@@ -1,16 +1,16 @@
-import { RigidBodyRenderer } from '@plugins/rigid-body/RigidBodyRenderer';
-import { GraphicsManager } from '@core/GraphicsManager';
-import { World as ECSWorld } from '@core/World';
-import { Entity } from '@core/Entity';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import * as THREE from 'three';
-import { World as RapierWorld } from '@dimforge/rapier3d-compat';
+import { Entity } from "@core/Entity";
+import { GraphicsManager } from "@core/GraphicsManager";
+import { World as ECSWorld } from "@core/World";
+import { World as RapierWorld } from "@dimforge/rapier3d-compat";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Rotation } from "@plugins/rigid-body/components/Rotation";
+import { RigidBodyRenderer } from "@plugins/rigid-body/RigidBodyRenderer";
+import * as THREE from "three";
 
 // Mock the World class (GraphicsManager is now globally mocked)
-jest.mock('@core/World');
+jest.mock("@core/World");
 
-describe('RigidBodyRenderer', () => {
+describe("RigidBodyRenderer", () => {
   let graphicsManager: GraphicsManager; // Use the actual GraphicsManager
   let world: jest.Mocked<ECSWorld>;
   let rigidBodyRenderer: RigidBodyRenderer;
@@ -22,14 +22,21 @@ describe('RigidBodyRenderer', () => {
 
     graphicsManager = new GraphicsManager(); // Instantiate the globally mocked GraphicsManager
     // Wrap relevant methods with spies if they exist on prototype
-    graphicsManager.addMesh = jest.fn(graphicsManager.addMesh.bind(graphicsManager)) as any;
-    graphicsManager.removeMesh = jest.fn(graphicsManager.removeMesh.bind(graphicsManager)) as any;
-    graphicsManager.updateMesh = jest.fn(graphicsManager.updateMesh.bind(graphicsManager)) as any;
+    graphicsManager.addMesh = jest.fn(
+      graphicsManager.addMesh.bind(graphicsManager),
+    ) as any;
+    graphicsManager.removeMesh = jest.fn(
+      graphicsManager.removeMesh.bind(graphicsManager),
+    ) as any;
+    graphicsManager.updateMesh = jest.fn(
+      graphicsManager.updateMesh.bind(graphicsManager),
+    ) as any;
     world = new ECSWorld() as jest.Mocked<ECSWorld>;
     world.getEntities.mockReturnValue([]);
 
     mockRapierWorld = {} as jest.Mocked<RapierWorld>; // Mock Rapier World
-    mockThreeScene = { // Mock Three.js Scene with necessary methods
+    mockThreeScene = {
+      // Mock Three.js Scene with necessary methods
       add: jest.fn(),
       remove: jest.fn(),
       getObjectByName: jest.fn(),
@@ -38,7 +45,7 @@ describe('RigidBodyRenderer', () => {
     rigidBodyRenderer = new RigidBodyRenderer(graphicsManager, world);
   });
 
-  it('should add a mesh for each entity with Position and Rotation components when update is called', () => {
+  it("should add a mesh for each entity with Position and Rotation components when update is called", () => {
     const entity1 = new Entity();
     entity1.addComponent(new Position(1, 2, 3));
     entity1.addComponent(new Rotation(0, 0, 0, 1));
@@ -56,17 +63,17 @@ describe('RigidBodyRenderer', () => {
       entity1.id,
       { x: 1, y: 2, z: 3 },
       { x: 0, y: 0, z: 0, w: 1 },
-      'cube',
+      "cube",
     );
     expect(graphicsManager.addMesh).toHaveBeenCalledWith(
       entity2.id,
       { x: 4, y: 5, z: 6 },
       { x: 0, y: 0, z: 0, w: 1 },
-      'cube',
+      "cube",
     );
   });
 
-  it('should remove meshes when clear is called', () => {
+  it("should remove meshes when clear is called", () => {
     const entity1 = new Entity();
     entity1.addComponent(new Position(1, 2, 3));
     entity1.addComponent(new Rotation(0, 0, 0, 1));
@@ -80,8 +87,8 @@ describe('RigidBodyRenderer', () => {
     expect(graphicsManager.removeMesh).toHaveBeenCalledWith(entity1.id);
   });
 
-  it('should call clear when dispose is called', () => {
-    const clearSpy = jest.spyOn(rigidBodyRenderer, 'clear');
+  it("should call clear when dispose is called", () => {
+    const clearSpy = jest.spyOn(rigidBodyRenderer, "clear");
     rigidBodyRenderer.dispose();
     expect(clearSpy).toHaveBeenCalledTimes(1);
   });

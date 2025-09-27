@@ -2,7 +2,7 @@
 // Minimal scene builder abstraction to decouple Studio from concrete scene construction.
 
 export enum SceneType {
-  TOWER = 'tower',
+  TOWER = "tower",
 }
 
 export interface SceneBuildParams {
@@ -20,7 +20,7 @@ export interface ISceneBuilder {
   canBuildScene(scene: SceneType | string): boolean;
   buildScene(
     scene: SceneType | string,
-    params: SceneBuildParams
+    params: SceneBuildParams,
   ): Promise<SceneBuildResult>;
 }
 

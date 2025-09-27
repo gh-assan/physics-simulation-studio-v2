@@ -1,12 +1,12 @@
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Studio } from '@studio/Studio';
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Studio } from "@studio/Studio";
 
 /**
  * Task 15 – Pause/Resume runtime behavior integration test (RED phase)
  * Current engine lacks Rapier body creation + system execution; object will not fall -> test FAILS now.
  */
 // TEMPORARILY SKIPPED (Task 15 incremental): Re-enable after physics stepping integrated into ECS loop.
-describe.skip('Runtime Pause/Resume Behavior (Task 15 - temporarily skipped)', () => {
+describe.skip("Runtime Pause/Resume Behavior (Task 15 - temporarily skipped)", () => {
   let studio: Studio;
   let tick: (dt: number) => void;
 
@@ -23,8 +23,12 @@ describe.skip('Runtime Pause/Resume Behavior (Task 15 - temporarily skipped)', (
     for (let i = 0; i < frames; i++) tick(1000 / 60);
   }
 
-  it('freezes motion while paused and resumes falling after resume', () => {
-  (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
+  it("freezes motion while paused and resumes falling after resume", () => {
+    (studio as any).buildScene("tower", {
+      rows: 1,
+      blocksPerRow: 1,
+      spacing: 1,
+    });
     const entity = studio.world.getEntities()[0];
     const posComp = entity.getComponent(Position)!;
     const initialY = posComp.y;

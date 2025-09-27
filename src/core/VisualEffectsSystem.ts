@@ -1,5 +1,5 @@
-import { IVisualEffectsSystem } from '../interfaces/IVisualEffectsSystem';
-import { IGraphicsManager } from '../interfaces/IGraphicsManager';
+import { IGraphicsManager } from "../interfaces/IGraphicsManager";
+import { IVisualEffectsSystem } from "../interfaces/IVisualEffectsSystem";
 
 /**
  * VisualEffectsSystem
@@ -7,17 +7,17 @@ import { IGraphicsManager } from '../interfaces/IGraphicsManager';
  * on rendering primitives & scene infrastructure.
  */
 export class VisualEffectsSystem implements IVisualEffectsSystem {
-  private readonly graphics: Pick<IGraphicsManager, 'getMesh'>;
+  private readonly graphics: Pick<IGraphicsManager, "getMesh">;
   // id -> frames remaining (2 means visible for current + next frame)
   private collisionFlash: Map<string, number> = new Map();
   private pending: Set<string> = new Set();
 
-  constructor(graphics: Pick<IGraphicsManager, 'getMesh'>) {
+  constructor(graphics: Pick<IGraphicsManager, "getMesh">) {
     this.graphics = graphics;
   }
 
   flashCollision(ids: string[]): void {
-    ids.forEach(id => {
+    ids.forEach((id) => {
       const mesh = this.graphics.getMesh(id);
       if (!mesh) {
         this.pending.add(id);
@@ -44,7 +44,7 @@ export class VisualEffectsSystem implements IVisualEffectsSystem {
     }
     // Apply pending once meshes appear
     if (this.pending.size) {
-      [...this.pending].forEach(id => {
+      [...this.pending].forEach((id) => {
         const mesh = this.graphics.getMesh(id);
         if (mesh) {
           (mesh.userData ||= {}).__collisionFlash = true;

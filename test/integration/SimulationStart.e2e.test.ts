@@ -34,15 +34,15 @@
  * to avoid regressions during the fix.
  */
 
-import { Studio } from '@studio/Studio';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Studio } from "@studio/Studio";
 
 // Utility: extract GraphicsManager render callbacks in a type-safe-ish way
 function getRenderCallbacks(studio: Studio): Array<(dt: number) => void> {
   const gm: any = (studio as any).graphics;
   if (!gm || !Array.isArray(gm.renderCallbacks)) {
-    throw new Error('Test invariant: graphics.renderCallbacks not accessible');
+    throw new Error("Test invariant: graphics.renderCallbacks not accessible");
   }
   // clone to avoid mutation during iteration
   return gm.renderCallbacks.slice();
@@ -52,14 +52,14 @@ function getRenderCallbacks(studio: Studio): Array<(dt: number) => void> {
 function advanceFrames(studio: Studio, frames: number): void {
   const callbacks = getRenderCallbacks(studio);
   for (let i = 0; i < frames; i++) {
-    callbacks.forEach(cb => cb(1 / 60));
+    callbacks.forEach((cb) => cb(1 / 60));
   }
 }
 
 // Heuristic threshold: 180 frames (~3 seconds at 60 FPS) should show clear gravity drop.
 const FRAME_BUDGET = 180;
 
-describe('E2E: Simulation Start Regression (Task16)', () => {
+describe("E2E: Simulation Start Regression (Task16)", () => {
   let studio: Studio;
   let events: string[];
 
@@ -72,26 +72,42 @@ describe('E2E: Simulation Start Regression (Task16)', () => {
     studio = new Studio();
     await studio.start();
     // Tap into event bus for diagnostics
-    (studio.eventBus as any).subscribe('simulation-start', () => events.push('simulation-start'));
-    (studio.eventBus as any).subscribe('application-resumed', () => events.push('application-resumed'));
-    (studio.eventBus as any).subscribe('application-paused', () => events.push('application-paused'));
+    (studio.eventBus as any).subscribe("simulation-start", () =>
+      events.push("simulation-start"),
+    );
+    (studio.eventBus as any).subscribe("application-resumed", () =>
+      events.push("application-resumed"),
+    );
+    (studio.eventBus as any).subscribe("application-paused", () =>
+      events.push("application-paused"),
+    );
     studio.pause(); // Ensure known paused baseline
   });
 
   afterEach(() => {
-    try { studio.pause(); } catch (e) { /* ignore pause errors in cleanup */ }
+    try {
+      studio.pause();
+    } catch (_e) {
+      /* ignore pause errors in cleanup */
+    }
   });
 
-  it('after dispatching studio-start-simulation the physics should advance and Position should change (currently failing)', () => {
+  it("after dispatching studio-start-simulation the physics should advance and Position should change (currently failing)", () => {
     // Arrange: build minimal dynamic scene
-  (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
-    const entity = studio.world.getEntities().find(e => e.getComponent(PhysicsBody)?.rapierBody);
+    (studio as any).buildScene("tower", {
+      rows: 1,
+      blocksPerRow: 1,
+      spacing: 1,
+    });
+    const entity = studio.world
+      .getEntities()
+      .find((e) => e.getComponent(PhysicsBody)?.rapierBody);
     expect(entity).toBeDefined();
     const pos = entity!.getComponent(Position)!;
     const startY = pos.y;
 
     // Act: trigger start through DOM event pathway (mirrors UI button) rather than direct resume()
-    window.dispatchEvent(new Event('studio-start-simulation'));
+    window.dispatchEvent(new Event("studio-start-simulation"));
 
     // Assert immediate unpaused transition
     expect(studio.isPaused()).toBe(false);
@@ -109,13 +125,13 @@ describe('E2E: Simulation Start Regression (Task16)', () => {
 
     expect(endY).toBeLessThan(startY);
     // Secondary expectation: frames progressed at least ~FRAME_BUDGET (allow some tolerance if metrics counts differ)
-    if (typeof metrics.totalFrames === 'number') {
+    if (typeof metrics.totalFrames === "number") {
       expect(metrics.totalFrames).toBeGreaterThanOrEqual(FRAME_BUDGET * 0.9);
     }
 
     // Event expectations: with direct resume() first we expect application-resumed before simulation-start now
-    const simIndex = events.indexOf('simulation-start');
-    const resumeIndex = events.indexOf('application-resumed');
+    const simIndex = events.indexOf("simulation-start");
+    const resumeIndex = events.indexOf("application-resumed");
     if (simIndex !== -1 && resumeIndex !== -1) {
       expect(resumeIndex).toBeLessThan(simIndex);
     }

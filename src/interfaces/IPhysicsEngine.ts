@@ -1,4 +1,4 @@
-import { World } from '@dimforge/rapier3d-compat';
+import { World } from "@dimforge/rapier3d-compat";
 
 export interface IPhysicsEngine {
   init(): Promise<void>;

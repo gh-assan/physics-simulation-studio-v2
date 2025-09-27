@@ -1,5 +1,7 @@
 # Task: Plugin Discovery & Registration Reliability Fix
 
+> Post-Task-18 Note (2025-09-27): References to `Studio.buildTower` remain here for historical context. As of Task 18 completion, that API has been fully removed and replaced by `Studio.buildScene('tower', ...)` with plugin-provided scene builders. Any future readiness gating or lifecycle work should reference the generic scene build pathway, not the legacy method.
+
 Status: 🔄 **PARTIALLY IMPLEMENTED - REVIEW & ADJUSTED SCOPE**  
 > Update (Fallback Removal – Minimal Change Implemented): The rigid-body hard-coded fallback path in `PluginRegistry.autoRegisterPlugins()` has been removed. `Studio.start()` now wires `PluginDiscovery` + `BrowserPluginManifestLoader` directly. A minimal readiness guard prevents `buildTower` from throwing when no plugins are discovered. Full lifecycle events and richer readiness handling remain scheduled for Phase 2.
 

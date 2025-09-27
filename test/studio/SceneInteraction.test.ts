@@ -1,50 +1,6 @@
+import "../helpers/studioTestHarness";
 import { Studio } from "@studio/Studio";
-
-jest.mock("@core/GraphicsManager", () => ({
-  GraphicsManager: jest.fn().mockImplementation(() => ({
-    addRenderCallback: jest.fn(),
-    start: jest.fn(),
-    stop: jest.fn(),
-    getScene: jest.fn(() => ({
-      children: [],
-      remove: jest.fn(),
-    })),
-    attachVisualEffects: jest.fn(),
-  })),
-}));
-
-jest.mock("@core/PhysicsEngine", () => ({
-  PhysicsEngine: jest.fn().mockImplementation(() => ({
-    init: jest.fn().mockResolvedValue(undefined),
-    isInitialized: jest.fn(() => true),
-    getWorld: jest.fn(() => ({
-      /* mock physics world */
-    })),
-  })),
-}));
-
-jest.mock("@core/UIManager");
-jest.mock("@core/World", () => ({
-  World: jest.fn().mockImplementation(() => ({
-    addEntity: jest.fn(),
-    getEntities: jest.fn(() => []),
-    removeEntity: jest.fn(),
-    clear: jest.fn(),
-  })),
-}));
-
-jest.mock("@core/RenderOrchestrator", () => ({
-  RenderOrchestrator: jest
-    .fn()
-    .mockImplementation(() => ({ update: jest.fn() })),
-}));
-jest.mock("@core/VisibilityOrchestrator");
-jest.mock("@core/PluginRegistry", () => ({
-  PluginRegistry: jest.fn().mockImplementation(() => ({
-    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-    getPlugins: jest.fn(() => []),
-  })),
-}));
+import { createTestStudio } from "../helpers/studioTestHarness";
 
 /**
  * Scene Interaction spec:
@@ -69,12 +25,7 @@ describe("Scene Interaction", () => {
       highlightSelection: jest.fn(),
       attachVisualEffects: jest.fn(),
     };
-    (
-      require("@core/GraphicsManager") as any
-    ).GraphicsManager.mockImplementation(() => graphicsMock);
-
-    studio = new Studio();
-    await studio.start();
+    ({ studio } = await createTestStudio(graphicsMock));
   });
 
   it("selects an entity and emits event", () => {

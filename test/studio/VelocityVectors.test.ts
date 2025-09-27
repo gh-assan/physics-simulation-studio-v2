@@ -48,11 +48,9 @@ describe("Velocity Vector Visualization", () => {
   });
 
   it("creates and updates velocity vector lines for moving entities", () => {
-    // Create an entity manually with required components
     const entity =
       studio.world.getEntities()[0] ||
       (() => {
-        // fallback: spawn via object creation API
         return studio.ui.createPhysicsObject({
           shape: "cube",
           size: { x: 1, y: 1, z: 1 },

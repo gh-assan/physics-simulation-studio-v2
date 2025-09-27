@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-09-27T19:29:07.733Z",
+    "detectionDate": "2025-09-27T19:54:37.689Z",
     "formats": {
       "javascript": {
         "sources": {
@@ -33,14 +33,14 @@
       "typescript": {
         "sources": {
           "test/studio/VelocityVectors.test.ts": {
-            "lines": 153,
-            "tokens": 1600,
+            "lines": 151,
+            "tokens": 1594,
             "sources": 1,
             "clones": 16,
             "duplicatedLines": 197,
             "duplicatedTokens": 1815,
-            "percentage": 128.76,
-            "percentageTokens": 113.44,
+            "percentage": 130.46,
+            "percentageTokens": 113.86,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -60,11 +60,11 @@
             "lines": 83,
             "tokens": 886,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 66,
-            "percentage": 6.02,
-            "percentageTokens": 7.45,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -93,14 +93,14 @@
             "newClones": 0
           },
           "test/studio/StartSimulationButton.test.ts": {
-            "lines": 98,
-            "tokens": 1006,
+            "lines": 41,
+            "tokens": 339,
             "sources": 1,
-            "clones": 16,
-            "duplicatedLines": 214,
-            "duplicatedTokens": 2279,
-            "percentage": 218.37,
-            "percentageTokens": 226.54,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -117,14 +117,14 @@
             "newClones": 0
           },
           "test/studio/SimulationControls.test.ts": {
-            "lines": 118,
-            "tokens": 1182,
+            "lines": 68,
+            "tokens": 603,
             "sources": 1,
-            "clones": 7,
-            "duplicatedLines": 93,
-            "duplicatedTokens": 1022,
-            "percentage": 78.81,
-            "percentageTokens": 86.46,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -168,11 +168,11 @@
             "lines": 95,
             "tokens": 909,
             "sources": 1,
-            "clones": 8,
-            "duplicatedLines": 76,
-            "duplicatedTokens": 716,
-            "percentage": 80,
-            "percentageTokens": 78.77,
+            "clones": 17,
+            "duplicatedLines": 150,
+            "duplicatedTokens": 1697,
+            "percentage": 157.89,
+            "percentageTokens": 186.69,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -180,11 +180,11 @@
             "lines": 118,
             "tokens": 1309,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 44,
-            "duplicatedTokens": 470,
-            "percentage": 37.29,
-            "percentageTokens": 35.91,
+            "clones": 6,
+            "duplicatedLines": 61,
+            "duplicatedTokens": 625,
+            "percentage": 51.69,
+            "percentageTokens": 47.75,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -240,11 +240,11 @@
             "lines": 107,
             "tokens": 1038,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 28,
-            "duplicatedTokens": 365,
-            "percentage": 26.17,
-            "percentageTokens": 35.16,
+            "clones": 4,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 403,
+            "percentage": 29.91,
+            "percentageTokens": 38.82,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -425,6 +425,18 @@
             "duplicatedTokens": 142,
             "percentage": 40.54,
             "percentageTokens": 40.34,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/studioTestHarness.ts": {
+            "lines": 100,
+            "tokens": 962,
+            "sources": 1,
+            "clones": 5,
+            "duplicatedLines": 39,
+            "duplicatedTokens": 529,
+            "percentage": 39,
+            "percentageTokens": 54.99,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1082,9 +1094,9 @@
             "sources": 1,
             "clones": 10,
             "duplicatedLines": 91,
-            "duplicatedTokens": 968,
+            "duplicatedTokens": 966,
             "percentage": 45.05,
-            "percentageTokens": 56.18,
+            "percentageTokens": 56.07,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2350,14 +2362,14 @@
           }
         },
         "total": {
-          "lines": 17939,
-          "tokens": 168886,
-          "sources": 193,
-          "clones": 201,
-          "duplicatedLines": 1946,
-          "duplicatedTokens": 19442,
-          "percentage": 10.85,
-          "percentageTokens": 11.51,
+          "lines": 17930,
+          "tokens": 168596,
+          "sources": 194,
+          "clones": 198,
+          "duplicatedLines": 1857,
+          "duplicatedTokens": 18609,
+          "percentage": 10.36,
+          "percentageTokens": 11.04,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2432,163 +2444,19 @@
       }
     },
     "total": {
-      "lines": 18413,
-      "tokens": 173779,
-      "sources": 197,
-      "clones": 201,
-      "duplicatedLines": 1946,
-      "duplicatedTokens": 19442,
-      "percentage": 10.57,
-      "percentageTokens": 11.19,
+      "lines": 18404,
+      "tokens": 173489,
+      "sources": 198,
+      "clones": 198,
+      "duplicatedLines": 1857,
+      "duplicatedTokens": 18609,
+      "percentage": 10.09,
+      "percentageTokens": 10.73,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
   },
   "duplicates": [
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": "{\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({})),\n    step: jest.fn(),\n  ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 18,
-        "end": 23,
-        "startLoc": {
-          "line": 18,
-          "column": 2,
-          "position": 209
-        },
-        "endLoc": {
-          "line": 23,
-          "column": 3,
-          "position": 275
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/Studio.test.ts",
-        "start": 7,
-        "end": 12,
-        "startLoc": {
-          "line": 7,
-          "column": 2,
-          "position": 58
-        },
-        "endLoc": {
-          "line": 12,
-          "column": 5,
-          "position": 124
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 32,
-      "fragment": "\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera: jest.fn(() => ({})),\n    getScene: jest.fn(() => ({ children: [] })),\n    highlightSelection: jest.fn(),\n    flashCollision: jest.fn(),\n    attachVisualEffects: jest.fn(),\n  })),\n}));\n\njest.mock(\"@core/PhysicsEngine\", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({})),\n    step: jest.fn(),\n  })),\n}));\n\njest.mock(\"@core/UIManager\");\njest.mock(\"@core/World\", () => ({\n  World: jest.fn().mockImplementation(() => ({\n    addEntity: jest.fn(),\n    getEntities: jest.fn(() => []),\n    addSystem: jest.fn(),\n    getSystems: jest.fn(() => []),\n    run: jest.fn(),\n  ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SimulationControls.test.ts",
-        "start": 2,
-        "end": 33,
-        "startLoc": {
-          "line": 2,
-          "column": 1,
-          "position": 13
-        },
-        "endLoc": {
-          "line": 33,
-          "column": 3,
-          "position": 397
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 3,
-        "end": 34,
-        "startLoc": {
-          "line": 3,
-          "column": 39,
-          "position": 15
-        },
-        "endLoc": {
-          "line": 34,
-          "column": 5,
-          "position": 399
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 20,
-      "fragment": ": jest.fn(),\n  })),\n}));\njest.mock(\"@core/RenderOrchestrator\", () => ({\n  RenderOrchestrator: jest\n    .fn()\n    .mockImplementation(() => ({ update: jest.fn() })),\n}));\njest.mock(\"@core/VisibilityOrchestrator\");\njest.mock(\"@core/PluginRegistry\", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\n/**\n * Simulation Controls spec: expects Studio to expose time scaling and single-step\n * behavior. We'll simulate internal render callback manually.\n */",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SimulationControls.test.ts",
-        "start": 32,
-        "end": 51,
-        "startLoc": {
-          "line": 32,
-          "column": 4,
-          "position": 388
-        },
-        "endLoc": {
-          "line": 51,
-          "column": 4,
-          "position": 555
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 34,
-        "end": 50,
-        "startLoc": {
-          "line": 34,
-          "column": 6,
-          "position": 401
-        },
-        "endLoc": {
-          "line": 50,
-          "column": 9,
-          "position": 568
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 13,
-      "fragment": ");\n    graphicsMock = {\n      addRenderCallback,\n      start: jest.fn(),\n      stop: jest.fn(),\n      getCamera: jest.fn(() => ({})),\n      getScene: jest.fn(() => ({ children: [] })),\n      highlightSelection: jest.fn(),\n      flashCollision: jest.fn(),\n      attachVisualEffects: jest.fn(),\n    };\n\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SimulationControls.test.ts",
-        "start": 71,
-        "end": 83,
-        "startLoc": {
-          "line": 71,
-          "column": 2,
-          "position": 738
-        },
-        "endLoc": {
-          "line": 83,
-          "column": 1,
-          "position": 858
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 59,
-        "end": 70,
-        "startLoc": {
-          "line": 59,
-          "column": 2,
-          "position": 639
-        },
-        "endLoc": {
-          "line": 70,
-          "column": 5,
-          "position": 759
-        }
-      }
-    },
     {
       "format": "typescript",
       "lines": 6,
@@ -2808,150 +2676,6 @@
     {
       "format": "typescript",
       "lines": 8,
-      "fragment": "import { Studio } from \"@studio/Studio\";\n\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getScene",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 1,
-        "end": 8,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 8,
-          "column": 9,
-          "position": 83
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SimulationControls.test.ts",
-        "start": 1,
-        "end": 9,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 9,
-          "column": 10,
-          "position": 85
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 11,
-      "fragment": "),\n    attachVisualEffects: jest.fn(),\n  })),\n}));\n\njest.mock(\"@core/PhysicsEngine\", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 11,
-        "end": 21,
-        "startLoc": {
-          "line": 11,
-          "column": 2,
-          "position": 120
-        },
-        "endLoc": {
-          "line": 21,
-          "column": 1,
-          "position": 229
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 12,
-        "end": 10,
-        "startLoc": {
-          "line": 12,
-          "column": 2,
-          "position": 150
-        },
-        "endLoc": {
-          "line": 10,
-          "column": 2,
-          "position": 108
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": "),\n  })),\n}));\n\njest.mock(\"@core/UIManager\");\njest.mock(\"@core/World\", () => ({\n  World: jest.fn().mockImplementation(() => ({\n    addEntity: jest.fn(),\n    getEntities: jest.fn(() => []),\n    removeEntity",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 22,
-        "end": 31,
-        "startLoc": {
-          "line": 22,
-          "column": 2,
-          "position": 236
-        },
-        "endLoc": {
-          "line": 31,
-          "column": 13,
-          "position": 324
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 22,
-        "end": 31,
-        "startLoc": {
-          "line": 22,
-          "column": 2,
-          "position": 272
-        },
-        "endLoc": {
-          "line": 31,
-          "column": 10,
-          "position": 360
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 19,
-      "fragment": "\njest.mock(\"@core/RenderOrchestrator\", () => ({\n  RenderOrchestrator: jest\n    .fn()\n    .mockImplementation(() => ({ update: jest.fn() })),\n}));\njest.mock(\"@core/VisibilityOrchestrator\");\njest.mock(\"@core/PluginRegistry\", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\n/**\n * Scene Interaction spec:\n * - Expect ability to select an entity by id and emit event 'entity-selected' with { id }\n * - Expect ability to reset scene which clears world entities and removes meshes, emitting 'scene-reset'\n */",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 35,
-        "end": 53,
-        "startLoc": {
-          "line": 35,
-          "column": 1,
-          "position": 356
-        },
-        "endLoc": {
-          "line": 53,
-          "column": 4,
-          "position": 504
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 36,
-        "end": 50,
-        "startLoc": {
-          "line": 36,
-          "column": 2,
-          "position": 420
-        },
-        "endLoc": {
-          "line": 50,
-          "column": 9,
-          "position": 568
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
       "fragment": ",\n    };\n    graphicsMock = {\n      addRenderCallback: jest.fn(),\n      start: jest.fn(),\n      stop: jest.fn(),\n      getScene: jest.fn(() => scene),\n      highlightSelection",
       "tokens": 0,
       "firstFile": {
@@ -2987,42 +2711,6 @@
     },
     {
       "format": "typescript",
-      "lines": 9,
-      "fragment": ": jest.fn(),\n      attachVisualEffects: jest.fn(),\n    };\n    (\n      require(\"@core/GraphicsManager\") as any\n    ).GraphicsManager.mockImplementation(() => graphicsMock);\n\n    studio = new Studio();\n    await",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 69,
-        "end": 77,
-        "startLoc": {
-          "line": 69,
-          "column": 19,
-          "position": 665
-        },
-        "endLoc": {
-          "line": 77,
-          "column": 6,
-          "position": 732
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 67,
-        "end": 75,
-        "startLoc": {
-          "line": 67,
-          "column": 15,
-          "position": 735
-        },
-        "endLoc": {
-          "line": 75,
-          "column": 6,
-          "position": 802
-        }
-      }
-    },
-    {
-      "format": "typescript",
       "lines": 8,
       "fragment": "import { Studio } from \"@studio/Studio\";\n\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getScene: jest.fn(() => ({ ",
       "tokens": 0,
@@ -3042,7 +2730,7 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/SimulationControls.test.ts",
+        "name": "test/studio/SceneInteraction.test.ts",
         "start": 1,
         "end": 9,
         "startLoc": {
@@ -3078,13 +2766,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 15,
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 14,
         "end": 21,
         "startLoc": {
-          "line": 15,
+          "line": 14,
           "column": 2,
-          "position": 173
+          "position": 143
         },
         "endLoc": {
           "line": 21,
@@ -3095,17 +2783,53 @@
     },
     {
       "format": "typescript",
-      "lines": 31,
-      "fragment": "),\n  })),\n}));\n\njest.mock(\"@core/UIManager\");\njest.mock(\"@core/World\", () => ({\n  World: jest.fn().mockImplementation(() => ({\n    addEntity: jest.fn(),\n    getEntities: jest.fn(() => []),\n    addSystem: jest.fn(),\n    getSystems: jest.fn(() => []),\n    run: jest.fn(),\n  })),\n}));\njest.mock(\"@core/RenderOrchestrator\", () => ({\n  RenderOrchestrator: jest\n    .fn()\n    .mockImplementation(() => ({ update: jest.fn() })),\n}));\njest.mock(\"@core/VisibilityOrchestrator\");\njest.mock(\"@core/PluginRegistry\", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\n/**\n * Physics Settings spec: After start, Studio should expose UI method invocation that triggers\n * physics-settings-changed when gravity or timestep updated.\n */",
+      "lines": 10,
+      "fragment": "),\n  })),\n}));\n\njest.mock(\"@core/UIManager\");\njest.mock(\"@core/World\", () => ({\n  World: jest.fn().mockImplementation(() => ({\n    addEntity: jest.fn(),\n    getEntities: jest.fn(() => []),\n    addSystem",
       "tokens": 0,
       "firstFile": {
         "name": "test/studio/PhysicsSettings.test.ts",
         "start": 31,
-        "end": 61,
+        "end": 40,
         "startLoc": {
           "line": 31,
           "column": 3,
           "position": 417
+        },
+        "endLoc": {
+          "line": 40,
+          "column": 10,
+          "position": 505
+        }
+      },
+      "secondFile": {
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 22,
+        "end": 31,
+        "startLoc": {
+          "line": 22,
+          "column": 2,
+          "position": 236
+        },
+        "endLoc": {
+          "line": 31,
+          "column": 13,
+          "position": 324
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 18,
+      "fragment": "\njest.mock(\"@core/RenderOrchestrator\", () => ({\n  RenderOrchestrator: jest\n    .fn()\n    .mockImplementation(() => ({ update: jest.fn() })),\n}));\njest.mock(\"@core/VisibilityOrchestrator\");\njest.mock(\"@core/PluginRegistry\", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\n/**\n * Physics Settings spec: After start, Studio should expose UI method invocation that triggers\n * physics-settings-changed when gravity or timestep updated.\n */",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/studio/PhysicsSettings.test.ts",
+        "start": 44,
+        "end": 61,
+        "startLoc": {
+          "line": 44,
+          "column": 2,
+          "position": 554
         },
         "endLoc": {
           "line": 61,
@@ -3114,18 +2838,18 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 22,
-        "end": 50,
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 35,
+        "end": 53,
         "startLoc": {
-          "line": 22,
-          "column": 2,
-          "position": 272
+          "line": 35,
+          "column": 1,
+          "position": 356
         },
         "endLoc": {
-          "line": 50,
-          "column": 9,
-          "position": 568
+          "line": 53,
+          "column": 4,
+          "position": 504
         }
       }
     },
@@ -3239,37 +2963,37 @@
     },
     {
       "format": "typescript",
-      "lines": 12,
-      "fragment": "\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera: jest.fn(() => ({})),\n    getScene: jest.fn(() => ({ children: [] })),\n    highlightSelection: jest.fn(),\n    flashCollision: jest.fn(),\n    attachVisualEffects: jest.fn(),\n    ",
+      "lines": 7,
+      "fragment": "\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera",
       "tokens": 0,
       "firstFile": {
         "name": "test/studio/FallbackPluginRegistration.test.ts",
         "start": 4,
-        "end": 15,
+        "end": 10,
         "startLoc": {
           "line": 4,
           "column": 78,
           "position": 28
         },
         "endLoc": {
-          "line": 15,
-          "column": 5,
-          "position": 177
+          "line": 10,
+          "column": 10,
+          "position": 98
         }
       },
       "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 3,
-        "end": 14,
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 2,
+        "end": 8,
         "startLoc": {
-          "line": 3,
-          "column": 39,
-          "position": 15
+          "line": 2,
+          "column": 1,
+          "position": 13
         },
         "endLoc": {
-          "line": 14,
-          "column": 3,
-          "position": 164
+          "line": 8,
+          "column": 9,
+          "position": 83
         }
       }
     },
@@ -3294,13 +3018,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 13,
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 12,
         "end": 12,
         "startLoc": {
-          "line": 13,
+          "line": 12,
           "column": 20,
-          "position": 155
+          "position": 125
         },
         "endLoc": {
           "line": 12,
@@ -3330,18 +3054,18 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
+        "name": "test/studio/SceneInteraction.test.ts",
         "start": 26,
-        "end": 33,
+        "end": 42,
         "startLoc": {
           "line": 26,
           "column": 2,
-          "position": 294
+          "position": 258
         },
         "endLoc": {
-          "line": 33,
+          "line": 42,
           "column": 4,
-          "position": 389
+          "position": 534
         }
       }
     },
@@ -3510,7 +3234,7 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/SimulationControls.test.ts",
+        "name": "test/studio/SceneInteraction.test.ts",
         "start": 1,
         "end": 11,
         "startLoc": {
@@ -3548,16 +3272,16 @@
       "secondFile": {
         "name": "test/studio/SceneInteraction.test.ts",
         "start": 10,
-        "end": 18,
+        "end": 17,
         "startLoc": {
           "line": 10,
           "column": 7,
           "position": 108
         },
         "endLoc": {
-          "line": 18,
+          "line": 17,
           "column": 2,
-          "position": 208
+          "position": 178
         }
       }
     },
@@ -3582,18 +3306,18 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/SimulationControls.test.ts",
-        "start": 29,
-        "end": 35,
+        "name": "test/studio/PhysicsSettings.test.ts",
+        "start": 39,
+        "end": 45,
         "startLoc": {
-          "line": 29,
+          "line": 39,
           "column": 2,
-          "position": 354
+          "position": 501
         },
         "endLoc": {
-          "line": 35,
+          "line": 45,
           "column": 5,
-          "position": 408
+          "position": 555
         }
       }
     },
@@ -3620,16 +3344,16 @@
       "secondFile": {
         "name": "test/studio/SceneInteraction.test.ts",
         "start": 32,
-        "end": 43,
+        "end": 42,
         "startLoc": {
           "line": 32,
           "column": 6,
           "position": 336
         },
         "endLoc": {
-          "line": 43,
+          "line": 42,
           "column": 5,
-          "position": 487
+          "position": 423
         }
       }
     },
@@ -4139,6 +3863,186 @@
     },
     {
       "format": "typescript",
+      "lines": 11,
+      "fragment": ", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera: jest.fn(() => ({})),\n    getScene: jest.fn(() => ({ children: [] })),\n    highlightSelection: jest.fn(),\n    flashCollision: jest.fn(),\n    attachVisualEffects: jest.fn(),\n  ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/studioTestHarness.ts",
+        "start": 16,
+        "end": 26,
+        "startLoc": {
+          "line": 16,
+          "column": 24,
+          "position": 24
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 3,
+          "position": 167
+        }
+      },
+      "secondFile": {
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 3,
+        "end": 15,
+        "startLoc": {
+          "line": 3,
+          "column": 24,
+          "position": 19
+        },
+        "endLoc": {
+          "line": 15,
+          "column": 5,
+          "position": 177
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({})),\n    step: jest.fn(),\n  ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/studioTestHarness.ts",
+        "start": 29,
+        "end": 35,
+        "startLoc": {
+          "line": 29,
+          "column": 22,
+          "position": 184
+        },
+        "endLoc": {
+          "line": 35,
+          "column": 3,
+          "position": 278
+        }
+      },
+      "secondFile": {
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 16,
+        "end": 12,
+        "startLoc": {
+          "line": 16,
+          "column": 22,
+          "position": 151
+        },
+        "endLoc": {
+          "line": 12,
+          "column": 5,
+          "position": 124
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", () => ({\n  World: jest.fn().mockImplementation(() => ({\n    addEntity: jest.fn(),\n    getEntities: jest.fn(() => []),\n    addSystem: jest.fn(),\n    getSystems: jest.fn(() => []),\n    run: jest.fn(),\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/studioTestHarness.ts",
+        "start": 40,
+        "end": 47,
+        "startLoc": {
+          "line": 40,
+          "column": 14,
+          "position": 304
+        },
+        "endLoc": {
+          "line": 47,
+          "column": 5,
+          "position": 403
+        }
+      },
+      "secondFile": {
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 27,
+        "end": 43,
+        "startLoc": {
+          "line": 27,
+          "column": 14,
+          "position": 264
+        },
+        "endLoc": {
+          "line": 43,
+          "column": 3,
+          "position": 544
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\nexport",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/studioTestHarness.ts",
+        "start": 57,
+        "end": 64,
+        "startLoc": {
+          "line": 57,
+          "column": 23,
+          "position": 495
+        },
+        "endLoc": {
+          "line": 64,
+          "column": 7,
+          "position": 571
+        }
+      },
+      "secondFile": {
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 42,
+        "end": 53,
+        "startLoc": {
+          "line": 42,
+          "column": 23,
+          "position": 428
+        },
+        "endLoc": {
+          "line": 53,
+          "column": 4,
+          "position": 504
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "{\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera: jest.fn(() => ({})),\n    getScene: jest.fn(() => ({ children: [] })),\n    highlightSelection: jest.fn(),\n    flashCollision: jest.fn(),\n    attachVisualEffects: jest.fn(),\n  };",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/studioTestHarness.ts",
+        "start": 71,
+        "end": 80,
+        "startLoc": {
+          "line": 71,
+          "column": 2,
+          "position": 632
+        },
+        "endLoc": {
+          "line": 80,
+          "column": 2,
+          "position": 749
+        }
+      },
+      "secondFile": {
+        "name": "test/studio/FallbackPluginRegistration.test.ts",
+        "start": 6,
+        "end": 26,
+        "startLoc": {
+          "line": 6,
+          "column": 2,
+          "position": 62
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 2,
+          "position": 169
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 9,
       "fragment": ", () => {\n  let world: World;\n  beforeEach(() => {\n    world = new World();\n  });\n\n  function makeEntity(i: number): Entity {\n    const e = new Entity();\n    e.addComponent(new Position",
       "tokens": 0,
@@ -4590,13 +4494,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 3,
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 2,
         "end": 19,
         "startLoc": {
-          "line": 3,
-          "column": 39,
-          "position": 15
+          "line": 2,
+          "column": 1,
+          "position": 13
         },
         "endLoc": {
           "line": 19,
@@ -4626,13 +4530,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 13,
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 12,
         "end": 23,
         "startLoc": {
-          "line": 13,
+          "line": 12,
           "column": 2,
-          "position": 161
+          "position": 131
         },
         "endLoc": {
           "line": 23,
@@ -4644,7 +4548,7 @@
     {
       "format": "typescript",
       "lines": 15,
-      "fragment": ");\njest.mock(\"@core/RenderOrchestrator\", () => ({\n  RenderOrchestrator: jest\n    .fn()\n    .mockImplementation(() => ({ update: jest.fn() })),\n}));\njest.mock(\"@core/VisibilityOrchestrator\");\njest.mock(\"@core/PluginRegistry\", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\ndescribe(\"Rigid Body Plugin - UI Interaction Validation\"",
+      "fragment": ");\njest.mock(\"@core/RenderOrchestrator\", () => ({\n  RenderOrchestrator: jest\n    .fn()\n    .mockImplementation(() => ({ update: jest.fn() })),\n}));\njest.mock(\"@core/VisibilityOrchestrator\");\njest.mock(\"@core/PluginRegistry\", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\ndescribe",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
@@ -4657,23 +4561,23 @@
         },
         "endLoc": {
           "line": 62,
-          "column": 48,
-          "position": 539
+          "column": 9,
+          "position": 537
         }
       },
       "secondFile": {
-        "name": "test/studio/StartSimulationButton.test.ts",
-        "start": 36,
-        "end": 50,
+        "name": "test/studio/PhysicsSettings.test.ts",
+        "start": 44,
+        "end": 53,
         "startLoc": {
-          "line": 36,
+          "line": 44,
           "column": 2,
-          "position": 418
+          "position": 552
         },
         "endLoc": {
-          "line": 50,
-          "column": 30,
-          "position": 570
+          "line": 53,
+          "column": 4,
+          "position": 504
         }
       }
     },
@@ -9127,17 +9031,17 @@
       },
       "secondFile": {
         "name": "test/studio/VelocityVectors.test.ts",
-        "start": 56,
-        "end": 62,
+        "start": 54,
+        "end": 60,
         "startLoc": {
-          "line": 56,
+          "line": 54,
           "column": 20,
-          "position": 441
+          "position": 435
         },
         "endLoc": {
-          "line": 62,
+          "line": 60,
           "column": 2,
-          "position": 505
+          "position": 499
         }
       }
     },

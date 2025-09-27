@@ -1,26 +1,18 @@
+// Import harness first so its centralized mocks apply before Studio import side effects.
+import "../helpers/studioTestHarness";
 import { Studio } from "@studio/Studio";
+import { createTestStudio } from "../helpers/studioTestHarness";
 
-jest.mock("@core/GraphicsManager", () => ({
-  GraphicsManager: jest.fn().mockImplementation(() => ({
-    addRenderCallback: jest.fn(),
-    start: jest.fn(),
-    stop: jest.fn(),
-    getScene: jest.fn(() => ({ children: [], remove: jest.fn() })),
-    attachVisualEffects: jest.fn(),
-  })),
-}));
-
-// PhysicsEngine mock with gravity/timestep application tracking
+// Track physics settings via patched engine instance (override after harness mock)
 let appliedGravity: { x: number; y: number; z: number } | null = null;
 let appliedTimestep: number | null = null;
 
-jest.mock("@core/PhysicsEngine", () => ({
-  PhysicsEngine: jest.fn().mockImplementation(() => ({
+// Override PhysicsEngine mock implementation to add tracking of gravity/timestep mutations.
+(require("@core/PhysicsEngine") as any).PhysicsEngine.mockImplementation(
+  () => ({
     init: jest.fn().mockResolvedValue(undefined),
     isInitialized: jest.fn(() => true),
-    getWorld: jest.fn(() => ({
-      /* world */
-    })),
+    getWorld: jest.fn(() => ({})),
     setGravity: jest.fn((g: any) => {
       appliedGravity = g;
     }),
@@ -29,31 +21,8 @@ jest.mock("@core/PhysicsEngine", () => ({
       appliedTimestep = dt;
     }),
     getTimestep: jest.fn(() => appliedTimestep ?? 1 / 60),
-  })),
-}));
-
-jest.mock("@core/UIManager");
-jest.mock("@core/World", () => ({
-  World: jest.fn().mockImplementation(() => ({
-    addEntity: jest.fn(),
-    getEntities: jest.fn(() => []),
-    addSystem: jest.fn(),
-    getSystems: jest.fn(() => []),
-    run: jest.fn(),
-  })),
-}));
-jest.mock("@core/RenderOrchestrator", () => ({
-  RenderOrchestrator: jest
-    .fn()
-    .mockImplementation(() => ({ update: jest.fn() })),
-}));
-jest.mock("@core/VisibilityOrchestrator");
-jest.mock("@core/PluginRegistry", () => ({
-  PluginRegistry: jest.fn().mockImplementation(() => ({
-    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-    getPlugins: jest.fn(() => []),
-  })),
-}));
+  }),
+);
 
 /**
  * Physics Settings spec: After start, Studio should expose UI method invocation that triggers
@@ -61,35 +30,24 @@ jest.mock("@core/PluginRegistry", () => ({
  */
 describe("Physics Settings", () => {
   let studio: Studio;
-
   beforeEach(async () => {
     appliedGravity = null;
     appliedTimestep = null;
-    // We'll intercept UIManager instance after creation to call our simulated bindings.
     const uiImpl = require("@core/UIManager");
-    // Enhance mock to capture setupPhysicsSettings callback object
-    const _original = uiImpl.UIManager;
     const controlCapture: any = {};
     (uiImpl.UIManager as any) = jest.fn().mockImplementation(() => {
-      return new (class {
-        private physicsCb: any;
-        getPane() {
-          return {};
-        }
-        setupPluginSelection() {}
-        setupApplicationSettings() {}
-        setupSimulationControls() {}
-        setupPhysicsSettings(api: any) {
-          this.physicsCb = api;
+      return {
+        getPane: () => ({}),
+        setupPluginSelection: jest.fn(),
+        setupApplicationSettings: jest.fn(),
+        setupSimulationControls: jest.fn(),
+        setupPhysicsSettings: (api: any) => {
           controlCapture.api = api;
-        }
-        setupDemoScenes() {}
-      })();
+        },
+        setupDemoScenes: jest.fn(),
+      };
     });
-
-    studio = new Studio();
-    await studio.start();
-    // Provide capture for tests
+    ({ studio } = await createTestStudio());
     (studio as any).__physicsSettingsApi = controlCapture.api;
   });
 

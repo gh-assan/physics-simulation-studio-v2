@@ -1,9 +1,6 @@
-import { Entity } from "@core/Entity";
-import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
-import { Position } from "@plugins/rigid-body/components/Position";
-import { Rotation } from "@plugins/rigid-body/components/Rotation";
 import { Studio } from "@studio/Studio";
+import { createDeterministicEntityCreationService } from "../helpers/entityCreationService";
 
 /**
  * Collision Highlight Spec:
@@ -19,30 +16,8 @@ describe("Collision Highlighting", () => {
   beforeEach(async () => {
     studio = new Studio();
     await studio.start();
-    const svc: IEntityCreationService = {
-      getName: () => "TestCreationService",
-      supports: () => true,
-      createPhysicsObject: (params: any) => {
-        const entity = new Entity();
-        entity.addComponent(
-          new Position(params.position.x, params.position.y, params.position.z),
-        );
-        entity.addComponent(
-          new Rotation(
-            params.rotation.x,
-            params.rotation.y,
-            params.rotation.z,
-            params.rotation.w,
-          ),
-        );
-        entity.addComponent(
-          new PhysicsBody(params.mass, params.friction, params.restitution),
-        );
-        params.world.addEntity(entity);
-        return entity;
-      },
-    };
-    (studio.ui as any).setEntityCreationService(svc);
+    const testCreationService = createDeterministicEntityCreationService();
+    (studio.ui as any).setEntityCreationService(testCreationService);
     await (studio as any).buildScene("tower", {
       rows: 1,
       blocksPerRow: 2,
@@ -55,7 +30,7 @@ describe("Collision Highlighting", () => {
 
   it("temporarily flashes collided meshes", async () => {
     const entities = studio.world.getEntities();
-    const dynamic = entities.filter((e) => {
+    const dynamic = entities.filter((e: any) => {
       const pb: any = e.getComponent(PhysicsBody as any);
       return pb && pb.mass !== Infinity;
     });

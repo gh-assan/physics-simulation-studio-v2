@@ -171,6 +171,7 @@ export class GraphicsManager implements IGraphicsManager {
     this.removeMeshInternal(id);
   }
 
+  /** Generic mesh transform update kept for backwards compatibility. */
   public updateMesh(
     id: string,
     position: { x: number; y: number; z: number },
@@ -244,17 +245,16 @@ export class GraphicsManager implements IGraphicsManager {
     return mesh;
   }
 
+  /** Public API: physics object removal delegates to shared mesh removal helper. */
   public removePhysicsObject(id: string): void {
-    // API retained for backwards compatibility; delegate to shared helper
     this.removeMeshInternal(id);
   }
-
+  /** Public API: update object transform delegates to shared transform helper. */
   public updateObjectTransform(
     id: string,
     position: { x: number; y: number; z: number },
     rotation: { x: number; y: number; z: number; w: number },
   ): void {
-    // Delegate to shared transform helper
     this.setTransform(id, position, rotation);
   }
 

@@ -19,7 +19,10 @@ import { Rotation } from "@plugins/rigid-body/components/Rotation";
 import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
 import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 // Test helper DSL to eliminate duplication in invalid parameter loops
-import { expectValidationError, generateSchemaTestCases } from "../../../../../test/helpers/schemaHelpers"; // relative path to test helpers root
+import {
+  expectValidationError,
+  generateSchemaTestCases,
+} from "../../../../../test/helpers/schemaHelpers"; // relative path to test helpers root
 
 describe("Rigid Body Plugin - Schema Negative Tests", () => {
   let world: World;

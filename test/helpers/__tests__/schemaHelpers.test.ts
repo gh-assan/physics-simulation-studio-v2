@@ -18,7 +18,11 @@ describe("schemaHelpers", () => {
         },
       });
       expect(cases).toHaveLength(3);
-      expect(cases.map((c) => c.name)).toEqual(["mass: 0", "mass: -1", "mass: -0.5"]);
+      expect(cases.map((c) => c.name)).toEqual([
+        "mass: 0",
+        "mass: -1",
+        "mass: -0.5",
+      ]);
     });
 
     it("supports custom name formatter", () => {
@@ -31,12 +35,15 @@ describe("schemaHelpers", () => {
           if (r > 1) throw new Error("restitution must be in [0,1]");
         },
       });
-      expect(cases.map((c) => c.name)).toEqual(["rest invalid -> 1.1", "rest invalid -> 2"]);
+      expect(cases.map((c) => c.name)).toEqual([
+        "rest invalid -> 1.1",
+        "rest invalid -> 2",
+      ]);
     });
 
     it("passes context object through to factory when provided", () => {
       const ctx = { baseMass: 1 };
-  const cases = generateSchemaTestCases<number, { baseMass: number }>({
+      const cases = generateSchemaTestCases<number, { baseMass: number }>({
         field: "friction",
         values: [-0.1, -1],
         context: ctx,
@@ -51,15 +58,27 @@ describe("schemaHelpers", () => {
 
   describe("expectValidationError", () => {
     it("executes fn and asserts thrown message matches pattern", () => {
-      expect(() => expectValidationError(() => { throw new Error("mass must be > 0"); }, /mass must be > 0/)).not.toThrow();
+      expect(() =>
+        expectValidationError(() => {
+          throw new Error("mass must be > 0");
+        }, /mass must be > 0/),
+      ).not.toThrow();
     });
 
     it("throws informative error when function does not throw", () => {
-      expect(() => expectValidationError(() => { /* no throw */ }, /boom/)).toThrow(/Expected function to throw/);
+      expect(() =>
+        expectValidationError(() => {
+          /* no throw */
+        }, /boom/),
+      ).toThrow(/Expected function to throw/);
     });
 
     it("throws informative error when message mismatch", () => {
-      expect(() => expectValidationError(() => { throw new Error("wrong message"); }, /expected/)).toThrow(/Expected error message to match/);
+      expect(() =>
+        expectValidationError(() => {
+          throw new Error("wrong message");
+        }, /expected/),
+      ).toThrow(/Expected error message to match/);
     });
   });
 });

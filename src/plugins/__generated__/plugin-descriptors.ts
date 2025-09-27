@@ -2,7 +2,6 @@
    Run: npm run gen:plugins
    Deterministic output: alphabetical by id.
 */
-
 import { IPluginDescriptor } from "@interfaces/IPluginDescriptor";
 import { RigidBodyPlugin } from "@plugins/rigid-body";
 

@@ -24,15 +24,13 @@ jest.mock("@core/PhysicsEngine", () => ({
 
 jest.mock("@core/UIManager");
 jest.mock("@core/World", () => ({
-  World: jest
-    .fn()
-    .mockImplementation(() => ({
-      addEntity: jest.fn(),
-      getEntities: jest.fn(() => []),
-      addSystem: jest.fn(),
-      getSystems: jest.fn(() => []),
-      run: jest.fn(),
-    })),
+  World: jest.fn().mockImplementation(() => ({
+    addEntity: jest.fn(),
+    getEntities: jest.fn(() => []),
+    addSystem: jest.fn(),
+    getSystems: jest.fn(() => []),
+    run: jest.fn(),
+  })),
 }));
 jest.mock("@core/RenderOrchestrator", () => ({
   RenderOrchestrator: jest
@@ -41,12 +39,10 @@ jest.mock("@core/RenderOrchestrator", () => ({
 }));
 jest.mock("@core/VisibilityOrchestrator");
 jest.mock("@core/PluginRegistry", () => ({
-  PluginRegistry: jest
-    .fn()
-    .mockImplementation(() => ({
-      autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-      getPlugins: jest.fn(() => []),
-    })),
+  PluginRegistry: jest.fn().mockImplementation(() => ({
+    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
+    getPlugins: jest.fn(() => []),
+  })),
 }));
 
 /**

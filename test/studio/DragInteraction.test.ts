@@ -38,13 +38,11 @@ describe("Drag Interaction", () => {
       GraphicsManager: jest.fn().mockImplementation(() => graphicsMock),
     }));
     jest.doMock("@core/PhysicsEngine", () => ({
-      PhysicsEngine: jest
-        .fn()
-        .mockImplementation(() => ({
-          init: jest.fn().mockResolvedValue(undefined),
-          isInitialized: jest.fn(() => true),
-          getWorld: jest.fn(() => ({})),
-        })),
+      PhysicsEngine: jest.fn().mockImplementation(() => ({
+        init: jest.fn().mockResolvedValue(undefined),
+        isInitialized: jest.fn(() => true),
+        getWorld: jest.fn(() => ({})),
+      })),
     }));
     jest.doMock("@core/UIManager");
     jest.doMock("@core/World", () => ({
@@ -59,12 +57,10 @@ describe("Drag Interaction", () => {
     }));
     jest.doMock("@core/VisibilityOrchestrator");
     jest.doMock("@core/PluginRegistry", () => ({
-      PluginRegistry: jest
-        .fn()
-        .mockImplementation(() => ({
-          autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-          getPlugins: jest.fn(() => []),
-        })),
+      PluginRegistry: jest.fn().mockImplementation(() => ({
+        autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
+        getPlugins: jest.fn(() => []),
+      })),
     }));
 
     const { Studio: Fresh } = await import("@studio/Studio");

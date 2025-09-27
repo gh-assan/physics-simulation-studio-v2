@@ -44,22 +44,18 @@ describe("Studio Safe Scene Reset (expected FAIL until infrastructure preserved)
       GraphicsManager: jest.fn().mockImplementation(() => graphicsMock),
     }));
     jest.doMock("@core/PhysicsEngine", () => ({
-      PhysicsEngine: jest
-        .fn()
-        .mockImplementation(() => ({
-          init: jest.fn().mockResolvedValue(undefined),
-          isInitialized: jest.fn(() => true),
-          getWorld: jest.fn(() => ({})),
-        })),
+      PhysicsEngine: jest.fn().mockImplementation(() => ({
+        init: jest.fn().mockResolvedValue(undefined),
+        isInitialized: jest.fn(() => true),
+        getWorld: jest.fn(() => ({})),
+      })),
     }));
     jest.doMock("@core/UIManager");
     jest.doMock("@core/World", () => ({
-      World: jest
-        .fn()
-        .mockImplementation(() => ({
-          clear: jest.fn(),
-          getEntities: jest.fn(() => []),
-        })),
+      World: jest.fn().mockImplementation(() => ({
+        clear: jest.fn(),
+        getEntities: jest.fn(() => []),
+      })),
     }));
     jest.doMock("@core/RenderOrchestrator", () => ({
       RenderOrchestrator: jest
@@ -68,12 +64,10 @@ describe("Studio Safe Scene Reset (expected FAIL until infrastructure preserved)
     }));
     jest.doMock("@core/VisibilityOrchestrator");
     jest.doMock("@core/PluginRegistry", () => ({
-      PluginRegistry: jest
-        .fn()
-        .mockImplementation(() => ({
-          autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-          getPlugins: jest.fn(() => []),
-        })),
+      PluginRegistry: jest.fn().mockImplementation(() => ({
+        autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
+        getPlugins: jest.fn(() => []),
+      })),
     }));
     const { Studio: Fresh } = await import("@studio/Studio");
     studio = new Fresh();

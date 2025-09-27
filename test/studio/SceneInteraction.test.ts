@@ -40,12 +40,10 @@ jest.mock("@core/RenderOrchestrator", () => ({
 }));
 jest.mock("@core/VisibilityOrchestrator");
 jest.mock("@core/PluginRegistry", () => ({
-  PluginRegistry: jest
-    .fn()
-    .mockImplementation(() => ({
-      autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-      getPlugins: jest.fn(() => []),
-    })),
+  PluginRegistry: jest.fn().mockImplementation(() => ({
+    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
+    getPlugins: jest.fn(() => []),
+  })),
 }));
 
 /**

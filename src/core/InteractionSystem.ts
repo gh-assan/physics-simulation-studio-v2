@@ -12,9 +12,7 @@ export interface IInteractionSystemDeps {
     getScene: () => any;
     getCamera: () => any;
     highlightSelection?: (id: string | null) => void;
-    getMesh?: (
-      id: string,
-    ) =>
+    getMesh?: (id: string) =>
       | {
           position: {
             x: number;

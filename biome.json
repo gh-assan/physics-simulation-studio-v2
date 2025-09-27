@@ -6,7 +6,14 @@
     "experimentalScannerIgnores": ["dist/**", "coverage/**", "node_modules/**"]
   },
   "linter": {
-    "enabled": false
+    "enabled": true,
+    "rules": {
+      "recommended": false,
+      "correctness": {
+        "noUnusedVariables": "error"
+      },
+      "style": {}
+    }
   },
   "formatter": {
     "enabled": true,

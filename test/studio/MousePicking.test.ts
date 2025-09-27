@@ -64,12 +64,10 @@ describe("Mouse Picking", () => {
     }));
     jest.doMock("@core/VisibilityOrchestrator");
     jest.doMock("@core/PluginRegistry", () => ({
-      PluginRegistry: jest
-        .fn()
-        .mockImplementation(() => ({
-          autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-          getPlugins: jest.fn(() => []),
-        })),
+      PluginRegistry: jest.fn().mockImplementation(() => ({
+        autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
+        getPlugins: jest.fn(() => []),
+      })),
     }));
 
     const { Studio: FreshStudio } = await import("../../src/studio/Studio");

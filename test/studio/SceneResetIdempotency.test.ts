@@ -63,13 +63,11 @@ describe("Studio.resetScene idempotency", () => {
       GraphicsManager: jest.fn().mockImplementation(() => graphics),
     }));
     jest.doMock("@core/PhysicsEngine", () => ({
-      PhysicsEngine: jest
-        .fn()
-        .mockImplementation(() => ({
-          init: jest.fn().mockResolvedValue(undefined),
-          isInitialized: jest.fn(() => true),
-          getWorld: jest.fn(() => ({})),
-        })),
+      PhysicsEngine: jest.fn().mockImplementation(() => ({
+        init: jest.fn().mockResolvedValue(undefined),
+        isInitialized: jest.fn(() => true),
+        getWorld: jest.fn(() => ({})),
+      })),
     }));
     jest.doMock("@core/UIManager", () => ({
       UIManager: jest.fn().mockImplementation(() => ({
@@ -87,12 +85,10 @@ describe("Studio.resetScene idempotency", () => {
       })),
     }));
     jest.doMock("@core/World", () => ({
-      World: jest
-        .fn()
-        .mockImplementation(() => ({
-          clear: jest.fn(),
-          getEntities: jest.fn(() => []),
-        })),
+      World: jest.fn().mockImplementation(() => ({
+        clear: jest.fn(),
+        getEntities: jest.fn(() => []),
+      })),
     }));
     jest.doMock("@core/RenderOrchestrator", () => ({
       RenderOrchestrator: jest
@@ -101,21 +97,17 @@ describe("Studio.resetScene idempotency", () => {
     }));
     jest.doMock("@core/VisibilityOrchestrator");
     jest.doMock("@core/PluginRegistry", () => ({
-      PluginRegistry: jest
-        .fn()
-        .mockImplementation(() => ({
-          autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-          getPlugins: jest.fn(() => []),
-          getEntityCreationServices: jest.fn(() => []),
-        })),
+      PluginRegistry: jest.fn().mockImplementation(() => ({
+        autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
+        getPlugins: jest.fn(() => []),
+        getEntityCreationServices: jest.fn(() => []),
+      })),
     }));
     jest.doMock("@core/VisualEffectsSystem", () => ({
-      VisualEffectsSystem: jest
-        .fn()
-        .mockImplementation(() => ({
-          update: jest.fn(),
-          flashCollision: jest.fn(),
-        })),
+      VisualEffectsSystem: jest.fn().mockImplementation(() => ({
+        update: jest.fn(),
+        flashCollision: jest.fn(),
+      })),
     }));
 
     const { Studio: Fresh } = await import("@studio/Studio");

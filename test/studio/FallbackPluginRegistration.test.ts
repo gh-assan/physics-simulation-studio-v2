@@ -31,12 +31,10 @@ jest.mock("@core/PhysicsEngine", () => ({
 }));
 
 jest.mock("@core/RenderOrchestrator", () => ({
-  RenderOrchestrator: jest
-    .fn()
-    .mockImplementation(() => ({
-      update: jest.fn(),
-      registerRenderer: jest.fn(),
-    })),
+  RenderOrchestrator: jest.fn().mockImplementation(() => ({
+    update: jest.fn(),
+    registerRenderer: jest.fn(),
+  })),
 }));
 jest.mock("@core/VisibilityOrchestrator");
 

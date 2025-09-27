@@ -53,7 +53,7 @@ describe("World Removal & Serialization (Phase 4)", () => {
 
   test("serialize and deserialize round-trip", () => {
     const e1 = makeEntity(5);
-    const e2 = makeEntity(7);
+    const _e2 = makeEntity(7);
     const snapshot = world.serialize();
     expect(snapshot.entities.length).toBe(2);
     // Clear and restore

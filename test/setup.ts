@@ -72,8 +72,8 @@ jest.mock("three/examples/jsm/controls/OrbitControls", () => ({
 
 // Filter & aggregate noisy known warnings while preserving meaningful ones
 const originalWarn = console.warn;
-const warnCounts: Record<string, number> = {};
-const AGGREGATE_REPEAT_THRESHOLD = 3;
+const _warnCounts: Record<string, number> = {};
+const _AGGREGATE_REPEAT_THRESHOLD = 3;
 const suppressedPatterns: {
   test: (msg: string) => boolean;
   aggregate?: boolean;

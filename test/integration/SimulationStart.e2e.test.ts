@@ -87,7 +87,7 @@ describe("E2E: Simulation Start Regression (Task16)", () => {
   afterEach(() => {
     try {
       studio.pause();
-    } catch (e) {
+    } catch (_e) {
       /* ignore pause errors in cleanup */
     }
   });

@@ -31,12 +31,12 @@ class MovementSystem extends System {
 }
 
 describe("ECS Core", () => {
-  let physicsWorld: PhysicsWorld; // Renamed
+  let _physicsWorld: PhysicsWorld; // Renamed
   let movementSystem: MovementSystem;
   let ecsWorld: World; // New instance for ECS World
 
   beforeEach(() => {
-    physicsWorld = new PhysicsWorld({ x: 0, y: 0, z: 0 }); // Mocked
+    _physicsWorld = new PhysicsWorld({ x: 0, y: 0, z: 0 }); // Mocked
     movementSystem = new MovementSystem();
     ecsWorld = new World(); // Initialize ECS World
   });

@@ -274,9 +274,9 @@ class IntegrationStabilityValidator {
 }
 
 describe("Rigid Body Plugin - Integration Stability Validation", () => {
-  let world: any;
-  let eventBus: ApplicationEventBus;
-  let adapter: PhysicsQueryAdapter;
+  let _world: any;
+  let _eventBus: ApplicationEventBus;
+  let _adapter: PhysicsQueryAdapter;
   let physicsSystem: any;
   let forceSystem: any;
   let entities: Entity[];
@@ -286,7 +286,7 @@ describe("Rigid Body Plugin - Integration Stability Validation", () => {
     entities = [];
     validator = new IntegrationStabilityValidator();
 
-    world = {
+    _world = {
       addEntity: jest.fn(),
       getEntities: jest.fn().mockReturnValue(entities),
       getEntitiesWithComponents: jest.fn().mockReturnValue(entities),
@@ -302,8 +302,8 @@ describe("Rigid Body Plugin - Integration Stability Validation", () => {
       clear: jest.fn(),
     };
 
-    eventBus = new ApplicationEventBus();
-    adapter = new PhysicsQueryAdapter();
+    _eventBus = new ApplicationEventBus();
+    _adapter = new PhysicsQueryAdapter();
 
     // Mock systems with execute (new API only)
     physicsSystem = {

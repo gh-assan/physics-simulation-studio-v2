@@ -30,7 +30,7 @@ export class VelocityVectorRenderer implements IRenderer {
       const vel = e.getComponent(Velocity);
       if (!pos || !rot || !vel) continue;
       stillPresent.add(e.id);
-      const magnitude = Math.sqrt(
+      const _magnitude = Math.sqrt(
         vel.linearX ** 2 + vel.linearY ** 2 + vel.linearZ ** 2,
       );
       // Create or update

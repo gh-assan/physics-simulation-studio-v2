@@ -8,7 +8,7 @@ import * as path from "path";
 
 describe("Architecture: No direct fs/path imports in core & studio runtime", () => {
   const projectRoot = path.resolve(__dirname, "../..");
-  const forbidden = ["fs", "path"];
+  const _forbidden = ["fs", "path"];
   const targetDirs = [
     path.join(projectRoot, "src", "core"),
     path.join(projectRoot, "src", "studio"),

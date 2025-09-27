@@ -252,7 +252,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
     }
 
     // Verify each frame has at most one collision between A and B
-    for (const [frame, events] of eventsByFrame) {
+    for (const [_frame, events] of eventsByFrame) {
       const uniquePairs = new Set<string>();
       for (const event of events) {
         if (!event.a || !event.b) continue;

@@ -61,7 +61,7 @@ describe("Object Creation UI", () => {
     expect(entities.length).toBe(1);
     const created = entities[0];
     const pos = created.getComponent(Position);
-    const rot = created.getComponent(Rotation);
+    const _rot = created.getComponent(Rotation);
     const body = created.getComponent(PhysicsBody);
     expect(pos).toBeDefined();
     expect(pos?.x).toBe(1);

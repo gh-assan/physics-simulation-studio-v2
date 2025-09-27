@@ -10,7 +10,8 @@
     "rules": {
       "recommended": false,
       "correctness": {
-        "noUnusedVariables": "error"
+        "noUnusedVariables": "error",
+        "noConstantCondition": "error"
       },
       "style": {}
     }

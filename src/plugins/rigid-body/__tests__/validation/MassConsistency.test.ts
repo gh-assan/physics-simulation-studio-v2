@@ -95,9 +95,9 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
   let validator: MassAwarePhysicsValidator;
 
   // Test tolerances
-  const ACCELERATION_EPSILON = 0.001;
+  const _ACCELERATION_EPSILON = 0.001;
   const VELOCITY_EPSILON = 0.01;
-  const MOMENTUM_EPSILON = 0.1;
+  const _MOMENTUM_EPSILON = 0.1;
 
   beforeEach(() => {
     validator = new MassAwarePhysicsValidator();

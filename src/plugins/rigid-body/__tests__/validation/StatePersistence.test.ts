@@ -324,7 +324,7 @@ describe("Rigid Body Plugin - State Persistence Validation", () => {
       }
 
       // Capture final state
-      const resumedState = validator.captureEntityState(entity);
+      const _resumedState = validator.captureEntityState(entity);
 
       // Validate that immutable properties are preserved (mass/friction/restitution) while allowing motion.
       expect(pausedState.physicsBody?.mass).toBe(
@@ -639,7 +639,7 @@ describe("Rigid Body Plugin - State Persistence Validation", () => {
       }
 
       // Pause (capture state to verify it doesn't change)
-      const midState = validator.captureEntityState(pausedEntity);
+      const _midState = validator.captureEntityState(pausedEntity);
 
       // Resume and complete
       for (let frame = 0; frame < 10; frame++) {
@@ -649,7 +649,7 @@ describe("Rigid Body Plugin - State Persistence Validation", () => {
       const pausedResumedState = validator.captureEntityState(pausedEntity);
 
       // Results should be identical (within tolerance)
-      const determinismComparison = validator.compareStates(
+      const _determinismComparison = validator.compareStates(
         continuousState,
         pausedResumedState,
         1e-6, // Slightly larger tolerance for accumulated floating-point differences

@@ -68,7 +68,7 @@ describe("Physics Settings", () => {
     // We'll intercept UIManager instance after creation to call our simulated bindings.
     const uiImpl = require("@core/UIManager");
     // Enhance mock to capture setupPhysicsSettings callback object
-    const original = uiImpl.UIManager;
+    const _original = uiImpl.UIManager;
     const controlCapture: any = {};
     (uiImpl.UIManager as any) = jest.fn().mockImplementation(() => {
       return new (class {

@@ -112,7 +112,7 @@ describe("Rigid Body Performance Thresholds", () => {
 
     // This test verifies the pattern - in real implementation,
     // we would use memory profiling to verify zero allocations
-    const initialMemory = (performance as any).memory?.usedJSHeapSize || 0;
+    const _initialMemory = (performance as any).memory?.usedJSHeapSize || 0;
 
     // Run physics updates
     const FRAME_COUNT = 60; // 1 second at 60fps

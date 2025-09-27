@@ -54,7 +54,7 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
       };
     }
     // Recreate ground plane only if absent (avoid duplicate on first build while still restoring after a reset)
-    let groundEnsured = false;
+    let _groundEnsured = false;
     try {
       if (_context.world) {
         const world = _context.world;
@@ -76,7 +76,7 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
           });
         if (!hasGround && _context.physicsEngine) {
           ensureGroundPlane(world, _context.physicsEngine);
-          groundEnsured = true;
+          _groundEnsured = true;
         }
       }
     } catch {
@@ -84,7 +84,7 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
       try {
         if (_context.world && _context.physicsEngine) {
           ensureGroundPlane(_context.world, _context.physicsEngine);
-          groundEnsured = true;
+          _groundEnsured = true;
         }
       } catch {
         /* swallow secondary failure */

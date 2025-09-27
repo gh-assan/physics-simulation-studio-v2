@@ -70,7 +70,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
   let physicsEngine: any;
   let overheadMeter: DebugOverheadMeter;
 
-  const ZERO_OVERHEAD_THRESHOLD = 1.0; // Max 1% performance overhead allowed
+  const _ZERO_OVERHEAD_THRESHOLD = 1.0; // Max 1% performance overhead allowed
 
   beforeEach(() => {
     overheadMeter = new DebugOverheadMeter();

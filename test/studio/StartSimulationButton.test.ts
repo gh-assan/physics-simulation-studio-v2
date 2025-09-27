@@ -85,10 +85,10 @@ describe("Start Simulation UI Trigger", () => {
     const startSpy: jest.Mock = (studio as any)._testStartSpy;
 
     // Prefer clicking simulationFolder button if rendered; fallback to raw DOM button
-    let clicked = false;
+    let _clicked = false;
     // Directly dispatch the DOM custom event to avoid relying on Tweakpane internals in test
     window.dispatchEvent(new Event("studio-start-simulation"));
-    clicked = true;
+    _clicked = true;
 
     // Event should propagate via DOM bridge -> simulation-start (count increases)
     expect(startSpy).toHaveBeenCalledTimes(1);

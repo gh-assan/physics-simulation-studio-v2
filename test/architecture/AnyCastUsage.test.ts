@@ -50,7 +50,7 @@ describe("Architecture: any-cast usage guard", () => {
       const found = collectAnyCasts(full);
       for (const occ of found) {
         // We match by startsWith file:line ignoring the rest of line for stability
-        const base = occ.split(" ").slice(0, 2).join(" ");
+        const _base = occ.split(" ").slice(0, 2).join(" ");
         let allowedMatch = false;
         for (const allow of allowed) {
           if (allow.includes(path.basename(full))) {

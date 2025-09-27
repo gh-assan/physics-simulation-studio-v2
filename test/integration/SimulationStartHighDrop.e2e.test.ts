@@ -44,7 +44,7 @@ describe("E2E: High-Drop Gravity", () => {
   afterEach(() => {
     try {
       studio.pause();
-    } catch (e) {
+    } catch (_e) {
       /* ignore cleanup pause */
     }
   });
@@ -100,7 +100,7 @@ describe("E2E: High-Drop Gravity", () => {
     expect(stepSpy).toHaveBeenCalled();
 
     // Provide rich diagnostics on failure
-    const diag = {
+    const _diag = {
       startY,
       endY,
       totalDrop,

@@ -26,12 +26,12 @@ jest.mock("@core/PluginRegistry");
 
 describe("Studio Application Loop", () => {
   let studio: Studio;
-  let mockPhysicsEngine: jest.Mocked<PhysicsEngine>;
+  let _mockPhysicsEngine: jest.Mocked<PhysicsEngine>;
 
   beforeEach(() => {
     studio = new Studio();
     // Get the instance of the mocked PhysicsEngine
-    mockPhysicsEngine = studio.physics as jest.Mocked<PhysicsEngine>;
+    _mockPhysicsEngine = studio.physics as jest.Mocked<PhysicsEngine>;
   });
 
   it("should be initialized", () => {
@@ -69,7 +69,7 @@ describe("Studio Application Loop", () => {
 
   it("should advance simulation via world.run (PhysicsSystem owns stepping)", async () => {
     await studio.start();
-    const worldRun = (studio.world as any).run || jest.fn();
+    const _worldRun = (studio.world as any).run || jest.fn();
     if (!(studio.world as any).run) {
       (studio.world as any).run = jest.fn();
     } else {

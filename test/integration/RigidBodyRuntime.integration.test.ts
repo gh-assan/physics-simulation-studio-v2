@@ -16,7 +16,7 @@ describe.skip('Rigid Body Runtime Integration Test (temporarily skipped during i
 
   it('should cause a rigid body to fall under gravity when the simulation is running', async () => {
     // 1. Build a simple scene with one cube
-    studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
+  await (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
 
     const entities = studio.world.getEntities();
     const cubeEntity = entities.find(e => e.getComponent(Position));

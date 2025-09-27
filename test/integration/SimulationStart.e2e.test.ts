@@ -84,7 +84,7 @@ describe('E2E: Simulation Start Regression (Task16)', () => {
 
   it('after dispatching studio-start-simulation the physics should advance and Position should change (currently failing)', () => {
     // Arrange: build minimal dynamic scene
-    studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
+  (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
     const entity = studio.world.getEntities().find(e => e.getComponent(PhysicsBody)?.rapierBody);
     expect(entity).toBeDefined();
     const pos = entity!.getComponent(Position)!;

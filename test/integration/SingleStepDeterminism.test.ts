@@ -26,7 +26,7 @@ describe('Runtime Single-Step Determinism (Task 15)', () => {
   afterEach(() => studio.pause());
 
   it('advances exactly one physics step and produces expected small downward displacement', () => {
-    studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
+  (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
     const entity = studio.world.getEntities()[0];
     const pos = entity.getComponent(Position)!;
     const startY = pos.y;

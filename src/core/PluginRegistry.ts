@@ -1,7 +1,8 @@
-import { ISimulationPlugin } from '../interfaces/ISimulationPlugin';
-import { IStudio } from '../interfaces/IStudio';
 import { World } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { ISceneBuilder } from '../interfaces/ISceneBuilder';
+import { ISimulationPlugin } from '../interfaces/ISimulationPlugin';
+import { IStudio } from '../interfaces/IStudio';
 
 export class PluginRegistry {
   private plugins: ISimulationPlugin[] = [];
@@ -9,6 +10,7 @@ export class PluginRegistry {
   private physicsWorld: World;
   private creationServices: IEntityCreationService[] = [];
   private ready = false;
+  private sceneBuilder: ISceneBuilder | undefined;
 
   constructor(studio: IStudio, physicsWorld: World) {
     this.studio = studio;
@@ -21,6 +23,17 @@ export class PluginRegistry {
     if (typeof plugin.getEntityCreationService === 'function') {
       const svc = plugin.getEntityCreationService();
       if (svc) this.creationServices.push(svc);
+    }
+    // Scene builder resolution: auto-select first available
+    if (!this.sceneBuilder && typeof (plugin as any).getSceneBuilder === 'function') {
+      try {
+        const builder = (plugin as any).getSceneBuilder();
+        if (builder && typeof builder.canBuildScene === 'function') {
+          this.sceneBuilder = builder as ISceneBuilder;
+        }
+      } catch (e) {
+        this.studio.logger.warn?.('PluginRegistry: error obtaining scene builder', e);
+      }
     }
   }
 
@@ -56,6 +69,9 @@ export class PluginRegistry {
 
   /** Return whether static/dynamic registration has completed */
   public isReady(): boolean { return this.ready; }
+
+  /** Return the active scene builder if any (Task 18). */
+  public getActiveSceneBuilder(): ISceneBuilder | undefined { return this.sceneBuilder; }
 
   // loadFromManifest removed.
 }

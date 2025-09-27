@@ -18,12 +18,14 @@ import { ensureGroundPlane } from './improvements/ground';
 import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
 import { RigidBodyRenderer } from './RigidBodyRenderer';
+import { RigidBodySceneBuilder, __setRigidBodySceneBuilderContext } from './RigidBodySceneBuilder';
 import { VelocityVectorRenderer } from './VelocityVectorRenderer';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];
   private creationService: IEntityCreationService;
   private adapter: PhysicsQueryAdapter | undefined;
+  private sceneBuilder: RigidBodySceneBuilder | undefined;
   constructor(private physicsEngine: PhysicsEngine, private ecsWorld: ECSWorld) {
     // Systems are now lazily created during register() when the true event bus is available.
     // This avoids constructing systems with invalid placeholder dependencies.
@@ -63,6 +65,11 @@ export class RigidBodyPlugin implements ISimulationPlugin {
       (context as any).renderOrchestrator?.registerRenderer(velocityRenderer);
       context.logger.info?.('RigidBodyPlugin: VelocityVectorRenderer registered via plugin.');
     } catch { /* swallow velocity renderer issues */ }
+
+    // Bind scene builder context lazily here (ensures UI/world/graphics available)
+    try {
+      __setRigidBodySceneBuilderContext({ ui: (context as any).ui, world: (context as any).world, graphics: (context as any).graphics, physicsEngine: this.physicsEngine });
+    } catch { /* ignore context binding errors */ }
   }
 
   getSystems(): System[] {
@@ -75,5 +82,11 @@ export class RigidBodyPlugin implements ISimulationPlugin {
 
   getEntityCreationService(): IEntityCreationService | null {
     return this.creationService;
+  }
+
+  // Task 18: expose scene builder lazily so PluginRegistry can auto-select it.
+  getSceneBuilder(): RigidBodySceneBuilder | undefined {
+    if (!this.sceneBuilder) this.sceneBuilder = new RigidBodySceneBuilder();
+    return this.sceneBuilder;
   }
 }

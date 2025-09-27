@@ -23,9 +23,9 @@ describe('Rapier Gravity Runtime (Task16)', () => {
     studio.pause();
   });
 
-  it('entity with rapierBody falls under true Rapier step without fallback integration', () => {
+  it('entity with rapierBody falls under true Rapier step without fallback integration', async () => {
     // Arrange: create one cube at height
-    studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
+  await (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
     const entity = studio.world.getEntities().find(e => {
       const pb: any = e.getComponent(PhysicsBody as any);
       return e.getComponent(Position) && pb && pb.mass !== Infinity;

@@ -44,10 +44,11 @@ export function ensureGroundPlane(world: World, physicsEngine?: PhysicsEngine): 
         const halfX = (size.x || 200) / 2;
         const halfY = (size.y || 0.2) / 2;
         const halfZ = (size.z || 200) / 2;
-        const rbDesc = RAPIER.RigidBodyDesc.fixed();
-        // Position collider so its top surface sits below y=0 to give dynamic bodies an initial fall gap (~0.25 units)
-        const gap = 0.25;
-        rbDesc.setTranslation(0, -halfY - gap, 0);
+  const rbDesc = RAPIER.RigidBodyDesc.fixed();
+  // Align ground so its top surface is very close to y=0 (slightly below to avoid z-fighting),
+  // previous gap (0.25) caused blocks to visually pass "through" perceived ground plane.
+  const epsilon = 0.005; // small visual offset
+  rbDesc.setTranslation(0, -halfY - epsilon, 0);
         const rb = rapierWorld.createRigidBody(rbDesc);
         const colDesc = RAPIER.ColliderDesc.cuboid(halfX, halfY, halfZ)
           .setFriction(0.9)

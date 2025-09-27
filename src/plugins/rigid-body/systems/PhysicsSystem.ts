@@ -8,6 +8,7 @@ import { Position } from '../components/Position';
 import { Rotation } from '../components/Rotation';
 import { Velocity } from '../components/Velocity';
 import { PhysicsQueryAdapter } from '../physics/PhysicsQueryAdapter';
+import { ensureGroundPlane } from '../improvements/ground';
 
 export class PhysicsSystem extends System {
   constructor(
@@ -27,6 +28,13 @@ export class PhysicsSystem extends System {
   private __syntheticVelY: Map<string, number> = new Map();
   // Instance-level execute (Task 15 migration): accepts _entities (ignored) and deltaTime (ms)
   execute = (_entities: any[], deltaTime: number): void => {
+    // Auto-idempotent ground presence / collider assurance each frame (cheap guard):
+    // If initialization succeeded but ground somehow missing (e.g., cleared manually) recreate it.
+    try {
+      if (this.physicsEngine.isInitialized()) {
+        ensureGroundPlane(this.world as any, this.physicsEngine as any);
+      }
+    } catch { /* non-fatal ground ensure failure */ }
     this.physicsEngine.step();
 
     // Precompute dt & gravity early so we can use during snapshot construction

@@ -18,6 +18,8 @@ import { Position } from "@plugins/rigid-body/components/Position";
 import { Rotation } from "@plugins/rigid-body/components/Rotation";
 import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
 import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
+// Rigid body factory helpers to reduce entity construction duplication
+import { createRigidBodyEntity } from "../../../../../test/helpers/rigidBodyFactories";
 // Test helper DSL to eliminate duplication in invalid parameter loops
 import {
   expectValidationError,
@@ -214,10 +216,13 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
 
   describe("Physics System Robustness", () => {
     it("handles normal physics updates without throwing", () => {
-      const entity = new Entity();
-      entity.addComponent(new Position(0, 10, 0));
-      entity.addComponent(new Rotation(0, 0, 0, 1));
-      entity.addComponent(new PhysicsBody(1.0, 0.5, 0.1));
+      const entity = createRigidBodyEntity(world as any, {
+        position: { x: 0, y: 10, z: 0 },
+        rotation: { x: 0, y: 0, z: 0, w: 1 },
+        mass: 1.0,
+        friction: 0.5,
+        restitution: 0.1,
+      });
 
       (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
@@ -271,3 +276,5 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
     });
   });
 });
+
+// Potential future refactor candidates below could leverage batch/grid helpers once more scenarios consolidated.

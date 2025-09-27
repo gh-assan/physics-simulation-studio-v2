@@ -412,17 +412,23 @@ Multiple commits on branch `fix/task-16-sim-start` introduced:
 - Additional performance and schema helpers: `performanceHelpers.ts`, `schemaHelpers.ts`
 
 ### Updated Metrics (Fresh Scan 2025-09-27)
-- Total Lines: 19,318 (up from 18,201 - added helper infrastructure)
-- Duplicated Lines: 1,381 (down from 1,528)
-- Duplication % (lines): **7.15%** (down from 8.4%) 
-- Duplicated Tokens: 13,563 (7.48%)
+- Total Lines: 19,370 (up from 18,201 - added helper infrastructure)
+- Duplicated Lines: 1,371 (down from 1,528)
+- Duplication % (lines): **7.08%** (down from 8.4%) 
+- Duplicated Tokens: 13,428 (7.40%)
 - New Clones Introduced: 0 (gate satisfied)
-- Clone Groups: 159 (down from 175)
+- Clone Groups: 158 (down from 175)
 
 ### Delta vs Original Baseline
-- Lines reduced (duplicated): -147 lines (-9.6%)
-- Percentage reduction: **-1.25 percentage points**
-- **Target progress**: 8.4% → 7.15% → 5.0% (42% of the way to target)
+- Lines reduced (duplicated): -157 lines (-10.3%)
+- Percentage reduction: **-1.32 percentage points**
+- **Target progress**: 8.4% → 7.08% → 5.0% (43% of the way to target)
+
+### Latest Improvements (Schema Helper Enhancement)
+- Added `expectSchemaErrors` helper to combine test case generation + validation
+- Refactored `SchemaNegativeTests.test.ts` to use new helper pattern
+- Reduced 4 instances of `generateSchemaTestCases` + for-loop boilerplate
+- Additional 10 lines of duplication eliminated (7.15% → 7.08%)
 
 ### Notes
 - Early partial win before broader rigid-body validation harmonization.

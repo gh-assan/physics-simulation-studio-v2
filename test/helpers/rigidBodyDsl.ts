@@ -145,3 +145,78 @@ export function applyImpulse(
   vel.linearZ += impulse.z;
   return vel;
 }
+
+/**
+ * Rigid body test harness context provided to test callbacks
+ */
+export interface RigidBodyTestHarness {
+  world: any;
+  eventBus: any;
+  adapter: any;
+  physicsEngine: any;
+  physicsSystem: any;
+  forceSystem?: any;
+}
+
+/**
+ * withRigidBodyHarness
+ * Eliminates the 15-20 line setup boilerplate common across validation tests.
+ * Provides pre-configured mocked World, EventBus, PhysicsQueryAdapter, physics engine,
+ * and PhysicsSystem instances for rigid-body validation testing.
+ */
+export async function withRigidBodyHarness<T>(
+  testFn: (harness: RigidBodyTestHarness) => Promise<T> | T,
+): Promise<T> {
+  // Import dependencies dynamically to avoid core->plugin coupling
+  const { ApplicationEventBus } = await import("@core/ApplicationEventBus");
+  const { PhysicsQueryAdapter } = await import("@plugins/rigid-body/physics/PhysicsQueryAdapter");
+  const { PhysicsSystem } = await import("@plugins/rigid-body/systems/PhysicsSystem");
+  const { ForceApplicationSystem } = await import("@plugins/rigid-body/systems/ForceApplicationSystem");
+
+  // Standard mocked World setup
+  const world = {
+    addEntity: jest.fn(),
+    getEntities: jest.fn().mockReturnValue([]),
+    addSystem: jest.fn(),
+    getSystems: jest.fn().mockReturnValue([]),
+    run: jest.fn(),
+    removeEntity: jest.fn(),
+    clear: jest.fn(),
+  } as any;
+
+  // Standard components
+  const eventBus = new ApplicationEventBus();
+  const adapter = new PhysicsQueryAdapter();
+
+  // Mock physics engine
+  const physicsEngine = {
+    step: jest.fn(),
+    getWorld: jest.fn(),
+    reset: jest.fn(),
+    world: world,
+    initialized: true,
+    timestep: 1/60,
+    gravity: { x: 0, y: -9.81, z: 0 },
+    addRigidBody: jest.fn(),
+    removeRigidBody: jest.fn(),
+    setGravity: jest.fn(),
+    setTimestep: jest.fn(),
+    init: jest.fn(),
+    cleanup: jest.fn(),
+  } as any;
+
+  // Initialized systems
+  const physicsSystem = new PhysicsSystem(physicsEngine, world, adapter, eventBus);
+  const forceSystem = new ForceApplicationSystem(world, eventBus);
+
+  const harness: RigidBodyTestHarness = {
+    world,
+    eventBus,
+    adapter,
+    physicsEngine,
+    physicsSystem,
+    forceSystem,
+  };
+
+  return await testFn(harness);
+}

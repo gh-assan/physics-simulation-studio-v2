@@ -70,7 +70,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
 
   describe("Mass Parameter Validation", () => {
     it("rejects mass values below or equal to zero", () => {
-      const cases = generateSchemaTestCases<number>({
+      expectSchemaErrors<number>({
         field: "mass",
         values: [0.0, -1.0, -0.5, Number.NEGATIVE_INFINITY],
         message: /mass must be > 0/,
@@ -79,12 +79,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
           new PhysicsBody(m, 0.5, 0.1);
         },
       });
-      for (const c of cases) {
-        expect(() => c.run()).toThrow(c.message);
-      }
-    });
-
-    it("accepts valid positive mass values", () => {
+    });    it("accepts valid positive mass values", () => {
       const validMassValues = [0.01, 0.1, 1.0, 10.0, 1000.0];
 
       for (const validMass of validMassValues) {
@@ -145,7 +140,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
 
   describe("Friction Parameter Validation", () => {
     it("rejects negative friction values", () => {
-      const cases = generateSchemaTestCases<number>({
+      expectSchemaErrors<number>({
         field: "friction",
         values: [-0.1, -1.0, -10.0, Number.NEGATIVE_INFINITY],
         message: /friction must be in \[0,1\]/,
@@ -153,7 +148,6 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
           new PhysicsBody(1.0, f, 0.1);
         },
       });
-      for (const c of cases) expect(() => c.run()).toThrow(c.message);
     });
 
     it("rejects friction values above maximum (> 1.0)", () => {

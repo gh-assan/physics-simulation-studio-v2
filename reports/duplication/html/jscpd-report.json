@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-09-27T21:23:35.073Z",
+    "detectionDate": "2025-09-27T21:32:00.598Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -13,6 +13,18 @@
             "duplicatedTokens": 56,
             "percentage": 14.29,
             "percentageTokens": 14.04,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/__tests__/rigidBodyDsl.test.ts": {
+            "lines": 57,
+            "tokens": 588,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -34,9 +46,9 @@
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 6,
-            "duplicatedTokens": 64,
+            "duplicatedTokens": 72,
             "percentage": 6,
-            "percentageTokens": 6.74,
+            "percentageTokens": 7.59,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -125,14 +137,14 @@
             "newClones": 0
           },
           "test/studio/SelectionHighlight.test.ts": {
-            "lines": 63,
-            "tokens": 632,
+            "lines": 101,
+            "tokens": 1264,
             "sources": 1,
-            "clones": 7,
-            "duplicatedLines": 51,
-            "duplicatedTokens": 513,
-            "percentage": 80.95,
-            "percentageTokens": 81.17,
+            "clones": 4,
+            "duplicatedLines": 26,
+            "duplicatedTokens": 288,
+            "percentage": 25.74,
+            "percentageTokens": 22.78,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -269,14 +281,14 @@
             "newClones": 0
           },
           "test/studio/CollisionHighlight.test.ts": {
-            "lines": 79,
-            "tokens": 879,
+            "lines": 64,
+            "tokens": 664,
             "sources": 1,
-            "clones": 4,
-            "duplicatedLines": 28,
-            "duplicatedTokens": 358,
-            "percentage": 35.44,
-            "percentageTokens": 40.73,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -356,11 +368,11 @@
             "lines": 126,
             "tokens": 1099,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 11,
-            "duplicatedTokens": 110,
-            "percentage": 8.73,
-            "percentageTokens": 10.01,
+            "clones": 5,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 305,
+            "percentage": 25.4,
+            "percentageTokens": 27.75,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -439,6 +451,18 @@
           "test/helpers/studioLifecycle.ts": {
             "lines": 121,
             "tokens": 1207,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/rigidBodyDsl.ts": {
+            "lines": 134,
+            "tokens": 1206,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1942,9 +1966,9 @@
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 6,
-            "duplicatedTokens": 64,
+            "duplicatedTokens": 68,
             "percentage": 4.58,
-            "percentageTokens": 5.24,
+            "percentageTokens": 5.56,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2430,14 +2454,14 @@
           }
         },
         "total": {
-          "lines": 18011,
-          "tokens": 168710,
-          "sources": 202,
-          "clones": 170,
-          "duplicatedLines": 1474,
-          "duplicatedTokens": 14549,
-          "percentage": 8.18,
-          "percentageTokens": 8.62,
+          "lines": 18225,
+          "tokens": 170921,
+          "sources": 204,
+          "clones": 168,
+          "duplicatedLines": 1458,
+          "duplicatedTokens": 14361,
+          "percentage": 8,
+          "percentageTokens": 8.4,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2540,14 +2564,14 @@
       }
     },
     "total": {
-      "lines": 18485,
-      "tokens": 173603,
-      "sources": 206,
-      "clones": 170,
-      "duplicatedLines": 1474,
-      "duplicatedTokens": 14549,
-      "percentage": 7.97,
-      "percentageTokens": 8.38,
+      "lines": 18699,
+      "tokens": 175814,
+      "sources": 208,
+      "clones": 168,
+      "duplicatedLines": 1458,
+      "duplicatedTokens": 14361,
+      "percentage": 7.8,
+      "percentageTokens": 8.17,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -2555,145 +2579,73 @@
   "duplicates": [
     {
       "format": "typescript",
-      "lines": 14,
-      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    const testCreationService = createDeterministicEntityCreationService();\n    (studio.ui as any).setEntityCreationService(testCreationService);\n    await (studio as any).buildScene(\"tower\", {\n      rows: 1,\n      blocksPerRow: 2,\n      spacing: 1.2,\n    });\n    if",
+      "lines": 7,
+      "fragment": "({\n          shape: \"cube\",\n          size: { x: 1, y: 1, z: 1 },\n          mass: 1,\n          friction: 0.5,\n          restitution: 0.1,\n          position: { x: 0, y: 0",
       "tokens": 0,
       "firstFile": {
-        "name": "test/studio/CollisionHighlight.test.ts",
-        "start": 13,
-        "end": 26,
+        "name": "test/studio/SelectionHighlight.test.ts",
+        "start": 33,
+        "end": 39,
         "startLoc": {
-          "line": 13,
-          "column": 25,
-          "position": 46
+          "line": 33,
+          "column": 2,
+          "position": 291
         },
         "endLoc": {
-          "line": 26,
-          "column": 3,
-          "position": 173
+          "line": 39,
+          "column": 2,
+          "position": 363
         }
       },
       "secondFile": {
-        "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 11,
-        "end": 24,
+        "name": "test/studio/VelocityVectors.test.ts",
+        "start": 27,
+        "end": 33,
         "startLoc": {
-          "line": 11,
-          "column": 22,
-          "position": 46
+          "line": 27,
+          "column": 20,
+          "position": 145
         },
         "endLoc": {
-          "line": 24,
-          "column": 64,
-          "position": 173
+          "line": 33,
+          "column": 4,
+          "position": 217
         }
       }
     },
     {
       "format": "typescript",
-      "lines": 6,
-      "fragment": " () => {\n    const entities = studio.world.getEntities();\n    const dynamic = entities.filter((e: any) => {\n      const pb: any = e.getComponent(PhysicsBody as any);\n      return pb && pb.mass !== Infinity;\n",
+      "lines": 8,
+      "fragment": ";\n        ui.createPhysicsObject?.({\n          shape: \"cube\",\n          size: { x: 1, y: 1, z: 1 },\n          mass: 1,\n          friction: 0.5,\n          restitution: 0.1,\n          position: { x: 2",
       "tokens": 0,
       "firstFile": {
-        "name": "test/studio/CollisionHighlight.test.ts",
-        "start": 31,
-        "end": 36,
-        "startLoc": {
-          "line": 31,
-          "column": 6,
-          "position": 227
-        },
-        "endLoc": {
-          "line": 36,
-          "column": 1,
-          "position": 310
-        }
-      },
-      "secondFile": {
         "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 30,
-        "end": 34,
-        "startLoc": {
-          "line": 30,
-          "column": 2,
-          "position": 224
-        },
-        "endLoc": {
-          "line": 34,
-          "column": 2,
-          "position": 307
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": "\n    studio.eventBus.publish(\"collision\", { a: first.id, b: second.id });\n    if (studio.physics.isInitialized()) {\n      studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);\n    }\n    ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/CollisionHighlight.test.ts",
-        "start": 65,
-        "end": 70,
-        "startLoc": {
-          "line": 65,
-          "column": 2,
-          "position": 687
-        },
-        "endLoc": {
-          "line": 70,
-          "column": 5,
-          "position": 761
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/CollisionHighlight.test.ts",
         "start": 42,
-        "end": 48,
+        "end": 49,
         "startLoc": {
           "line": 42,
-          "column": 37,
-          "position": 380
+          "column": 2,
+          "position": 424
         },
         "endLoc": {
-          "line": 48,
-          "column": 1,
-          "position": 454
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    studio",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
-        "start": 35,
-        "end": 41,
-        "startLoc": {
-          "line": 35,
-          "column": 25,
-          "position": 274
-        },
-        "endLoc": {
-          "line": 41,
-          "column": 7,
-          "position": 328
+          "line": 49,
+          "column": 2,
+          "position": 498
         }
       },
       "secondFile": {
         "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 11,
-        "end": 17,
+        "start": 32,
+        "end": 33,
         "startLoc": {
-          "line": 11,
-          "column": 22,
-          "position": 46
+          "line": 32,
+          "column": 3,
+          "position": 283
         },
         "endLoc": {
-          "line": 17,
-          "column": 6,
-          "position": 100
+          "line": 33,
+          "column": 2,
+          "position": 211
         }
       }
     },
@@ -2754,13 +2706,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 11,
+        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
+        "start": 35,
         "end": 42,
         "startLoc": {
-          "line": 11,
-          "column": 22,
-          "position": 46
+          "line": 35,
+          "column": 25,
+          "position": 274
         },
         "endLoc": {
           "line": 42,
@@ -2826,18 +2778,18 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 11,
-        "end": 17,
+        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
+        "start": 35,
+        "end": 41,
         "startLoc": {
-          "line": 11,
-          "column": 22,
-          "position": 46
+          "line": 35,
+          "column": 25,
+          "position": 274
         },
         "endLoc": {
-          "line": 17,
+          "line": 41,
           "column": 5,
-          "position": 99
+          "position": 327
         }
       }
     },
@@ -7326,13 +7278,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 11,
+        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
+        "start": 35,
         "end": 44,
         "startLoc": {
-          "line": 11,
-          "column": 22,
-          "position": 46
+          "line": 35,
+          "column": 25,
+          "position": 274
         },
         "endLoc": {
           "line": 44,
@@ -7614,13 +7566,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 11,
+        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
+        "start": 35,
         "end": 15,
         "startLoc": {
-          "line": 11,
-          "column": 22,
-          "position": 46
+          "line": 35,
+          "column": 25,
+          "position": 274
         },
         "endLoc": {
           "line": 15,
@@ -8100,7 +8052,7 @@
     {
       "format": "typescript",
       "lines": 7,
-      "fragment": "({\n          shape: \"cube\",\n          size: { x: 1, y: 1, z: 1 },\n          mass: 1,\n          friction: 0.5,\n          restitution: 0.1,\n          position: { x,",
+      "fragment": ".createPhysicsObject?.({\n          shape: \"cube\",\n          size: { x: 1, y: 1, z: 1 },\n          mass: 1,\n          friction: 0.5,\n          restitution: 0.1,\n          position: { x,",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/RigidBodySceneBuilder.ts",
@@ -8109,7 +8061,7 @@
         "startLoc": {
           "line": 104,
           "column": 2,
-          "position": 976
+          "position": 972
         },
         "endLoc": {
           "line": 110,
@@ -8118,13 +8070,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 27,
+        "name": "test/studio/SelectionHighlight.test.ts",
+        "start": 33,
         "end": 33,
         "startLoc": {
-          "line": 27,
-          "column": 20,
-          "position": 145
+          "line": 33,
+          "column": 3,
+          "position": 287
         },
         "endLoc": {
           "line": 33,

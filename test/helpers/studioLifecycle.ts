@@ -83,13 +83,13 @@ export async function withStartedStudio<T>(
             scene.add(line);
           }
           const attr = line.geometry.getAttribute("position");
-            attr.setXYZ(0, pos.x, pos.y, pos.z);
-            attr.setXYZ(
-              1,
-              pos.x + vel.linearX,
-              pos.y + vel.linearY,
-              pos.z + vel.linearZ,
-            );
+          attr.setXYZ(0, pos.x, pos.y, pos.z);
+          attr.setXYZ(
+            1,
+            pos.x + vel.linearX,
+            pos.y + vel.linearY,
+            pos.z + vel.linearZ,
+          );
         }
         scene.children = scene.children.filter((c: any) => {
           if (!c.userData || !c.userData.__velocityVector) return true;
@@ -118,4 +118,3 @@ export async function withStartedStudio<T>(
 export function createMockEntityService(): IEntityCreationService {
   return createDeterministicEntityCreationService();
 }
-

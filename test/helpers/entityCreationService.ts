@@ -14,20 +14,14 @@ export function createDeterministicEntityCreationService(): IEntityCreationServi
     supports: () => true,
     createPhysicsObject: (params: any) => {
       const entity = new Entity();
-      entity.addComponent(
-        new Position(params.position.x, params.position.y, params.position.z),
-      );
-      entity.addComponent(
-        new Rotation(
-          params.rotation.x,
-          params.rotation.y,
-          params.rotation.z,
-          params.rotation.w,
-        ),
-      );
-      entity.addComponent(
-        new PhysicsBody(params.mass, params.friction, params.restitution),
-      );
+      const pos = params.position || { x: 0, y: 0, z: 0 };
+      const rot = params.rotation || { x: 0, y: 0, z: 0, w: 1 };
+      const mass = params.mass ?? 1;
+      const friction = params.friction ?? 0.5;
+      const restitution = params.restitution ?? 0.1;
+      entity.addComponent(new Position(pos.x, pos.y, pos.z));
+      entity.addComponent(new Rotation(rot.x, rot.y, rot.z, rot.w));
+      entity.addComponent(new PhysicsBody(mass, friction, restitution));
       params.world.addEntity(entity);
       return entity;
     },

@@ -10,16 +10,26 @@ export interface ActiveBodySnapshot {
 }
 
 export interface CollisionSnapshot {
-  aEntityId: string; bEntityId: string; impulse?: number;
+  aEntityId: string;
+  bEntityId: string;
+  impulse?: number;
 }
 
 export class PhysicsQueryAdapter {
   private activeBodies: ActiveBodySnapshot[] = [];
   private collisions: CollisionSnapshot[] = [];
 
-  public setActiveBodies(list: ActiveBodySnapshot[]): void { this.activeBodies = list; }
-  public setCollisions(list: CollisionSnapshot[]): void { this.collisions = list; }
+  public setActiveBodies(list: ActiveBodySnapshot[]): void {
+    this.activeBodies = list;
+  }
+  public setCollisions(list: CollisionSnapshot[]): void {
+    this.collisions = list;
+  }
 
-  public consumeActiveBodies(): ActiveBodySnapshot[] { return this.activeBodies.slice(); }
-  public consumeCollisions(): CollisionSnapshot[] { return this.collisions.slice(); }
+  public consumeActiveBodies(): ActiveBodySnapshot[] {
+    return this.activeBodies.slice();
+  }
+  public consumeCollisions(): CollisionSnapshot[] {
+    return this.collisions.slice();
+  }
 }

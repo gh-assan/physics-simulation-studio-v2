@@ -1,22 +1,26 @@
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { CompositeEntityCreationService } from '@core/CompositeEntityCreationService';
-import { createDefaultGraphicsManager } from '@core/createGraphicsManager';
-import { createDefaultSceneResetService } from '@core/createSceneResetService';
-import { InteractionSystem } from '@core/InteractionSystem';
-import { PhysicsEngine } from '@core/PhysicsEngine';
-import { PluginRegistry } from '@core/PluginRegistry';
-import { RenderOrchestrator } from '@core/RenderOrchestrator';
-import { getLogger } from '@core/SharedLogger';
-import { UIManager } from '@core/UIManager';
-import { VisibilityOrchestrator } from '@core/VisibilityOrchestrator';
-import { VisualEffectsSystem } from '@core/VisualEffectsSystem';
-import { World } from '@core/World';
-import { IGraphicsManager } from '@interfaces/IGraphicsManager';
-import { ILogger } from '@interfaces/ILogger';
-import { SceneBuildParams, SceneBuildResult, SceneType } from '@interfaces/ISceneBuilder';
-import { ISceneResetService } from '@interfaces/ISceneResetService';
-import { IStudio } from '@interfaces/IStudio'; // Import IStudio
-import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { CompositeEntityCreationService } from "@core/CompositeEntityCreationService";
+import { createDefaultGraphicsManager } from "@core/createGraphicsManager";
+import { createDefaultSceneResetService } from "@core/createSceneResetService";
+import { InteractionSystem } from "@core/InteractionSystem";
+import { PhysicsEngine } from "@core/PhysicsEngine";
+import { PluginRegistry } from "@core/PluginRegistry";
+import { RenderOrchestrator } from "@core/RenderOrchestrator";
+import { getLogger } from "@core/SharedLogger";
+import { UIManager } from "@core/UIManager";
+import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
+import { VisualEffectsSystem } from "@core/VisualEffectsSystem";
+import { World } from "@core/World";
+import { IGraphicsManager } from "@interfaces/IGraphicsManager";
+import { ILogger } from "@interfaces/ILogger";
+import {
+  SceneBuildParams,
+  SceneBuildResult,
+  SceneType,
+} from "@interfaces/ISceneBuilder";
+import { ISceneResetService } from "@interfaces/ISceneResetService";
+import { IStudio } from "@interfaces/IStudio"; // Import IStudio
+import { GENERATED_PLUGINS } from "@plugins/__generated__/plugin-descriptors";
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -69,50 +73,61 @@ export class Studio implements IStudio {
     this.ui = new UIManager();
     this.world = new World();
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);
-    this.visibilityOrchestrator = new VisibilityOrchestrator(this.graphics, this.ui);
+    this.visibilityOrchestrator = new VisibilityOrchestrator(
+      this.graphics,
+      this.ui,
+    );
     // PluginRegistry will be initialized in start() after physics is ready
 
-    this.performanceStatsIntervalMs = Math.max(100, options.performanceStatsIntervalMs ?? 500);
-    this.logger.info('Studio: Core systems initialized.');
+    this.performanceStatsIntervalMs = Math.max(
+      100,
+      options.performanceStatsIntervalMs ?? 500,
+    );
+    this.logger.info("Studio: Core systems initialized.");
     this.safeSceneReset = sceneResetService; // assign injected implementation
   }
   private safeSceneReset: ISceneResetService;
 
   public get pluginRegistry(): PluginRegistry {
     if (!this._pluginRegistry) {
-      throw new Error('PluginRegistry not initialized. Call start() first.');
+      throw new Error("PluginRegistry not initialized. Call start() first.");
     }
     return this._pluginRegistry;
   }
 
   async start(): Promise<void> {
-    this.logger.info('Studio: Application starting...');
+    this.logger.info("Studio: Application starting...");
 
     // Initialize physics engine first
     try {
       await this.physics.init();
-      this.logger.info('Studio: Physics engine initialized.');
+      this.logger.info("Studio: Physics engine initialized.");
 
       // Now initialize plugin registry with the ready physics world
       this._pluginRegistry = new PluginRegistry(this, this.physics.getWorld());
-      this.logger.info('Studio: Plugin registry initialized.');
+      this.logger.info("Studio: Plugin registry initialized.");
     } catch (error) {
-      this.logger.error('Studio: Failed to initialize physics engine:', error);
+      this.logger.error("Studio: Failed to initialize physics engine:", error);
       // Continue without physics for basic rendering
     }
 
     // Static plugin registration path (Task 14) - unconditional, tests should use real PluginRegistry now.
     try {
       // Narrow structural typing: allow optional presence without any-cast
-      const maybeRegistry: { registerGenerated?: (plugins: any[]) => void } = this.pluginRegistry;
-      if (typeof maybeRegistry.registerGenerated === 'function') {
+      const maybeRegistry: { registerGenerated?: (plugins: any[]) => void } =
+        this.pluginRegistry;
+      if (typeof maybeRegistry.registerGenerated === "function") {
         maybeRegistry.registerGenerated(GENERATED_PLUGINS);
-        this.logger.info(`Studio: Registered ${GENERATED_PLUGINS.length} static plugins.`);
+        this.logger.info(
+          `Studio: Registered ${GENERATED_PLUGINS.length} static plugins.`,
+        );
       } else {
-        this.logger.info('Studio: Plugin registry missing registerGenerated – skipping static registration.');
+        this.logger.info(
+          "Studio: Plugin registry missing registerGenerated – skipping static registration.",
+        );
       }
     } catch (e) {
-      this.logger.error('Studio: Static plugin registration failed', e);
+      this.logger.error("Studio: Static plugin registration failed", e);
     }
 
     // Wire first available entity creation service into UIManager
@@ -121,13 +136,17 @@ export class Studio implements IStudio {
       if (services.length > 0) {
         const composite = new CompositeEntityCreationService(services);
         this.ui.setEntityCreationService(composite);
-        this.logger.info(`Studio: Bound composite entity creation service with ${services.length} providers.`);
+        this.logger.info(
+          `Studio: Bound composite entity creation service with ${services.length} providers.`,
+        );
       }
-    } catch {/* ignore service wiring errors */ }
+    } catch {
+      /* ignore service wiring errors */
+    }
 
     // Setup UI (DOM buttons will dispatch custom events rather than using global any-cast hooks)
     this.setupUI();
-    this.logger.info('Studio: UI initialized.');
+    this.logger.info("Studio: UI initialized.");
 
     // Start the main update/render loop with enhanced timing
     this.lastFrameTime = performance.now();
@@ -164,7 +183,7 @@ export class Studio implements IStudio {
       if (nowMs - this.lastPerfEventTime >= this.performanceStatsIntervalMs) {
         this.lastPerfEventTime = nowMs;
         const snapshot = this.getPerformanceMetrics();
-        this.eventBus.publish('performance-stats', {
+        this.eventBus.publish("performance-stats", {
           fps: snapshot.fps,
           frameTime: snapshot.frameTime,
           totalFrames: snapshot.totalFrames,
@@ -178,10 +197,13 @@ export class Studio implements IStudio {
           // World.run (renamed from update concept) advances all registered systems including PhysicsSystem
           const systems = this.world.getSystems?.() || [];
           // Type predicate to detect PhysicsSystem (avoid any-cast usage)
-          const isPhysicsSystem = (obj: unknown): obj is { constructor: { name?: string } } => {
-            if (!obj || typeof obj !== 'object') return false;
-            const ctorName = (obj as { constructor?: { name?: string } }).constructor?.name;
-            return ctorName === 'PhysicsSystem';
+          const isPhysicsSystem = (
+            obj: unknown,
+          ): obj is { constructor: { name?: string } } => {
+            if (!obj || typeof obj !== "object") return false;
+            const ctorName = (obj as { constructor?: { name?: string } })
+              .constructor?.name;
+            return ctorName === "PhysicsSystem";
           };
           const hasPhysicsSystem = systems.some(isPhysicsSystem);
           // If no PhysicsSystem present (e.g., due to a mocked PluginRegistry in certain tests), fall back to direct engine stepping
@@ -189,9 +211,14 @@ export class Studio implements IStudio {
             this.physics.step();
           }
           this.world.run(dtMs);
-        } catch { /* swallow system execution errors to keep frame rendering */ }
+        } catch {
+          /* swallow system execution errors to keep frame rendering */
+        }
         // Render orchestrated visuals using current Rapier world state (PhysicsSystem already populated adapter)
-        this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
+        this.renderOrchestrator.update(
+          this.physics.getWorld(),
+          this.currentDeltaTime,
+        );
       }
 
       // Advance visual effects (collision flashes etc.)
@@ -205,50 +232,52 @@ export class Studio implements IStudio {
     this.graphics.start();
 
     // Subscribe to synthetic collision events for visual flash (typed payload)
-    this.eventBus.subscribe('collision', (payload) => {
+    this.eventBus.subscribe("collision", (payload) => {
       const ids: string[] = [];
       if (payload.a) ids.push(payload.a);
       if (payload.b) ids.push(payload.b);
       this.graphics.flashCollision(ids);
     });
-    this.logger.info('Studio: Graphics manager started.');
+    this.logger.info("Studio: Graphics manager started.");
 
     // Simulation start trigger (explicit UI start button)
-    this.eventBus.subscribe('simulation-start', () => {
+    this.eventBus.subscribe("simulation-start", () => {
       if (this.isPausedState) {
         // Ensure running state; resume() itself publishes application-resumed
         this.resume();
       } else {
         // Idempotent semantics: still announce resumed so listeners relying on it fire
-        this.eventBus.publish('application-resumed', {});
+        this.eventBus.publish("application-resumed", {});
       }
     });
 
     // Bridge DOM custom event -> event bus (plain HTML button). Single definitive listener (no duplication).
-    if (typeof window !== 'undefined') {
-      window.addEventListener('studio-start-simulation', () => {
-        this.logger.info('Studio: Received studio-start-simulation DOM event');
+    if (typeof window !== "undefined") {
+      window.addEventListener("studio-start-simulation", () => {
+        this.logger.info("Studio: Received studio-start-simulation DOM event");
         if (this.isPausedState) {
           this.resume(); // emits application-resumed
         } else {
-          this.eventBus.publish('application-resumed', {}); // idempotent notification
+          this.eventBus.publish("application-resumed", {}); // idempotent notification
         }
-        this.eventBus.publish('simulation-start', {}); // semantic start event
+        this.eventBus.publish("simulation-start", {}); // semantic start event
       });
     }
 
-    this.logger.info('Studio: Application started.');
+    this.logger.info("Studio: Application started.");
 
     // Development-only debug handle to inspect studio & call methods manually (no any-casts)
     try {
-      if (typeof window !== 'undefined') {
+      if (typeof window !== "undefined") {
         // Declare a narrowed type guard approach
         const w = window as unknown as { __studio?: Studio };
         if (!w.__studio) {
           w.__studio = this;
         }
       }
-    } catch { /* ignore debug exposure errors */ }
+    } catch {
+      /* ignore debug exposure errors */
+    }
 
     // Initialize interaction system (raycaster & pointer are encapsulated inside InteractionSystem; Studio should not construct THREE.Raycaster directly)
     try {
@@ -256,7 +285,9 @@ export class Studio implements IStudio {
         graphics: this.graphics,
         eventBus: this.eventBus,
       });
-    } catch { /* ignore if three mock missing */ }
+    } catch {
+      /* ignore if three mock missing */
+    }
   }
 
   private setupUI(): void {
@@ -266,23 +297,23 @@ export class Studio implements IStudio {
       this.ui.setupPluginSelection(plugins, (pluginName: string) => {
         this.logger.info(`Studio: Plugin changed to ${pluginName}`);
         // TODO: Implement plugin switching logic
-        this.eventBus.publish('plugin-changed', { pluginName });
+        this.eventBus.publish("plugin-changed", { pluginName });
       });
     }
 
     // Setup application settings
     const defaultSettings = {
-      theme: 'dark',
-      backgroundColor: '#2c2c2c',
+      theme: "dark",
+      backgroundColor: "#2c2c2c",
     };
 
     this.ui.setupApplicationSettings(defaultSettings, (settings: any) => {
-      this.logger.info('Studio: Application settings changed', settings);
+      this.logger.info("Studio: Application settings changed", settings);
       // Apply background color to renderer
       if (settings.backgroundColor) {
         this.graphics.setBackgroundColor(settings.backgroundColor);
       }
-      this.eventBus.publish('settings-changed', settings);
+      this.eventBus.publish("settings-changed", settings);
     });
 
     // Simulation controls UI
@@ -301,12 +332,12 @@ export class Studio implements IStudio {
       getGravity: () => this.physics.getGravity(),
       setGravity: (g) => {
         this.physics.setGravity(g);
-        this.eventBus.publish('physics-settings-changed', { gravity: g });
+        this.eventBus.publish("physics-settings-changed", { gravity: g });
       },
       getTimestep: () => this.physics.getTimestep(),
       setTimestep: (dt) => {
         this.physics.setTimestep(dt);
-        this.eventBus.publish('physics-settings-changed', { timestep: dt });
+        this.eventBus.publish("physics-settings-changed", { timestep: dt });
       },
     });
 
@@ -324,17 +355,25 @@ export class Studio implements IStudio {
   public pause(): void {
     this.isPausedState = true;
     this.graphics.stop();
-    this.logger.info('Studio: Application paused');
-    this.eventBus.publish('application-paused', {});
-    try { this.ui.updatePausedState?.(true); } catch { /* ignore */ }
+    this.logger.info("Studio: Application paused");
+    this.eventBus.publish("application-paused", {});
+    try {
+      this.ui.updatePausedState?.(true);
+    } catch {
+      /* ignore */
+    }
   }
 
   public resume(): void {
     this.isPausedState = false;
     this.graphics.start();
-    this.logger.info('Studio: Application resumed');
-    this.eventBus.publish('application-resumed', {});
-    try { this.ui.updatePausedState?.(false); } catch { /* ignore */ }
+    this.logger.info("Studio: Application resumed");
+    this.eventBus.publish("application-resumed", {});
+    try {
+      this.ui.updatePausedState?.(false);
+    } catch {
+      /* ignore */
+    }
   }
 
   public isPaused(): boolean {
@@ -345,7 +384,7 @@ export class Studio implements IStudio {
   public setTimeScale(scale: number): void {
     if (scale <= 0) scale = 0.0001; // prevent zero divide
     this.timeScale = scale;
-    this.eventBus.publish('time-scale-changed', { scale });
+    this.eventBus.publish("time-scale-changed", { scale });
   }
 
   public getTimeScale(): number {
@@ -358,41 +397,53 @@ export class Studio implements IStudio {
       this.pause();
     }
     this.singleStepRequested = true;
-    this.eventBus.publish('single-step', {});
+    this.eventBus.publish("single-step", {});
   }
 
   public getPerformanceMetrics(): typeof this.performanceMetrics {
     return { ...this.performanceMetrics };
   }
 
-
   // Enable a lightweight performance stats panel appended to body or provided container
-  public enablePerformanceStatsPanel(container?: HTMLElement): { dispose: () => void } {
+  public enablePerformanceStatsPanel(container?: HTMLElement): {
+    dispose: () => void;
+  } {
     if (this.perfPanel) return this.perfPanel; // idempotent
-    const target = container || (typeof document !== 'undefined' ? document.body : null);
+    const target =
+      container || (typeof document !== "undefined" ? document.body : null);
     if (!target) {
-      this.logger.warn?.('Studio: Cannot enable performance panel (no DOM available)');
-      return { dispose: () => { /* noop */ } };
+      this.logger.warn?.(
+        "Studio: Cannot enable performance panel (no DOM available)",
+      );
+      return {
+        dispose: () => {
+          /* noop */
+        },
+      };
     }
-    const el = document.createElement('div');
-    el.style.position = 'fixed';
-    el.style.right = '8px';
-    el.style.bottom = '8px';
-    el.style.padding = '6px 8px';
-    el.style.background = 'rgba(0,0,0,0.6)';
-    el.style.color = '#0f0';
-    el.style.font = '12px monospace';
-    el.style.border = '1px solid #0f0';
-    el.style.borderRadius = '4px';
-    el.dataset['perfPanel'] = 'true';
-    el.textContent = 'perf: -- fps';
+    const el = document.createElement("div");
+    el.style.position = "fixed";
+    el.style.right = "8px";
+    el.style.bottom = "8px";
+    el.style.padding = "6px 8px";
+    el.style.background = "rgba(0,0,0,0.6)";
+    el.style.color = "#0f0";
+    el.style.font = "12px monospace";
+    el.style.border = "1px solid #0f0";
+    el.style.borderRadius = "4px";
+    el.dataset["perfPanel"] = "true";
+    el.textContent = "perf: -- fps";
     target.appendChild(el);
-    const update = (p: { fps: number; frameTime: number; totalFrames: number }) => {
+    const update = (p: {
+      fps: number;
+      frameTime: number;
+      totalFrames: number;
+    }) => {
       el.textContent = `fps:${p.fps.toFixed(1)} frame:${(p.frameTime * 1000).toFixed(2)}ms total:${p.totalFrames}`;
     };
-    this.eventBus.subscribe('performance-stats', update);
+    this.eventBus.subscribe("performance-stats", update);
     const dispose = () => {
-      this.eventBus.unsubscribe('performance-stats', update);
+      this.eventBus.unsubscribe("performance-stats", update);
       el.remove();
       if (this.perfPanel?.dispose === dispose) this.perfPanel = undefined;
     };
@@ -406,7 +457,7 @@ export class Studio implements IStudio {
       this.interactionSystem.selectEntity(id);
     } else {
       this.graphics.highlightSelection(id);
-      this.eventBus.publish('entity-selected', { id });
+      this.eventBus.publish("entity-selected", { id });
     }
   }
 
@@ -419,7 +470,18 @@ export class Studio implements IStudio {
   }
 
   // Pointer interaction (invoked by UI layer / tests)
-  public handlePointerDown(evt: { clientX: number; clientY: number; target: { getBoundingClientRect: () => { left: number; top: number; width: number; height: number } } }): void {
+  public handlePointerDown(evt: {
+    clientX: number;
+    clientY: number;
+    target: {
+      getBoundingClientRect: () => {
+        left: number;
+        top: number;
+        width: number;
+        height: number;
+      };
+    };
+  }): void {
     this.interactionSystem?.handlePointerDown(evt);
   }
 
@@ -427,7 +489,11 @@ export class Studio implements IStudio {
     return this.interactionSystem?.getSelectedEntityId() ?? null;
   }
 
-  public getDragState(): { entityId: string; screenX: number; screenY: number; } | null {
+  public getDragState(): {
+    entityId: string;
+    screenX: number;
+    screenY: number;
+  } | null {
     return this.interactionSystem?.getDragState() || null;
   }
 
@@ -448,37 +514,51 @@ export class Studio implements IStudio {
     try {
       this.world.clear();
     } catch (err) {
-      this.logger.warn?.('Studio: resetScene world.clear() issue', err);
+      this.logger.warn?.("Studio: resetScene world.clear() issue", err);
     }
     try {
       const scene = this.graphics.getScene();
-      const summary = this.safeSceneReset.reset(scene, () => this.graphics.ensureInfrastructure());
-      this.logger.info?.('Studio: safe scene reset complete', summary);
+      const summary = this.safeSceneReset.reset(scene, () =>
+        this.graphics.ensureInfrastructure(),
+      );
+      this.logger.info?.("Studio: safe scene reset complete", summary);
     } catch (e) {
-      this.logger.error?.('Studio: safe scene reset failed', e);
+      this.logger.error?.("Studio: safe scene reset failed", e);
     }
-    this.eventBus.publish('scene-reset', {});
+    this.eventBus.publish("scene-reset", {});
   }
 
-
   // Task 18: New generic scene build API delegating to plugin-provided scene builder abstraction.
-  public async buildScene(scene: SceneType | string, params: SceneBuildParams): Promise<SceneBuildResult> {
+  public async buildScene(
+    scene: SceneType | string,
+    params: SceneBuildParams,
+  ): Promise<SceneBuildResult> {
     // Guard: ensure plugin registry initialized
     if (!this._pluginRegistry) {
-      return { success: false, entityCount: 0, error: 'PluginRegistry not initialized' };
+      return {
+        success: false,
+        entityCount: 0,
+        error: "PluginRegistry not initialized",
+      };
     }
     const builder = this._pluginRegistry.getActiveSceneBuilder?.();
     if (!builder || !builder.canBuildScene(scene)) {
-      return { success: false, entityCount: 0, message: 'Unsupported scene type' };
+      return {
+        success: false,
+        entityCount: 0,
+        message: "Unsupported scene type",
+      };
     }
     try {
       const result = await builder.buildScene(scene, params);
-      if (result.success && (scene === SceneType.TOWER || scene === 'tower')) {
-        this.eventBus.publish('demo-scene-built', { total: result.entityCount });
+      if (result.success && (scene === SceneType.TOWER || scene === "tower")) {
+        this.eventBus.publish("demo-scene-built", {
+          total: result.entityCount,
+        });
       }
       return result;
     } catch (e) {
-      this.logger.error?.('Studio: buildScene failed', e);
+      this.logger.error?.("Studio: buildScene failed", e);
       return { success: false, entityCount: 0, error: (e as Error).message };
     }
   }
@@ -499,9 +579,10 @@ export class Studio implements IStudio {
 
     // Update average FPS
     if (this.performanceMetrics.fpsHistory.length > 0) {
-      const avgFps = this.performanceMetrics.fpsHistory.reduce((a, b) => a + b, 0) / this.performanceMetrics.fpsHistory.length;
+      const avgFps =
+        this.performanceMetrics.fpsHistory.reduce((a, b) => a + b, 0) /
+        this.performanceMetrics.fpsHistory.length;
       this.performanceMetrics.fps = avgFps;
     }
   }
-
 }

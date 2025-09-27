@@ -12,13 +12,13 @@
  *
  * Ensures robust error handling for production environments.
  */
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { Entity } from '@core/Entity';
-import { ForcesQueue } from '@plugins/rigid-body/components/ForcesQueue';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Velocity } from '@plugins/rigid-body/components/Velocity';
-import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { ForcesQueue } from "@plugins/rigid-body/components/ForcesQueue";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Velocity } from "@plugins/rigid-body/components/Velocity";
+import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
 
 // Error propagation validator for robust error handling
 class ErrorPropagationValidator {
@@ -70,15 +70,17 @@ class ErrorPropagationValidator {
 
       // Try to add invalid physics body - this might throw
       try {
-        entity.addComponent(new PhysicsBody(
-          -1, // Invalid negative mass
-          NaN, // Invalid friction
-          Infinity, // Invalid restitution
-          'dynamic'
-        ));
+        entity.addComponent(
+          new PhysicsBody(
+            -1, // Invalid negative mass
+            NaN, // Invalid friction
+            Infinity, // Invalid restitution
+            "dynamic",
+          ),
+        );
       } catch {
         // If PhysicsBody constructor throws, add a valid one and corrupt it after
-        entity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+        entity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
         const physicsBody = entity.getComponent(PhysicsBody);
         if (physicsBody) {
           (physicsBody as any).mass = -1;
@@ -107,10 +109,10 @@ class ErrorPropagationValidator {
 
       // Try to create zero mass body
       try {
-        entity.addComponent(new PhysicsBody(0, 0.5, 0.5, 'dynamic')); // Zero mass
+        entity.addComponent(new PhysicsBody(0, 0.5, 0.5, "dynamic")); // Zero mass
       } catch {
         // If constructor throws, create valid body and corrupt mass after
-        entity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+        entity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
         const physicsBody = entity.getComponent(PhysicsBody);
         if (physicsBody) {
           (physicsBody as any).mass = 0;
@@ -134,15 +136,19 @@ class ErrorPropagationValidator {
 
     const position = entity.getComponent(Position);
     if (position) {
-      (position as any).x = 'invalid';
-      (position as any).y = Symbol('corrupt');
+      (position as any).x = "invalid";
+      (position as any).y = Symbol("corrupt");
     }
   }
 
   /**
    * Validate entity filtering for invalid parameters
    */
-  validateEntityFiltering(entities: Entity[]): { total: number; valid: number; filtered: number } {
+  validateEntityFiltering(entities: Entity[]): {
+    total: number;
+    valid: number;
+    filtered: number;
+  } {
     let validCount = 0;
     let filteredCount = 0;
 
@@ -151,11 +157,13 @@ class ErrorPropagationValidator {
       const position = entity.getComponent(Position);
 
       if (physicsBody && position) {
-        const hasValidMass = typeof physicsBody.mass === 'number' &&
+        const hasValidMass =
+          typeof physicsBody.mass === "number" &&
           physicsBody.mass > 0 &&
           isFinite(physicsBody.mass);
-        const hasValidPosition = typeof position.x === 'number' &&
-          typeof position.y === 'number' &&
+        const hasValidPosition =
+          typeof position.x === "number" &&
+          typeof position.y === "number" &&
           isFinite(position.x) &&
           isFinite(position.y);
 
@@ -170,7 +178,7 @@ class ErrorPropagationValidator {
     return {
       total: entities.length,
       valid: validCount,
-      filtered: filteredCount
+      filtered: filteredCount,
     };
   }
 
@@ -180,7 +188,7 @@ class ErrorPropagationValidator {
   testSystemRobustness(system: any, entities: Entity[]): boolean {
     try {
       // Execute-only path (Task 15 unified contract)
-      if (system && typeof system.execute === 'function') {
+      if (system && typeof system.execute === "function") {
         system.execute(entities, 16); // 16ms timestep
       }
       return true;
@@ -190,7 +198,7 @@ class ErrorPropagationValidator {
   }
 }
 
-describe('Rigid Body Plugin - Error Propagation Validation', () => {
+describe("Rigid Body Plugin - Error Propagation Validation", () => {
   let world: any;
   let eventBus: ApplicationEventBus;
   let adapter: PhysicsQueryAdapter;
@@ -225,12 +233,12 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
     // Mock systems with execute method only (Task 15 unified API)
     physicsSystem = {
       execute: jest.fn(),
-      name: 'PhysicsSystem',
+      name: "PhysicsSystem",
     };
 
     forceSystem = {
       execute: jest.fn(),
-      name: 'ForceApplicationSystem',
+      name: "ForceApplicationSystem",
       applyForce: jest.fn(),
     };
   });
@@ -239,8 +247,8 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
     entities.length = 0;
   });
 
-  describe('invalid parameter handling', () => {
-    it('handles entities with NaN/Infinity parameters gracefully', () => {
+  describe("invalid parameter handling", () => {
+    it("handles entities with NaN/Infinity parameters gracefully", () => {
       // Create entities with invalid parameters
       const invalidEntity1 = validator.createInvalidEntity();
       const invalidEntity2 = validator.createInvalidEntity();
@@ -252,7 +260,10 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       validator.startErrorMonitoring();
 
       // Test physics system robustness
-      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
+      const physicsRobust = validator.testSystemRobustness(
+        physicsSystem,
+        entities,
+      );
       const forceRobust = validator.testSystemRobustness(forceSystem, entities);
 
       validator.stopErrorMonitoring();
@@ -268,7 +279,7 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       }
     });
 
-    it('handles zero mass division gracefully', () => {
+    it("handles zero mass division gracefully", () => {
       // Create entity that causes division by zero
       const zeroMassEntity = validator.createZeroDivisionEntity();
       if (zeroMassEntity) entities.push(zeroMassEntity);
@@ -276,7 +287,10 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       validator.startErrorMonitoring();
 
       // Should not crash on physics calculations
-      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
+      const physicsRobust = validator.testSystemRobustness(
+        physicsSystem,
+        entities,
+      );
 
       validator.stopErrorMonitoring();
 
@@ -289,11 +303,11 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       }
     });
 
-    it('handles corrupted entity data without system crash', () => {
+    it("handles corrupted entity data without system crash", () => {
       // Create valid entity then corrupt it
       const entity = new Entity();
       entity.addComponent(new Position(100, 100));
-      entity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+      entity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
       entity.addComponent(new ForcesQueue());
       entities.push(entity);
 
@@ -302,7 +316,10 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       validator.startErrorMonitoring();
 
       // Systems should handle corrupted data gracefully
-      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
+      const physicsRobust = validator.testSystemRobustness(
+        physicsSystem,
+        entities,
+      );
       const forceRobust = validator.testSystemRobustness(forceSystem, entities);
 
       validator.stopErrorMonitoring();
@@ -312,13 +329,13 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
     });
   });
 
-  describe('system error isolation', () => {
-    it('isolates errors between physics and force systems', () => {
+  describe("system error isolation", () => {
+    it("isolates errors between physics and force systems", () => {
       // Create mix of valid and invalid entities
       const validEntity = new Entity();
       validEntity.addComponent(new Position(0, 0));
       validEntity.addComponent(new Velocity(1, 0));
-      validEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+      validEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
       validEntity.addComponent(new ForcesQueue());
 
       const invalidEntity = validator.createInvalidEntity();
@@ -329,7 +346,10 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       validator.startErrorMonitoring();
 
       // Test both systems independently
-      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
+      const physicsRobust = validator.testSystemRobustness(
+        physicsSystem,
+        entities,
+      );
       const forceRobust = validator.testSystemRobustness(forceSystem, entities);
 
       validator.stopErrorMonitoring();
@@ -344,11 +364,11 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       expect(filtering.filtered).toBe(1);
     });
 
-    it('handles force application errors without stopping simulation', () => {
+    it("handles force application errors without stopping simulation", () => {
       const entity = new Entity();
       entity.addComponent(new Position(0, 0));
       entity.addComponent(new Velocity(0, 0));
-      entity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+      entity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
       entity.addComponent(new ForcesQueue());
       entities.push(entity);
 
@@ -369,12 +389,12 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
     });
   });
 
-  describe('error recovery mechanisms', () => {
-    it('recovers from transient calculation errors', () => {
+  describe("error recovery mechanisms", () => {
+    it("recovers from transient calculation errors", () => {
       const entity = new Entity();
       entity.addComponent(new Position(100, 100));
       entity.addComponent(new Velocity(5, 0));
-      entity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+      entity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
       entity.addComponent(new ForcesQueue());
       entities.push(entity);
 
@@ -409,14 +429,14 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       expect(filtering.filtered).toBe(0);
     });
 
-    it('maintains system stability after error bursts', () => {
+    it("maintains system stability after error bursts", () => {
       // Create multiple entities
       const entities_local = [];
       for (let i = 0; i < 5; i++) {
         const entity = new Entity();
         entity.addComponent(new Position(i * 20, 0));
         entity.addComponent(new Velocity(1, 0));
-        entity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+        entity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
         entity.addComponent(new ForcesQueue());
         entities_local.push(entity);
         entities.push(entity);
@@ -430,7 +450,10 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       }
 
       // Test system robustness during error burst
-      const duringErrorsRobust = validator.testSystemRobustness(physicsSystem, entities);
+      const duringErrorsRobust = validator.testSystemRobustness(
+        physicsSystem,
+        entities,
+      );
 
       // Restore entities (simulating error recovery)
       for (let i = 0; i < entities_local.length; i++) {
@@ -449,7 +472,10 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       }
 
       // Test system robustness after recovery
-      const afterRecoveryRobust = validator.testSystemRobustness(physicsSystem, entities);
+      const afterRecoveryRobust = validator.testSystemRobustness(
+        physicsSystem,
+        entities,
+      );
 
       validator.stopErrorMonitoring();
 
@@ -463,12 +489,12 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
     });
   });
 
-  describe('graceful degradation', () => {
-    it('continues core operations when subsystems encounter errors', () => {
+  describe("graceful degradation", () => {
+    it("continues core operations when subsystems encounter errors", () => {
       const validEntity = new Entity();
       validEntity.addComponent(new Position(0, 0));
       validEntity.addComponent(new Velocity(10, 5));
-      validEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+      validEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
       validEntity.addComponent(new ForcesQueue());
 
       // Add some invalid entities to stress subsystems
@@ -483,7 +509,10 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       validator.startErrorMonitoring();
 
       // Core physics should continue despite subsystem issues
-      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
+      const physicsRobust = validator.testSystemRobustness(
+        physicsSystem,
+        entities,
+      );
       const forceRobust = validator.testSystemRobustness(forceSystem, entities);
 
       validator.stopErrorMonitoring();
@@ -497,12 +526,12 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       expect(filtering.filtered).toBe(3);
     });
 
-    it('maintains performance during error conditions', () => {
+    it("maintains performance during error conditions", () => {
       // Create baseline performance measurement
       const validEntity = new Entity();
       validEntity.addComponent(new Position(0, 0));
       validEntity.addComponent(new Velocity(1, 1));
-      validEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+      validEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
       validEntity.addComponent(new ForcesQueue());
       entities.push(validEntity);
 
@@ -529,49 +558,52 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
 
       validator.stopErrorMonitoring();
 
-  // Performance shouldn't degrade disproportionately. Allow linear scaling with entity count.
-  const entityGrowthFactor = entities.length / 1; // baseline had 1 entity
-  const allowedMultiplier = Math.max(5, entityGrowthFactor * 0.6); // generous linear allowance
-  expect(errorTime).toBeLessThan(baselineTime * allowedMultiplier);
+      // Performance shouldn't degrade disproportionately. Allow linear scaling with entity count.
+      const entityGrowthFactor = entities.length / 1; // baseline had 1 entity
+      const allowedMultiplier = Math.max(5, entityGrowthFactor * 0.6); // generous linear allowance
+      expect(errorTime).toBeLessThan(baselineTime * allowedMultiplier);
     });
   });
 
-  describe('error propagation validator functionality', () => {
-    it('correctly monitors and counts errors', () => {
+  describe("error propagation validator functionality", () => {
+    it("correctly monitors and counts errors", () => {
       validator.startErrorMonitoring();
 
       // Generate known errors (silence actual stderr noise unless SHOW_TEST_LOGS=1)
       const emit = (msg: string) => {
-        if (process.env.SHOW_TEST_LOGS === '1') {
+        if (process.env.SHOW_TEST_LOGS === "1") {
           console.error(msg);
         } else {
           // Call underlying monitoring hook directly to increment count without printing
           (console as any).error(msg);
         }
       };
-      emit('Test error 1');
-      emit('Test error 2');
-      emit('Test error 3');
+      emit("Test error 1");
+      emit("Test error 2");
+      emit("Test error 3");
 
       expect(validator.getErrorCount()).toBe(3);
 
       validator.stopErrorMonitoring();
 
       // Should stop counting after monitoring stops
-  if (process.env.SHOW_TEST_LOGS === '1') console.error('This error should not be counted');
+      if (process.env.SHOW_TEST_LOGS === "1")
+        console.error("This error should not be counted");
       expect(validator.getErrorCount()).toBe(3);
     });
 
-    it('provides accurate entity filtering statistics', () => {
+    it("provides accurate entity filtering statistics", () => {
       // Create mix of valid and invalid entities
       const validEntity = new Entity();
       validEntity.addComponent(new Position(0, 0));
-      validEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, 'dynamic'));
+      validEntity.addComponent(new PhysicsBody(1, 0.5, 0.5, "dynamic"));
 
       const invalidEntity1 = validator.createInvalidEntity();
       const invalidEntity2 = validator.createInvalidEntity();
 
-      const testEntities = [validEntity, invalidEntity1, invalidEntity2].filter((entity): entity is Entity => entity !== null);
+      const testEntities = [validEntity, invalidEntity1, invalidEntity2].filter(
+        (entity): entity is Entity => entity !== null,
+      );
 
       const stats = validator.validateEntityFiltering(testEntities);
 
@@ -580,10 +612,10 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       expect(stats.filtered).toBe(2);
     });
 
-    it('correctly tests system robustness', () => {
+    it("correctly tests system robustness", () => {
       const mockSystem = {
         execute: jest.fn(),
-        name: 'TestSystem',
+        name: "TestSystem",
       };
 
       // Test with normal system
@@ -594,9 +626,9 @@ describe('Rigid Body Plugin - Error Propagation Validation', () => {
       // Test with system that throws
       const throwingSystem = {
         execute: jest.fn(() => {
-          throw new Error('System failure');
+          throw new Error("System failure");
         }),
-        name: 'ThrowingSystem',
+        name: "ThrowingSystem",
       };
 
       robust = validator.testSystemRobustness(throwingSystem, entities);

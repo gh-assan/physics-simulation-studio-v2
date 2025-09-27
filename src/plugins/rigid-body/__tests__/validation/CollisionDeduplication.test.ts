@@ -8,21 +8,21 @@
  *
  * This ensures Hard Constraint #5: Collision Deduplication per frame
  */
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { Entity } from '@core/Entity';
-import { World } from '@core/World';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Rotation } from "@plugins/rigid-body/components/Rotation";
+import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
+import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 
 interface CollisionEvent {
   a?: string;
   b?: string;
 }
 
-describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
+describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
   let world: World;
   let eventBus: ApplicationEventBus;
   let adapter: PhysicsQueryAdapter;
@@ -52,27 +52,31 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
       physicsEngine,
       world as any,
       adapter as any,
-      eventBus as any
+      eventBus as any,
     );
   });
 
-  it('validates no duplicate collision pairs in single frame', () => {
+  it("validates no duplicate collision pairs in single frame", () => {
     // Create entities
     const entityA = new Entity();
     const entityB = new Entity();
     const entityC = new Entity();
 
-    [entityA, entityB, entityC].forEach(entity => {
+    [entityA, entityB, entityC].forEach((entity) => {
       entity.addComponent(new Position(0, 0, 0));
       entity.addComponent(new Rotation(0, 0, 0, 1));
       entity.addComponent(new PhysicsBody(1, 0.5, 0.1));
     });
 
-    (world.getEntities as jest.Mock).mockReturnValue([entityA, entityB, entityC]);
+    (world.getEntities as jest.Mock).mockReturnValue([
+      entityA,
+      entityB,
+      entityC,
+    ]);
 
     // Set up collision events listener
     const collisionEvents: CollisionEvent[] = [];
-    eventBus.subscribe('collision', (event: CollisionEvent) => {
+    eventBus.subscribe("collision", (event: CollisionEvent) => {
       collisionEvents.push(event);
     });
 
@@ -117,7 +121,7 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
     expect(collisionEvents.length).toBe(uniquePairs.size);
   });
 
-  it('validates collision deduplication with large number of bodies', () => {
+  it("validates collision deduplication with large number of bodies", () => {
     // Create a cluster of bodies that could all potentially collide
     const bodyCount = 10;
     const entities: Entity[] = [];
@@ -137,7 +141,7 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
 
     // Set up collision events listener
     const collisionEvents: CollisionEvent[] = [];
-    eventBus.subscribe('collision', (event: CollisionEvent) => {
+    eventBus.subscribe("collision", (event: CollisionEvent) => {
       collisionEvents.push(event);
     });
 
@@ -194,7 +198,7 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
     expect(seenPairs.size).toBeLessThanOrEqual(maxUniquePairs);
   });
 
-  it('validates collision deduplication across multiple frames', () => {
+  it("validates collision deduplication across multiple frames", () => {
     // Create two bodies that will be in contact for multiple frames
     const entityA = new Entity();
     const entityB = new Entity();
@@ -210,10 +214,11 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
     (world.getEntities as jest.Mock).mockReturnValue([entityA, entityB]);
 
     // Track collision events across frames
-    const allCollisionEvents: Array<{ frame: number; event: CollisionEvent }> = [];
+    const allCollisionEvents: Array<{ frame: number; event: CollisionEvent }> =
+      [];
     let frameCounter = 0;
 
-    eventBus.subscribe('collision', (event: CollisionEvent) => {
+    eventBus.subscribe("collision", (event: CollisionEvent) => {
       allCollisionEvents.push({ frame: frameCounter, event });
     });
 
@@ -262,10 +267,10 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
     }
   });
 
-  it('validates collision event ordering is deterministic', () => {
+  it("validates collision event ordering is deterministic", () => {
     // Create entities with specific IDs to test ordering
     const entities: Entity[] = [];
-    const entityIds = ['entity-c', 'entity-a', 'entity-b']; // Non-alphabetical
+    const entityIds = ["entity-c", "entity-a", "entity-b"]; // Non-alphabetical
 
     for (const id of entityIds) {
       const entity = new Entity();
@@ -280,18 +285,18 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
 
     // Set up collision events listener
     const collisionEvents: CollisionEvent[] = [];
-    eventBus.subscribe('collision', (event: CollisionEvent) => {
+    eventBus.subscribe("collision", (event: CollisionEvent) => {
       collisionEvents.push(event);
     });
 
     // Set collisions in random order
     adapter.setCollisions([
-      { aEntityId: 'entity-c', bEntityId: 'entity-a', impulse: 1 },
-      { aEntityId: 'entity-a', bEntityId: 'entity-c', impulse: 1 }, // Duplicate
-      { aEntityId: 'entity-b', bEntityId: 'entity-a', impulse: 2 },
-      { aEntityId: 'entity-a', bEntityId: 'entity-b', impulse: 2 }, // Duplicate
-      { aEntityId: 'entity-c', bEntityId: 'entity-b', impulse: 3 },
-      { aEntityId: 'entity-b', bEntityId: 'entity-c', impulse: 3 }, // Duplicate
+      { aEntityId: "entity-c", bEntityId: "entity-a", impulse: 1 },
+      { aEntityId: "entity-a", bEntityId: "entity-c", impulse: 1 }, // Duplicate
+      { aEntityId: "entity-b", bEntityId: "entity-a", impulse: 2 },
+      { aEntityId: "entity-a", bEntityId: "entity-b", impulse: 2 }, // Duplicate
+      { aEntityId: "entity-c", bEntityId: "entity-b", impulse: 3 },
+      { aEntityId: "entity-b", bEntityId: "entity-c", impulse: 3 }, // Duplicate
     ]);
 
     // Update physics system multiple times
@@ -314,12 +319,12 @@ describe('Rigid Body Plugin - Collision Deduplication Validation', () => {
     collisionEvents.length = 0; // Clear previous events
 
     adapter.setCollisions([
-      { aEntityId: 'entity-c', bEntityId: 'entity-a', impulse: 1 },
-      { aEntityId: 'entity-a', bEntityId: 'entity-c', impulse: 1 },
-      { aEntityId: 'entity-b', bEntityId: 'entity-a', impulse: 2 },
-      { aEntityId: 'entity-a', bEntityId: 'entity-b', impulse: 2 },
-      { aEntityId: 'entity-c', bEntityId: 'entity-b', impulse: 3 },
-      { aEntityId: 'entity-b', bEntityId: 'entity-c', impulse: 3 },
+      { aEntityId: "entity-c", bEntityId: "entity-a", impulse: 1 },
+      { aEntityId: "entity-a", bEntityId: "entity-c", impulse: 1 },
+      { aEntityId: "entity-b", bEntityId: "entity-a", impulse: 2 },
+      { aEntityId: "entity-a", bEntityId: "entity-b", impulse: 2 },
+      { aEntityId: "entity-c", bEntityId: "entity-b", impulse: 3 },
+      { aEntityId: "entity-b", bEntityId: "entity-c", impulse: 3 },
     ]);
 
     (physicsSystem as any).execute([], 16);

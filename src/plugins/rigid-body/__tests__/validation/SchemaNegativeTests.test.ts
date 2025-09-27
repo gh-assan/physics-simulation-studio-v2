@@ -10,16 +10,16 @@
  *
  * Ensures robust input validation and graceful error handling.
  */
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { Entity } from '@core/Entity';
-import { World } from '@core/World';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Rotation } from "@plugins/rigid-body/components/Rotation";
+import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
+import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 
-describe('Rigid Body Plugin - Schema Negative Tests', () => {
+describe("Rigid Body Plugin - Schema Negative Tests", () => {
   let world: World;
   let eventBus: ApplicationEventBus;
   let adapter: PhysicsQueryAdapter;
@@ -49,12 +49,12 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       physicsEngine,
       world as any,
       adapter as any,
-      eventBus as any
+      eventBus as any,
     );
   });
 
-  describe('Mass Parameter Validation', () => {
-    it('rejects mass values below or equal to zero', () => {
+  describe("Mass Parameter Validation", () => {
+    it("rejects mass values below or equal to zero", () => {
       const invalidMassValues = [0.0, -1.0, -0.5, Number.NEGATIVE_INFINITY];
 
       for (const invalidMass of invalidMassValues) {
@@ -64,7 +64,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }
     });
 
-    it('accepts valid positive mass values', () => {
+    it("accepts valid positive mass values", () => {
       const validMassValues = [0.01, 0.1, 1.0, 10.0, 1000.0];
 
       for (const validMass of validMassValues) {
@@ -74,7 +74,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }
     });
 
-    it('allows NaN mass values (no NaN validation currently)', () => {
+    it("allows NaN mass values (no NaN validation currently)", () => {
       // Current implementation doesn't validate NaN - this documents existing behavior
       expect(() => {
         new PhysicsBody(Number.NaN, 0.5, 0.1);
@@ -82,9 +82,14 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
     });
   });
 
-  describe('Restitution Parameter Validation', () => {
-    it('rejects restitution values above maximum (> 1.0)', () => {
-      const invalidRestitutionValues = [1.1, 2.0, 10.0, Number.POSITIVE_INFINITY];
+  describe("Restitution Parameter Validation", () => {
+    it("rejects restitution values above maximum (> 1.0)", () => {
+      const invalidRestitutionValues = [
+        1.1,
+        2.0,
+        10.0,
+        Number.POSITIVE_INFINITY,
+      ];
 
       for (const invalidRestitution of invalidRestitutionValues) {
         expect(() => {
@@ -93,7 +98,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }
     });
 
-    it('rejects restitution values below minimum (< 0.0)', () => {
+    it("rejects restitution values below minimum (< 0.0)", () => {
       const invalidRestitutionValues = [-0.1, -1.0, Number.NEGATIVE_INFINITY];
 
       for (const invalidRestitution of invalidRestitutionValues) {
@@ -103,7 +108,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }
     });
 
-    it('accepts valid restitution values in range [0.0, 1.0]', () => {
+    it("accepts valid restitution values in range [0.0, 1.0]", () => {
       const validRestitutionValues = [0.0, 0.3, 0.5, 0.8, 1.0];
 
       for (const validRestitution of validRestitutionValues) {
@@ -113,7 +118,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }
     });
 
-    it('allows NaN restitution values (no NaN validation currently)', () => {
+    it("allows NaN restitution values (no NaN validation currently)", () => {
       // Current implementation doesn't validate NaN - this documents existing behavior
       expect(() => {
         new PhysicsBody(1.0, 0.5, Number.NaN);
@@ -121,9 +126,14 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
     });
   });
 
-  describe('Friction Parameter Validation', () => {
-    it('rejects negative friction values', () => {
-      const invalidFrictionValues = [-0.1, -1.0, -10.0, Number.NEGATIVE_INFINITY];
+  describe("Friction Parameter Validation", () => {
+    it("rejects negative friction values", () => {
+      const invalidFrictionValues = [
+        -0.1,
+        -1.0,
+        -10.0,
+        Number.NEGATIVE_INFINITY,
+      ];
 
       for (const invalidFriction of invalidFrictionValues) {
         expect(() => {
@@ -132,7 +142,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }
     });
 
-    it('rejects friction values above maximum (> 1.0)', () => {
+    it("rejects friction values above maximum (> 1.0)", () => {
       const invalidFrictionValues = [1.1, 2.0, 10.0, Number.POSITIVE_INFINITY];
 
       for (const invalidFriction of invalidFrictionValues) {
@@ -142,7 +152,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }
     });
 
-    it('accepts valid friction values in range [0.0, 1.0]', () => {
+    it("accepts valid friction values in range [0.0, 1.0]", () => {
       const validFrictionValues = [0.0, 0.1, 0.5, 0.8, 1.0];
 
       for (const validFriction of validFrictionValues) {
@@ -152,7 +162,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }
     });
 
-    it('allows NaN friction values (no NaN validation currently)', () => {
+    it("allows NaN friction values (no NaN validation currently)", () => {
       // Current implementation doesn't validate NaN - this documents existing behavior
       expect(() => {
         new PhysicsBody(1.0, Number.NaN, 0.1);
@@ -160,8 +170,8 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
     });
   });
 
-  describe('Position and Rotation Component Creation', () => {
-    it('accepts Position components with any numeric values', () => {
+  describe("Position and Rotation Component Creation", () => {
+    it("accepts Position components with any numeric values", () => {
       // Position currently has no validation, accepts all finite values
       const positions = [
         [0, 0, 0],
@@ -177,7 +187,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }
     });
 
-    it('accepts Rotation components with any numeric values', () => {
+    it("accepts Rotation components with any numeric values", () => {
       // Rotation currently has no validation, accepts all finite values
       const rotations = [
         [0, 0, 0, 1], // Identity quaternion
@@ -194,8 +204,8 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
     });
   });
 
-  describe('Physics System Robustness', () => {
-    it('handles normal physics updates without throwing', () => {
+  describe("Physics System Robustness", () => {
+    it("handles normal physics updates without throwing", () => {
       const entity = new Entity();
       entity.addComponent(new Position(0, 10, 0));
       entity.addComponent(new Rotation(0, 0, 0, 1));
@@ -219,7 +229,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       expect(physicsEngine.step).toHaveBeenCalled();
     });
 
-    it('validates physics body creation with edge case values', () => {
+    it("validates physics body creation with edge case values", () => {
       // Test very small but valid values
       expect(() => {
         new PhysicsBody(0.001, 0.0, 0.0);
@@ -236,7 +246,7 @@ describe('Rigid Body Plugin - Schema Negative Tests', () => {
       }).not.toThrow();
     });
 
-    it('demonstrates parameter validation boundary conditions', () => {
+    it("demonstrates parameter validation boundary conditions", () => {
       // Mass exactly at boundary
       expect(() => {
         new PhysicsBody(0.0001, 0.5, 0.1); // Very small but positive

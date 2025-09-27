@@ -5,6 +5,6 @@ export class Velocity {
     public linearZ: number = 0,
     public angularX: number = 0,
     public angularY: number = 0,
-    public angularZ: number = 0
+    public angularZ: number = 0,
   ) {}
 }

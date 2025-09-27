@@ -1,11 +1,14 @@
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { System } from '@core/System';
-import { World } from '@core/World';
-import { ForcesQueue } from '../components/ForcesQueue';
-import { PhysicsBody } from '../components/PhysicsBody';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { System } from "@core/System";
+import { World } from "@core/World";
+import { ForcesQueue } from "../components/ForcesQueue";
+import { PhysicsBody } from "../components/PhysicsBody";
 
 export class ForceApplicationSystem extends System {
-  constructor(private world: World, private eventBus: ApplicationEventBus) {
+  constructor(
+    private world: World,
+    private eventBus: ApplicationEventBus,
+  ) {
     super();
   }
   // Arrow function so instance owns the property (SystemMethodConformity test expects hasOwnProperty('execute')).
@@ -17,7 +20,9 @@ export class ForceApplicationSystem extends System {
       const fq = e.getComponent(ForcesQueue as any) as ForcesQueue | undefined;
       if (!pb || !fq) continue;
       if (!fq.impulses.length) continue;
-      let sx = 0, sy = 0, sz = 0;
+      let sx = 0,
+        sy = 0,
+        sz = 0;
       for (const imp of fq.impulses) {
         const vec = (imp as any).vec || imp;
         sx += vec.x || 0;
@@ -27,7 +32,7 @@ export class ForceApplicationSystem extends System {
       (pb as any).vx = ((pb as any).vx ?? 0) + sx;
       (pb as any).vy = ((pb as any).vy ?? 0) + sy;
       (pb as any).vz = ((pb as any).vz ?? 0) + sz;
-      this.eventBus.publish('force-applied' as any, {
+      this.eventBus.publish("force-applied" as any, {
         entityId: e.id,
         applied: { x: sx, y: sy, z: sz },
         count: fq.impulses.length,

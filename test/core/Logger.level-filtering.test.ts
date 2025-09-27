@@ -1,15 +1,20 @@
-import { Logger } from '@core/Logger';
+import { Logger } from "@core/Logger";
 
-describe('Logger level filtering', () => {
-  const original = { debug: console.debug, info: console.info, warn: console.warn, error: console.error };
+describe("Logger level filtering", () => {
+  const original = {
+    debug: console.debug,
+    info: console.info,
+    warn: console.warn,
+    error: console.error,
+  };
   let outputs: string[];
 
   beforeEach(() => {
     outputs = [];
-    console.debug = (...args: any[]) => outputs.push('debug:' + args.join(' '));
-    console.info = (...args: any[]) => outputs.push('info:' + args.join(' '));
-    console.warn = (...args: any[]) => outputs.push('warn:' + args.join(' '));
-    console.error = (...args: any[]) => outputs.push('error:' + args.join(' '));
+    console.debug = (...args: any[]) => outputs.push("debug:" + args.join(" "));
+    console.info = (...args: any[]) => outputs.push("info:" + args.join(" "));
+    console.warn = (...args: any[]) => outputs.push("warn:" + args.join(" "));
+    console.error = (...args: any[]) => outputs.push("error:" + args.join(" "));
   });
   afterEach(() => {
     console.debug = original.debug;
@@ -19,43 +24,52 @@ describe('Logger level filtering', () => {
   });
 
   function exerciseAll(logger: Logger) {
-    logger.debug('d');
-    logger.info('i');
-    logger.warn('w');
-    logger.error('e');
+    logger.debug("d");
+    logger.info("i");
+    logger.warn("w");
+    logger.error("e");
   }
 
-  it('emits all at debug level', () => {
+  it("emits all at debug level", () => {
     const logger = new Logger();
-    logger.setLevel('debug');
+    logger.setLevel("debug");
     exerciseAll(logger);
-    expect(outputs.map(o => o.split(':')[0])).toEqual(['debug', 'info', 'warn', 'error']);
+    expect(outputs.map((o) => o.split(":")[0])).toEqual([
+      "debug",
+      "info",
+      "warn",
+      "error",
+    ]);
   });
 
-  it('suppresses debug at info level', () => {
+  it("suppresses debug at info level", () => {
     const logger = new Logger();
-    logger.setLevel('info');
+    logger.setLevel("info");
     exerciseAll(logger);
-    expect(outputs.map(o => o.split(':')[0])).toEqual(['info', 'warn', 'error']);
+    expect(outputs.map((o) => o.split(":")[0])).toEqual([
+      "info",
+      "warn",
+      "error",
+    ]);
   });
 
-  it('only warns+errors at warn level', () => {
+  it("only warns+errors at warn level", () => {
     const logger = new Logger();
-    logger.setLevel('warn');
+    logger.setLevel("warn");
     exerciseAll(logger);
-    expect(outputs.map(o => o.split(':')[0])).toEqual(['warn', 'error']);
+    expect(outputs.map((o) => o.split(":")[0])).toEqual(["warn", "error"]);
   });
 
-  it('only errors at error level', () => {
+  it("only errors at error level", () => {
     const logger = new Logger();
-    logger.setLevel('error');
+    logger.setLevel("error");
     exerciseAll(logger);
-    expect(outputs.map(o => o.split(':')[0])).toEqual(['error']);
+    expect(outputs.map((o) => o.split(":")[0])).toEqual(["error"]);
   });
 
-  it('emits nothing at silent level', () => {
+  it("emits nothing at silent level", () => {
     const logger = new Logger();
-    logger.setLevel('silent');
+    logger.setLevel("silent");
     exerciseAll(logger);
     expect(outputs.length).toBe(0);
   });

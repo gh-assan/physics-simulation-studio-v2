@@ -1,5 +1,5 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import * as fs from "fs";
+import * as path from "path";
 
 /**
  * Architecture Test: Enforce logging standardization.
@@ -10,33 +10,44 @@ import * as path from 'path';
  */
 
 // __dirname => <projectRoot>/test/architecture. We only need to go up two levels to reach project root.
-const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
-const SRC_DIR = path.join(PROJECT_ROOT, 'src');
-const LOGGER_FILE = path.join(SRC_DIR, 'core', 'Logger.ts');
-const ERROR_PROPAGATION_TEST = path.join(SRC_DIR, 'plugins', 'rigid-body', '__tests__', 'validation', 'ErrorPropagation.test.ts');
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
+const SRC_DIR = path.join(PROJECT_ROOT, "src");
+const LOGGER_FILE = path.join(SRC_DIR, "core", "Logger.ts");
+const ERROR_PROPAGATION_TEST = path.join(
+  SRC_DIR,
+  "plugins",
+  "rigid-body",
+  "__tests__",
+  "validation",
+  "ErrorPropagation.test.ts",
+);
 const TEMP_ALLOWED = [LOGGER_FILE, ERROR_PROPAGATION_TEST];
 
 function readFileSafe(p: string) {
-  return fs.readFileSync(p, 'utf8');
+  return fs.readFileSync(p, "utf8");
 }
 
-describe('Architecture: Logging Standardization', () => {
-  test('ILogger declares all standard methods', () => {
-    const ifacePath = path.join(SRC_DIR, 'interfaces', 'ILogger.ts');
+describe("Architecture: Logging Standardization", () => {
+  test("ILogger declares all standard methods", () => {
+    const ifacePath = path.join(SRC_DIR, "interfaces", "ILogger.ts");
     const content = readFileSafe(ifacePath);
-    ['setLevel', 'getLevel', 'debug', 'info', 'warn', 'error'].forEach(method => {
-      expect(content).toMatch(new RegExp(`\\b${method}\\s*\\(`));
-    });
+    ["setLevel", "getLevel", "debug", "info", "warn", "error"].forEach(
+      (method) => {
+        expect(content).toMatch(new RegExp(`\\b${method}\\s*\\(`));
+      },
+    );
   });
 
-  test('Logger implements all standard methods', () => {
+  test("Logger implements all standard methods", () => {
     const content = readFileSafe(LOGGER_FILE);
-    ['setLevel', 'getLevel', 'debug', 'info', 'warn', 'error'].forEach(method => {
-      expect(content).toMatch(new RegExp(`${method}\\s*\\(`));
-    });
+    ["setLevel", "getLevel", "debug", "info", "warn", "error"].forEach(
+      (method) => {
+        expect(content).toMatch(new RegExp(`${method}\\s*\\(`));
+      },
+    );
   });
 
-  test('No raw console usage outside approved files', () => {
+  test("No raw console usage outside approved files", () => {
     const violations: string[] = [];
 
     function walk(dir: string) {
@@ -45,10 +56,13 @@ describe('Architecture: Logging Standardization', () => {
         const full = path.join(dir, e.name);
         if (e.isDirectory()) {
           walk(full);
-        } else if (e.isFile() && full.endsWith('.ts')) {
+        } else if (e.isFile() && full.endsWith(".ts")) {
           const text = readFileSafe(full);
-          if (/console\.(log|info|warn|error|debug)\s*\(/.test(text) && !TEMP_ALLOWED.includes(full)) {
-            violations.push(full.replace(SRC_DIR + path.sep, 'src/'));
+          if (
+            /console\.(log|info|warn|error|debug)\s*\(/.test(text) &&
+            !TEMP_ALLOWED.includes(full)
+          ) {
+            violations.push(full.replace(SRC_DIR + path.sep, "src/"));
           }
         }
       }
@@ -57,7 +71,10 @@ describe('Architecture: Logging Standardization', () => {
     walk(SRC_DIR);
 
     if (violations.length) {
-      throw new Error('Raw console usage found in files (must use ILogger):\n' + violations.join('\n'));
+      throw new Error(
+        "Raw console usage found in files (must use ILogger):\n" +
+          violations.join("\n"),
+      );
     }
   });
 });

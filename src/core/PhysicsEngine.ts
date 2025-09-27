@@ -1,6 +1,6 @@
-import RAPIER, { World as RapierWorld } from '@dimforge/rapier3d-compat';
-import { ILogger } from '../interfaces/ILogger';
-import { IPhysicsEngine } from '../interfaces/IPhysicsEngine';
+import RAPIER, { World as RapierWorld } from "@dimforge/rapier3d-compat";
+import { ILogger } from "../interfaces/ILogger";
+import { IPhysicsEngine } from "../interfaces/IPhysicsEngine";
 
 export class PhysicsEngine implements IPhysicsEngine {
   private world: RapierWorld | null = null;
@@ -19,16 +19,19 @@ export class PhysicsEngine implements IPhysicsEngine {
       await RAPIER.init();
       this.world = new RAPIER.World(this.gravity);
       this.initialized = true;
-      this.logger?.info('✅ PhysicsEngine: Rapier initialized successfully');
+      this.logger?.info("✅ PhysicsEngine: Rapier initialized successfully");
     } catch (error) {
-      this.logger?.error('❌ PhysicsEngine: Failed to initialize Rapier:', error);
+      this.logger?.error(
+        "❌ PhysicsEngine: Failed to initialize Rapier:",
+        error,
+      );
       throw error;
     }
   }
 
   public getWorld(): RapierWorld {
     if (!this.world) {
-      throw new Error('PhysicsEngine not initialized. Call init() first.');
+      throw new Error("PhysicsEngine not initialized. Call init() first.");
     }
     return this.world;
   }

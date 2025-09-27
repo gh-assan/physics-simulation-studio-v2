@@ -1,6 +1,6 @@
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Studio } from '@studio/Studio';
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Studio } from "@studio/Studio";
 
 /**
  * Task 16: RED test (initial) to verify that when fallback integration is bypassed for
@@ -10,7 +10,7 @@ import { Studio } from '@studio/Studio';
  * the test asserts real pipeline behavior. Once green, fallback removal can proceed.
  */
 
-describe('Rapier Gravity Runtime (Task16)', () => {
+describe("Rapier Gravity Runtime (Task16)", () => {
   let studio: Studio;
 
   beforeEach(async () => {
@@ -23,10 +23,14 @@ describe('Rapier Gravity Runtime (Task16)', () => {
     studio.pause();
   });
 
-  it('entity with rapierBody falls under true Rapier step without fallback integration', async () => {
+  it("entity with rapierBody falls under true Rapier step without fallback integration", async () => {
     // Arrange: create one cube at height
-  await (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
-    const entity = studio.world.getEntities().find(e => {
+    await (studio as any).buildScene("tower", {
+      rows: 1,
+      blocksPerRow: 1,
+      spacing: 1,
+    });
+    const entity = studio.world.getEntities().find((e) => {
       const pb: any = e.getComponent(PhysicsBody as any);
       return e.getComponent(Position) && pb && pb.mass !== Infinity;
     });
@@ -39,14 +43,17 @@ describe('Rapier Gravity Runtime (Task16)', () => {
     const startY = pos.y;
 
     // Resume simulation via same DOM start pathway used by UI to exercise full event chain
-    window.dispatchEvent(new Event('studio-start-simulation'));
+    window.dispatchEvent(new Event("studio-start-simulation"));
     expect(studio.isPaused()).toBe(false);
 
     // Simulate frames explicitly (physics now stepped through PhysicsSystem inside world.run)
     const gm: any = (studio as any).graphics;
-    const renderers = Array.isArray(gm.renderCallbacks) ? gm.renderCallbacks.slice() : [];
+    const renderers = Array.isArray(gm.renderCallbacks)
+      ? gm.renderCallbacks.slice()
+      : [];
 
-    for (let i = 0; i < 180; i++) { // ~3 seconds
+    for (let i = 0; i < 180; i++) {
+      // ~3 seconds
       renderers.forEach((cb: any) => cb(1 / 60));
     }
 

@@ -1,8 +1,8 @@
-import { FolderApi, Pane } from 'tweakpane';
-import { IParameterSchema } from '../interfaces/IParameterSchema';
-import { IUIManager } from '../interfaces/IUIManager';
-import { Entity } from './Entity';
-import { System } from './System';
+import { FolderApi, Pane } from "tweakpane";
+import { IParameterSchema } from "../interfaces/IParameterSchema";
+import { IUIManager } from "../interfaces/IUIManager";
+import { Entity } from "./Entity";
+import { System } from "./System";
 
 /**
  * Incremental Property Inspector
@@ -27,15 +27,17 @@ export class PropertyInspectorSystem extends System {
     // Track which component types were seen this frame to eventually prune removed ones (future enhancement)
     const seenComponentTypes = new Set<string>();
 
-    entities.forEach(entity => {
+    entities.forEach((entity) => {
       for (const componentType of entity.componentTypes()) {
         // componentType is a constructor function for a Component
         const component = entity.getComponent(componentType);
         // Schema is an optional static property on the constructor; retain guarded access
-        const schema: IParameterSchema | undefined = (componentType as unknown as { schema?: IParameterSchema }).schema;
-  if (!component || !schema) continue;
+        const schema: IParameterSchema | undefined = (
+          componentType as unknown as { schema?: IParameterSchema }
+        ).schema;
+        if (!component || !schema) continue;
 
-        const typeName = componentType.name || 'Component';
+        const typeName = componentType.name || "Component";
         seenComponentTypes.add(typeName);
 
         // Create folder lazily
@@ -70,4 +72,3 @@ export class PropertyInspectorSystem extends System {
     // (Optional future optimization): Remove folders for component types no longer present.
   }
 }
-

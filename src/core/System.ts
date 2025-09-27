@@ -1,4 +1,4 @@
-import { Entity } from './Entity';
+import { Entity } from "./Entity";
 
 export class System {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars

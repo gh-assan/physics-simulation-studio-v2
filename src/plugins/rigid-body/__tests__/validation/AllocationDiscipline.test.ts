@@ -8,17 +8,17 @@
  *
  * This test ensures memory discipline per Task 12 Hard Constraint #6
  */
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { Entity } from '@core/Entity';
-import { World } from '@core/World';
-import { DebugFlags } from '@plugins/rigid-body/components/DebugFlags';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import { MetricsSamplerSystem } from '@plugins/rigid-body/systems/MetricsSamplerSystem';
-import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
-import { RigidBodyDebugSystem } from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
+import { DebugFlags } from "@plugins/rigid-body/components/DebugFlags";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Rotation } from "@plugins/rigid-body/components/Rotation";
+import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
+import { MetricsSamplerSystem } from "@plugins/rigid-body/systems/MetricsSamplerSystem";
+import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
+import { RigidBodyDebugSystem } from "@plugins/rigid-body/systems/RigidBodyDebugSystem";
 
 // Mock allocation counter utility
 class AllocationCounter {
@@ -46,7 +46,8 @@ class AllocationCounter {
   }
 
   public static simulateAllocation(): void {
-    (global as any).__mockObjectCount = ((global as any).__mockObjectCount || 0) + 1;
+    (global as any).__mockObjectCount =
+      ((global as any).__mockObjectCount || 0) + 1;
   }
 
   public static reset(): void {
@@ -54,7 +55,7 @@ class AllocationCounter {
   }
 }
 
-describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
+describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
   let world: World;
   let eventBus: ApplicationEventBus;
   let adapter: PhysicsQueryAdapter;
@@ -93,17 +94,17 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
       physicsEngine,
       world as any,
       adapter as any,
-      eventBus as any
+      eventBus as any,
     );
     debugSystem = new RigidBodyDebugSystem(world as any, eventBus as any);
     metricsSystem = new MetricsSamplerSystem(
       world as any,
       eventBus as any,
-      { sampleEvery: 30 } // Longer interval to minimize event allocations
+      { sampleEvery: 30 }, // Longer interval to minimize event allocations
     );
   });
 
-  it('validates O(1) allocation discipline during steady-state physics loop', () => {
+  it("validates O(1) allocation discipline during steady-state physics loop", () => {
     // Create a realistic number of physics bodies
     const bodyCount = 50;
     const entities: Entity[] = [];
@@ -126,7 +127,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     (world.getEntities as jest.Mock).mockReturnValue(entities);
 
     // Set up active bodies in adapter
-    const activeBodies = entities.map(entity => ({
+    const activeBodies = entities.map((entity) => ({
       entityId: entity.id,
       translation: { x: 0, y: 5, z: 0 },
       rotation: { x: 0, y: 0, z: 0, w: 1 },
@@ -150,7 +151,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
     for (let frame = 0; frame < steadyStateFrames; frame++) {
       // Update physics positions (simulate physics step)
-      entities.forEach(entity => {
+      entities.forEach((entity) => {
         const pos = entity.getComponent(Position);
         if (pos && pos.y > 0) {
           pos.y = Math.max(0, pos.y - 0.1); // Slow gravity
@@ -158,7 +159,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
       });
 
       // Update adapter with new positions (should not allocate)
-      const updatedBodies = entities.map(entity => {
+      const updatedBodies = entities.map((entity) => {
         const pos = entity.getComponent(Position);
         return {
           entityId: entity.id,
@@ -179,7 +180,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     expect(allocationGrowth).toBeLessThanOrEqual(maxAllowedGrowth);
   });
 
-  it('validates debug system allocation gating when disabled', () => {
+  it("validates debug system allocation gating when disabled", () => {
     // Create entities with debug flags disabled
     const entities: Entity[] = [];
     for (let i = 0; i < 20; i++) {
@@ -215,7 +216,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
     // Verify no debug events were published (no overlay creation)
     const debugEvents: any[] = [];
-    eventBus.subscribe('rigid-body-debug', event => {
+    eventBus.subscribe("rigid-body-debug", (event) => {
       debugEvents.push(event);
     });
 
@@ -227,7 +228,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     expect(debugEvents.length).toBe(0);
   });
 
-  it('validates metrics system allocation discipline during sampling', () => {
+  it("validates metrics system allocation discipline during sampling", () => {
     // Create entities
     const entities: Entity[] = [];
     for (let i = 0; i < 30; i++) {
@@ -241,7 +242,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
     // Set up performance stats subscription to simulate normal operation
     const performanceEvents: any[] = [];
-    eventBus.subscribe('performance-stats', event => {
+    eventBus.subscribe("performance-stats", (event) => {
       performanceEvents.push(event);
     });
 
@@ -254,7 +255,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
       (metricsSystem as any).execute([], 16);
 
       // Publish performance stats every frame (as Studio would)
-      eventBus.publish('performance-stats', {
+      eventBus.publish("performance-stats", {
         fps: 60,
         frameTime: 16.6,
         totalFrames: frame + 1,
@@ -267,7 +268,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
 
     // Verify metrics were enriched
     const enrichedEvents = performanceEvents.filter(
-      event => typeof event.bodyCount === 'number'
+      (event) => typeof event.bodyCount === "number",
     );
     expect(enrichedEvents.length).toBeGreaterThan(0);
 
@@ -276,7 +277,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     expect(lastEnrichedEvent.bodyCount).toBe(30);
   });
 
-  it('validates physics system step allocation discipline', () => {
+  it("validates physics system step allocation discipline", () => {
     // Create a moderate number of physics bodies
     const entities: Entity[] = [];
     for (let i = 0; i < 25; i++) {
@@ -290,7 +291,7 @@ describe('Rigid Body Plugin - Allocation Discipline Validation', () => {
     (world.getEntities as jest.Mock).mockReturnValue(entities);
 
     // Set up active bodies with some variation
-    const activeBodies = entities.map(entity => {
+    const activeBodies = entities.map((entity) => {
       const pos = entity.getComponent(Position);
       return {
         entityId: entity.id,

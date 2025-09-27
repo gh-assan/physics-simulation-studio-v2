@@ -1,18 +1,18 @@
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { Entity } from '@core/Entity';
-import { World } from '@core/World';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { MetricsSamplerSystem } from '@plugins/rigid-body/systems/MetricsSamplerSystem';
-import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Rotation } from "@plugins/rigid-body/components/Rotation";
+import { MetricsSamplerSystem } from "@plugins/rigid-body/systems/MetricsSamplerSystem";
+import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 
 /**
  * Performance Threshold Tests
  * Validates that the rigid body simulation meets performance targets
  * defined in the task requirements.
  */
-describe('Rigid Body Performance Thresholds', () => {
+describe("Rigid Body Performance Thresholds", () => {
   let world: World;
   let eventBus: ApplicationEventBus;
   let physicsSystem: PhysicsSystem;
@@ -40,10 +40,12 @@ describe('Rigid Body Performance Thresholds', () => {
     };
 
     physicsSystem = new PhysicsSystem(mockPhysicsEngine as any, world);
-    metricsSystem = new MetricsSamplerSystem(world as any, eventBus as any, { sampleEvery: 1 });
+    metricsSystem = new MetricsSamplerSystem(world as any, eventBus as any, {
+      sampleEvery: 1,
+    });
   });
 
-  it('should meet physics step time threshold for medium body count', () => {
+  it("should meet physics step time threshold for medium body count", () => {
     // Target: Physics step < 4ms for moderate body counts (100-500 bodies)
     const TARGET_PHYSICS_STEP_MS = 4.0;
     const BODY_COUNT = 300;
@@ -78,21 +80,21 @@ describe('Rigid Body Performance Thresholds', () => {
 
     // Verify metrics system would report within threshold
     const received: any[] = [];
-    eventBus.subscribe('performance-stats' as any, p => received.push(p));
+    eventBus.subscribe("performance-stats" as any, (p) => received.push(p));
 
     (metricsSystem as any).execute([], 16);
-    eventBus.publish('performance-stats' as any, {
+    eventBus.publish("performance-stats" as any, {
       fps: 60,
       frameTime: 16.6,
-      totalFrames: STEP_COUNT
+      totalFrames: STEP_COUNT,
     });
 
     const metrics = received.pop();
     expect(metrics.bodyCount).toBe(BODY_COUNT);
-    expect(typeof metrics.physicsStepMs).toBe('number');
+    expect(typeof metrics.physicsStepMs).toBe("number");
   });
 
-  it('should maintain allocation discipline in tight loops', () => {
+  it("should maintain allocation discipline in tight loops", () => {
     // Target: Zero per-frame allocations in physics update loops
     const BODY_COUNT = 100;
 
@@ -126,13 +128,13 @@ describe('Rigid Body Performance Thresholds', () => {
     expect(() => (physicsSystem as any).execute([], 16)).not.toThrow();
   });
 
-  it('should handle collision event deduplication efficiently', () => {
+  it("should handle collision event deduplication efficiently", () => {
     // Target: Collision events properly deduped per frame without performance impact
     const COLLISION_PAIRS = 50; // Simulate moderate collision scenario
 
     // This would be tested with actual collision data in real implementation
     // For now, verify the deduplication pattern exists
-    const collisionEvents: Array<{ a: string, b: string }> = [];
+    const collisionEvents: Array<{ a: string; b: string }> = [];
 
     // Simulate duplicate collision events that need deduplication
     for (let i = 0; i < COLLISION_PAIRS; i++) {
@@ -159,7 +161,7 @@ describe('Rigid Body Performance Thresholds', () => {
     expect(dedupedPairs.size).toBe(COLLISION_PAIRS); // Properly deduped
   });
 
-  it('should meet frame rate targets with large entity counts', () => {
+  it("should meet frame rate targets with large entity counts", () => {
     // Target: Maintain 60 FPS with reasonable entity counts
     const TARGET_FPS = 60;
     const TARGET_FRAME_TIME_MS = 1000 / TARGET_FPS; // ~16.67ms
@@ -191,12 +193,12 @@ describe('Rigid Body Performance Thresholds', () => {
 
     // Verify metrics are collected efficiently
     const received: any[] = [];
-    eventBus.subscribe('performance-stats' as any, p => received.push(p));
+    eventBus.subscribe("performance-stats" as any, (p) => received.push(p));
 
-    eventBus.publish('performance-stats' as any, {
+    eventBus.publish("performance-stats" as any, {
       fps: TARGET_FPS,
       frameTime: TARGET_FRAME_TIME_MS,
-      totalFrames: 100
+      totalFrames: 100,
     });
 
     // Metrics should be available without performance impact

@@ -1,12 +1,14 @@
-import { Studio } from '@studio/Studio';
+import { Studio } from "@studio/Studio";
 
 jest.useFakeTimers();
 
-describe('Custom performanceStatsIntervalMs', () => {
-  it('emits more frequent events with shorter interval', async () => {
-    const studio = new Studio(undefined, undefined, { performanceStatsIntervalMs: 200 });
+describe("Custom performanceStatsIntervalMs", () => {
+  it("emits more frequent events with shorter interval", async () => {
+    const studio = new Studio(undefined, undefined, {
+      performanceStatsIntervalMs: 200,
+    });
     const received: any[] = [];
-    studio.eventBus.subscribe('performance-stats', p => received.push(p));
+    studio.eventBus.subscribe("performance-stats", (p) => received.push(p));
     await studio.start();
 
     // 1000ms total advanced; with 200ms interval expect at least 4 events

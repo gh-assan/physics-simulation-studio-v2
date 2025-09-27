@@ -1,9 +1,11 @@
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { System } from '@core/System';
-import { World } from '@core/World';
-import { PhysicsBody } from '../components/PhysicsBody';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { System } from "@core/System";
+import { World } from "@core/World";
+import { PhysicsBody } from "../components/PhysicsBody";
 
-export interface MetricsSamplerOptions { sampleEvery?: number }
+export interface MetricsSamplerOptions {
+  sampleEvery?: number;
+}
 
 // This system piggybacks on externally published 'performance-stats' events
 // by temporarily subscribing after its sampling interval is reached, enriching
@@ -15,7 +17,11 @@ export class MetricsSamplerSystem extends System {
   private subscribed = false;
   private lastStepMs = 0; // Placeholder timing; would integrate real physics step timing if exposed.
 
-  constructor(private world: World, private eventBus: ApplicationEventBus, options: MetricsSamplerOptions = {}) {
+  constructor(
+    private world: World,
+    private eventBus: ApplicationEventBus,
+    options: MetricsSamplerOptions = {},
+  ) {
     super();
     this.sampleEvery = options.sampleEvery ?? 30;
   }
@@ -33,7 +39,7 @@ export class MetricsSamplerSystem extends System {
     if (this.pendingEnrich) return; // already waiting
     this.pendingEnrich = true;
     if (!this.subscribed) {
-      this.eventBus.subscribe('performance-stats' as any, (payload: any) => {
+      this.eventBus.subscribe("performance-stats" as any, (payload: any) => {
         if (!this.pendingEnrich) return; // skip if not scheduled
         // Count physics bodies
         let bodyCount = 0;

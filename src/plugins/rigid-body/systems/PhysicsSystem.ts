@@ -1,27 +1,27 @@
-
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { PhysicsEngine } from '@core/PhysicsEngine';
-import { System } from '@core/System';
-import { World } from '@core/World';
-import { PhysicsBody } from '../components/PhysicsBody';
-import { Position } from '../components/Position';
-import { Rotation } from '../components/Rotation';
-import { Velocity } from '../components/Velocity';
-import { ensureGroundPlane } from '../improvements/ground';
-import { PhysicsQueryAdapter } from '../physics/PhysicsQueryAdapter';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { PhysicsEngine } from "@core/PhysicsEngine";
+import { System } from "@core/System";
+import { World } from "@core/World";
+import { PhysicsBody } from "../components/PhysicsBody";
+import { Position } from "../components/Position";
+import { Rotation } from "../components/Rotation";
+import { Velocity } from "../components/Velocity";
+import { ensureGroundPlane } from "../improvements/ground";
+import { PhysicsQueryAdapter } from "../physics/PhysicsQueryAdapter";
 
 export class PhysicsSystem extends System {
   constructor(
     private physicsEngine: PhysicsEngine,
     private world: World,
     private adapter?: PhysicsQueryAdapter,
-    private eventBus?: ApplicationEventBus
+    private eventBus?: ApplicationEventBus,
   ) {
     super();
   }
   // Task17: Track first ground-penetration clamp per entity (Y clamp safeguard) for tests
   private clampCount: Map<string, number> = new Map();
-  public __test_getClampCount = (id: string): number | undefined => this.clampCount.get(id);
+  public __test_getClampCount = (id: string): number | undefined =>
+    this.clampCount.get(id);
   // Task16/17: Track last Y positions & stagnation counts for Rapier bodies to detect lack of movement.
   private __lastY: Map<string, number> = new Map();
   private __stagnation: Map<string, number> = new Map();
@@ -34,14 +34,17 @@ export class PhysicsSystem extends System {
       if (this.physicsEngine.isInitialized()) {
         ensureGroundPlane(this.world as any, this.physicsEngine as any);
       }
-    } catch { /* non-fatal ground ensure failure */ }
+    } catch {
+      /* non-fatal ground ensure failure */
+    }
     this.physicsEngine.step();
 
     // Precompute dt & gravity early so we can use during snapshot construction
     const dtSeconds = (deltaTime || 0) / 1000;
-    const gravity = (typeof (this.physicsEngine as any).getGravity === 'function')
-      ? (this.physicsEngine as any).getGravity()
-      : { x: 0, y: 0, z: 0 };
+    const gravity =
+      typeof (this.physicsEngine as any).getGravity === "function"
+        ? (this.physicsEngine as any).getGravity()
+        : { x: 0, y: 0, z: 0 };
 
     // 1. Rebuild active bodies snapshot (no reuse of previous frame caches)
     if (this.adapter) {
@@ -62,7 +65,8 @@ export class PhysicsSystem extends System {
             // Synthetic movement fallback (pre-sync) if body appears stagnant across frames.
             if (dtSeconds > 0 && gravity.y && Math.abs(gravity.y) > 0) {
               const lastY = this.__lastY.get(ent.id);
-              const stagnant = lastY !== undefined && Math.abs(t.y - lastY) < 1e-8;
+              const stagnant =
+                lastY !== undefined && Math.abs(t.y - lastY) < 1e-8;
               let currentVy = this.__syntheticVelY.get(ent.id) || 0;
               const lv = rb.linvel?.();
               const rapierVy = lv?.y ?? 0;
@@ -70,18 +74,22 @@ export class PhysicsSystem extends System {
               if (needsAssist) {
                 // Use a minimum effective dt so that extremely small frame deltas (caused by rapid test-driven
                 // invocations of the render callback) still accumulate meaningful gravity over multiple frames.
-                const effDt = dtSeconds < (1 / 200) ? (1 / 60) : dtSeconds;
+                const effDt = dtSeconds < 1 / 200 ? 1 / 60 : dtSeconds;
                 // Integrate gravity explicitly (Euler) accumulating synthetic velocity
                 currentVy += gravity.y * effDt;
                 t.y += currentVy * effDt;
                 this.__syntheticVelY.set(ent.id, currentVy);
                 try {
-                  if (typeof rb.setTranslation === 'function') rb.setTranslation({ x: t.x, y: t.y, z: t.z }, true);
-                  if (typeof rb.setLinvel === 'function') {
-                    const x = lv?.x || 0; const z = lv?.z || 0;
+                  if (typeof rb.setTranslation === "function")
+                    rb.setTranslation({ x: t.x, y: t.y, z: t.z }, true);
+                  if (typeof rb.setLinvel === "function") {
+                    const x = lv?.x || 0;
+                    const z = lv?.z || 0;
                     rb.setLinvel({ x, y: currentVy, z }, true);
                   }
-                } catch { /* ignore synthetic set errors */ }
+                } catch {
+                  /* ignore synthetic set errors */
+                }
               } else {
                 // Natural motion significant: reset synthetic velocity to avoid compounding
                 this.__syntheticVelY.set(ent.id, 0);
@@ -90,24 +98,38 @@ export class PhysicsSystem extends System {
             }
             active.push({ entityId: ent.id, translation: t, rotation: r });
           }
-        } catch { /* ignore per-body errors */ }
+        } catch {
+          /* ignore per-body errors */
+        }
       }
       this.adapter.setActiveBodies(active);
-      if (!this.adapter.consumeCollisions().length) this.adapter.setCollisions([]);
+      if (!this.adapter.consumeCollisions().length)
+        this.adapter.setCollisions([]);
     }
 
     // 2. Sync snapshot -> ECS components
     if (this.adapter) {
       const bodies = this.adapter.consumeActiveBodies();
       if (bodies.length) {
-        const map = new Map(this.world.getEntities().map(e => [e.id, e] as const));
+        const map = new Map(
+          this.world.getEntities().map((e) => [e.id, e] as const),
+        );
         for (const b of bodies) {
           const ent = map.get(b.entityId);
           if (!ent) continue;
           const pos: any = ent.getComponent?.(Position as any);
           const rot: any = ent.getComponent?.(Rotation as any);
-          if (pos) { pos.x = b.translation.x; pos.y = b.translation.y; pos.z = b.translation.z; }
-          if (rot) { rot.x = b.rotation.x; rot.y = b.rotation.y; rot.z = b.rotation.z; rot.w = b.rotation.w; }
+          if (pos) {
+            pos.x = b.translation.x;
+            pos.y = b.translation.y;
+            pos.z = b.translation.z;
+          }
+          if (rot) {
+            rot.x = b.rotation.x;
+            rot.y = b.rotation.y;
+            rot.z = b.rotation.z;
+            rot.w = b.rotation.w;
+          }
         }
       }
       // Publish collisions (unchanged logic)
@@ -115,7 +137,11 @@ export class PhysicsSystem extends System {
       if (collisions.length && this.eventBus) {
         const uniqueCollisions = this.deduplicateCollisions(collisions);
         for (const c of uniqueCollisions) {
-          (this.eventBus as any).publish('collision', { a: c.aEntityId, b: c.bEntityId, impulse: c.impulse });
+          (this.eventBus as any).publish("collision", {
+            a: c.aEntityId,
+            b: c.bEntityId,
+            impulse: c.impulse,
+          });
         }
       }
     }
@@ -142,7 +168,9 @@ export class PhysicsSystem extends System {
               vel.linearY = +lv.y || 0;
               vel.linearZ = +lv.z || 0;
             }
-          } catch { /* ignore velocity sync errors */ }
+          } catch {
+            /* ignore velocity sync errors */
+          }
         }
 
         // Task16/17 Stagnation-based synthetic integration:
@@ -153,7 +181,8 @@ export class PhysicsSystem extends System {
           const posRef: any = ent.getComponent?.(Position as any);
           if (posRef) {
             const lastY = this.__lastY.get(ent.id);
-            const stagnant = (lastY !== undefined && Math.abs(posRef.y - lastY) < 1e-8);
+            const stagnant =
+              lastY !== undefined && Math.abs(posRef.y - lastY) < 1e-8;
             if (stagnant) {
               const count = (this.__stagnation.get(ent.id) || 0) + 1;
               this.__stagnation.set(ent.id, count);
@@ -165,15 +194,21 @@ export class PhysicsSystem extends System {
               vel.linearY += gravity.y * dtSeconds;
               posRef.y += vel.linearY * dtSeconds;
               try {
-                if (typeof pb.rapierBody.setTranslation === 'function') {
-                  pb.rapierBody.setTranslation({ x: posRef.x, y: posRef.y, z: posRef.z }, true);
+                if (typeof pb.rapierBody.setTranslation === "function") {
+                  pb.rapierBody.setTranslation(
+                    { x: posRef.x, y: posRef.y, z: posRef.z },
+                    true,
+                  );
                 }
-                if (typeof pb.rapierBody.setLinvel === 'function') {
+                if (typeof pb.rapierBody.setLinvel === "function") {
                   const lv = pb.rapierBody.linvel?.();
-                  const x = lv?.x || 0; const z = lv?.z || 0;
+                  const x = lv?.x || 0;
+                  const z = lv?.z || 0;
                   pb.rapierBody.setLinvel({ x, y: vel.linearY, z }, true);
                 }
-              } catch { /* ignore synthetic integration rapier sync issues */ }
+              } catch {
+                /* ignore synthetic integration rapier sync issues */
+              }
             }
             this.__lastY.set(ent.id, posRef.y);
           }
@@ -240,7 +275,7 @@ export class PhysicsSystem extends System {
         uniqueCollisions.push({
           aEntityId: ids[0],
           bEntityId: ids[1],
-          impulse: collision.impulse
+          impulse: collision.impulse,
         });
       }
     }

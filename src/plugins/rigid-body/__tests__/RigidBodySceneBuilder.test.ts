@@ -1,10 +1,10 @@
 // Task 18: RED test for RigidBodySceneBuilder integration via plugin
-import { SceneType } from '@interfaces/ISceneBuilder';
-import { RigidBodyPlugin } from '@plugins/rigid-body/index';
+import { SceneType } from "@interfaces/ISceneBuilder";
+import { RigidBodyPlugin } from "@plugins/rigid-body/index";
 
 // Minimal mocks
 const physicsEngine: any = { world: {} };
-const ecsWorld: any = { addSystem: () => { } };
+const ecsWorld: any = { addSystem: () => {} };
 
 const eventBusMock = { subscribe: jest.fn(), publish: jest.fn() };
 const studioMock: any = {
@@ -15,8 +15,8 @@ const studioMock: any = {
   renderOrchestrator: { registerRenderer: jest.fn() },
 };
 
-describe('RigidBodySceneBuilder (Task 18)', () => {
-  it('plugin exposes a scene builder that supports tower scene', async () => {
+describe("RigidBodySceneBuilder (Task 18)", () => {
+  it("plugin exposes a scene builder that supports tower scene", async () => {
     const plugin = new RigidBodyPlugin(physicsEngine, ecsWorld);
     plugin.register({} as any, studioMock);
     const builder = (plugin as any).getSceneBuilder();

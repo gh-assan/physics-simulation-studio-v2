@@ -1,7 +1,7 @@
-import * as THREE from 'three'; // Import THREE
-import { Pane } from 'tweakpane'; // Import Pane
-import { IGraphicsManager } from '../interfaces/IGraphicsManager';
-import { IUIManager } from '../interfaces/IUIManager';
+import * as THREE from "three"; // Import THREE
+import { Pane } from "tweakpane"; // Import Pane
+import { IGraphicsManager } from "../interfaces/IGraphicsManager";
+import { IUIManager } from "../interfaces/IUIManager";
 
 export class VisibilityOrchestrator {
   private graphicsManager: IGraphicsManager;
@@ -12,7 +12,7 @@ export class VisibilityOrchestrator {
     this.graphicsManager = graphicsManager;
     this.uiManager = uiManager;
     // Register the main Tweakpane panel
-    this.uiElements.set('main-ui', this.uiManager.getPane());
+    this.uiElements.set("main-ui", this.uiManager.getPane());
   }
 
   public hide(identifier: string): void {

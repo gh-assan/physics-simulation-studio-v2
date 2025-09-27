@@ -9,19 +9,19 @@
  *
  * This ensures all major plugin features work together correctly.
  */
-import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { Entity } from '@core/Entity';
-import { World } from '@core/World';
-import { DebugFlags } from '@plugins/rigid-body/components/DebugFlags';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsQueryAdapter } from '@plugins/rigid-body/physics/PhysicsQueryAdapter';
-import { MetricsSamplerSystem } from '@plugins/rigid-body/systems/MetricsSamplerSystem';
-import { PhysicsSystem } from '@plugins/rigid-body/systems/PhysicsSystem';
-import { RigidBodyDebugSystem } from '@plugins/rigid-body/systems/RigidBodyDebugSystem';
+import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
+import { DebugFlags } from "@plugins/rigid-body/components/DebugFlags";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Rotation } from "@plugins/rigid-body/components/Rotation";
+import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
+import { MetricsSamplerSystem } from "@plugins/rigid-body/systems/MetricsSamplerSystem";
+import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
+import { RigidBodyDebugSystem } from "@plugins/rigid-body/systems/RigidBodyDebugSystem";
 
-describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
+describe("Rigid Body Plugin - End-to-End Scenario Validation", () => {
   let world: World;
   let eventBus: ApplicationEventBus;
   let adapter: PhysicsQueryAdapter;
@@ -53,17 +53,15 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
       physicsEngine,
       world as any,
       adapter as any,
-      eventBus as any
+      eventBus as any,
     );
     debugSystem = new RigidBodyDebugSystem(world as any, eventBus as any);
-    metricsSystem = new MetricsSamplerSystem(
-      world as any,
-      eventBus as any,
-      { sampleEvery: 2 }
-    );
+    metricsSystem = new MetricsSamplerSystem(world as any, eventBus as any, {
+      sampleEvery: 2,
+    });
   });
 
-  it('validates complete end-to-end scenario: gravity + collision + metrics + debug', () => {
+  it("validates complete end-to-end scenario: gravity + collision + metrics + debug", () => {
     // Step 1: Create ground and falling entities
     const ground = new Entity();
     const groundPos = new Position(0, 0, 0);
@@ -92,13 +90,13 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
     const performanceEvents: any[] = [];
     const debugEvents: any[] = [];
 
-    eventBus.subscribe('collision', event => {
+    eventBus.subscribe("collision", (event) => {
       collisionEvents.push(event);
     });
-    eventBus.subscribe('performance-stats', event => {
+    eventBus.subscribe("performance-stats", (event) => {
       performanceEvents.push(event);
     });
-    eventBus.subscribe('rigid-body-debug', event => {
+    eventBus.subscribe("rigid-body-debug", (event) => {
       debugEvents.push(event);
     });
 
@@ -143,7 +141,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
       (metricsSystem as any).execute([], 16);
 
       // Simulate performance stats publication
-      eventBus.publish('performance-stats', {
+      eventBus.publish("performance-stats", {
         fps: 60,
         frameTime: 16.6,
         totalFrames: frameCount,
@@ -156,7 +154,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
     expect(collisionEvents[0]).toEqual(
       expect.objectContaining({
         impulse: 5,
-      })
+      }),
     );
     // Verify both entities are present in the collision
     const { a, b } = collisionEvents[0];
@@ -167,13 +165,13 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
     // The metrics system enriches every sampleEvery frames (we set it to 2)
     // So after 10 frames, we should have several enriched events
     const enrichedEvents = performanceEvents.filter(
-      e => typeof e.bodyCount === 'number'
+      (e) => typeof e.bodyCount === "number",
     );
     expect(enrichedEvents.length).toBeGreaterThan(0);
 
     const lastEnrichedEvent = enrichedEvents[enrichedEvents.length - 1];
     expect(lastEnrichedEvent.bodyCount).toBe(2);
-    expect(typeof lastEnrichedEvent.physicsStepMs).toBe('number');
+    expect(typeof lastEnrichedEvent.physicsStepMs).toBe("number");
 
     // Step 6: Verify debug system was initially inactive (showVelocity = false)
     // Debug system only publishes events when flags are active, so no events initially
@@ -193,7 +191,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
     expect(lastDebugEvent.overlays).toBeGreaterThanOrEqual(1); // At least one entity with velocity shown
   });
 
-  it('validates scene reset clears all rigid body entities and state', () => {
+  it("validates scene reset clears all rigid body entities and state", () => {
     // Create some entities
     const entity1 = new Entity();
     const entity2 = new Entity();
@@ -224,12 +222,12 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
 
     // Listen for scene reset events
     const resetEvents: any[] = [];
-    eventBus.subscribe('scene-reset', event => {
+    eventBus.subscribe("scene-reset", (event) => {
       resetEvents.push(event);
     });
 
     // Simulate scene reset
-    eventBus.publish('scene-reset', {});
+    eventBus.publish("scene-reset", {});
 
     // Verify reset was detected
     expect(resetEvents).toHaveLength(1);
@@ -253,7 +251,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
     expect(adapter.consumeCollisions()).toHaveLength(0);
   });
 
-  it('validates deterministic behavior with fixed timestep', () => {
+  it("validates deterministic behavior with fixed timestep", () => {
     // Create a falling entity at a specific height
     const falling = new Entity();
     const position = new Position(0, 10, 0);
@@ -293,7 +291,7 @@ describe('Rigid Body Plugin - End-to-End Scenario Validation', () => {
     // Verify deterministic outcome
     const expectedFinalY = Math.max(
       0,
-      initialY - expectedGravityPerFrame * expectedFrames
+      initialY - expectedGravityPerFrame * expectedFrames,
     );
     expect(position.y).toBe(expectedFinalY);
 

@@ -1,7 +1,7 @@
-import { PhysicsEngine } from '@core/PhysicsEngine';
-import { World } from '@core/World';
-import { ISimulationPlugin } from './ISimulationPlugin';
-import { IStudio } from './IStudio';
+import { PhysicsEngine } from "@core/PhysicsEngine";
+import { World } from "@core/World";
+import { ISimulationPlugin } from "./ISimulationPlugin";
+import { IStudio } from "./IStudio";
 
 /**
  * Descriptor used by the static plugin index generation system.
@@ -19,5 +19,9 @@ export interface IPluginDescriptor {
    * Factory creates an instance of the plugin.
    * Must perform only construction logic; no world / studio mutation beyond new instance creation.
    */
-  factory: (deps: { physicsEngine: PhysicsEngine; world: World; studio: IStudio }) => ISimulationPlugin;
+  factory: (deps: {
+    physicsEngine: PhysicsEngine;
+    world: World;
+    studio: IStudio;
+  }) => ISimulationPlugin;
 }

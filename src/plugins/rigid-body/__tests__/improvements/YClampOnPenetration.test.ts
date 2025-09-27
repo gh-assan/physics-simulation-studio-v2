@@ -2,12 +2,12 @@
  * Task 17 - Y Clamp Safeguard Test (RED FIRST)
  * Ensures entities below ground are clamped to >= 0 after PhysicsSystem step, with single warning behavior (event-based optional).
  */
-import { Entity } from '@core/Entity';
-import { World } from '@core/World';
-import { PhysicsBody } from '../../components/PhysicsBody';
-import { Position } from '../../components/Position';
-import { Rotation } from '../../components/Rotation';
-import { PhysicsSystem } from '../../systems/PhysicsSystem';
+import { Entity } from "@core/Entity";
+import { World } from "@core/World";
+import { PhysicsBody } from "../../components/PhysicsBody";
+import { Position } from "../../components/Position";
+import { Rotation } from "../../components/Rotation";
+import { PhysicsSystem } from "../../systems/PhysicsSystem";
 
 interface TestablePhysicsSystem extends PhysicsSystem {
   __test_getClampCount(id: string): number | undefined;
@@ -15,13 +15,17 @@ interface TestablePhysicsSystem extends PhysicsSystem {
 
 // Minimal physics engine stub compatible with PhysicsSystem expectations
 class StubPhysicsEngine {
-  step(): void { }
-  isInitialized(): boolean { return true; }
-  getGravity() { return { x: 0, y: -9.81, z: 0 }; }
+  step(): void {}
+  isInitialized(): boolean {
+    return true;
+  }
+  getGravity() {
+    return { x: 0, y: -9.81, z: 0 };
+  }
 }
 
-describe('Task17: Y Clamp Safeguard', () => {
-  it('clamps entity that penetrates below y=0 and does so only once', () => {
+describe("Task17: Y Clamp Safeguard", () => {
+  it("clamps entity that penetrates below y=0 and does so only once", () => {
     const world = new World();
     const engine = new StubPhysicsEngine() as any;
     const sys = new PhysicsSystem(engine, world as any, undefined, undefined);

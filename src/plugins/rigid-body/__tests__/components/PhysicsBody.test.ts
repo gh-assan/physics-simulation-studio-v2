@@ -1,8 +1,7 @@
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-
-describe('PhysicsBody Component', () => {
-  it('should create a PhysicsBody component with default values', () => {
+describe("PhysicsBody Component", () => {
+  it("should create a PhysicsBody component with default values", () => {
     const physicsBody = new PhysicsBody();
     expect(physicsBody.mass).toBe(1);
     expect(physicsBody.friction).toBe(0.5);
@@ -10,7 +9,7 @@ describe('PhysicsBody Component', () => {
     expect(physicsBody.rapierBody).toBeUndefined();
   });
 
-  it('should create a PhysicsBody component with specified values', () => {
+  it("should create a PhysicsBody component with specified values", () => {
     const mockRapierBody = {}; // Mock a Rapier rigid body object
     const physicsBody = new PhysicsBody(10, 0.8, 0.3, mockRapierBody);
     expect(physicsBody.mass).toBe(10);

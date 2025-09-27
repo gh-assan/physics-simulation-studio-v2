@@ -1,9 +1,9 @@
-import { Entity } from '@core/Entity';
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Position } from '@plugins/rigid-body/components/Position';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { Studio } from '@studio/Studio';
+import { Entity } from "@core/Entity";
+import { IEntityCreationService } from "@interfaces/IEntityCreationService";
+import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { Position } from "@plugins/rigid-body/components/Position";
+import { Rotation } from "@plugins/rigid-body/components/Rotation";
+import { Studio } from "@studio/Studio";
 
 /**
  * Collision Highlight Spec:
@@ -13,34 +13,49 @@ import { Studio } from '@studio/Studio';
  * - If a new collision occurs before clearing, timer resets (we simulate by calling twice and ensuring still true).
  */
 
-describe('Collision Highlighting', () => {
+describe("Collision Highlighting", () => {
   let studio: Studio;
 
   beforeEach(async () => {
     studio = new Studio();
     await studio.start();
     const svc: IEntityCreationService = {
-      getName: () => 'TestCreationService',
+      getName: () => "TestCreationService",
       supports: () => true,
       createPhysicsObject: (params: any) => {
         const entity = new Entity();
-        entity.addComponent(new Position(params.position.x, params.position.y, params.position.z));
-        entity.addComponent(new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w));
-        entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
+        entity.addComponent(
+          new Position(params.position.x, params.position.y, params.position.z),
+        );
+        entity.addComponent(
+          new Rotation(
+            params.rotation.x,
+            params.rotation.y,
+            params.rotation.z,
+            params.rotation.w,
+          ),
+        );
+        entity.addComponent(
+          new PhysicsBody(params.mass, params.friction, params.restitution),
+        );
         params.world.addEntity(entity);
         return entity;
-      }
+      },
     };
     (studio.ui as any).setEntityCreationService(svc);
-  await (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 2, spacing: 1.2 });
+    await (studio as any).buildScene("tower", {
+      rows: 1,
+      blocksPerRow: 2,
+      spacing: 1.2,
+    });
     if (studio.physics.isInitialized()) {
       studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
     }
   });
 
-  it('temporarily flashes collided meshes', async () => {
+  it("temporarily flashes collided meshes", async () => {
     const entities = studio.world.getEntities();
-    const dynamic = entities.filter(e => {
+    const dynamic = entities.filter((e) => {
       const pb: any = e.getComponent(PhysicsBody as any);
       return pb && pb.mass !== Infinity;
     });
@@ -50,7 +65,7 @@ describe('Collision Highlighting', () => {
     const gm: any = (studio as any).graphics;
 
     // Publish synthetic collision event
-    studio.eventBus.publish('collision', { a: first.id, b: second.id });
+    studio.eventBus.publish("collision", { a: first.id, b: second.id });
     if (studio.physics.isInitialized()) {
       studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
     }
@@ -72,8 +87,8 @@ describe('Collision Highlighting', () => {
     expect(m2After.userData.__collisionFlash).toBeUndefined();
 
     // Fire collision twice quickly; ensure persists until at least one frame after last event
-    studio.eventBus.publish('collision', { a: first.id, b: second.id });
-    studio.eventBus.publish('collision', { a: first.id, b: second.id });
+    studio.eventBus.publish("collision", { a: first.id, b: second.id });
+    studio.eventBus.publish("collision", { a: first.id, b: second.id });
     if (studio.physics.isInitialized()) {
       studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
     }

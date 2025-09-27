@@ -35,32 +35,69 @@ jest.mock("@core/PhysicsEngine", () => ({
   })),
 }));
 
-jest.mock("@core/UIManager");
+jest.mock("@core/UIManager", () => ({
+  UIManager: jest.fn().mockImplementation(() => ({
+    setEntityCreationService: jest.fn(function (this: any, svc: any) {
+      this.__creation = svc;
+    }),
+    createPhysicsObject: jest.fn(function (this: any, params: any) {
+      if (!this.__creation) return undefined;
+      return this.__creation.createPhysicsObject(params);
+    }),
+    // tweakpane folder API placeholders
+    setupPluginSelection: jest.fn(),
+    setupApplicationSettings: jest.fn(),
+    setupSimulationControls: jest.fn(),
+    setupPhysicsSettings: jest.fn(),
+    setupDemoScenes: jest.fn(),
+    updatePausedState: jest.fn(),
+  })),
+}));
 
 jest.mock("@core/World", () => ({
-  World: jest.fn().mockImplementation(() => ({
-    addEntity: jest.fn(),
-    getEntities: jest.fn(() => []),
-    addSystem: jest.fn(),
-    getSystems: jest.fn(() => []),
-    run: jest.fn(),
-    clear: jest.fn(),
-  })),
+  World: jest.fn().mockImplementation(() => {
+    const entities: any[] = [];
+    const systems: any[] = [];
+    return {
+      addEntity: jest.fn((e: any) => { entities.push(e); }),
+      getEntities: jest.fn(() => entities),
+      addSystem: jest.fn((s: any) => { systems.push(s); }),
+      getSystems: jest.fn(() => systems),
+      run: jest.fn(),
+      clear: jest.fn(() => { entities.splice(0, entities.length); }),
+    };
+  }),
 }));
 
 jest.mock("@core/RenderOrchestrator", () => ({
   RenderOrchestrator: jest
     .fn()
-    .mockImplementation(() => ({ update: jest.fn() })),
+    .mockImplementation(() => ({
+      update: jest.fn(),
+      registerRenderer: jest.fn(function (this: any, renderer: any) {
+        // store renderer so tests can trigger manual updates if desired
+        this.__renderers = this.__renderers || [];
+        this.__renderers.push(renderer);
+      }),
+    })),
 }));
 
 jest.mock("@core/VisibilityOrchestrator");
 
 jest.mock("@core/PluginRegistry", () => ({
-  PluginRegistry: jest.fn().mockImplementation(() => ({
-    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-    getPlugins: jest.fn(() => []),
-  })),
+  PluginRegistry: jest.fn().mockImplementation(() => {
+    const services: any[] = [];
+    const plugins: any[] = [];
+    return {
+      registerGenerated: jest.fn(),
+      autoRegisterPlugins: jest.fn().mockImplementation(async () => {
+        // simulate rigid body plugin registration if available
+      }),
+      getPlugins: jest.fn(() => plugins),
+      getEntityCreationServices: jest.fn(() => services),
+      addService: (svc: any) => services.push(svc),
+    };
+  }),
 }));
 
 export interface TestStudioResult {
@@ -70,12 +107,23 @@ export interface TestStudioResult {
 }
 
 export function mockGraphics(overrides: Partial<any> = {}) {
+  const scene = {
+    children: [] as any[],
+    add(obj: any) {
+      this.children.push(obj);
+      obj.parent = this;
+    },
+    remove(obj: any) {
+      const idx = this.children.indexOf(obj);
+      if (idx >= 0) this.children.splice(idx, 1);
+    },
+  };
   const base = {
     addRenderCallback: jest.fn(),
     start: jest.fn(),
     stop: jest.fn(),
     getCamera: jest.fn(() => ({})),
-    getScene: jest.fn(() => ({ children: [] })),
+    getScene: jest.fn(() => scene),
     highlightSelection: jest.fn(),
     flashCollision: jest.fn(),
     attachVisualEffects: jest.fn(),

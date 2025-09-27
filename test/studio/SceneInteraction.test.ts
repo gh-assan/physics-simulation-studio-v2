@@ -1,5 +1,5 @@
-import "../helpers/studioTestHarness";
 import { Studio } from "@studio/Studio";
+import "../helpers/studioTestHarness";
 import { createTestStudio } from "../helpers/studioTestHarness";
 
 /**

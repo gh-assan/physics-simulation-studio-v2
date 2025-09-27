@@ -11,16 +11,16 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
   const graphics = deps.graphicsFactory
     ? deps.graphicsFactory()
     : {
-        addRenderCallback: jest.fn(),
-        start: jest.fn(),
-        stop: jest.fn(),
-        getScene: jest.fn(() => ({ children: [] })),
-        getCamera: jest.fn(() => ({})),
-        highlightSelection: jest.fn(),
-        flashCollision: jest.fn(),
-        attachVisualEffects: jest.fn(),
-        getMesh: jest.fn(),
-      };
+      addRenderCallback: jest.fn(),
+      start: jest.fn(),
+      stop: jest.fn(),
+      getScene: jest.fn(() => ({ children: [] })),
+      getCamera: jest.fn(() => ({})),
+      highlightSelection: jest.fn(),
+      flashCollision: jest.fn(),
+      attachVisualEffects: jest.fn(),
+      getMesh: jest.fn(),
+    };
 
   const world = deps.worldFactory
     ? deps.worldFactory()
@@ -28,23 +28,23 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
   const ui = deps.uiFactory
     ? deps.uiFactory()
     : {
-        setEntityCreationService: jest.fn(),
-        setupPluginSelection: jest.fn(),
-        setupApplicationSettings: jest.fn(),
-        setupSimulationControls: jest.fn(),
-        setupPhysicsSettings: jest.fn(),
-        setupDemoScenes: jest.fn(),
-        createPhysicsObject: jest.fn((opts: any) => ({
-          id: `ent-${Math.random()}`,
-        })),
-      };
+      setEntityCreationService: jest.fn(),
+      setupPluginSelection: jest.fn(),
+      setupApplicationSettings: jest.fn(),
+      setupSimulationControls: jest.fn(),
+      setupPhysicsSettings: jest.fn(),
+      setupDemoScenes: jest.fn(),
+      createPhysicsObject: jest.fn((opts: any) => ({
+        id: `ent-${Math.random()}`,
+      })),
+    };
   const pluginRegistry = deps.pluginRegistryFactory
     ? deps.pluginRegistryFactory()
     : {
-        autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-        getPlugins: jest.fn(() => []),
-        getEntityCreationServices: jest.fn(() => []),
-      };
+      autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
+      getPlugins: jest.fn(() => []),
+      getEntityCreationServices: jest.fn(() => []),
+    };
 
   jest.doMock("@core/GraphicsManager", () => ({
     GraphicsManager: jest.fn().mockImplementation(() => graphics),

@@ -1,6 +1,6 @@
 // Import harness first so its centralized mocks apply before Studio import side effects.
-import "../helpers/studioTestHarness";
 import { Studio } from "@studio/Studio";
+import "../helpers/studioTestHarness";
 import { createTestStudio } from "../helpers/studioTestHarness";
 
 // Track physics settings via patched engine instance (override after harness mock)

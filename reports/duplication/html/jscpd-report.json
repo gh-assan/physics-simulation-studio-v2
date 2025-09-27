@@ -1,12 +1,24 @@
 {
   "statistics": {
-    "detectionDate": "2025-09-27T19:54:37.689Z",
+    "detectionDate": "2025-09-27T21:19:45.189Z",
     "formats": {
-      "javascript": {
+      "typescript": {
         "sources": {
-          "test/core/__fixtures__/alt-export.js": {
-            "lines": 13,
-            "tokens": 77,
+          "test/helpers/__tests__/studioLifecycle.test.ts": {
+            "lines": 36,
+            "tokens": 400,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 56,
+            "percentage": 13.89,
+            "percentageTokens": 14,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/__tests__/physicsHelpers.test.ts": {
+            "lines": 29,
+            "tokens": 336,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -15,32 +27,16 @@
             "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
-          }
-        },
-        "total": {
-          "lines": 13,
-          "tokens": 77,
-          "sources": 1,
-          "clones": 0,
-          "duplicatedLines": 0,
-          "duplicatedTokens": 0,
-          "percentage": 0,
-          "percentageTokens": 0,
-          "newDuplicatedLines": 0,
-          "newClones": 0
-        }
-      },
-      "typescript": {
-        "sources": {
+          },
           "test/studio/VelocityVectors.test.ts": {
-            "lines": 151,
-            "tokens": 1594,
+            "lines": 97,
+            "tokens": 946,
             "sources": 1,
-            "clones": 16,
-            "duplicatedLines": 197,
-            "duplicatedTokens": 1815,
-            "percentage": 130.46,
-            "percentageTokens": 113.86,
+            "clones": 1,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 64,
+            "percentage": 6.19,
+            "percentageTokens": 6.77,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -93,8 +89,8 @@
             "newClones": 0
           },
           "test/studio/StartSimulationButton.test.ts": {
-            "lines": 41,
-            "tokens": 339,
+            "lines": 46,
+            "tokens": 347,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -118,7 +114,7 @@
           },
           "test/studio/SimulationControls.test.ts": {
             "lines": 68,
-            "tokens": 603,
+            "tokens": 605,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -129,62 +125,62 @@
             "newClones": 0
           },
           "test/studio/SelectionHighlight.test.ts": {
-            "lines": 88,
-            "tokens": 866,
+            "lines": 63,
+            "tokens": 632,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 40,
-            "duplicatedTokens": 429,
-            "percentage": 45.45,
-            "percentageTokens": 49.54,
+            "clones": 7,
+            "duplicatedLines": 51,
+            "duplicatedTokens": 513,
+            "percentage": 80.95,
+            "percentageTokens": 81.17,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/studio/SceneSafeReset.test.ts": {
-            "lines": 86,
-            "tokens": 954,
+            "lines": 29,
+            "tokens": 169,
             "sources": 1,
-            "clones": 10,
-            "duplicatedLines": 124,
-            "duplicatedTokens": 1448,
-            "percentage": 144.19,
-            "percentageTokens": 151.78,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/studio/SceneResetIdempotency.test.ts": {
-            "lines": 168,
-            "tokens": 1641,
+            "lines": 64,
+            "tokens": 425,
             "sources": 1,
-            "clones": 5,
-            "duplicatedLines": 48,
-            "duplicatedTokens": 555,
-            "percentage": 28.57,
-            "percentageTokens": 33.82,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/studio/SceneInteraction.test.ts": {
-            "lines": 95,
-            "tokens": 909,
+            "lines": 46,
+            "tokens": 404,
             "sources": 1,
-            "clones": 17,
-            "duplicatedLines": 150,
-            "duplicatedTokens": 1697,
-            "percentage": 157.89,
-            "percentageTokens": 186.69,
+            "clones": 1,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 56,
+            "percentage": 10.87,
+            "percentageTokens": 13.86,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/studio/PhysicsSettings.test.ts": {
-            "lines": 118,
-            "tokens": 1309,
+            "lines": 76,
+            "tokens": 876,
             "sources": 1,
-            "clones": 6,
-            "duplicatedLines": 61,
-            "duplicatedTokens": 625,
-            "percentage": 51.69,
-            "percentageTokens": 47.75,
+            "clones": 1,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 72,
+            "percentage": 6.58,
+            "percentageTokens": 8.22,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -225,62 +221,62 @@
             "newClones": 0
           },
           "test/studio/MousePicking.test.ts": {
-            "lines": 125,
-            "tokens": 1148,
+            "lines": 89,
+            "tokens": 700,
             "sources": 1,
-            "clones": 4,
-            "duplicatedLines": 49,
-            "duplicatedTokens": 514,
-            "percentage": 39.2,
-            "percentageTokens": 44.77,
+            "clones": 1,
+            "duplicatedLines": 8,
+            "duplicatedTokens": 62,
+            "percentage": 8.99,
+            "percentageTokens": 8.86,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/studio/FallbackPluginRegistration.test.ts": {
-            "lines": 107,
-            "tokens": 1038,
+            "lines": 56,
+            "tokens": 464,
             "sources": 1,
-            "clones": 4,
-            "duplicatedLines": 32,
-            "duplicatedTokens": 403,
-            "percentage": 29.91,
-            "percentageTokens": 38.82,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/studio/DragInteraction.test.ts": {
-            "lines": 86,
-            "tokens": 907,
+            "lines": 37,
+            "tokens": 249,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 42,
-            "duplicatedTokens": 497,
-            "percentage": 48.84,
-            "percentageTokens": 54.8,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/studio/DemoScene.test.ts": {
-            "lines": 126,
-            "tokens": 1260,
+            "lines": 20,
+            "tokens": 163,
             "sources": 1,
-            "clones": 7,
-            "duplicatedLines": 74,
-            "duplicatedTokens": 698,
-            "percentage": 58.73,
-            "percentageTokens": 55.4,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/studio/CollisionHighlight.test.ts": {
-            "lines": 104,
-            "tokens": 1113,
+            "lines": 79,
+            "tokens": 879,
             "sources": 1,
-            "clones": 5,
-            "duplicatedLines": 63,
-            "duplicatedTokens": 632,
-            "percentage": 60.58,
-            "percentageTokens": 56.78,
+            "clones": 4,
+            "duplicatedLines": 28,
+            "duplicatedTokens": 358,
+            "percentage": 35.44,
+            "percentageTokens": 40.73,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -360,11 +356,11 @@
             "lines": 126,
             "tokens": 1099,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 54,
-            "percentage": 4.76,
-            "percentageTokens": 4.91,
+            "clones": 2,
+            "duplicatedLines": 11,
+            "duplicatedTokens": 110,
+            "percentage": 8.73,
+            "percentageTokens": 10.01,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -429,14 +425,86 @@
             "newClones": 0
           },
           "test/helpers/studioTestHarness.ts": {
-            "lines": 100,
-            "tokens": 962,
+            "lines": 160,
+            "tokens": 1557,
             "sources": 1,
             "clones": 5,
-            "duplicatedLines": 39,
-            "duplicatedTokens": 529,
-            "percentage": 39,
-            "percentageTokens": 54.99,
+            "duplicatedLines": 30,
+            "duplicatedTokens": 376,
+            "percentage": 18.75,
+            "percentageTokens": 24.15,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/studioLifecycle.ts": {
+            "lines": 94,
+            "tokens": 1158,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/resetTestUtils.ts": {
+            "lines": 116,
+            "tokens": 1067,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 16,
+            "duplicatedTokens": 162,
+            "percentage": 13.79,
+            "percentageTokens": 15.18,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/physicsHelpers.ts": {
+            "lines": 94,
+            "tokens": 1135,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/interactionTestUtils.ts": {
+            "lines": 89,
+            "tokens": 922,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 16,
+            "duplicatedTokens": 168,
+            "percentage": 17.98,
+            "percentageTokens": 18.22,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/entityCreationService.ts": {
+            "lines": 35,
+            "tokens": 285,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 55,
+            "percentage": 17.14,
+            "percentageTokens": 19.3,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "test/helpers/baseTestEnv.ts": {
+            "lines": 84,
+            "tokens": 973,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 181,
+            "percentage": 21.43,
+            "percentageTokens": 18.6,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -505,10 +573,10 @@
             "tokens": 586,
             "sources": 1,
             "clones": 2,
-            "duplicatedLines": 13,
-            "duplicatedTokens": 120,
-            "percentage": 19.4,
-            "percentageTokens": 20.48,
+            "duplicatedLines": 12,
+            "duplicatedTokens": 115,
+            "percentage": 17.91,
+            "percentageTokens": 19.62,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -554,9 +622,9 @@
             "sources": 1,
             "clones": 2,
             "duplicatedLines": 13,
-            "duplicatedTokens": 120,
+            "duplicatedTokens": 122,
             "percentage": 11.11,
-            "percentageTokens": 12.05,
+            "percentageTokens": 12.25,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -600,11 +668,11 @@
             "lines": 70,
             "tokens": 726,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 30,
-            "duplicatedTokens": 267,
-            "percentage": 42.86,
-            "percentageTokens": 36.78,
+            "clones": 1,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 55,
+            "percentage": 8.57,
+            "percentageTokens": 7.58,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1092,11 +1160,11 @@
             "lines": 202,
             "tokens": 1723,
             "sources": 1,
-            "clones": 10,
-            "duplicatedLines": 91,
-            "duplicatedTokens": 966,
-            "percentage": 45.05,
-            "percentageTokens": 56.07,
+            "clones": 9,
+            "duplicatedLines": 69,
+            "duplicatedTokens": 744,
+            "percentage": 34.16,
+            "percentageTokens": 43.18,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1104,11 +1172,11 @@
             "lines": 732,
             "tokens": 6950,
             "sources": 1,
-            "clones": 26,
-            "duplicatedLines": 301,
-            "duplicatedTokens": 2937,
-            "percentage": 41.12,
-            "percentageTokens": 42.26,
+            "clones": 25,
+            "duplicatedLines": 296,
+            "duplicatedTokens": 2879,
+            "percentage": 40.44,
+            "percentageTokens": 41.42,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2101,10 +2169,10 @@
             "tokens": 624,
             "sources": 1,
             "clones": 6,
-            "duplicatedLines": 30,
-            "duplicatedTokens": 450,
-            "percentage": 54.55,
-            "percentageTokens": 72.12,
+            "duplicatedLines": 33,
+            "duplicatedTokens": 469,
+            "percentage": 60,
+            "percentageTokens": 75.16,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2314,13 +2382,13 @@
           },
           "src/core/GraphicsManager.ts": {
             "lines": 400,
-            "tokens": 3655,
+            "tokens": 3657,
             "sources": 1,
             "clones": 4,
-            "duplicatedLines": 20,
-            "duplicatedTokens": 302,
-            "percentage": 5,
-            "percentageTokens": 8.26,
+            "duplicatedLines": 23,
+            "duplicatedTokens": 321,
+            "percentage": 5.75,
+            "percentageTokens": 8.78,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2362,14 +2430,42 @@
           }
         },
         "total": {
-          "lines": 17930,
-          "tokens": 168596,
-          "sources": 194,
-          "clones": 198,
-          "duplicatedLines": 1857,
-          "duplicatedTokens": 18609,
-          "percentage": 10.36,
-          "percentageTokens": 11.04,
+          "lines": 17974,
+          "tokens": 168647,
+          "sources": 202,
+          "clones": 170,
+          "duplicatedLines": 1474,
+          "duplicatedTokens": 14549,
+          "percentage": 8.2,
+          "percentageTokens": 8.63,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "javascript": {
+        "sources": {
+          "test/core/__fixtures__/alt-export.js": {
+            "lines": 13,
+            "tokens": 77,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 13,
+          "tokens": 77,
+          "sources": 1,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2444,14 +2540,14 @@
       }
     },
     "total": {
-      "lines": 18404,
-      "tokens": 173489,
-      "sources": 198,
-      "clones": 198,
-      "duplicatedLines": 1857,
-      "duplicatedTokens": 18609,
-      "percentage": 10.09,
-      "percentageTokens": 10.73,
+      "lines": 18448,
+      "tokens": 173540,
+      "sources": 206,
+      "clones": 170,
+      "duplicatedLines": 1474,
+      "duplicatedTokens": 14549,
+      "percentage": 7.99,
+      "percentageTokens": 8.38,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -2459,1081 +2555,73 @@
   "duplicates": [
     {
       "format": "typescript",
-      "lines": 6,
-      "fragment": "import { Entity } from \"@core/Entity\";\nimport { IEntityCreationService } from \"@interfaces/IEntityCreationService\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Studio",
+      "lines": 14,
+      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    const testCreationService = createDeterministicEntityCreationService();\n    (studio.ui as any).setEntityCreationService(testCreationService);\n    await (studio as any).buildScene(\"tower\", {\n      rows: 1,\n      blocksPerRow: 2,\n      spacing: 1.2,\n    });\n    if",
       "tokens": 0,
       "firstFile": {
-        "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 1,
-        "end": 6,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 6,
-          "column": 7,
-          "position": 69
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 1,
-        "end": 6,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 6,
-          "column": 9,
-          "position": 69
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 31,
-      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    const svc: IEntityCreationService = {\n      getName: () => \"TestCreationService\",\n      supports: () => true,\n      createPhysicsObject: (params: any) => {\n        const entity = new Entity();\n        entity.addComponent(\n          new Position(params.position.x, params.position.y, params.position.z),\n        );\n        entity.addComponent(\n          new Rotation(\n            params.rotation.x,\n            params.rotation.y,\n            params.rotation.z,\n            params.rotation.w,\n          ),\n        );\n        entity.addComponent(\n          new PhysicsBody(params.mass, params.friction, params.restitution),\n        );\n        params.world.addEntity(entity);\n        return entity;\n      },\n    };\n    (studio.ui as any).setEntityCreationService(svc);\n    ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 14,
-        "end": 44,
-        "startLoc": {
-          "line": 14,
-          "column": 22,
-          "position": 85
-        },
-        "endLoc": {
-          "line": 44,
-          "column": 5,
-          "position": 365
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 18,
-        "end": 48,
-        "startLoc": {
-          "line": 18,
-          "column": 32,
-          "position": 98
-        },
-        "endLoc": {
-          "line": 48,
-          "column": 3,
-          "position": 378
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": " = {\n      addRenderCallback: jest.fn(),\n      start: jest.fn(),\n      stop: jest.fn(),\n      getScene: jest.fn(() => scene),\n      getCamera: jest.fn(() => ({})),\n      highlightSelection: jest.fn(),\n      flashCollision: jest.fn(),\n      attachVisualEffects: jest.fn(),\n      ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneResetIdempotency.test.ts",
-        "start": 29,
-        "end": 38,
-        "startLoc": {
-          "line": 29,
-          "column": 9,
-          "position": 186
-        },
-        "endLoc": {
-          "line": 38,
-          "column": 7,
-          "position": 294
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 33,
-        "end": 42,
-        "startLoc": {
-          "line": 33,
-          "column": 13,
-          "position": 301
-        },
-        "endLoc": {
-          "line": 42,
-          "column": 5,
-          "position": 409
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": "),\n    }));\n    jest.doMock(\"@core/PhysicsEngine\", () => ({\n      PhysicsEngine: jest.fn().mockImplementation(() => ({\n        init: jest.fn().mockResolvedValue(undefined),\n        isInitialized: jest.fn(() => true),\n        getWorld: jest.fn(() => ({})),\n      })),\n    }));\n    jest.doMock(\"@core/UIManager\",",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneResetIdempotency.test.ts",
-        "start": 63,
-        "end": 72,
-        "startLoc": {
-          "line": 63,
-          "column": 9,
-          "position": 589
-        },
-        "endLoc": {
-          "line": 72,
-          "column": 2,
-          "position": 705
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 44,
-        "end": 53,
-        "startLoc": {
-          "line": 44,
-          "column": 13,
-          "position": 447
-        },
-        "endLoc": {
-          "line": 53,
-          "column": 2,
-          "position": 563
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 18,
-      "fragment": ");\n    jest.doMock(\"@core/World\", () => ({\n      World: jest.fn().mockImplementation(() => ({\n        clear: jest.fn(),\n        getEntities: jest.fn(() => []),\n      })),\n    }));\n    jest.doMock(\"@core/RenderOrchestrator\", () => ({\n      RenderOrchestrator: jest\n        .fn()\n        .mockImplementation(() => ({ update: jest.fn() })),\n    }));\n    jest.doMock(\"@core/VisibilityOrchestrator\");\n    jest.doMock(\"@core/PluginRegistry\", () => ({\n      PluginRegistry: jest.fn().mockImplementation(() => ({\n        autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n        getPlugins: jest.fn(() => []),\n        ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneResetIdempotency.test.ts",
-        "start": 86,
-        "end": 103,
-        "startLoc": {
-          "line": 86,
-          "column": 2,
-          "position": 873
-        },
-        "endLoc": {
-          "line": 103,
-          "column": 9,
-          "position": 1092
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 53,
-        "end": 70,
-        "startLoc": {
-          "line": 53,
-          "column": 18,
-          "position": 563
-        },
-        "endLoc": {
-          "line": 70,
-          "column": 7,
-          "position": 782
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": "\n    const { Studio: Fresh } = await import(\"@studio/Studio\");\n    studio = new Fresh();\n    await studio.start();\n  });\n\n  afterEach",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneResetIdempotency.test.ts",
-        "start": 112,
-        "end": 118,
-        "startLoc": {
-          "line": 112,
-          "column": 1,
-          "position": 1192
-        },
-        "endLoc": {
-          "line": 118,
-          "column": 10,
-          "position": 1244
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 71,
-        "end": 77,
-        "startLoc": {
-          "line": 71,
-          "column": 2,
-          "position": 793
-        },
-        "endLoc": {
-          "line": 77,
-          "column": 3,
-          "position": 845
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": ",\n    };\n    graphicsMock = {\n      addRenderCallback: jest.fn(),\n      start: jest.fn(),\n      stop: jest.fn(),\n      getScene: jest.fn(() => scene),\n      highlightSelection",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 62,
-        "end": 69,
-        "startLoc": {
-          "line": 62,
-          "column": 2,
-          "position": 600
-        },
-        "endLoc": {
-          "line": 69,
-          "column": 19,
-          "position": 664
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 31,
-        "end": 38,
-        "startLoc": {
-          "line": 31,
-          "column": 2,
-          "position": 293
-        },
-        "endLoc": {
-          "line": 38,
-          "column": 10,
-          "position": 357
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": "import { Studio } from \"@studio/Studio\";\n\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getScene: jest.fn(() => ({ ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/PhysicsSettings.test.ts",
-        "start": 1,
-        "end": 8,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 8,
-          "column": 2,
-          "position": 97
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 1,
-        "end": 9,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 9,
-          "column": 1,
-          "position": 97
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": ";\n\njest.mock(\"@core/PhysicsEngine\", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({\n      /* world */",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/PhysicsSettings.test.ts",
-        "start": 15,
-        "end": 22,
-        "startLoc": {
-          "line": 15,
-          "column": 5,
-          "position": 193
-        },
-        "endLoc": {
-          "line": 22,
-          "column": 12,
-          "position": 281
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 14,
-        "end": 21,
-        "startLoc": {
-          "line": 14,
-          "column": 2,
-          "position": 143
-        },
-        "endLoc": {
-          "line": 21,
-          "column": 25,
-          "position": 231
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": "),\n  })),\n}));\n\njest.mock(\"@core/UIManager\");\njest.mock(\"@core/World\", () => ({\n  World: jest.fn().mockImplementation(() => ({\n    addEntity: jest.fn(),\n    getEntities: jest.fn(() => []),\n    addSystem",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/PhysicsSettings.test.ts",
-        "start": 31,
-        "end": 40,
-        "startLoc": {
-          "line": 31,
-          "column": 3,
-          "position": 417
-        },
-        "endLoc": {
-          "line": 40,
-          "column": 10,
-          "position": 505
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 22,
-        "end": 31,
-        "startLoc": {
-          "line": 22,
-          "column": 2,
-          "position": 236
-        },
-        "endLoc": {
-          "line": 31,
-          "column": 13,
-          "position": 324
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 18,
-      "fragment": "\njest.mock(\"@core/RenderOrchestrator\", () => ({\n  RenderOrchestrator: jest\n    .fn()\n    .mockImplementation(() => ({ update: jest.fn() })),\n}));\njest.mock(\"@core/VisibilityOrchestrator\");\njest.mock(\"@core/PluginRegistry\", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\n/**\n * Physics Settings spec: After start, Studio should expose UI method invocation that triggers\n * physics-settings-changed when gravity or timestep updated.\n */",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/PhysicsSettings.test.ts",
-        "start": 44,
-        "end": 61,
-        "startLoc": {
-          "line": 44,
-          "column": 2,
-          "position": 554
-        },
-        "endLoc": {
-          "line": 61,
-          "column": 4,
-          "position": 702
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 35,
-        "end": 53,
-        "startLoc": {
-          "line": 35,
-          "column": 1,
-          "position": 356
-        },
-        "endLoc": {
-          "line": 53,
-          "column": 4,
-          "position": 504
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 13,
-      "fragment": "\n    graphicsMock = {\n      addRenderCallback: jest.fn(),\n      start: jest.fn(),\n      stop: jest.fn(),\n      getScene: jest.fn(() => scene),\n      getCamera: jest.fn(() => ({})),\n      highlightSelection: jest.fn(),\n      flashCollision: jest.fn(),\n      attachVisualEffects: jest.fn(),\n    };\n\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/MousePicking.test.ts",
-        "start": 21,
-        "end": 33,
-        "startLoc": {
-          "line": 21,
-          "column": 1,
-          "position": 160
-        },
-        "endLoc": {
-          "line": 33,
-          "column": 1,
-          "position": 275
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 32,
-        "end": 43,
-        "startLoc": {
-          "line": 32,
-          "column": 2,
-          "position": 298
-        },
-        "endLoc": {
-          "line": 43,
-          "column": 5,
-          "position": 413
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 15,
-      "fragment": "\n    jest.doMock(\"@core/GraphicsManager\", () => ({\n      GraphicsManager: jest.fn().mockImplementation(() => graphicsMock),\n    }));\n    jest.doMock(\"@core/PhysicsEngine\", () => ({\n      PhysicsEngine: jest.fn().mockImplementation(() => ({\n        init: jest.fn().mockResolvedValue(undefined),\n        isInitialized: jest.fn(() => true),\n        getWorld: jest.fn(() => ({})),\n      })),\n    }));\n    jest.doMock(\"@core/UIManager\");\n    jest.doMock(\"@core/World\", () => ({\n      World: jest\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/MousePicking.test.ts",
-        "start": 43,
-        "end": 57,
-        "startLoc": {
-          "line": 43,
-          "column": 1,
-          "position": 368
-        },
-        "endLoc": {
-          "line": 57,
-          "column": 1,
-          "position": 543
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 42,
-        "end": 55,
-        "startLoc": {
-          "line": 42,
-          "column": 2,
-          "position": 412
-        },
-        "endLoc": {
-          "line": 55,
-          "column": 2,
-          "position": 587
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 16,
-      "fragment": "})),\n    }));\n    jest.doMock(\"@core/RenderOrchestrator\", () => ({\n      RenderOrchestrator: jest\n        .fn()\n        .mockImplementation(() => ({ update: jest.fn() })),\n    }));\n    jest.doMock(\"@core/VisibilityOrchestrator\");\n    jest.doMock(\"@core/PluginRegistry\", () => ({\n      PluginRegistry: jest.fn().mockImplementation(() => ({\n        autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n        getPlugins: jest.fn(() => []),\n      })),\n    }));\n\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/MousePicking.test.ts",
-        "start": 58,
-        "end": 73,
-        "startLoc": {
-          "line": 58,
-          "column": 2,
-          "position": 578
-        },
-        "endLoc": {
-          "line": 73,
-          "column": 1,
-          "position": 740
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 58,
-        "end": 72,
-        "startLoc": {
-          "line": 58,
-          "column": 7,
-          "position": 632
-        },
-        "endLoc": {
-          "line": 72,
-          "column": 5,
-          "position": 794
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": "\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/FallbackPluginRegistration.test.ts",
-        "start": 4,
-        "end": 10,
-        "startLoc": {
-          "line": 4,
-          "column": 78,
-          "position": 28
-        },
-        "endLoc": {
-          "line": 10,
-          "column": 10,
-          "position": 98
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 2,
-        "end": 8,
-        "startLoc": {
-          "line": 2,
-          "column": 1,
-          "position": 13
-        },
-        "endLoc": {
-          "line": 8,
-          "column": 9,
-          "position": 83
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 11,
-      "fragment": ": jest.fn(),\n  })),\n}));\n\njest.mock(\"@core/PhysicsEngine\", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({})),\n    step: jest.fn(),\n    getTimestep",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/FallbackPluginRegistration.test.ts",
-        "start": 16,
+        "name": "test/studio/CollisionHighlight.test.ts",
+        "start": 13,
         "end": 26,
         "startLoc": {
-          "line": 16,
-          "column": 19,
-          "position": 190
-        },
-        "endLoc": {
-          "line": 26,
-          "column": 12,
-          "position": 311
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 12,
-        "end": 12,
-        "startLoc": {
-          "line": 12,
-          "column": 20,
-          "position": 125
-        },
-        "endLoc": {
-          "line": 12,
-          "column": 11,
-          "position": 125
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": "\njest.mock(\"@core/World\", () => ({\n  World: jest.fn().mockImplementation(() => ({\n    addEntity: jest.fn(),\n    getEntities: jest.fn(() => []),\n    addSystem: jest.fn(),\n    getSystems: jest.fn(() => []),\n    clear",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/FallbackPluginRegistration.test.ts",
-        "start": 62,
-        "end": 69,
-        "startLoc": {
-          "line": 62,
-          "column": 40,
-          "position": 695
-        },
-        "endLoc": {
-          "line": 69,
-          "column": 6,
-          "position": 790
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 26,
-        "end": 42,
-        "startLoc": {
-          "line": 26,
-          "column": 2,
-          "position": 258
-        },
-        "endLoc": {
-          "line": 42,
-          "column": 4,
-          "position": 534
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": "};\n    graphicsMock = {\n      addRenderCallback: jest.fn(),\n      start: jest.fn(),\n      stop: jest.fn(),\n      getScene: jest.fn(() => (",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DragInteraction.test.ts",
-        "start": 19,
-        "end": 24,
-        "startLoc": {
-          "line": 19,
-          "column": 2,
-          "position": 118
-        },
-        "endLoc": {
-          "line": 24,
-          "column": 2,
-          "position": 174
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 32,
-        "end": 37,
-        "startLoc": {
-          "line": 32,
-          "column": 5,
-          "position": 296
-        },
-        "endLoc": {
-          "line": 37,
-          "column": 6,
-          "position": 352
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 31,
-      "fragment": "\n    jest.doMock(\"@core/GraphicsManager\", () => ({\n      GraphicsManager: jest.fn().mockImplementation(() => graphicsMock),\n    }));\n    jest.doMock(\"@core/PhysicsEngine\", () => ({\n      PhysicsEngine: jest.fn().mockImplementation(() => ({\n        init: jest.fn().mockResolvedValue(undefined),\n        isInitialized: jest.fn(() => true),\n        getWorld: jest.fn(() => ({})),\n      })),\n    }));\n    jest.doMock(\"@core/UIManager\");\n    jest.doMock(\"@core/World\", () => ({\n      World: jest\n        .fn()\n        .mockImplementation(() => ({ getEntities: jest.fn(() => []) })),\n    }));\n    jest.doMock(\"@core/RenderOrchestrator\", () => ({\n      RenderOrchestrator: jest\n        .fn()\n        .mockImplementation(() => ({ update: jest.fn() })),\n    }));\n    jest.doMock(\"@core/VisibilityOrchestrator\");\n    jest.doMock(\"@core/PluginRegistry\", () => ({\n      PluginRegistry: jest.fn().mockImplementation(() => ({\n        autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n        getPlugins: jest.fn(() => []),\n      })),\n    }));\n\n    const { Studio: Fresh",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DragInteraction.test.ts",
-        "start": 36,
-        "end": 66,
-        "startLoc": {
-          "line": 36,
-          "column": 72,
-          "position": 356
-        },
-        "endLoc": {
-          "line": 66,
-          "column": 6,
-          "position": 737
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneSafeReset.test.ts",
-        "start": 42,
-        "end": 73,
-        "startLoc": {
-          "line": 42,
-          "column": 2,
-          "position": 412
-        },
-        "endLoc": {
-          "line": 73,
-          "column": 12,
-          "position": 749
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": "),\n      })),\n    }));\n\n    const { Studio: Fresh } = await import(\"@studio/Studio\");\n    studio = new Fresh();\n    await studio.start();\n    ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DragInteraction.test.ts",
-        "start": 62,
-        "end": 69,
-        "startLoc": {
-          "line": 62,
-          "column": 2,
-          "position": 713
-        },
-        "endLoc": {
-          "line": 69,
-          "column": 5,
-          "position": 773
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneResetIdempotency.test.ts",
-        "start": 109,
-        "end": 116,
-        "startLoc": {
-          "line": 109,
-          "column": 2,
-          "position": 1177
-        },
-        "endLoc": {
-          "line": 116,
-          "column": 3,
-          "position": 1237
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": "import { Entity } from \"@core/Entity\";\nimport { IEntityCreationService } from \"@interfaces/IEntityCreationService\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Studio } from \"@studio/Studio\";\n\njest",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DemoScene.test.ts",
-        "start": 1,
-        "end": 8,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 8,
-          "column": 5,
-          "position": 79
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 1,
-        "end": 12,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 12,
-          "column": 4,
-          "position": 79
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 11,
-      "fragment": "import { Studio } from \"@studio/Studio\";\n\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getScene: jest.fn(() => ({\n      children: [],\n      remove: jest.fn(),\n      ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DemoScene.test.ts",
-        "start": 6,
-        "end": 16,
-        "startLoc": {
-          "line": 6,
-          "column": 1,
-          "position": 65
-        },
-        "endLoc": {
-          "line": 16,
-          "column": 7,
-          "position": 182
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 1,
-        "end": 11,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 11,
-          "column": 5,
-          "position": 117
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": ": jest.fn(),\n    })),\n    attachVisualEffects: jest.fn(),\n  })),\n}));\n\njest.mock(\"@core/PhysicsEngine\", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => {",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DemoScene.test.ts",
-        "start": 16,
-        "end": 23,
-        "startLoc": {
-          "line": 16,
-          "column": 4,
-          "position": 184
-        },
-        "endLoc": {
-          "line": 23,
-          "column": 2,
-          "position": 254
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 10,
-        "end": 17,
-        "startLoc": {
-          "line": 10,
-          "column": 7,
-          "position": 108
-        },
-        "endLoc": {
-          "line": 17,
-          "column": 2,
-          "position": 178
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": "),\n    addSystem: jest.fn(),\n    getSystems: jest.fn(() => []),\n    run: jest.fn(),\n  })),\n}));\n\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DemoScene.test.ts",
-        "start": 55,
-        "end": 62,
-        "startLoc": {
-          "line": 55,
-          "column": 2,
-          "position": 636
-        },
-        "endLoc": {
-          "line": 62,
-          "column": 1,
-          "position": 690
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/PhysicsSettings.test.ts",
-        "start": 39,
-        "end": 45,
-        "startLoc": {
-          "line": 39,
-          "column": 2,
-          "position": 501
-        },
-        "endLoc": {
-          "line": 45,
-          "column": 5,
-          "position": 555
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 11,
-      "fragment": ": jest.fn(),\n  })),\n}));\n\njest.mock(\"@core/RenderOrchestrator\", () => ({\n  RenderOrchestrator: jest\n    .fn()\n    .mockImplementation(() => ({ update: jest.fn() })),\n}));\njest.mock(\"@core/VisibilityOrchestrator\");\n// Use real PluginRegistry so that rigid body plugin registers and provides scene builder",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DemoScene.test.ts",
-        "start": 58,
-        "end": 68,
-        "startLoc": {
-          "line": 58,
-          "column": 4,
-          "position": 670
-        },
-        "endLoc": {
-          "line": 68,
-          "column": 90,
-          "position": 757
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 32,
-        "end": 42,
-        "startLoc": {
-          "line": 32,
-          "column": 6,
-          "position": 336
-        },
-        "endLoc": {
-          "line": 42,
-          "column": 5,
-          "position": 423
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    // Inject test creation service to ensure deterministic entity creation independent of plugin-provided services",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DemoScene.test.ts",
-        "start": 74,
-        "end": 80,
-        "startLoc": {
-          "line": 74,
-          "column": 44,
-          "position": 765
-        },
-        "endLoc": {
-          "line": 80,
-          "column": 112,
-          "position": 819
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 18,
-        "end": 24,
-        "startLoc": {
-          "line": 18,
-          "column": 32,
-          "position": 98
-        },
-        "endLoc": {
-          "line": 24,
-          "column": 6,
-          "position": 152
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 28,
-      "fragment": "\n    const svc: IEntityCreationService = {\n      getName: () => \"TestCreationService\",\n      supports: () => true,\n      createPhysicsObject: (params: any) => {\n        const entity = new Entity();\n        entity.addComponent(\n          new Position(params.position.x, params.position.y, params.position.z),\n        );\n        entity.addComponent(\n          new Rotation(\n            params.rotation.x,\n            params.rotation.y,\n            params.rotation.z,\n            params.rotation.w,\n          ),\n        );\n        entity.addComponent(\n          new PhysicsBody(params.mass, params.friction, params.restitution),\n        );\n        params.world.addEntity(entity);\n        return entity;\n      },\n    };\n    (studio.ui as any).setEntityCreationService(svc);\n  });\n\n  it(\"builds tower and emits event with correct entity count\"",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/DemoScene.test.ts",
-        "start": 80,
-        "end": 107,
-        "startLoc": {
-          "line": 80,
-          "column": 112,
-          "position": 820
-        },
-        "endLoc": {
-          "line": 107,
-          "column": 57,
-          "position": 1057
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 23,
-        "end": 50,
-        "startLoc": {
-          "line": 23,
-          "column": 2,
-          "position": 150
-        },
-        "endLoc": {
-          "line": 50,
-          "column": 64,
-          "position": 387
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 14,
-      "fragment": "import { Entity } from \"@core/Entity\";\nimport { IEntityCreationService } from \"@interfaces/IEntityCreationService\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Studio } from \"@studio/Studio\";\n\n/**\n * Collision Highlight Spec:\n * - When a 'collision' event (synthetic for now) is published with { a: id1, b: id2 }, both meshes receive a temporary flash flag.\n * - Flag stored on mesh.userData.__collisionFlash = true initially.\n * - After one subsequent render update cycle, flag is removed (auto-revert) IF no new collision for that mesh.\n * - If a new collision occurs before clearing, timer resets (we simulate by calling twice and ensuring still true).\n */",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/CollisionHighlight.test.ts",
-        "start": 1,
-        "end": 14,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 14,
-          "column": 4,
-          "position": 79
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 1,
-        "end": 12,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 12,
-          "column": 4,
-          "position": 79
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 36,
-      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    const svc: IEntityCreationService = {\n      getName: () => \"TestCreationService\",\n      supports: () => true,\n      createPhysicsObject: (params: any) => {\n        const entity = new Entity();\n        entity.addComponent(\n          new Position(params.position.x, params.position.y, params.position.z),\n        );\n        entity.addComponent(\n          new Rotation(\n            params.rotation.x,\n            params.rotation.y,\n            params.rotation.z,\n            params.rotation.w,\n          ),\n        );\n        entity.addComponent(\n          new PhysicsBody(params.mass, params.friction, params.restitution),\n        );\n        params.world.addEntity(entity);\n        return entity;\n      },\n    };\n    (studio.ui as any).setEntityCreationService(svc);\n    await (studio as any).buildScene(\"tower\", {\n      rows: 1,\n      blocksPerRow: 2,\n      spacing: 1.2,\n    });\n    if",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/CollisionHighlight.test.ts",
-        "start": 16,
-        "end": 51,
-        "startLoc": {
-          "line": 16,
+          "line": 13,
           "column": 25,
-          "position": 85
+          "position": 46
         },
         "endLoc": {
-          "line": 51,
+          "line": 26,
           "column": 3,
-          "position": 410
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 18,
-        "end": 49,
-        "startLoc": {
-          "line": 18,
-          "column": 32,
-          "position": 98
-        },
-        "endLoc": {
-          "line": 49,
-          "column": 64,
-          "position": 410
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": " () => {\n    const entities = studio.world.getEntities();\n    const dynamic = entities.filter((e) => {\n      const pb: any = e.getComponent(PhysicsBody as any);\n      return pb && pb.mass !== Infinity;\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/CollisionHighlight.test.ts",
-        "start": 56,
-        "end": 61,
-        "startLoc": {
-          "line": 56,
-          "column": 6,
-          "position": 464
-        },
-        "endLoc": {
-          "line": 61,
-          "column": 1,
-          "position": 544
+          "position": 173
         }
       },
       "secondFile": {
         "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 55,
-        "end": 59,
+        "start": 11,
+        "end": 24,
         "startLoc": {
-          "line": 55,
-          "column": 2,
-          "position": 461
+          "line": 11,
+          "column": 22,
+          "position": 46
         },
         "endLoc": {
-          "line": 59,
+          "line": 24,
+          "column": 64,
+          "position": 173
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": " () => {\n    const entities = studio.world.getEntities();\n    const dynamic = entities.filter((e: any) => {\n      const pb: any = e.getComponent(PhysicsBody as any);\n      return pb && pb.mass !== Infinity;\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/studio/CollisionHighlight.test.ts",
+        "start": 31,
+        "end": 36,
+        "startLoc": {
+          "line": 31,
+          "column": 6,
+          "position": 227
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 1,
+          "position": 310
+        }
+      },
+      "secondFile": {
+        "name": "test/studio/SelectionHighlight.test.ts",
+        "start": 30,
+        "end": 34,
+        "startLoc": {
+          "line": 30,
           "column": 2,
-          "position": 541
+          "position": 224
+        },
+        "endLoc": {
+          "line": 34,
+          "column": 2,
+          "position": 307
         }
       }
     },
@@ -3544,32 +2632,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "test/studio/CollisionHighlight.test.ts",
-        "start": 90,
-        "end": 95,
+        "start": 65,
+        "end": 70,
         "startLoc": {
-          "line": 90,
+          "line": 65,
           "column": 2,
-          "position": 921
+          "position": 687
         },
         "endLoc": {
-          "line": 95,
+          "line": 70,
           "column": 5,
-          "position": 995
+          "position": 761
         }
       },
       "secondFile": {
         "name": "test/studio/CollisionHighlight.test.ts",
-        "start": 67,
-        "end": 73,
+        "start": 42,
+        "end": 48,
         "startLoc": {
-          "line": 67,
+          "line": 42,
           "column": 37,
-          "position": 614
+          "position": 380
         },
         "endLoc": {
-          "line": 73,
+          "line": 48,
           "column": 1,
-          "position": 688
+          "position": 454
         }
       }
     },
@@ -3594,18 +2682,54 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 18,
-        "end": 24,
+        "name": "test/studio/SelectionHighlight.test.ts",
+        "start": 11,
+        "end": 17,
         "startLoc": {
-          "line": 18,
-          "column": 32,
-          "position": 98
+          "line": 11,
+          "column": 22,
+          "position": 46
         },
         "endLoc": {
-          "line": 24,
+          "line": 17,
           "column": 6,
-          "position": 152
+          "position": 100
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ", z: 0 },\n      rotation: { x: 0, y: 0, z: 0, w: 1 },\n      world: studio.world,\n    });\n\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
+        "start": 60,
+        "end": 65,
+        "startLoc": {
+          "line": 60,
+          "column": 2,
+          "position": 488
+        },
+        "endLoc": {
+          "line": 65,
+          "column": 1,
+          "position": 544
+        }
+      },
+      "secondFile": {
+        "name": "test/helpers/__tests__/studioLifecycle.test.ts",
+        "start": 28,
+        "end": 32,
+        "startLoc": {
+          "line": 28,
+          "column": 4,
+          "position": 307
+        },
+        "endLoc": {
+          "line": 32,
+          "column": 5,
+          "position": 363
         }
       }
     },
@@ -3630,13 +2754,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 18,
+        "name": "test/studio/SelectionHighlight.test.ts",
+        "start": 11,
         "end": 42,
         "startLoc": {
-          "line": 18,
-          "column": 32,
-          "position": 98
+          "line": 11,
+          "column": 22,
+          "position": 46
         },
         "endLoc": {
           "line": 42,
@@ -3702,18 +2826,18 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 18,
-        "end": 24,
+        "name": "test/studio/SelectionHighlight.test.ts",
+        "start": 11,
+        "end": 17,
         "startLoc": {
-          "line": 18,
-          "column": 32,
-          "position": 98
+          "line": 11,
+          "column": 22,
+          "position": 46
         },
         "endLoc": {
-          "line": 24,
+          "line": 17,
           "column": 5,
-          "position": 151
+          "position": 99
         }
       }
     },
@@ -3863,53 +2987,17 @@
     },
     {
       "format": "typescript",
-      "lines": 11,
-      "fragment": ", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera: jest.fn(() => ({})),\n    getScene: jest.fn(() => ({ children: [] })),\n    highlightSelection: jest.fn(),\n    flashCollision: jest.fn(),\n    attachVisualEffects: jest.fn(),\n  ",
+      "lines": 6,
+      "fragment": "() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({})),\n    step: jest.fn(),\n  ",
       "tokens": 0,
       "firstFile": {
         "name": "test/helpers/studioTestHarness.ts",
-        "start": 16,
-        "end": 26,
-        "startLoc": {
-          "line": 16,
-          "column": 24,
-          "position": 24
-        },
-        "endLoc": {
-          "line": 26,
-          "column": 3,
-          "position": 167
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 3,
-        "end": 15,
-        "startLoc": {
-          "line": 3,
-          "column": 24,
-          "position": 19
-        },
-        "endLoc": {
-          "line": 15,
-          "column": 5,
-          "position": 177
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({})),\n    step: jest.fn(),\n  ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/studioTestHarness.ts",
-        "start": 29,
+        "start": 30,
         "end": 35,
         "startLoc": {
-          "line": 29,
-          "column": 22,
-          "position": 184
+          "line": 30,
+          "column": 2,
+          "position": 206
         },
         "endLoc": {
           "line": 35,
@@ -3918,13 +3006,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 16,
+        "name": "test/studio/PhysicsSettings.test.ts",
+        "start": 12,
         "end": 12,
         "startLoc": {
-          "line": 16,
-          "column": 22,
-          "position": 151
+          "line": 12,
+          "column": 3,
+          "position": 107
         },
         "endLoc": {
           "line": 12,
@@ -3935,109 +3023,181 @@
     },
     {
       "format": "typescript",
-      "lines": 8,
-      "fragment": ", () => ({\n  World: jest.fn().mockImplementation(() => ({\n    addEntity: jest.fn(),\n    getEntities: jest.fn(() => []),\n    addSystem: jest.fn(),\n    getSystems: jest.fn(() => []),\n    run: jest.fn(),\n    ",
+      "lines": 6,
+      "fragment": "{\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera: jest.fn(() => ({})),\n    getScene: jest.fn(() => scene",
       "tokens": 0,
       "firstFile": {
         "name": "test/helpers/studioTestHarness.ts",
-        "start": 40,
-        "end": 47,
+        "start": 121,
+        "end": 126,
         "startLoc": {
-          "line": 40,
-          "column": 14,
-          "position": 304
+          "line": 121,
+          "column": 2,
+          "position": 1222
         },
         "endLoc": {
-          "line": 47,
+          "line": 126,
+          "column": 6,
+          "position": 1290
+        }
+      },
+      "secondFile": {
+        "name": "test/helpers/studioTestHarness.ts",
+        "start": 17,
+        "end": 22,
+        "startLoc": {
+          "line": 17,
+          "column": 2,
+          "position": 52
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 2,
+          "position": 120
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": " = {\n      addRenderCallback: jest.fn(),\n      start: jest.fn(),\n      stop: jest.fn(),\n      getScene: jest.fn(() => scene),\n      getCamera",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/resetTestUtils.ts",
+        "start": 71,
+        "end": 76,
+        "startLoc": {
+          "line": 71,
           "column": 5,
+          "position": 630
+        },
+        "endLoc": {
+          "line": 76,
+          "column": 10,
+          "position": 686
+        }
+      },
+      "secondFile": {
+        "name": "test/studio/SceneInteraction.test.ts",
+        "start": 20,
+        "end": 25,
+        "startLoc": {
+          "line": 20,
+          "column": 13,
+          "position": 136
+        },
+        "endLoc": {
+          "line": 25,
+          "column": 19,
+          "position": 192
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "),\n      getCamera: jest.fn(() => ({})),\n      highlightSelection: jest.fn(),\n      flashCollision: jest.fn(),\n      attachVisualEffects: jest.fn(),\n      ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/interactionTestUtils.ts",
+        "start": 30,
+        "end": 35,
+        "startLoc": {
+          "line": 30,
+          "column": 2,
+          "position": 347
+        },
+        "endLoc": {
+          "line": 35,
+          "column": 7,
           "position": 403
         }
       },
       "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 27,
-        "end": 43,
-        "startLoc": {
-          "line": 27,
-          "column": 14,
-          "position": 264
-        },
-        "endLoc": {
-          "line": 43,
-          "column": 3,
-          "position": 544
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": ", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\nexport",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/studioTestHarness.ts",
-        "start": 57,
-        "end": 64,
-        "startLoc": {
-          "line": 57,
-          "column": 23,
-          "position": 495
-        },
-        "endLoc": {
-          "line": 64,
-          "column": 7,
-          "position": 571
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 42,
-        "end": 53,
-        "startLoc": {
-          "line": 42,
-          "column": 23,
-          "position": 428
-        },
-        "endLoc": {
-          "line": 53,
-          "column": 4,
-          "position": 504
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": "{\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera: jest.fn(() => ({})),\n    getScene: jest.fn(() => ({ children: [] })),\n    highlightSelection: jest.fn(),\n    flashCollision: jest.fn(),\n    attachVisualEffects: jest.fn(),\n  };",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/studioTestHarness.ts",
-        "start": 71,
+        "name": "test/helpers/resetTestUtils.ts",
+        "start": 75,
         "end": 80,
         "startLoc": {
-          "line": 71,
-          "column": 2,
-          "position": 632
+          "line": 75,
+          "column": 6,
+          "position": 682
         },
         "endLoc": {
           "line": 80,
+          "column": 5,
+          "position": 738
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "\n\n  const { Studio: Fresh } = await import(\"@studio/Studio\");\n  const studio = new Fresh();\n  await studio.start();\n\n  function",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/interactionTestUtils.ts",
+        "start": 52,
+        "end": 58,
+        "startLoc": {
+          "line": 52,
           "column": 2,
-          "position": 749
+          "position": 577
+        },
+        "endLoc": {
+          "line": 58,
+          "column": 9,
+          "position": 627
         }
       },
       "secondFile": {
-        "name": "test/studio/FallbackPluginRegistration.test.ts",
-        "start": 6,
-        "end": 26,
+        "name": "test/helpers/resetTestUtils.ts",
+        "start": 91,
+        "end": 97,
         "startLoc": {
-          "line": 6,
-          "column": 2,
-          "position": 62
+          "line": 91,
+          "column": 67,
+          "position": 841
         },
         "endLoc": {
-          "line": 26,
+          "line": 97,
+          "column": 6,
+          "position": 891
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "})),\n      getCamera: jest.fn(() => ({})),\n      highlightSelection: jest.fn(),\n      flashCollision: jest.fn(),\n      attachVisualEffects: jest.fn(),\n      getMesh: jest",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/helpers/baseTestEnv.ts",
+        "start": 17,
+        "end": 22,
+        "startLoc": {
+          "line": 17,
           "column": 2,
-          "position": 169
+          "position": 177
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 5,
+          "position": 239
+        }
+      },
+      "secondFile": {
+        "name": "test/helpers/interactionTestUtils.ts",
+        "start": 30,
+        "end": 35,
+        "startLoc": {
+          "line": 30,
+          "column": 7,
+          "position": 345
+        },
+        "endLoc": {
+          "line": 35,
+          "column": 9,
+          "position": 407
         }
       }
     },
@@ -4116,6 +3276,42 @@
     {
       "format": "typescript",
       "lines": 7,
+      "fragment": "\n      setupPluginSelection: jest.fn(),\n      setupApplicationSettings: jest.fn(),\n      setupSimulationControls: jest.fn(),\n      setupPhysicsSettings: jest.fn(),\n      setupDemoScenes: jest.fn(),\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "test/core/VisibilityOrchestrator.test.ts",
+        "start": 23,
+        "end": 29,
+        "startLoc": {
+          "line": 23,
+          "column": 35,
+          "position": 225
+        },
+        "endLoc": {
+          "line": 29,
+          "column": 5,
+          "position": 281
+        }
+      },
+      "secondFile": {
+        "name": "test/helpers/baseTestEnv.ts",
+        "start": 31,
+        "end": 37,
+        "startLoc": {
+          "line": 31,
+          "column": 2,
+          "position": 340
+        },
+        "endLoc": {
+          "line": 37,
+          "column": 7,
+          "position": 396
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
       "fragment": ";\nimport { IUIManager } from \"@interfaces/IUIManager\";\nimport { Pane } from \"tweakpane\";\n\n// Mock Tweakpane\njest.mock(\"tweakpane\", () => ({\n  Pane: jest.fn(() => {",
       "tokens": 0,
       "firstFile": {
@@ -4152,7 +3348,7 @@
     {
       "format": "typescript",
       "lines": 8,
-      "fragment": "\n      setupPluginSelection: jest.fn(),\n      setupApplicationSettings: jest.fn(),\n      setupSimulationControls: jest.fn(),\n      setupPhysicsSettings: jest.fn(),\n      setupDemoScenes: jest.fn(),\n    };\n    propertyInspectorSystem",
+      "fragment": "),\n      setupPluginSelection: jest.fn(),\n      setupApplicationSettings: jest.fn(),\n      setupSimulationControls: jest.fn(),\n      setupPhysicsSettings: jest.fn(),\n      setupDemoScenes: jest.fn(),\n    };\n    propertyInspectorSystem",
       "tokens": 0,
       "firstFile": {
         "name": "test/core/PropertyInspectorSystem.test.ts",
@@ -4160,8 +3356,8 @@
         "end": 55,
         "startLoc": {
           "line": 48,
-          "column": 2,
-          "position": 447
+          "column": 9,
+          "position": 445
         },
         "endLoc": {
           "line": 55,
@@ -4170,13 +3366,13 @@
         }
       },
       "secondFile": {
-        "name": "test/core/VisibilityOrchestrator.test.ts",
-        "start": 23,
+        "name": "test/helpers/baseTestEnv.ts",
+        "start": 31,
         "end": 30,
         "startLoc": {
-          "line": 23,
-          "column": 35,
-          "position": 225
+          "line": 31,
+          "column": 2,
+          "position": 338
         },
         "endLoc": {
           "line": 30,
@@ -4188,7 +3384,7 @@
     {
       "format": "typescript",
       "lines": 7,
-      "fragment": ";\nimport { IEntityCreationService } from \"@interfaces/IEntityCreationService\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\n\n",
+      "fragment": ";\nimport { IEntityCreationService } from \"@interfaces/IEntityCreationService\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\n\njest",
       "tokens": 0,
       "firstFile": {
         "name": "test/core/ObjectCreationUI.test.ts",
@@ -4201,59 +3397,23 @@
         },
         "endLoc": {
           "line": 9,
-          "column": 1,
-          "position": 91
+          "column": 5,
+          "position": 92
         }
       },
       "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
+        "name": "test/helpers/entityCreationService.ts",
         "start": 1,
-        "end": 6,
+        "end": 10,
         "startLoc": {
           "line": 1,
           "column": 15,
           "position": 11
         },
         "endLoc": {
-          "line": 6,
-          "column": 7,
-          "position": 65
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 25,
-      "fragment": "\n    const svc: IEntityCreationService = {\n      getName: () => \"TestCreationService\",\n      supports: () => true,\n      createPhysicsObject: (params: any) => {\n        const entity = new Entity();\n        entity.addComponent(\n          new Position(params.position.x, params.position.y, params.position.z),\n        );\n        entity.addComponent(\n          new Rotation(\n            params.rotation.x,\n            params.rotation.y,\n            params.rotation.z,\n            params.rotation.w,\n          ),\n        );\n        entity.addComponent(\n          new PhysicsBody(params.mass, params.friction, params.restitution),\n        );\n        params.world.addEntity(entity);\n        return entity;\n      },\n    };\n    (ui",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/ObjectCreationUI.test.ts",
-        "start": 20,
-        "end": 44,
-        "startLoc": {
-          "line": 20,
-          "column": 82,
-          "position": 217
-        },
-        "endLoc": {
-          "line": 44,
-          "column": 3,
-          "position": 430
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 23,
-        "end": 47,
-        "startLoc": {
-          "line": 23,
-          "column": 2,
-          "position": 150
-        },
-        "endLoc": {
-          "line": 47,
-          "column": 7,
-          "position": 363
+          "line": 10,
+          "column": 4,
+          "position": 66
         }
       }
     },
@@ -4279,17 +3439,17 @@
       },
       "secondFile": {
         "name": "test/studio/MousePicking.test.ts",
-        "start": 110,
-        "end": 118,
+        "start": 74,
+        "end": 82,
         "startLoc": {
-          "line": 110,
-          "column": 7,
-          "position": 1045
+          "line": 74,
+          "column": 2,
+          "position": 597
         },
         "endLoc": {
-          "line": 118,
+          "line": 82,
           "column": 4,
-          "position": 1107
+          "position": 659
         }
       }
     },
@@ -4475,109 +3635,73 @@
     },
     {
       "format": "typescript",
-      "lines": 13,
-      "fragment": "\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getScene: jest.fn(() => ({\n      children: [],\n      remove: jest.fn(),\n      add: jest.fn(),\n    })),\n    attachVisualEffects: jest.fn(),\n    ",
+      "lines": 7,
+      "fragment": "\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getScene",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
         "start": 21,
-        "end": 33,
+        "end": 27,
         "startLoc": {
           "line": 21,
           "column": 48,
           "position": 96
         },
         "endLoc": {
-          "line": 33,
-          "column": 5,
-          "position": 228
+          "line": 27,
+          "column": 9,
+          "position": 166
         }
       },
       "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 2,
-        "end": 19,
+        "name": "test/helpers/studioTestHarness.ts",
+        "start": 15,
+        "end": 21,
         "startLoc": {
-          "line": 2,
-          "column": 1,
-          "position": 13
+          "line": 15,
+          "column": 65,
+          "position": 18
         },
         "endLoc": {
-          "line": 19,
-          "column": 3,
-          "position": 210
+          "line": 21,
+          "column": 10,
+          "position": 88
         }
       }
     },
     {
       "format": "typescript",
-      "lines": 12,
-      "fragment": "),\n  })),\n}));\n\njest.mock(\"@core/PhysicsEngine\", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({\n      /* mock physics world */\n    })),\n    ",
+      "lines": 10,
+      "fragment": "),\n  })),\n}));\n\njest.mock(\"@core/PhysicsEngine\", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({\n",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
         "start": 33,
-        "end": 44,
+        "end": 42,
         "startLoc": {
           "line": 33,
           "column": 2,
           "position": 251
         },
         "endLoc": {
-          "line": 44,
-          "column": 5,
-          "position": 359
+          "line": 42,
+          "column": 1,
+          "position": 349
         }
       },
       "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 12,
-        "end": 23,
+        "name": "test/helpers/studioTestHarness.ts",
+        "start": 25,
+        "end": 10,
         "startLoc": {
-          "line": 12,
+          "line": 25,
           "column": 2,
-          "position": 131
+          "position": 164
         },
         "endLoc": {
-          "line": 23,
-          "column": 3,
-          "position": 239
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 15,
-      "fragment": ");\njest.mock(\"@core/RenderOrchestrator\", () => ({\n  RenderOrchestrator: jest\n    .fn()\n    .mockImplementation(() => ({ update: jest.fn() })),\n}));\njest.mock(\"@core/VisibilityOrchestrator\");\njest.mock(\"@core/PluginRegistry\", () => ({\n  PluginRegistry: jest.fn().mockImplementation(() => ({\n    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),\n    getPlugins: jest.fn(() => []),\n  })),\n}));\n\ndescribe",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
-        "start": 48,
-        "end": 62,
-        "startLoc": {
-          "line": 48,
-          "column": 18,
-          "position": 387
-        },
-        "endLoc": {
-          "line": 62,
-          "column": 9,
-          "position": 537
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/PhysicsSettings.test.ts",
-        "start": 44,
-        "end": 53,
-        "startLoc": {
-          "line": 44,
+          "line": 10,
           "column": 2,
-          "position": 552
-        },
-        "endLoc": {
-          "line": 53,
-          "column": 4,
-          "position": 504
+          "position": 108
         }
       }
     },
@@ -4614,42 +3738,6 @@
           "line": 108,
           "column": 14,
           "position": 906
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": ";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Velocity } from \"@plugins/rigid-body/components/Velocity\";\nimport { PhysicsQueryAdapter",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
-        "start": 17,
-        "end": 22,
-        "startLoc": {
-          "line": 17,
-          "column": 45,
-          "position": 52
-        },
-        "endLoc": {
-          "line": 22,
-          "column": 20,
-          "position": 110
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 2,
-        "end": 7,
-        "startLoc": {
-          "line": 2,
-          "column": 37,
-          "position": 24
-        },
-        "endLoc": {
-          "line": 7,
-          "column": 7,
-          "position": 82
         }
       }
     },
@@ -8238,13 +7326,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 18,
+        "name": "test/studio/SelectionHighlight.test.ts",
+        "start": 11,
         "end": 44,
         "startLoc": {
-          "line": 18,
-          "column": 32,
-          "position": 98
+          "line": 11,
+          "column": 22,
+          "position": 46
         },
         "endLoc": {
           "line": 44,
@@ -8526,13 +7614,13 @@
         }
       },
       "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 18,
+        "name": "test/studio/SelectionHighlight.test.ts",
+        "start": 11,
         "end": 15,
         "startLoc": {
-          "line": 18,
-          "column": 32,
-          "position": 98
+          "line": 11,
+          "column": 22,
+          "position": 46
         },
         "endLoc": {
           "line": 15,
@@ -9031,17 +8119,17 @@
       },
       "secondFile": {
         "name": "test/studio/VelocityVectors.test.ts",
-        "start": 54,
-        "end": 60,
+        "start": 24,
+        "end": 30,
         "startLoc": {
-          "line": 54,
+          "line": 24,
           "column": 20,
-          "position": 435
+          "position": 142
         },
         "endLoc": {
-          "line": 60,
+          "line": 30,
           "column": 2,
-          "position": 499
+          "position": 206
         }
       }
     },
@@ -9448,17 +8536,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 199,
-        "end": 204,
+        "start": 200,
+        "end": 205,
         "startLoc": {
-          "line": 199,
+          "line": 200,
           "column": 2,
-          "position": 1778
+          "position": 1781
         },
         "endLoc": {
-          "line": 204,
+          "line": 205,
           "column": 2,
-          "position": 1843
+          "position": 1846
         }
       },
       "secondFile": {
@@ -9479,37 +8567,37 @@
     },
     {
       "format": "typescript",
-      "lines": 6,
-      "fragment": "updateObjectTransform(\n    id: string,\n    position: { x: number; y: number; z: number },\n    rotation: { x: number; y: number; z: number; w: number },\n  ): void {\n    // Delegate to shared transform helper",
+      "lines": 9,
+      "fragment": "updateObjectTransform(\n    id: string,\n    position: { x: number; y: number; z: number },\n    rotation: { x: number; y: number; z: number; w: number },\n  ): void {\n    this.setTransform(id, position, rotation);\n  }\n\n  public",
       "tokens": 0,
       "firstFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 252,
-        "end": 257,
+        "start": 253,
+        "end": 261,
         "startLoc": {
-          "line": 252,
+          "line": 253,
           "column": 2,
-          "position": 2220
+          "position": 2225
         },
         "endLoc": {
-          "line": 257,
-          "column": 39,
-          "position": 2297
+          "line": 261,
+          "column": 7,
+          "position": 2321
         }
       },
       "secondFile": {
         "name": "src/interfaces/IGraphicsManager.ts",
         "start": 36,
-        "end": 179,
+        "end": 183,
         "startLoc": {
           "line": 36,
           "column": 3,
           "position": 427
         },
         "endLoc": {
-          "line": 179,
-          "column": 5,
-          "position": 1631
+          "line": 183,
+          "column": 41,
+          "position": 1653
         }
       }
     },
@@ -9525,27 +8613,27 @@
         "startLoc": {
           "line": 346,
           "column": 13,
-          "position": 3016
+          "position": 3018
         },
         "endLoc": {
           "line": 351,
           "column": 6,
-          "position": 3092
+          "position": 3094
         }
       },
       "secondFile": {
         "name": "src/interfaces/IGraphicsManager.ts",
         "start": 14,
-        "end": 179,
+        "end": 180,
         "startLoc": {
           "line": 14,
           "column": 8,
           "position": 158
         },
         "endLoc": {
-          "line": 179,
+          "line": 180,
           "column": 5,
-          "position": 1631
+          "position": 1634
         }
       }
     },

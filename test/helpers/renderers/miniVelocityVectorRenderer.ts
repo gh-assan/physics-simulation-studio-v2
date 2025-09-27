@@ -56,7 +56,11 @@ export function createMiniVelocityVectorRenderer(
             getAttribute: (name: string) =>
               name === "position" ? bufferAttr : undefined,
           };
-          line = { type: "Line", userData: { __velocityVector: e.id }, geometry };
+          line = {
+            type: "Line",
+            userData: { __velocityVector: e.id },
+            geometry,
+          };
           scene.add(line);
         }
         const attr = line.geometry.getAttribute("position");

@@ -1,7 +1,7 @@
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
+import { installCollisionFlashTestSupport } from "../helpers/collisionFlashTestSupport";
 import { advancePhysicsFrames } from "../helpers/physicsHelpers";
 import { withStartedStudio } from "../helpers/studioLifecycle";
-import { installCollisionFlashTestSupport } from "../helpers/collisionFlashTestSupport";
 
 /**
  * Collision Highlight Spec:
@@ -50,7 +50,8 @@ describe("Collision Highlighting", () => {
       }
       expect(first && second).toBeTruthy();
 
-      const { step, simulateCollision, getMesh } = installCollisionFlashTestSupport(studio, { ttlFrames: 1 });
+      const { step, simulateCollision, getMesh } =
+        installCollisionFlashTestSupport(studio, { ttlFrames: 1 });
 
       // Publish synthetic collision event and advance one frame
       simulateCollision(first.id, second.id);

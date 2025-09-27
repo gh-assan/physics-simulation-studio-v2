@@ -4,8 +4,8 @@
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { Studio } from "@studio/Studio";
 import { createDeterministicEntityCreationService } from "./entityCreationService";
-import { createTestStudio } from "./studioTestHarness";
 import { createMiniVelocityVectorRenderer } from "./renderers/miniVelocityVectorRenderer";
+import { createTestStudio } from "./studioTestHarness";
 
 export type WithStartedStudioCallback<T> = (
   studio: Studio,

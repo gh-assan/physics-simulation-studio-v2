@@ -1,5 +1,5 @@
-import { createMiniVelocityVectorRenderer } from "../renderers/miniVelocityVectorRenderer";
 import { Entity } from "@core/Entity";
+import { createMiniVelocityVectorRenderer } from "../renderers/miniVelocityVectorRenderer";
 
 describe("miniVelocityVectorRenderer", () => {
   function makeWorld() {
@@ -21,8 +21,7 @@ describe("miniVelocityVectorRenderer", () => {
   }
 
   it("creates a line for entity with velocity and updates endpoints", () => {
-    const { Position, Rotation, Velocity } = require("@plugins/rigid-body/components/Position");
-    // dynamic requires for components
+    // dynamic requires for components (kept dynamic to avoid direct compile-time coupling)
     const world = makeWorld();
     const scene = makeScene();
     const renderer = createMiniVelocityVectorRenderer({

@@ -95,25 +95,32 @@ export function addVelocity(
   v: { x?: number; y?: number; z?: number } = {},
   components?: RigidBodyComponentTypes,
 ) {
-  const Velocity =
-    components?.Velocity ||
-    (function () {
-      throw new Error("Velocity component not provided");
-    })();
-  const Position = components?.Position;
-  let vel = entity.getComponent?.(Velocity);
-  if (!vel) {
-    vel = entity.addComponent(new Velocity(v.x ?? 0, v.y ?? 0, v.z ?? 0));
-  } else {
-    if (typeof v.x === "number") vel.linearX = v.x;
-    if (typeof v.y === "number") vel.linearY = v.y;
-    if (typeof v.z === "number") vel.linearZ = v.z;
+  if (!components?.Velocity) {
+    throw new Error("Velocity component not provided");
   }
-  // Simple integration side-effect for tests (advancePhysicsFrames doesn't currently move positions)
+  const Velocity = components.Velocity;
+  const Position = components.Position;
+
+  function ensureVelocity() {
+    let existing = entity.getComponent?.(Velocity);
+    if (!existing) {
+      existing = entity.addComponent(
+        new Velocity(v.x ?? 0, v.y ?? 0, v.z ?? 0),
+      );
+      return existing;
+    }
+    if (typeof v.x === "number") existing.linearX = v.x;
+    if (typeof v.y === "number") existing.linearY = v.y;
+    if (typeof v.z === "number") existing.linearZ = v.z;
+    return existing;
+  }
+
+  const vel = ensureVelocity();
+  // Lightweight integration side-effect (approximate dt)
   try {
-    const pos = entity.getComponent?.(Position);
+    const pos = Position ? entity.getComponent?.(Position) : undefined;
     if (pos) {
-      pos.x += vel.linearX * 0.016; // approximate dt
+      pos.x += vel.linearX * 0.016;
       pos.y += vel.linearY * 0.016;
       pos.z += vel.linearZ * 0.016;
     }

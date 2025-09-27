@@ -13,7 +13,8 @@ export function installCollisionFlashTestSupport(
   const gm: any = (studio as any).graphics;
   // Mesh registry fallback only (do not alter existing meshes if already present)
   const meshStore: Record<string, any> = {};
-  const originalGetMesh = typeof gm.getMesh === "function" ? gm.getMesh.bind(gm) : undefined;
+  const originalGetMesh =
+    typeof gm.getMesh === "function" ? gm.getMesh.bind(gm) : undefined;
   gm.getMesh = (id: string) => {
     const existing = originalGetMesh ? originalGetMesh(id) : undefined;
     if (existing) return existing;

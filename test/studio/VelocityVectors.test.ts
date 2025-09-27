@@ -2,8 +2,8 @@ import { Velocity } from "@plugins/rigid-body/components/Velocity";
 import { advancePhysicsFrames } from "../helpers/physicsHelpers";
 import {
   createMockEntityService,
-  withStartedStudio,
   installMiniVelocityRenderer,
+  withStartedStudio,
 } from "../helpers/studioLifecycle";
 
 /**
@@ -34,7 +34,7 @@ describe("Velocity Vector Visualization", () => {
         studio.ui.createPhysicsObject({
           shape: "cube",
           size: { x: 1, y: 1, z: 1 },
-            mass: 1,
+          mass: 1,
           friction: 0.5,
           restitution: 0.1,
           position: { x: 0, y: 0.5, z: 0 },

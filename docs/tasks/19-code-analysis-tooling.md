@@ -1,11 +1,32 @@
 ## Task 19: Modern Code Quality Tooling Setup (REVISED)
 
-Status: UPDATED RECOMMENDATIONS  
+Status: IN PROGRESS (incremental rollout)  
 Owner: AI Assistant (handover to maintainer)  
 Created: 2025-09-27  
-Revised: 2025-09-27 (Based on 2024-2025 industry research)
+Revised: 2025-09-27 (initial) / Progress Update: 2025-09-27
 
-Goal: Provide **simple, high-impact** code quality tools for this TypeScript/Vite/Jest physics simulation project. Focus on modern, fast tools with minimal setup overhead.
+Goal: Provide **simple, high-impact** code quality tools for this TypeScript/Vite/Jest physics simulation project. Focus on modern, fast tools with minimal setup overhead and *incremental adoption to avoid overwhelming noise*.
+
+---
+### 🔍 Current Adoption Snapshot (Reality vs Plan)
+
+| Area | Status | Notes |
+|------|--------|-------|
+| Biome Formatter | ✅ Enabled project-wide | Full formatting + import ordering sweep committed |
+| Biome Linter | ✅ Minimal rule active | Only `correctness.noUnusedVariables` (underscored intentional unused vars) |
+| Biome Full Rule Set | ⏳ Deferred | Will layer in 1 low-noise rule at a time (see Roadmap) |
+| ESLint (legacy) | ✅ Retained | Kept for continuity; Biome added additively, not replacing yet |
+| knip | ✅ Installed & baseline captured | `knip-baseline.json` created (deferred cleanup) |
+| type-coverage | ✅ Baseline captured | 92.50% coverage (`type-coverage-baseline.txt`) target >85% currently satisfied |
+| dependency-cruiser | ✅ Initial check run | No circular dependencies detected; config present |
+| semgrep | ✅ Installed (not run) | Baseline scan deferred (to avoid noise during tooling transition) |
+| Security (npm audit) | ⏳ Ad hoc only | Formal gating not yet added |
+| CI Integration | ⏳ Not yet | Will integrate after stabilizing minimal Biome rules |
+
+**Baseline Artifacts in Repo:**
+`knip-baseline.json`, `type-coverage-baseline.txt`, dependency-cruiser run (no cycles), full-format commit, unused variable cleanup commit.
+
+**Rationale for Incremental Lint Rollout:** Starting Biome with all rule families (`correctness`, `performance`, `complexity`, etc.) would have produced high diagnostic volume and churn. Instead we: (1) normalized formatting/imports first, (2) enabled a *single* correctness rule to establish pipeline safety, (3) validated zero test regressions, (4) prepared a path to gradually add more rules with measured diff size.
 
 ---
 ### 1. 🎯 Essential Tools (High ROI, Low Effort)
@@ -55,33 +76,39 @@ npm i -D knip type-coverage dependency-cruiser semgrep
 ---
 ### 3. 📋 Tool Configurations & Usage
 
-**Biome Setup (if choosing modern path):**
+**Biome Setup (Chosen Path - Incremental):**
 ```bash
 # Initialize Biome config
 npx @biomejs/biome init
 ```
-Edit `biome.json`:
+Current minimal `biome.json` (active):
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/1.4.1/schema.json",
-  "files": {
-    "include": ["src/**/*", "test/**/*"],
-    "ignore": ["dist", "coverage", "node_modules"]
-  },
   "linter": {
     "enabled": true,
     "rules": {
-      "security": { "all": true },
-      "complexity": { "all": true },
-      "suspicious": { "all": true },
-      "correctness": { "all": true },
-      "performance": { "all": true }
+      "recommended": false,
+      "correctness": { "noUnusedVariables": "error" },
+      "style": {}
     }
   },
   "formatter": {
+    "enabled": true
+  }
+}
+```
+Target future (end-state) rule expansion (illustrative — will be phased, not all-at-once):
+```jsonc
+{
+  "linter": {
     "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2
+    "rules": {
+      "recommended": false,
+      "correctness": { "all": true },
+      "suspicious": { "all": true },
+      "performance": { "all": true },
+      "complexity": { "noExcessiveCognitiveComplexity": "warn" }
+    }
   }
 }
 ```
@@ -205,13 +232,17 @@ npx depcruise src --output-type json > dependency-analysis.json
 ```
 
 ---
-### 6. 🎯 Priority Actions (Start Here)
+### 6. 🎯 Priority Actions (Planned vs Completed)
 
-1. **Week 1**: Install & run `knip` → Remove obvious dead code
-2. **Week 2**: Set up `type-coverage` → Establish baseline % target
-3. **Week 3**: Install `dependency-cruiser` → Fix circular dependencies
-4. **Week 4**: Add security scanning → Fix high-priority vulnerabilities
-5. **Later**: Consider Biome migration for speed improvements
+| Phase | Planned | Actual Status | Notes |
+|-------|---------|---------------|-------|
+| Week 1 | Install & run knip; remove dead code | Partially Done | Installed + baseline saved; cleanup deferred to avoid noisy PR |
+| Week 2 | Add type-coverage baseline | Done | Baseline 92.50% (>85% threshold) |
+| Week 3 | Add dependency-cruiser & fix cycles | Done (no cycles) | Config in place; enforcing later in CI |
+| Week 4 | Security scanning (audit + semgrep) | Partial (tools installed) | Semgrep baseline not yet executed |
+| Later | Consider Biome migration | In Progress | Formatter + first linter rule active |
+
+Incremental Biome adoption moved earlier than original “Later” because formatting normalization was a low-risk mechanical win.
 
 **Immediate Impact Commands:**
 ```bash
@@ -250,31 +281,38 @@ npm audit --audit-level=moderate
 **Solution**: Show before/after metrics, fix issues incrementally
 
 ---
-### 9. 📝 Implementation Checklist
+### 9. 📝 Implementation Checklist (Updated With Progress)
 
-**Phase 1: Quick Wins (This Week)**
-- [ ] Install knip: `npm i -D knip`
-- [ ] Run `npx knip` and remove obvious dead code
-- [ ] Install type-coverage: `npm i -D type-coverage`  
-- [ ] Establish baseline: `npx type-coverage --detail > baseline.txt`
-- [ ] Run `npm audit --audit-level=high` and fix critical vulnerabilities
+**Phase 1: Quick Wins**
+- [x] Install knip: `npm i -D knip`
+- [x] Capture knip baseline: `npx knip --reporter json > knip-baseline.json`
+- [ ] Remove obvious dead code (Deferred – batch with future cleanup PR)
+- [x] Install type-coverage: `npm i -D type-coverage`
+- [x] Establish baseline: `npx type-coverage --detail > type-coverage-baseline.txt`
+- [ ] Run `npm audit --audit-level=high` and fix critical vulnerabilities (Deferred)
 
-**Phase 2: Architecture (Next Week)**  
-- [ ] Install dependency-cruiser: `npm i -D dependency-cruiser`
-- [ ] Generate config: `npx depcruise --init`
-- [ ] Check for cycles: `npx depcruise src --output-type err`
-- [ ] Fix any circular dependencies found
+**Phase 2: Architecture**
+- [x] Install dependency-cruiser: `npm i -D dependency-cruiser`
+- [x] Initialize config & run: no cycles detected
+- [ ] Enforce architecture rules in CI (Planned)
 
-**Phase 3: Security & Quality (Month 2)**
-- [ ] Add ESLint security plugin OR evaluate Biome migration
-- [ ] Set up semgrep for advanced security scanning  
-- [ ] Create `quality:all` npm script for regular checks
-- [ ] Add VS Code extensions for team consistency
+**Phase 3: Security & Quality**
+- [x] Install semgrep
+- [x] Adopt Biome formatter (mechanical reformat complete)
+- [x] Enable minimal Biome linter rule (`noUnusedVariables`)
+- [ ] Add next Biome rule (candidate: `correctness.noConstantCondition`)
+- [ ] Semgrep baseline scan & triage
+- [ ] Add `quality:all` script (includes knip + type-coverage + depcruise)
 
-**Phase 4: Automation (Later)**
-- [ ] Integrate best tools into existing `safety-check` script
-- [ ] Set up pre-commit hooks for critical checks
-- [ ] Add quality gates to CI/CD if applicable
+**Phase 4: Automation**
+- [ ] Integrate selected Biome rules into `safety-check`
+- [ ] Introduce pre-commit hook (lint + type-coverage quick check)
+- [ ] Add CI quality gates (fail on new unused exports / type regresses / cycles)
+
+**Phase 5: Refinement (New)**
+- [ ] Gradually prune unused dependencies (from knip baseline)
+- [ ] Raise type coverage target to 93% once stable
+- [ ] Replace legacy ESLint fully (when Biome rule set mature) OR keep as safety net intentionally
 
 ---
 ### 10. 🔗 Key Resources
@@ -286,13 +324,15 @@ npm audit --audit-level=moderate
 - **semgrep**: https://semgrep.dev/ (Advanced security scanning)
 
 ---
-### 11. ✅ Next Steps
+### 11. ✅ Immediate Next Steps (Actionable)
 
-1. **Try the immediate impact commands** from Section 6
-2. **Pick either Biome (modern) or ESLint enhancement** approach  
-3. **Start with Phase 1 checklist** above
-4. **Report findings** and adjust tool selection based on your project's specific issues
-5. **Gradually integrate** the most valuable tools into your regular workflow
+1. Add second low-noise Biome rule (`correctness.noConstantCondition`) and fix any hits
+2. Run first semgrep baseline (`--config=p/security-audit --config=p/javascript`) → capture JSON → decide suppressions
+3. Add `quality:all` script bundling: `biome check . && knip && type-coverage --detail && depcruise src --output-type err`
+4. Decide strategy for dead code removal batch (scope & timing)
+5. Plan dependency pruning PR (group related removals to keep history clean)
+
+**Stretch (after above):** Introduce performance/suspicious rule families gradually; wire minimal gating into CI.
 
 ---
 END OF REVISED TASK 19 RECOMMENDATIONS

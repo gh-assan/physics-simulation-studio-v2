@@ -399,6 +399,66 @@ npm run dup:baseline              # Regenerate baseline if needed
 - Helper discoverability through comprehensive documentation
 - Regular duplication audits (quarterly)
 
+---
+
+## 18. Phase 1 Progress Update (Post-Helper Introduction)
+Date: 2025-09-27 (Phase 1 partial)
+
+### Commit Reference
+`test(refactor): reduce test duplication with helpers (Task 20)` (hash recorded in git history on branch) introduced:
+- Added helpers: `studioLifecycle.ts`, `physicsHelpers.ts`, `rigidBodyDsl.ts`, deterministic `entityCreationService.ts`.
+- Refactored high-dup tests: `VelocityVectors`, `SelectionHighlight`, `CollisionHighlight` to use new helpers.
+- Introduced synthetic mini velocity renderer + collision flash logic (temporary — slated for extraction in Phase 2 complexity work).
+
+### Updated Metrics (Fresh Scan After Refactor)
+- Total Lines: 18,699
+- Duplicated Lines: 1,458
+- Duplication % (lines): **7.8%** (down from 8.4%)
+- Duplicated Tokens: 14,361 (8.17%)
+- New Clones Introduced: 0 (gate satisfied)
+
+### Delta vs Previous Baseline
+- Lines reduced (duplicated): -70
+- Percentage reduction: -0.6 percentage points
+
+### Notes
+- Early partial win before broader rigid-body validation harmonization.
+- Some complexity shifted into helpers (temporary). Complexity reduction plan formally defined (see next section).
+- Architectural boundary constraint honored: no production code touched; helpers rely on dynamic `require` to avoid core→plugin coupling.
+
+### Residual High Duplication Hotspots
+- Rigid-body validation test suites (20–40%).
+- Inline synthetic systems (collision flash, velocity mini renderer) inflating helper complexity but not duplication.
+
+## 19. Upcoming Complexity Reduction Plan (Immediate Next Steps)
+Objective: Reduce cognitive complexity warnings in test helpers without altering test intent.
+
+### Planned Extra Components
+1. `miniVelocityVectorRenderer.ts` – Extract current inline renderer logic.
+2. `runRenderCycle(studio)` – Separate from `advancePhysicsFrames` to remove rendering concerns from stepping.
+3. `collisionFlashTestSystem.ts` – Encapsulate synthetic collision flash event, TTL management.
+4. `selectionHighlightShim.ts` – Shared mesh registry + highlight fallback.
+
+### Target Files & Expected Post-Refactor Complexity
+| File | Current | Target | Strategy |
+| ---- | ------- | ------ | -------- |
+| physicsHelpers.ts | 64 | <15 | Remove renderer + split stepping/render |
+| studioLifecycle.ts | 36 | <15 | Extract renderer + entity service wiring helper |
+| CollisionHighlight.test.ts | 37 | <15 | Move synthetic system to helper |
+| SelectionHighlight.test.ts | 25 | <15 | Extract highlight shim |
+| rigidBodyDsl.ts | 16 | ~12 | Simplify guard + minor factoring |
+
+### Acceptance for Complexity Phase
+- All tests remain green.
+- Duplication % does not regress above 7.8% (expect slight further decrease from extraction).
+- Added helpers have unit tests with >90% coverage.
+- Commit messages follow: `refactor(test): extract <component> (Task 20 complexity)`.
+
+### Rollback Safety
+Each extraction is additive (new file + small replacements). Original inline logic can be restored by reverting a single commit per extraction.
+
+---
+
 **Helper evolution:**
 - Versioned helper interfaces to prevent breaking changes
 - Deprecation strategy for outdated helpers

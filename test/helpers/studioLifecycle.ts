@@ -5,6 +5,7 @@ import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { Studio } from "@studio/Studio";
 import { createDeterministicEntityCreationService } from "./entityCreationService";
 import { createTestStudio } from "./studioTestHarness";
+import { createMiniVelocityVectorRenderer } from "./renderers/miniVelocityVectorRenderer";
 
 export type WithStartedStudioCallback<T> = (
   studio: Studio,
@@ -38,73 +39,24 @@ export async function withStartedStudio<T>(
   } catch {
     /* ignore */
   }
-  // Manually register a minimal velocity vector renderer equivalent if plugin system not active
+  // Register shared mini velocity renderer (extracted from inline logic)
   const ro: any = studio.renderOrchestrator as any;
-  if (typeof ro.registerRenderer === "function") {
-    // Deterministic lightweight fake renderer used only in test environment.
-    const fakeRenderer = {
-      update: (_pw: any, scene: any) => {
-        const ents = studio.world.getEntities?.() || [];
-        for (const e of ents) {
-          const pos: any = e.getComponent?.(
-            require("@plugins/rigid-body/components/Position").Position,
-          );
-          const rot: any = e.getComponent?.(
-            require("@plugins/rigid-body/components/Rotation").Rotation,
-          );
-          const vel: any = e.getComponent?.(
-            require("@plugins/rigid-body/components/Velocity").Velocity,
-          );
-          if (!pos || !rot || !vel) continue;
-          let line = scene.children.find(
-            (c: any) => c.userData && c.userData.__velocityVector === e.id,
-          );
-          if (!line) {
-            const positions = new Float32Array(6);
-            const bufferAttr = {
-              getX: (i: number) => positions[i * 3],
-              getY: (i: number) => positions[i * 3 + 1],
-              getZ: (i: number) => positions[i * 3 + 2],
-              setXYZ: (i: number, x: number, y: number, z: number) => {
-                positions[i * 3] = x;
-                positions[i * 3 + 1] = y;
-                positions[i * 3 + 2] = z;
-              },
-            };
-            const geometry = {
-              getAttribute: (n: string) =>
-                n === "position" ? bufferAttr : undefined,
-            };
-            line = {
-              type: "Line",
-              userData: { __velocityVector: e.id },
-              geometry,
-            };
-            scene.add(line);
-          }
-          const attr = line.geometry.getAttribute("position");
-          attr.setXYZ(0, pos.x, pos.y, pos.z);
-          attr.setXYZ(
-            1,
-            pos.x + vel.linearX,
-            pos.y + vel.linearY,
-            pos.z + vel.linearZ,
-          );
-        }
-        scene.children = scene.children.filter((c: any) => {
-          if (!c.userData || !c.userData.__velocityVector) return true;
-          const ent = ents.find(
-            (en: any) => en.id === c.userData.__velocityVector,
-          );
-          if (!ent) return false;
-          const hasVel = !!ent.getComponent?.(
-            require("@plugins/rigid-body/components/Velocity").Velocity,
-          );
-          return hasVel;
-        });
-      },
+  try {
+    const components = {
+      Position: require("@plugins/rigid-body/components/Position").Position,
+      Rotation: require("@plugins/rigid-body/components/Rotation").Rotation,
+      Velocity: require("@plugins/rigid-body/components/Velocity").Velocity,
     };
-    ro.registerRenderer(fakeRenderer);
+    const renderer = createMiniVelocityVectorRenderer({ components });
+    if (typeof ro.registerRenderer === "function") {
+      ro.registerRenderer(renderer);
+    } else {
+      // Fallback: store in __renderers array for physicsHelpers to invoke
+      ro.__renderers = ro.__renderers || [];
+      ro.__renderers.push(renderer);
+    }
+  } catch {
+    /* components not available; skip */
   }
   const result = await cb(studio, { graphics, renderOrchestrator });
   return result; // Nothing to dispose yet (mocks handle teardown via Jest reset between tests)

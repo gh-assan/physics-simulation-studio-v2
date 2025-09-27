@@ -59,27 +59,31 @@ jest.mock("@core/World", () => ({
     const entities: any[] = [];
     const systems: any[] = [];
     return {
-      addEntity: jest.fn((e: any) => { entities.push(e); }),
+      addEntity: jest.fn((e: any) => {
+        entities.push(e);
+      }),
       getEntities: jest.fn(() => entities),
-      addSystem: jest.fn((s: any) => { systems.push(s); }),
+      addSystem: jest.fn((s: any) => {
+        systems.push(s);
+      }),
       getSystems: jest.fn(() => systems),
       run: jest.fn(),
-      clear: jest.fn(() => { entities.splice(0, entities.length); }),
+      clear: jest.fn(() => {
+        entities.splice(0, entities.length);
+      }),
     };
   }),
 }));
 
 jest.mock("@core/RenderOrchestrator", () => ({
-  RenderOrchestrator: jest
-    .fn()
-    .mockImplementation(() => ({
-      update: jest.fn(),
-      registerRenderer: jest.fn(function (this: any, renderer: any) {
-        // store renderer so tests can trigger manual updates if desired
-        this.__renderers = this.__renderers || [];
-        this.__renderers.push(renderer);
-      }),
-    })),
+  RenderOrchestrator: jest.fn().mockImplementation(() => ({
+    update: jest.fn(),
+    registerRenderer: jest.fn(function (this: any, renderer: any) {
+      // store renderer so tests can trigger manual updates if desired
+      this.__renderers = this.__renderers || [];
+      this.__renderers.push(renderer);
+    }),
+  })),
 }));
 
 jest.mock("@core/VisibilityOrchestrator");

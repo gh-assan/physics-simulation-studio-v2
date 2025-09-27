@@ -1,13 +1,14 @@
 // Placeholder implementation to satisfy initial import; real implementation added after tests fail.
 // TDD: Tests in __tests__/studioLifecycle.test.ts define expected behavior.
+
+import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { Studio } from "@studio/Studio";
 import { createDeterministicEntityCreationService } from "./entityCreationService";
 import { createTestStudio } from "./studioTestHarness";
-import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 
 export type WithStartedStudioCallback<T> = (
   studio: Studio,
-  ctx: { graphics: any; renderOrchestrator: any }
+  ctx: { graphics: any; renderOrchestrator: any },
 ) => Promise<T> | T;
 
 /**
@@ -45,11 +46,19 @@ export async function withStartedStudio<T>(
       update: (_pw: any, scene: any) => {
         const ents = studio.world.getEntities?.() || [];
         for (const e of ents) {
-          const pos: any = e.getComponent?.(require("@plugins/rigid-body/components/Position").Position);
-          const rot: any = e.getComponent?.(require("@plugins/rigid-body/components/Rotation").Rotation);
-          const vel: any = e.getComponent?.(require("@plugins/rigid-body/components/Velocity").Velocity);
+          const pos: any = e.getComponent?.(
+            require("@plugins/rigid-body/components/Position").Position,
+          );
+          const rot: any = e.getComponent?.(
+            require("@plugins/rigid-body/components/Rotation").Rotation,
+          );
+          const vel: any = e.getComponent?.(
+            require("@plugins/rigid-body/components/Velocity").Velocity,
+          );
           if (!pos || !rot || !vel) continue;
-          let line = scene.children.find((c: any) => c.userData && c.userData.__velocityVector === e.id);
+          let line = scene.children.find(
+            (c: any) => c.userData && c.userData.__velocityVector === e.id,
+          );
           if (!line) {
             const positions = new Float32Array(6);
             const bufferAttr = {
@@ -57,22 +66,40 @@ export async function withStartedStudio<T>(
               getY: (i: number) => positions[i * 3 + 1],
               getZ: (i: number) => positions[i * 3 + 2],
               setXYZ: (i: number, x: number, y: number, z: number) => {
-                positions[i * 3] = x; positions[i * 3 + 1] = y; positions[i * 3 + 2] = z;
+                positions[i * 3] = x;
+                positions[i * 3 + 1] = y;
+                positions[i * 3 + 2] = z;
               },
             };
-            const geometry = { getAttribute: (n: string) => (n === "position" ? bufferAttr : undefined) };
-            line = { type: "Line", userData: { __velocityVector: e.id }, geometry };
+            const geometry = {
+              getAttribute: (n: string) =>
+                n === "position" ? bufferAttr : undefined,
+            };
+            line = {
+              type: "Line",
+              userData: { __velocityVector: e.id },
+              geometry,
+            };
             scene.add(line);
           }
           const attr = line.geometry.getAttribute("position");
-          attr.setXYZ(0, pos.x, pos.y, pos.z);
-          attr.setXYZ(1, pos.x + vel.linearX, pos.y + vel.linearY, pos.z + vel.linearZ);
+            attr.setXYZ(0, pos.x, pos.y, pos.z);
+            attr.setXYZ(
+              1,
+              pos.x + vel.linearX,
+              pos.y + vel.linearY,
+              pos.z + vel.linearZ,
+            );
         }
         scene.children = scene.children.filter((c: any) => {
           if (!c.userData || !c.userData.__velocityVector) return true;
-          const ent = ents.find((en: any) => en.id === c.userData.__velocityVector);
+          const ent = ents.find(
+            (en: any) => en.id === c.userData.__velocityVector,
+          );
           if (!ent) return false;
-          const hasVel = !!ent.getComponent?.(require("@plugins/rigid-body/components/Velocity").Velocity);
+          const hasVel = !!ent.getComponent?.(
+            require("@plugins/rigid-body/components/Velocity").Velocity,
+          );
           return hasVel;
         });
       },

@@ -1,7 +1,6 @@
-import { createTestStudio } from "../studioTestHarness";
-
 // Intentionally import the (yet-to-be implemented) helpers – tests should fail first (TDD)
-import { withStartedStudio, createMockEntityService } from "../studioLifecycle";
+import { createMockEntityService, withStartedStudio } from "../studioLifecycle";
+import { createTestStudio } from "../studioTestHarness";
 
 describe("studioLifecycle helpers", () => {
   test("withStartedStudio provides a started studio and returns callback result", async () => {

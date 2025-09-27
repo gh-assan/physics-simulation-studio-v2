@@ -1,6 +1,9 @@
 import { Velocity } from "@plugins/rigid-body/components/Velocity";
-import { withStartedStudio, createMockEntityService } from "../helpers/studioLifecycle";
 import { advancePhysicsFrames } from "../helpers/physicsHelpers";
+import {
+  createMockEntityService,
+  withStartedStudio,
+} from "../helpers/studioLifecycle";
 
 /**
  * Spec: Velocity Vector Visualization
@@ -47,9 +50,9 @@ describe("Velocity Vector Visualization", () => {
       }
 
       // Trigger renderer update to create line
-      advancePhysicsFrames(studio, 1);
-  // Explicitly invoke registered renderers again to ensure velocity renderer runs after velocity component added
-  advancePhysicsFrames(studio, 1);
+    advancePhysicsFrames(studio, 1);
+    // Explicitly invoke registered renderers again to ensure velocity renderer runs after velocity component added
+    advancePhysicsFrames(studio, 1);
 
       // Access internal graphics scene objects (may be populated by mini renderer logic)
       const scene: any = (studio as any).graphics.getScene();
@@ -77,19 +80,19 @@ describe("Velocity Vector Visualization", () => {
       vel.linearX = 0;
       vel.linearY = 2;
       vel.linearZ = 0;
-      advancePhysicsFrames(studio, 1);
-  advancePhysicsFrames(studio, 1);
+    advancePhysicsFrames(studio, 1);
+    advancePhysicsFrames(studio, 1);
 
       const vectorObjUpdated = scene.children.find(
         (c: any) => c.userData && c.userData.__velocityVector === entity.id,
       );
-  // Updated vector object still present after velocity change
-  expect(vectorObjUpdated).toBeDefined();
+    // Updated vector object still present after velocity change
+    expect(vectorObjUpdated).toBeDefined();
 
       // Remove Velocity component and ensure line removed
       entity.removeComponent(Velocity as any);
-      advancePhysicsFrames(studio, 1);
-  advancePhysicsFrames(studio, 1);
+    advancePhysicsFrames(studio, 1);
+    advancePhysicsFrames(studio, 1);
       const removed = scene.children.find((c: any) => c.userData && c.userData.__velocityVector === entity.id);
       expect(removed).toBeUndefined(); // mini renderer should purge after removal
     });

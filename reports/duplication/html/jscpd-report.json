@@ -1,24 +1,24 @@
 {
   "statistics": {
-    "detectionDate": "2025-09-27T21:19:45.189Z",
+    "detectionDate": "2025-09-27T21:23:35.073Z",
     "formats": {
       "typescript": {
         "sources": {
           "test/helpers/__tests__/studioLifecycle.test.ts": {
-            "lines": 36,
-            "tokens": 400,
+            "lines": 35,
+            "tokens": 399,
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 5,
             "duplicatedTokens": 56,
-            "percentage": 13.89,
-            "percentageTokens": 14,
+            "percentage": 14.29,
+            "percentageTokens": 14.04,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/helpers/__tests__/physicsHelpers.test.ts": {
-            "lines": 29,
-            "tokens": 336,
+            "lines": 33,
+            "tokens": 346,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -29,14 +29,14 @@
             "newClones": 0
           },
           "test/studio/VelocityVectors.test.ts": {
-            "lines": 97,
-            "tokens": 946,
+            "lines": 100,
+            "tokens": 949,
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 6,
             "duplicatedTokens": 64,
-            "percentage": 6.19,
-            "percentageTokens": 6.77,
+            "percentage": 6,
+            "percentageTokens": 6.74,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -425,20 +425,20 @@
             "newClones": 0
           },
           "test/helpers/studioTestHarness.ts": {
-            "lines": 160,
-            "tokens": 1557,
+            "lines": 164,
+            "tokens": 1559,
             "sources": 1,
             "clones": 5,
             "duplicatedLines": 30,
             "duplicatedTokens": 376,
-            "percentage": 18.75,
-            "percentageTokens": 24.15,
+            "percentage": 18.29,
+            "percentageTokens": 24.12,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "test/helpers/studioLifecycle.ts": {
-            "lines": 94,
-            "tokens": 1158,
+            "lines": 121,
+            "tokens": 1207,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2430,14 +2430,14 @@
           }
         },
         "total": {
-          "lines": 17974,
-          "tokens": 168647,
+          "lines": 18011,
+          "tokens": 168710,
           "sources": 202,
           "clones": 170,
           "duplicatedLines": 1474,
           "duplicatedTokens": 14549,
-          "percentage": 8.2,
-          "percentageTokens": 8.63,
+          "percentage": 8.18,
+          "percentageTokens": 8.62,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2540,13 +2540,13 @@
       }
     },
     "total": {
-      "lines": 18448,
-      "tokens": 173540,
+      "lines": 18485,
+      "tokens": 173603,
       "sources": 206,
       "clones": 170,
       "duplicatedLines": 1474,
       "duplicatedTokens": 14549,
-      "percentage": 7.99,
+      "percentage": 7.97,
       "percentageTokens": 8.38,
       "newDuplicatedLines": 0,
       "newClones": 0
@@ -2719,17 +2719,17 @@
       },
       "secondFile": {
         "name": "test/helpers/__tests__/studioLifecycle.test.ts",
-        "start": 28,
-        "end": 32,
+        "start": 27,
+        "end": 31,
         "startLoc": {
-          "line": 28,
+          "line": 27,
           "column": 4,
-          "position": 307
+          "position": 306
         },
         "endLoc": {
-          "line": 32,
+          "line": 31,
           "column": 5,
-          "position": 363
+          "position": 362
         }
       }
     },
@@ -3028,17 +3028,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "test/helpers/studioTestHarness.ts",
-        "start": 121,
-        "end": 126,
+        "start": 125,
+        "end": 130,
         "startLoc": {
-          "line": 121,
+          "line": 125,
           "column": 2,
-          "position": 1222
+          "position": 1224
         },
         "endLoc": {
-          "line": 126,
+          "line": 130,
           "column": 6,
-          "position": 1290
+          "position": 1292
         }
       },
       "secondFile": {
@@ -8119,17 +8119,17 @@
       },
       "secondFile": {
         "name": "test/studio/VelocityVectors.test.ts",
-        "start": 24,
-        "end": 30,
+        "start": 27,
+        "end": 33,
         "startLoc": {
-          "line": 24,
+          "line": 27,
           "column": 20,
-          "position": 142
+          "position": 145
         },
         "endLoc": {
-          "line": 30,
+          "line": 33,
           "column": 2,
-          "position": 206
+          "position": 209
         }
       }
     },

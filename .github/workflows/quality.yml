@@ -1,0 +1,49 @@
+name: Quality Gate
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Pre-change safety (lint + build + tests)
+        run: npm run safety-check
+
+      - name: Run quality bundle (Biome + knip + type coverage + depcruise)
+        run: npm run quality:all
+
+      - name: Security audit (non-fatal)
+        run: |
+          npm run quality:security || echo "Security audit had findings (not failing build yet)"
+
+      - name: Report type coverage
+        if: always()
+        run: |
+          npx type-coverage --detail || true
+
+      - name: Upload coverage report
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/

@@ -168,11 +168,7 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   public removeMesh(id: string): void {
-    const mesh = this.meshes.get(id);
-    if (mesh) {
-      this.scene.remove(mesh);
-      this.meshes.delete(id);
-    }
+    this.removeMeshInternal(id);
   }
 
   public updateMesh(
@@ -180,11 +176,7 @@ export class GraphicsManager implements IGraphicsManager {
     position: { x: number; y: number; z: number },
     rotation: { x: number; y: number; z: number; w: number },
   ): void {
-    const mesh = this.meshes.get(id);
-    if (mesh) {
-      mesh.position.set(position.x, position.y, position.z);
-      mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
-    }
+    this.setTransform(id, position, rotation);
   }
 
   // New physics object management methods
@@ -253,11 +245,8 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   public removePhysicsObject(id: string): void {
-    const mesh = this.meshes.get(id);
-    if (mesh) {
-      this.scene.remove(mesh);
-      this.meshes.delete(id);
-    }
+    // API retained for backwards compatibility; delegate to shared helper
+    this.removeMeshInternal(id);
   }
 
   public updateObjectTransform(
@@ -265,11 +254,8 @@ export class GraphicsManager implements IGraphicsManager {
     position: { x: number; y: number; z: number },
     rotation: { x: number; y: number; z: number; w: number },
   ): void {
-    const mesh = this.meshes.get(id);
-    if (mesh) {
-      mesh.position.set(position.x, position.y, position.z);
-      mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
-    }
+    // Delegate to shared transform helper
+    this.setTransform(id, position, rotation);
   }
 
   public getMesh(id: string): THREE.Mesh | undefined {
@@ -347,6 +333,25 @@ export class GraphicsManager implements IGraphicsManager {
       0xe74c3c, // Dark red
     ];
     return colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  // Shared helpers to avoid duplicated implementations (sonarjs/no-identical-functions)
+  private removeMeshInternal(id: string): void {
+    const mesh = this.meshes.get(id);
+    if (!mesh) return;
+    this.scene.remove(mesh);
+    this.meshes.delete(id);
+  }
+
+  private setTransform(
+    id: string,
+    position: { x: number; y: number; z: number },
+    rotation: { x: number; y: number; z: number; w: number },
+  ): void {
+    const mesh = this.meshes.get(id);
+    if (!mesh) return;
+    mesh.position.set(position.x, position.y, position.z);
+    mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
   }
 
   public setBackgroundColor(hex: string): void {

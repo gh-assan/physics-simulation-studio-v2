@@ -1,4 +1,7 @@
-build/
+reports/duplication/
+coverage/
+dist/
+node_modules/build/
 temp-build/
 coverage/
 debug-imports.js

@@ -2,8 +2,8 @@
 // This test asserts new behavior that does not yet exist.
 
 import { PluginRegistry } from '@core/PluginRegistry';
-import { SceneType, ISceneBuilder } from '@interfaces/ISceneBuilder';
 import { World } from '@dimforge/rapier3d-compat';
+import { ISceneBuilder, SceneType } from '@interfaces/ISceneBuilder';
 
 // Minimal studio mock implementing subset used by PluginRegistry
 const createStudioMock = () => ({

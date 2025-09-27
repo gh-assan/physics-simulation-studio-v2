@@ -1,8 +1,8 @@
-import { ISimulationPlugin } from '../interfaces/ISimulationPlugin';
-import { IStudio } from '../interfaces/IStudio';
 import { World } from '@dimforge/rapier3d-compat';
 import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { ISceneBuilder } from '../interfaces/ISceneBuilder';
+import { ISimulationPlugin } from '../interfaces/ISimulationPlugin';
+import { IStudio } from '../interfaces/IStudio';
 
 export class PluginRegistry {
   private plugins: ISimulationPlugin[] = [];

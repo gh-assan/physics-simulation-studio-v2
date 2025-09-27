@@ -1,5 +1,5 @@
 // Task 18: RigidBodySceneBuilder (initial RED support test will expect canBuildScene + buildScene success)
-import { ISceneBuilder, SceneType, SceneBuildParams, SceneBuildResult } from '@interfaces/ISceneBuilder';
+import { ISceneBuilder, SceneBuildParams, SceneBuildResult, SceneType } from '@interfaces/ISceneBuilder';
 import { ensureGroundPlane } from './improvements/ground';
 
 // Narrow interface of studio we need; avoid importing full Studio to keep layering
@@ -27,12 +27,20 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
     if (!_context) {
       return { success: false, entityCount: 0, error: 'Scene builder context not set' };
     }
-    // Recreate ground plane if world was cleared since plugin registration (parity with legacy buildTower baseline)
+    // Recreate ground plane only if absent (avoid duplicate on first build while still restoring after a reset)
     try {
-      if (_context.world && _context.physicsEngine) {
-        ensureGroundPlane(_context.world, _context.physicsEngine);
+      if (_context.world) {
+        const world = _context.world;
+        const hasGround = typeof world.getEntities === 'function' && world.getEntities().some((e: any) => {
+          const pos = e.getComponent?.(require('./components/Position').Position as any); // lazy require to avoid cycle
+          const body = e.getComponent?.(require('./components/PhysicsBody').PhysicsBody as any);
+          return pos && Math.abs(pos.y) < 0.0001 && body && (body.mass === Infinity || (body as any).isStatic);
+        });
+        if (!hasGround && _context.physicsEngine) {
+          ensureGroundPlane(world, _context.physicsEngine);
+        }
       }
-    } catch { /* ignore ground plane errors */ }
+    } catch { /* ignore ground plane detection errors */ }
     if (rows <= 0 || blocksPerRow <= 0) {
       return { success: true, entityCount: 0, message: 'No blocks requested' };
     }
@@ -47,7 +55,7 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
           size: { x: 1, y: 1, z: 1 },
           mass: 1,
           friction: 0.5,
-            restitution: 0.1,
+          restitution: 0.1,
           position: { x, y, z },
           rotation: { x: 0, y: 0, z: 0, w: 1 },
           world: _context.world,

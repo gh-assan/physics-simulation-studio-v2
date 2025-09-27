@@ -32,13 +32,13 @@ describe('Collision Highlighting', () => {
       }
     };
     (studio.ui as any).setEntityCreationService(svc);
-    studio.buildTower({ rows: 1, blocksPerRow: 2, spacing: 1.2 });
+  await (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 2, spacing: 1.2 });
     if (studio.physics.isInitialized()) {
       studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
     }
   });
 
-  it('temporarily flashes collided meshes', () => {
+  it('temporarily flashes collided meshes', async () => {
     const entities = studio.world.getEntities();
     const dynamic = entities.filter(e => {
       const pb: any = e.getComponent(PhysicsBody as any);

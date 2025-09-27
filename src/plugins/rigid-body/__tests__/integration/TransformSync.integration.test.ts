@@ -17,8 +17,8 @@ describe('Integration: Transform Sync (Rapier -> ECS)', () => {
 
   afterEach(() => studio.pause());
 
-  it('propagates rapierBody translation to ECS Position after frames', () => {
-    studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
+  it('propagates rapierBody translation to ECS Position after frames', async () => {
+    await (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
     const entity = studio.world.getEntities().find(e => e.getComponent(PhysicsBody)?.rapierBody);
     expect(entity).toBeDefined();
     const pos = entity!.getComponent(Position)!;

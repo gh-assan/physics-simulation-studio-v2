@@ -13,10 +13,10 @@ import { VisualEffectsSystem } from '@core/VisualEffectsSystem';
 import { World } from '@core/World';
 import { IGraphicsManager } from '@interfaces/IGraphicsManager';
 import { ILogger } from '@interfaces/ILogger';
+import { SceneBuildParams, SceneBuildResult, SceneType } from '@interfaces/ISceneBuilder';
 import { ISceneResetService } from '@interfaces/ISceneResetService';
 import { IStudio } from '@interfaces/IStudio'; // Import IStudio
 import { GENERATED_PLUGINS } from '@plugins/__generated__/plugin-descriptors';
-import { SceneType, SceneBuildParams, SceneBuildResult } from '@interfaces/ISceneBuilder';
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -312,7 +312,7 @@ export class Studio implements IStudio {
 
     // Demo scenes UI
     this.ui.setupDemoScenes({
-      buildTower: (p) => this.buildTower(p),
+      buildScene: (scene, p) => this.buildScene(scene, p),
     });
   }
 
@@ -460,36 +460,6 @@ export class Studio implements IStudio {
     this.eventBus.publish('scene-reset', {});
   }
 
-  // Demo scene builder: constructs a tower of blocks using the rigid-body plugin components via UIManager API.
-  public buildTower(params: { rows: number; blocksPerRow: number; spacing: number; jitter?: number }): void {
-    const { rows, blocksPerRow, spacing, jitter = 0 } = params;
-    if (rows <= 0 || blocksPerRow <= 0) return;
-    let count = 0;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < blocksPerRow; c++) {
-        const x = (c - (blocksPerRow - 1) / 2) * spacing + (Math.random() * 2 - 1) * jitter;
-        const y = r * spacing * 1.1 + 0.5; // slight vertical spacing
-        const z = (Math.random() * 2 - 1) * jitter;
-        const entity = this.ui.createPhysicsObject({
-          shape: 'cube',
-          size: { x: 1, y: 1, z: 1 },
-          mass: 1,
-          friction: 0.5,
-          restitution: 0.1,
-          position: { x, y, z },
-          rotation: { x: 0, y: 0, z: 0, w: 1 },
-          world: this.world,
-        });
-        // Eagerly create a matching mesh so selection/highlight visuals are available immediately
-        try {
-          this.graphics.createPhysicsObject(entity.id, 'cube', { x, y, z }, { width: 1, height: 1, depth: 1 });
-        } catch { /* ignore if graphics creation fails in test environment */ }
-        count++;
-      }
-    }
-    this.demoSceneBuilt = true;
-    this.eventBus.publish('demo-scene-built', { total: count });
-  }
 
   // Task 18: New generic scene build API delegating to plugin-provided scene builder abstraction.
   public async buildScene(scene: SceneType | string, params: SceneBuildParams): Promise<SceneBuildResult> {
@@ -503,11 +473,8 @@ export class Studio implements IStudio {
     }
     try {
       const result = await builder.buildScene(scene, params);
-      if (result.success) {
-        // Maintain legacy event for transition period (tower) only while buildTower still present
-        if (scene === SceneType.TOWER || scene === 'tower') {
-          this.eventBus.publish('demo-scene-built', { total: result.entityCount });
-        }
+      if (result.success && (scene === SceneType.TOWER || scene === 'tower')) {
+        this.eventBus.publish('demo-scene-built', { total: result.entityCount });
       }
       return result;
     } catch (e) {

@@ -18,8 +18,8 @@ import { ensureGroundPlane } from './improvements/ground';
 import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
 import { RigidBodyCreationService } from './RigidBodyCreationService';
 import { RigidBodyRenderer } from './RigidBodyRenderer';
-import { VelocityVectorRenderer } from './VelocityVectorRenderer';
 import { RigidBodySceneBuilder, __setRigidBodySceneBuilderContext } from './RigidBodySceneBuilder';
+import { VelocityVectorRenderer } from './VelocityVectorRenderer';
 
 export class RigidBodyPlugin implements ISimulationPlugin {
   private systems: System[] = [];

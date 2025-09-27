@@ -21,7 +21,7 @@ describe('Integration: Simulation start triggers falling motion (Task 16)', () =
 
   it('object falls after start event across multiple frames', () => {
     // Build a minimal tower (1 block) at some height
-    studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
+  (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
     const entities = studio.world.getEntities();
     const e = entities.find(ent => {
       const pb: any = ent.getComponent(PhysicsBody as any);

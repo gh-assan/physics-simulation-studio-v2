@@ -30,7 +30,7 @@ describe('Selection Highlight', () => {
       }
     };
     (studio.ui as any).setEntityCreationService(svc);
-    studio.buildTower({ rows: 1, blocksPerRow: 2, spacing: 1.2 });
+      await (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 2, spacing: 1.2 });
     // Force a render update so RigidBodyRenderer can create meshes
     if (studio.physics.isInitialized()) {
       studio.renderOrchestrator.update(studio.physics.getWorld(), 0);

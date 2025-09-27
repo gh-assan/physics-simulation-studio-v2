@@ -24,7 +24,7 @@ describe.skip('Runtime Pause/Resume Behavior (Task 15 - temporarily skipped)', (
   }
 
   it('freezes motion while paused and resumes falling after resume', () => {
-    studio.buildTower({ rows: 1, blocksPerRow: 1, spacing: 1 });
+  (studio as any).buildScene('tower', { rows: 1, blocksPerRow: 1, spacing: 1 });
     const entity = studio.world.getEntities()[0];
     const posComp = entity.getComponent(Position)!;
     const initialY = posComp.y;

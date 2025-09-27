@@ -8,9 +8,9 @@ console.log('========================');
 
 // Check if required protocol files exist
 const requiredFiles = [
-    'docs/development/protocols/tdd-protocol.md',
-    'docs/development/protocols/change-safety.md',
-    'docs/development/protocols/rollback-strategy.md',
+    'docs/protocols/tdd-protocol.md',
+    'docs/protocols/change-safety.md',
+    'docs/protocols/rollback-strategy.md',
 ];
 
 let allFilesExist = true;

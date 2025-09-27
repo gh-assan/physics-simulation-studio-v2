@@ -25,7 +25,7 @@ export interface ISceneBuilder {
 }
 
 // Re-exporting a type alias to ensure symbol presence for reflective tests if needed.
-export type {ISceneBuilder as ISceneBuilderContract};
+export type { ISceneBuilder as ISceneBuilderContract };
 
 // Provide a runtime no-op value so dynamic import has a property key for interface existence checks.
 // This is purely for reflective test support; consumers should rely on the interface type, not the value.

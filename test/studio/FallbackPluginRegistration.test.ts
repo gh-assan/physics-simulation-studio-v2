@@ -33,7 +33,7 @@ jest.mock('@core/PhysicsEngine', () => ({
 jest.mock('@core/RenderOrchestrator', () => ({ RenderOrchestrator: jest.fn().mockImplementation(() => ({ update: jest.fn(), registerRenderer: jest.fn() })) }));
 jest.mock('@core/VisibilityOrchestrator');
 
-// Provide a minimal UIManager so that we exercise real buildTower->createPhysicsObject path once service is wired.
+// Provide a minimal UIManager so that we exercise real buildScene('tower')->createPhysicsObject path once service is wired.
 jest.mock('@core/UIManager', () => ({
   UIManager: jest.fn().mockImplementation(() => ({
     setEntityCreationService: jest.fn(function (this: any, svc: IEntityCreationService) { this._svc = svc; }),
@@ -69,11 +69,11 @@ jest.mock('@core/World', () => ({
  * ---------------------------------
  * When Studio starts with no manifest loader injected, it should attempt a fallback
  * registration of the RigidBodyPlugin so that an IEntityCreationService becomes available.
- * This test asserts that buildTower executes without throwing and emits demo-scene-built.
+ * This test asserts that buildScene('tower') executes without throwing and emits demo-scene-built.
  */
 
 describe('Studio fallback plugin registration', () => {
-  it('provides entity creation service allowing buildTower()', async () => {
+  it('provides entity creation service allowing buildScene("tower")', async () => {
     const studio = new Studio();
 
     const events: any[] = [];
@@ -81,8 +81,9 @@ describe('Studio fallback plugin registration', () => {
 
     await studio.start(); // triggers fallback
 
-    // Should NOT throw now
-    expect(() => studio.buildTower({ rows: 2, blocksPerRow: 2, spacing: 1.1, jitter: 0 })).not.toThrow();
+  // Should build scene without throwing
+  const result = await (studio as any).buildScene('tower', { rows: 2, blocksPerRow: 2, spacing: 1.1, jitter: 0 });
+  expect(result.success).toBe(true);
 
     // Event should be emitted with total = rows * blocksPerRow
     expect(events.length).toBe(1);

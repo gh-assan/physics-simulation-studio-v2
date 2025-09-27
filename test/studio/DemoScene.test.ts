@@ -44,19 +44,19 @@ jest.mock('@core/World', () => ({ World: jest.fn().mockImplementation(() => ({
 
 jest.mock('@core/RenderOrchestrator', () => ({ RenderOrchestrator: jest.fn().mockImplementation(() => ({ update: jest.fn() })) }));
 jest.mock('@core/VisibilityOrchestrator');
-jest.mock('@core/PluginRegistry', () => ({ PluginRegistry: jest.fn().mockImplementation(() => ({ autoRegisterPlugins: jest.fn().mockResolvedValue(undefined), getPlugins: jest.fn(() => []) })) }));
+// Use real PluginRegistry so that rigid body plugin registers and provides scene builder
 
 /**
  * Demo Scene spec: After starting, a tower builder API should exist (exposed through UI or direct method) that
  * builds rows * blocksPerRow entities and emits 'demo-scene-built' with count.
  */
-describe('Demo Scene Tower Builder', () => {
+describe('Demo Scene Tower Builder (buildScene API)', () => {
   let studio: Studio;
 
   beforeEach(async () => {
     studio = new Studio();
     await studio.start();
-    // Inject test creation service since plugin registry is mocked (no real plugin services)
+    // Inject test creation service to ensure deterministic entity creation independent of plugin-provided services
     const svc: IEntityCreationService = {
       getName: () => 'TestCreationService',
       supports: () => true,
@@ -72,16 +72,16 @@ describe('Demo Scene Tower Builder', () => {
     (studio.ui as any).setEntityCreationService(svc);
   });
 
-  it('builds tower and emits event with correct entity count', () => {
+  it('builds tower and emits event with correct entity count', async () => {
     const spy = jest.fn();
     studio.eventBus.subscribe('demo-scene-built', spy);
-  // Use public buildTower API
-  studio.buildTower({ rows: 3, blocksPerRow: 4, spacing: 1 });
-    // Expect 12 entities added
+  // Use public buildScene API
+  await (studio as any).buildScene('tower', { rows: 2, blocksPerRow: 3, spacing: 1, jitter: 0 });
+  // Expect at least 6 entities (plus ground plane if created internally)
     const entities = studio.world.getEntities();
-    expect(entities.length).toBeGreaterThanOrEqual(12);
+  expect(entities.length).toBeGreaterThanOrEqual(6);
     expect(spy).toHaveBeenCalledWith(expect.objectContaining({ total: expect.any(Number) }));
     const payload = (spy.mock.calls[0][0]);
-    expect(payload.total).toBeGreaterThanOrEqual(12);
+  expect(payload.total).toBeGreaterThanOrEqual(6);
   });
 });

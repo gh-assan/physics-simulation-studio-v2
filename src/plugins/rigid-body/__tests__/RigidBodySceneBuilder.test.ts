@@ -1,10 +1,10 @@
 // Task 18: RED test for RigidBodySceneBuilder integration via plugin
-import { RigidBodyPlugin } from '@plugins/rigid-body/index';
 import { SceneType } from '@interfaces/ISceneBuilder';
+import { RigidBodyPlugin } from '@plugins/rigid-body/index';
 
 // Minimal mocks
 const physicsEngine: any = { world: {} };
-const ecsWorld: any = { addSystem: () => {} };
+const ecsWorld: any = { addSystem: () => { } };
 
 const eventBusMock = { subscribe: jest.fn(), publish: jest.fn() };
 const studioMock: any = {

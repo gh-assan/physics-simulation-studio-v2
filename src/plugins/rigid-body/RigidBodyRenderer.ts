@@ -21,7 +21,7 @@ export class RigidBodyRenderer implements IRenderer {
     const entities = this.world.getEntities();
 
     // Fallback: ensure any entities missing meshes are created (addresses studio tests that
-    // rely on meshes existing immediately after buildTower() without an explicit prior update cycle)
+  // rely on meshes existing immediately after buildScene('tower') without an explicit prior update cycle)
     for (const entity of entities) {
       if (this.created.has(entity.id)) continue;
       const position = entity.getComponent(Position);

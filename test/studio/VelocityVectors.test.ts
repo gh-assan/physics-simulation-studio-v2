@@ -3,6 +3,7 @@ import { advancePhysicsFrames } from "../helpers/physicsHelpers";
 import {
   createMockEntityService,
   withStartedStudio,
+  installMiniVelocityRenderer,
 } from "../helpers/studioLifecycle";
 
 /**
@@ -22,12 +23,18 @@ describe("Velocity Vector Visualization", () => {
 
   it("renders and updates velocity vectors (smoke)", async () => {
     await withStartedStudio(async (studio) => {
+      // Install mini velocity renderer explicitly (DI of components)
+      installMiniVelocityRenderer(studio, {
+        Position: require("@plugins/rigid-body/components/Position").Position,
+        Rotation: require("@plugins/rigid-body/components/Rotation").Rotation,
+        Velocity: require("@plugins/rigid-body/components/Velocity").Velocity,
+      });
       const entity =
         studio.world.getEntities()[0] ||
         studio.ui.createPhysicsObject({
           shape: "cube",
           size: { x: 1, y: 1, z: 1 },
-          mass: 1,
+            mass: 1,
           friction: 0.5,
           restitution: 0.1,
           position: { x: 0, y: 0.5, z: 0 },
@@ -51,19 +58,15 @@ describe("Velocity Vector Visualization", () => {
 
       // Trigger renderer update to create line
       advancePhysicsFrames(studio, 1);
-      // Explicitly invoke registered renderers again to ensure velocity renderer runs after velocity component added
       advancePhysicsFrames(studio, 1);
 
-      // Access internal graphics scene objects (may be populated by mini renderer logic)
       const scene: any = (studio as any).graphics.getScene();
       const vectorObj = scene.children.find(
         (c: any) => c.userData && c.userData.__velocityVector === entity.id,
       );
-      expect(vectorObj).toBeDefined(); // smoke existence
+      expect(vectorObj).toBeDefined();
 
-      // Expect line geometry length ~ 1 (since velocity magnitude = 1)
       const geom: any = vectorObj.geometry;
-      // Assuming first vertex origin (0,0,0) and second at (1,0,0)
       const positions = geom.getAttribute?.("position");
       expect(positions).toBeDefined();
       const x1 = positions.getX(0);
@@ -88,7 +91,6 @@ describe("Velocity Vector Visualization", () => {
       const vectorObjUpdated = scene.children.find(
         (c: any) => c.userData && c.userData.__velocityVector === entity.id,
       );
-      // Updated vector object still present after velocity change
       expect(vectorObjUpdated).toBeDefined();
 
       // Remove Velocity component and ensure line removed
@@ -98,7 +100,7 @@ describe("Velocity Vector Visualization", () => {
       const removed = scene.children.find(
         (c: any) => c.userData && c.userData.__velocityVector === entity.id,
       );
-      expect(removed).toBeUndefined(); // mini renderer should purge after removal
+      expect(removed).toBeUndefined();
     });
   });
 });

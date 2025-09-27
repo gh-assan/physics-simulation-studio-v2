@@ -14,22 +14,30 @@ export function advancePhysicsFrames(
   if (!Number.isInteger(frames) || frames <= 0) {
     throw new Error("frames must be a positive integer");
   }
+  if (!studio.physics.isInitialized()) return;
   for (let i = 0; i < frames; i++) {
-    if (studio.physics.isInitialized()) {
-      studio.renderOrchestrator.update(studio.physics.getWorld(), dt);
-      // If mock stored plugin renderers, invoke them to simulate scene population
-      const ro: any = studio.renderOrchestrator as any;
-      if (Array.isArray(ro.__renderers)) {
-        const scene = (studio.graphics as any).getScene?.();
-        for (const r of ro.__renderers) {
-          try {
-            // Pass ECS world (studio.world) so renderers can access entities/components
-            r.update(studio.world, scene, dt);
-          } catch {
-            /* ignore renderer errors in tests */
-          }
-        }
-      }
+    runRenderCycle(studio, dt);
+  }
+}
+
+/**
+ * runRenderCycle
+ * Executes a single deterministic render/physics pass for tests.
+ * Separated from advancePhysicsFrames to reduce complexity & allow targeted stepping.
+ */
+export function runRenderCycle(studio: Studio, dt = 1 / 60): void {
+  // Update orchestrator with underlying physics world (mocked implementation)
+  studio.renderOrchestrator.update(studio.physics.getWorld(), dt);
+  // If test harness stored lightweight renderers (no direct plugin refs here), invoke them
+  const ro: any = studio.renderOrchestrator as any;
+  const renderers: any[] | undefined = ro.__renderers;
+  if (!Array.isArray(renderers) || renderers.length === 0) return;
+  const scene = (studio.graphics as any).getScene?.();
+  for (const r of renderers) {
+    try {
+      r.update(studio.world, scene, dt);
+    } catch {
+      /* swallow renderer errors to keep helper deterministic */
     }
   }
 }

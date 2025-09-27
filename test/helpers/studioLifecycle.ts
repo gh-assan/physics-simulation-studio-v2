@@ -39,27 +39,28 @@ export async function withStartedStudio<T>(
   } catch {
     /* ignore */
   }
-  // Register shared mini velocity renderer (extracted from inline logic)
-  const ro: any = studio.renderOrchestrator as any;
-  try {
-    const components = {
-      Position: require("@plugins/rigid-body/components/Position").Position,
-      Rotation: require("@plugins/rigid-body/components/Rotation").Rotation,
-      Velocity: require("@plugins/rigid-body/components/Velocity").Velocity,
-    };
-    const renderer = createMiniVelocityVectorRenderer({ components });
-    if (typeof ro.registerRenderer === "function") {
-      ro.registerRenderer(renderer);
-    } else {
-      // Fallback: store in __renderers array for physicsHelpers to invoke
-      ro.__renderers = ro.__renderers || [];
-      ro.__renderers.push(renderer);
-    }
-  } catch {
-    /* components not available; skip */
-  }
+  // NOTE: Removed automatic mini velocity renderer installation to keep this helper free of @plugins references.
   const result = await cb(studio, { graphics, renderOrchestrator });
   return result; // Nothing to dispose yet (mocks handle teardown via Jest reset between tests)
+}
+
+/**
+ * installMiniVelocityRenderer
+ * Optional opt-in for tests that need velocity vectors; caller supplies component constructors
+ * to avoid hard dependency on plugin paths inside shared helper.
+ */
+export function installMiniVelocityRenderer(
+  studio: Studio,
+  components: { Position: any; Rotation: any; Velocity: any },
+): void {
+  const ro: any = studio.renderOrchestrator as any;
+  const renderer = createMiniVelocityVectorRenderer({ components });
+  if (typeof ro.registerRenderer === "function") {
+    ro.registerRenderer(renderer);
+  } else {
+    ro.__renderers = ro.__renderers || [];
+    ro.__renderers.push(renderer);
+  }
 }
 
 /**

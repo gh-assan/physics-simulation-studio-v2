@@ -12,7 +12,8 @@
     ]
   },
   "plugins": [
-    "security"
+    "security",
+    "sonarjs"
   ],
   "rules": {
     "@typescript-eslint/no-explicit-any": "off",
@@ -22,6 +23,9 @@
     "security/detect-object-injection": "off",
     "security/detect-non-literal-fs-filename": "warn",
     "security/detect-eval-with-expression": "error",
+    "sonarjs/cognitive-complexity": ["warn", 15],
+    "sonarjs/no-identical-functions": "error",
+    "sonarjs/no-duplicate-string": "off",
     "no-restricted-imports": [
       "error",
       {

@@ -1,36 +1,33 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
-	"files": {
-		"includes": [
-			"src/**/*.{ts,tsx,js,jsx}",
-			"test/**/*.{ts,tsx,js,jsx}"
-		],
-		"ignoreUnknown": false,
-		"experimentalScannerIgnores": [
-			"dist/**",
-			"coverage/**",
-			"node_modules/**",
-			"src/plugins/__generated__/plugin-descriptors.ts"
-		]
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"recommended": false,
-			"correctness": {
-				"noUnusedVariables": "error",
-				"noConstantCondition": "error"
-			},
-			"suspicious": {
-				"noDoubleEquals": "error",
-				"noDuplicateCase": "error"
-			},
-			"style": {}
-		}
-	},
-	"formatter": {
-		"enabled": true,
-		"indentStyle": "space",
-		"indentWidth": 2
-			}
+  "$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
+  "files": {
+    "includes": ["src/**/*.{ts,tsx,js,jsx}", "test/**/*.{ts,tsx,js,jsx}"],
+    "ignoreUnknown": false,
+    "experimentalScannerIgnores": [
+      "dist/**",
+      "coverage/**",
+      "node_modules/**",
+      "src/plugins/__generated__/plugin-descriptors.ts"
+    ]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": false,
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noConstantCondition": "error"
+      },
+      "suspicious": {
+        "noDoubleEquals": "error",
+        "noDuplicateCase": "error"
+      },
+      "style": {}
+    }
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2
+  }
 }

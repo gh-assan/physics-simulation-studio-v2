@@ -9,13 +9,14 @@
  *
  * This ensures the rigid body plugin integrates cleanly with Studio architecture.
  */
-import { Studio } from '@studio/Studio';
+
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
+import { World } from '@core/World';
 import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { rigidBodyParameterSchema } from '@plugins/rigid-body/parameterSchema';
+import { Studio } from '@studio/Studio';
 
 // Mock dependencies to focus on UI interaction
 jest.mock('@core/GraphicsManager', () => ({

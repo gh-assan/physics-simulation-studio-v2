@@ -1,7 +1,7 @@
-import { IGraphicsManager } from '../interfaces/IGraphicsManager';
-import { IUIManager } from '../interfaces/IUIManager';
 import * as THREE from 'three'; // Import THREE
 import { Pane } from 'tweakpane'; // Import Pane
+import { IGraphicsManager } from '../interfaces/IGraphicsManager';
+import { IUIManager } from '../interfaces/IUIManager';
 
 export class VisibilityOrchestrator {
   private graphicsManager: IGraphicsManager;

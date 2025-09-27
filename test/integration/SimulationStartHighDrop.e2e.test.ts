@@ -7,9 +7,9 @@
  * positive assertions: we expect a meaningful drop and accelerating velocity.
  */
 
-import { Studio } from '@studio/Studio';
-import { Position } from '@plugins/rigid-body/components/Position';
 import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Position } from '@plugins/rigid-body/components/Position';
+import { Studio } from '@studio/Studio';
 
 interface Sample { frame: number; y: number; vy: number | null }
 

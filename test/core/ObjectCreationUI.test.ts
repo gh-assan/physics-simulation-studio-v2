@@ -1,10 +1,10 @@
+import { Entity } from '@core/Entity';
 import { UIManager } from '@core/UIManager';
 import { World } from '@core/World';
-import { Entity } from '@core/Entity';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 
 jest.mock('@core/World');
 

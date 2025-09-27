@@ -1,24 +1,22 @@
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { System } from '@core/System';
 import { World as ECSWorld } from '@core/World';
+import { World as RapierWorld } from '@dimforge/rapier3d-compat';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { IParameterSchema } from '@interfaces/IParameterSchema';
 import { ISimulationPlugin } from '@interfaces/ISimulationPlugin';
 import { IStudio } from '@interfaces/IStudio';
-
+import { ensureGroundPlane } from './improvements/ground';
 import { rigidBodyParameterSchema } from './parameterSchema';
+import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
+import { RigidBodyCreationService } from './RigidBodyCreationService';
+import { RigidBodyRenderer } from './RigidBodyRenderer';
+import { __setRigidBodySceneBuilderContext, RigidBodySceneBuilder } from './RigidBodySceneBuilder';
 import { ForceApplicationSystem } from './systems/ForceApplicationSystem';
 import { InputSystem } from './systems/InputSystem';
 import { MetricsSamplerSystem } from './systems/MetricsSamplerSystem';
 import { PhysicsSystem } from './systems/PhysicsSystem';
 import { RigidBodyDebugSystem } from './systems/RigidBodyDebugSystem';
-
-import { World as RapierWorld } from '@dimforge/rapier3d-compat';
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
-import { IParameterSchema } from '@interfaces/IParameterSchema';
-import { ensureGroundPlane } from './improvements/ground';
-import { PhysicsQueryAdapter } from './physics/PhysicsQueryAdapter';
-import { RigidBodyCreationService } from './RigidBodyCreationService';
-import { RigidBodyRenderer } from './RigidBodyRenderer';
-import { RigidBodySceneBuilder, __setRigidBodySceneBuilderContext } from './RigidBodySceneBuilder';
 import { VelocityVectorRenderer } from './VelocityVectorRenderer';
 
 export class RigidBodyPlugin implements ISimulationPlugin {

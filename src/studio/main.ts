@@ -1,5 +1,5 @@
-import { Studio } from './Studio';
 import { Logger } from '../core/Logger';
+import { Studio } from './Studio';
 
 const logger = new Logger();
 logger.info('🚀 Starting Physics Simulation Studio...');

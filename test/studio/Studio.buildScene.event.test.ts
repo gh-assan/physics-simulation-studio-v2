@@ -1,5 +1,5 @@
-import { Studio } from '@studio/Studio';
 import { SceneType } from '@interfaces/ISceneBuilder';
+import { Studio } from '@studio/Studio';
 
 // This test ensures that building a tower scene emits the expected 'demo-scene-built' event
 // with a non-zero total entity count. It uses the real plugin registry path.

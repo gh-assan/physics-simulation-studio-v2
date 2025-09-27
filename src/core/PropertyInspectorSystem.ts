@@ -1,8 +1,8 @@
-import { System } from './System';
-import { Entity } from './Entity';
-import { IUIManager } from '../interfaces/IUIManager';
+import { FolderApi, Pane } from 'tweakpane';
 import { IParameterSchema } from '../interfaces/IParameterSchema';
-import { Pane, FolderApi } from 'tweakpane';
+import { IUIManager } from '../interfaces/IUIManager';
+import { Entity } from './Entity';
+import { System } from './System';
 
 /**
  * Incremental Property Inspector

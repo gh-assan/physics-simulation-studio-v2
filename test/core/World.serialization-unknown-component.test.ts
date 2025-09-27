@@ -1,6 +1,6 @@
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
 import { getLogger } from '@core/SharedLogger';
+import { World } from '@core/World';
 
 /**
  * Verifies that unknown component types during deserialize are logged & skipped (contract for future ISerializableComponent usage)

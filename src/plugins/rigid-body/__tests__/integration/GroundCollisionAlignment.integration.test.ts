@@ -1,7 +1,7 @@
-import { Studio } from '@studio/Studio';
 import { SceneType } from '@interfaces/ISceneBuilder';
-import { Position } from '../../components/Position';
+import { Studio } from '@studio/Studio';
 import { PhysicsBody } from '../../components/PhysicsBody';
+import { Position } from '../../components/Position';
 
 // This test steps the simulation for a short period after spawning a minimal tower
 // and asserts that at least one dynamic cube rests on or above y ~ 0 (no tunneling below -0.15).

@@ -1,5 +1,5 @@
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
+import { World } from '@core/World';
 
 /**
  * IEntityCreationService

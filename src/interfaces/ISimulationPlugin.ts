@@ -1,8 +1,8 @@
 import { World } from '@dimforge/rapier3d-compat';
 import { System } from '../core/System';
-import { IStudio } from './IStudio';
-import { IParameterSchema } from './IParameterSchema';
 import { IEntityCreationService } from './IEntityCreationService';
+import { IParameterSchema } from './IParameterSchema';
+import { IStudio } from './IStudio';
 
 export interface ISimulationPlugin {
   getName(): string;

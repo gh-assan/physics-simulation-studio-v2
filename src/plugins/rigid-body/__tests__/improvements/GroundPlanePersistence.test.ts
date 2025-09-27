@@ -1,5 +1,5 @@
-import { Studio } from '@studio/Studio';
 import { SceneType } from '@interfaces/ISceneBuilder';
+import { Studio } from '@studio/Studio';
 import { PhysicsBody } from '../../components/PhysicsBody';
 import { Position } from '../../components/Position';
 

@@ -1,10 +1,10 @@
-import { Studio } from '@studio/Studio';
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { Entity } from '@core/Entity';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
-import { Rotation } from '@plugins/rigid-body/components/Rotation';
 import { Position } from '@plugins/rigid-body/components/Position';
+import { Rotation } from '@plugins/rigid-body/components/Rotation';
 import { Velocity } from '@plugins/rigid-body/components/Velocity';
+import { Studio } from '@studio/Studio';
 
 /**
  * Spec: Velocity Vector Visualization

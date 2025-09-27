@@ -1,10 +1,10 @@
-import { World } from '@core/World';
-import { PhysicsEngine } from '@core/PhysicsEngine';
 import { ApplicationEventBus } from '@core/ApplicationEventBus';
-import { PhysicsSystem } from '../../systems/PhysicsSystem';
+import { Entity } from '@core/Entity';
+import { PhysicsEngine } from '@core/PhysicsEngine';
+import { World } from '@core/World';
 import { Position } from '../../components/Position';
 import { Velocity } from '../../components/Velocity';
-import { Entity } from '@core/Entity';
+import { PhysicsSystem } from '../../systems/PhysicsSystem';
 
 // This test focuses on the ECS fallback (non-Rapier body) gravity integration path added to PhysicsSystem.
 // It ensures velocity is altered by gravity over multiple frames and remains constant when gravity is zero.

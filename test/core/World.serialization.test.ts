@@ -1,6 +1,6 @@
-import { World } from '@core/World';
-import { Entity } from '@core/Entity';
 import { Component } from '@core/Component';
+import { Entity } from '@core/Entity';
+import { World } from '@core/World';
 
 class TestPosition extends Component { constructor(public x:number, public y:number) { super(); } }
 class TestTag extends Component { constructor(public label:string) { super(); } }

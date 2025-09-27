@@ -1,5 +1,5 @@
-import { Component } from './Component';
 import { v4 as uuidv4 } from 'uuid';
+import { Component } from './Component';
 
 export class Entity {
   public readonly id: string;

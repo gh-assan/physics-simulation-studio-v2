@@ -1,6 +1,6 @@
-import { World } from '@core/World';
 import { Entity } from '@core/Entity';
 import { getLogger } from '@core/SharedLogger';
+import { World } from '@core/World';
 
 /**
  * Negative path tests for World.deserialize handling malformed component data

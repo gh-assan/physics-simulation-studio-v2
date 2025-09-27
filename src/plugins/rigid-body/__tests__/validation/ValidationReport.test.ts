@@ -1,5 +1,5 @@
-import { resolve } from 'path';
 import { existsSync, readFileSync } from 'fs';
+import { resolve } from 'path';
 
 /**
  * Final Validation Report Test - Task 12 Completion

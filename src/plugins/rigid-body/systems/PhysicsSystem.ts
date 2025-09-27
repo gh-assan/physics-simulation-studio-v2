@@ -7,8 +7,8 @@ import { PhysicsBody } from '../components/PhysicsBody';
 import { Position } from '../components/Position';
 import { Rotation } from '../components/Rotation';
 import { Velocity } from '../components/Velocity';
-import { PhysicsQueryAdapter } from '../physics/PhysicsQueryAdapter';
 import { ensureGroundPlane } from '../improvements/ground';
+import { PhysicsQueryAdapter } from '../physics/PhysicsQueryAdapter';
 
 export class PhysicsSystem extends System {
   constructor(

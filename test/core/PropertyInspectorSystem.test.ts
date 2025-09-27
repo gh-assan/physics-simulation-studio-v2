@@ -1,8 +1,8 @@
-import { PropertyInspectorSystem } from '@core/PropertyInspectorSystem';
-import { IUIManager } from '@interfaces/IUIManager';
-import { IParameterSchema } from '@interfaces/IParameterSchema';
-import { Entity } from '@core/Entity';
 import { Component } from '@core/Component';
+import { Entity } from '@core/Entity';
+import { PropertyInspectorSystem } from '@core/PropertyInspectorSystem';
+import { IParameterSchema } from '@interfaces/IParameterSchema';
+import { IUIManager } from '@interfaces/IUIManager';
 import { Pane } from 'tweakpane';
 
 // Mock Tweakpane

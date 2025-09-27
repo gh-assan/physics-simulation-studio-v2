@@ -1,9 +1,9 @@
-import { Studio } from '@studio/Studio';
-import { IEntityCreationService } from '@interfaces/IEntityCreationService';
 import { Entity } from '@core/Entity';
+import { IEntityCreationService } from '@interfaces/IEntityCreationService';
+import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Rotation } from '@plugins/rigid-body/components/Rotation';
-import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
+import { Studio } from '@studio/Studio';
 
 jest.mock('@core/GraphicsManager', () => ({
   GraphicsManager: jest.fn().mockImplementation(() => ({

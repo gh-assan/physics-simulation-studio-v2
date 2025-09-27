@@ -1,11 +1,11 @@
-import { RigidBodyRenderer } from '@plugins/rigid-body/RigidBodyRenderer';
+import { Entity } from '@core/Entity';
 import { GraphicsManager } from '@core/GraphicsManager';
 import { World as ECSWorld } from '@core/World';
-import { Entity } from '@core/Entity';
+import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 import { Position } from '@plugins/rigid-body/components/Position';
 import { Rotation } from '@plugins/rigid-body/components/Rotation';
+import { RigidBodyRenderer } from '@plugins/rigid-body/RigidBodyRenderer';
 import * as THREE from 'three';
-import { World as RapierWorld } from '@dimforge/rapier3d-compat';
 
 // Mock the World class (GraphicsManager is now globally mocked)
 jest.mock('@core/World');

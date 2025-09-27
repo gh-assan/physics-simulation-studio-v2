@@ -1,6 +1,6 @@
 import { Entity } from './Entity';
-import { System } from './System';
 import { getLogger } from './SharedLogger';
+import { System } from './System';
 
 export class World {
   private entities: Entity[] = [];

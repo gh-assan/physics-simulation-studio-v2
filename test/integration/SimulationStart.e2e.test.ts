@@ -34,9 +34,9 @@
  * to avoid regressions during the fix.
  */
 
-import { Studio } from '@studio/Studio';
 import { PhysicsBody } from '@plugins/rigid-body/components/PhysicsBody';
 import { Position } from '@plugins/rigid-body/components/Position';
+import { Studio } from '@studio/Studio';
 
 // Utility: extract GraphicsManager render callbacks in a type-safe-ish way
 function getRenderCallbacks(studio: Studio): Array<(dt: number) => void> {

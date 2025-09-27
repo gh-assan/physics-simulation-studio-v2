@@ -1,6 +1,6 @@
-import { ISimulationPlugin } from './ISimulationPlugin';
 import { PhysicsEngine } from '@core/PhysicsEngine';
 import { World } from '@core/World';
+import { ISimulationPlugin } from './ISimulationPlugin';
 import { IStudio } from './IStudio';
 
 /**

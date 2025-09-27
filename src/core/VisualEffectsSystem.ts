@@ -1,5 +1,5 @@
-import { IVisualEffectsSystem } from '../interfaces/IVisualEffectsSystem';
 import { IGraphicsManager } from '../interfaces/IGraphicsManager';
+import { IVisualEffectsSystem } from '../interfaces/IVisualEffectsSystem';
 
 /**
  * VisualEffectsSystem

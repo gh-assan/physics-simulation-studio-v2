@@ -1,1296 +1,12 @@
 {
   "statistics": {
-    "detectionDate": "2025-09-27T23:41:49.082Z",
+    "detectionDate": "2025-09-28T08:54:50.753Z",
     "formats": {
       "typescript": {
         "sources": {
-          "test/helpers/renderers/miniVelocityVectorRenderer.ts": {
-            "lines": 87,
-            "tokens": 855,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/__tests__/studioLifecycle.test.ts": {
-            "lines": 35,
-            "tokens": 399,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 56,
-            "percentage": 14.29,
-            "percentageTokens": 14.04,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/__tests__/schemaHelpers.test.ts": {
-            "lines": 115,
-            "tokens": 1049,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/__tests__/rigidBodyFactories.test.ts": {
-            "lines": 86,
-            "tokens": 937,
-            "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 19,
-            "duplicatedTokens": 201,
-            "percentage": 22.09,
-            "percentageTokens": 21.45,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/__tests__/rigidBodyDsl.test.ts": {
-            "lines": 98,
-            "tokens": 976,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/__tests__/physicsHelpers.test.ts": {
-            "lines": 33,
-            "tokens": 346,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/__tests__/performanceHelpers.test.ts": {
-            "lines": 54,
-            "tokens": 502,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/__tests__/miniVelocityVectorRenderer.test.ts": {
-            "lines": 97,
-            "tokens": 1055,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 20,
-            "duplicatedTokens": 174,
-            "percentage": 20.62,
-            "percentageTokens": 16.49,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/VelocityVectors.test.ts": {
-            "lines": 106,
-            "tokens": 996,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 64,
-            "percentage": 5.66,
-            "percentageTokens": 6.43,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/StudioResetInfrastructureCallback.test.ts": {
-            "lines": 44,
-            "tokens": 430,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/Studio.test.ts": {
-            "lines": 83,
-            "tokens": 886,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/Studio.buildScene.tower.e2e.test.ts": {
-            "lines": 29,
-            "tokens": 276,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/Studio.buildScene.event.test.ts": {
-            "lines": 28,
-            "tokens": 256,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/StartSimulationButton.test.ts": {
-            "lines": 46,
-            "tokens": 347,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/SimulationStartRuntime.test.ts": {
-            "lines": 72,
-            "tokens": 624,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/SimulationControls.test.ts": {
-            "lines": 68,
-            "tokens": 605,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/SelectionHighlight.test.ts": {
-            "lines": 70,
-            "tokens": 741,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 10,
-            "duplicatedTokens": 104,
-            "percentage": 14.29,
-            "percentageTokens": 14.04,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/SceneSafeReset.test.ts": {
-            "lines": 29,
-            "tokens": 169,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/SceneResetIdempotency.test.ts": {
-            "lines": 64,
-            "tokens": 425,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/SceneInteraction.test.ts": {
-            "lines": 46,
-            "tokens": 404,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 56,
-            "percentage": 10.87,
-            "percentageTokens": 13.86,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/PhysicsSettings.test.ts": {
-            "lines": 76,
-            "tokens": 876,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 72,
-            "percentage": 6.58,
-            "percentageTokens": 8.22,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/PerformanceStatsPanel.test.ts": {
-            "lines": 25,
-            "tokens": 226,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/PerformanceStatsEvent.test.ts": {
-            "lines": 31,
-            "tokens": 309,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/PerformanceStatsCustomInterval.test.ts": {
-            "lines": 20,
-            "tokens": 199,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/MousePicking.test.ts": {
-            "lines": 89,
-            "tokens": 700,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 8,
-            "duplicatedTokens": 62,
-            "percentage": 8.99,
-            "percentageTokens": 8.86,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/FallbackPluginRegistration.test.ts": {
-            "lines": 56,
-            "tokens": 464,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/DragInteraction.test.ts": {
-            "lines": 37,
-            "tokens": 249,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/DemoScene.test.ts": {
-            "lines": 20,
-            "tokens": 163,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/CollisionHighlight.test.ts": {
-            "lines": 82,
-            "tokens": 813,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/studio/BuildTowerReadinessGuard.test.ts": {
-            "lines": 14,
-            "tokens": 105,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/plugins/PluginIndexGeneration.guard.test.ts": {
-            "lines": 57,
-            "tokens": 470,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/plugins/GeneratedPlugins.structure.test.ts": {
-            "lines": 30,
-            "tokens": 263,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/interfaces/ISceneBuilder.test.ts": {
-            "lines": 11,
-            "tokens": 82,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/integration/SystemMethodConformity.test.ts": {
-            "lines": 32,
-            "tokens": 281,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/integration/SingleStepDeterminism.test.ts": {
-            "lines": 54,
-            "tokens": 468,
-            "sources": 1,
-            "clones": 6,
-            "duplicatedLines": 45,
-            "duplicatedTokens": 438,
-            "percentage": 83.33,
-            "percentageTokens": 93.59,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/integration/SimulationStartHighDrop.e2e.test.ts": {
-            "lines": 129,
-            "tokens": 1106,
-            "sources": 1,
-            "clones": 5,
-            "duplicatedLines": 32,
-            "duplicatedTokens": 305,
-            "percentage": 24.81,
-            "percentageTokens": 27.58,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/integration/SimulationStartFalling.integration.test.ts": {
-            "lines": 58,
-            "tokens": 531,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 13,
-            "duplicatedTokens": 144,
-            "percentage": 22.41,
-            "percentageTokens": 27.12,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/integration/SimulationStart.e2e.test.ts": {
-            "lines": 139,
-            "tokens": 898,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 7,
-            "duplicatedTokens": 53,
-            "percentage": 5.04,
-            "percentageTokens": 5.9,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/integration/RigidBodyRuntime.integration.test.ts": {
-            "lines": 45,
-            "tokens": 384,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 53,
-            "percentage": 13.33,
-            "percentageTokens": 13.8,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/integration/PauseResumeBehavior.test.ts": {
-            "lines": 54,
-            "tokens": 437,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 12,
-            "duplicatedTokens": 123,
-            "percentage": 22.22,
-            "percentageTokens": 28.15,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/integration/NoDoubleStepping.test.ts": {
-            "lines": 37,
-            "tokens": 352,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 15,
-            "duplicatedTokens": 142,
-            "percentage": 40.54,
-            "percentageTokens": 40.34,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/studioTestHarness.ts": {
-            "lines": 164,
-            "tokens": 1559,
-            "sources": 1,
-            "clones": 5,
-            "duplicatedLines": 30,
-            "duplicatedTokens": 376,
-            "percentage": 18.29,
-            "percentageTokens": 24.12,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/studioLifecycle.ts": {
-            "lines": 73,
-            "tokens": 555,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/selectionHighlightTestSupport.ts": {
-            "lines": 62,
-            "tokens": 682,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/schemaHelpers.ts": {
-            "lines": 86,
-            "tokens": 689,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/rigidBodyFactories.ts": {
-            "lines": 89,
-            "tokens": 952,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 18,
-            "duplicatedTokens": 154,
-            "percentage": 20.22,
-            "percentageTokens": 16.18,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/rigidBodyDsl.ts": {
-            "lines": 222,
-            "tokens": 1851,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 12,
-            "duplicatedTokens": 88,
-            "percentage": 5.41,
-            "percentageTokens": 4.75,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/resetTestUtils.ts": {
-            "lines": 116,
-            "tokens": 1067,
-            "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 16,
-            "duplicatedTokens": 162,
-            "percentage": 13.79,
-            "percentageTokens": 15.18,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/physicsHelpers.ts": {
-            "lines": 55,
-            "tokens": 391,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/performanceHelpers.ts": {
-            "lines": 55,
-            "tokens": 529,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/interactionTestUtils.ts": {
-            "lines": 89,
-            "tokens": 922,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 11,
-            "duplicatedTokens": 106,
-            "percentage": 12.36,
-            "percentageTokens": 11.5,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/entityCreationService.ts": {
-            "lines": 29,
-            "tokens": 369,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 55,
-            "percentage": 20.69,
-            "percentageTokens": 14.91,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/collisionFlashTestSupport.ts": {
-            "lines": 73,
-            "tokens": 735,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/helpers/baseTestEnv.ts": {
-            "lines": 84,
-            "tokens": 973,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/World.serialization.test.ts": {
-            "lines": 77,
-            "tokens": 819,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 8,
-            "duplicatedTokens": 83,
-            "percentage": 10.39,
-            "percentageTokens": 10.13,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/World.serialization-unknown-component.test.ts": {
-            "lines": 47,
-            "tokens": 466,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 53,
-            "percentage": 12.77,
-            "percentageTokens": 11.37,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/World.enriched-serialization.test.ts": {
-            "lines": 70,
-            "tokens": 761,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 8,
-            "duplicatedTokens": 83,
-            "percentage": 11.43,
-            "percentageTokens": 10.91,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/World.deserialize-negative.test.ts": {
-            "lines": 58,
-            "tokens": 629,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 53,
-            "percentage": 10.34,
-            "percentageTokens": 8.43,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/VisualEffectsSystem.test.ts": {
-            "lines": 37,
-            "tokens": 431,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/VisibilityOrchestrator.test.ts": {
-            "lines": 67,
-            "tokens": 586,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 13,
-            "duplicatedTokens": 120,
-            "percentage": 19.4,
-            "percentageTokens": 20.48,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/UIManager.test.ts": {
-            "lines": 59,
-            "tokens": 488,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/SafeSceneResetService.fallback.test.ts": {
-            "lines": 35,
-            "tokens": 434,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/RenderOrchestrator.test.ts": {
-            "lines": 112,
-            "tokens": 994,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 9,
-            "duplicatedTokens": 58,
-            "percentage": 8.04,
-            "percentageTokens": 5.84,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/PropertyInspectorSystem.test.ts": {
-            "lines": 117,
-            "tokens": 996,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 13,
-            "duplicatedTokens": 120,
-            "percentage": 11.11,
-            "percentageTokens": 12.05,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/PluginRegistry.sceneBuilder.test.ts": {
-            "lines": 48,
-            "tokens": 466,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/PluginRegistry.registerGenerated.test.ts": {
-            "lines": 47,
-            "tokens": 407,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/PhysicsEngine.test.ts": {
-            "lines": 85,
-            "tokens": 932,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/ObjectCreationUI.test.ts": {
-            "lines": 70,
-            "tokens": 726,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 55,
-            "percentage": 8.57,
-            "percentageTokens": 7.58,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/Logger.test.ts": {
-            "lines": 14,
-            "tokens": 109,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/Logger.level-filtering.test.ts": {
-            "lines": 76,
-            "tokens": 798,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/InteractionSystem.selection.test.ts": {
-            "lines": 90,
-            "tokens": 588,
-            "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 30,
-            "duplicatedTokens": 194,
-            "percentage": 33.33,
-            "percentageTokens": 32.99,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/InteractionSystem.drag.test.ts": {
-            "lines": 54,
-            "tokens": 499,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 22,
-            "duplicatedTokens": 259,
-            "percentage": 40.74,
-            "percentageTokens": 51.9,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/InteractionSystem.drag-events.test.ts": {
-            "lines": 54,
-            "tokens": 548,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 22,
-            "duplicatedTokens": 259,
-            "percentage": 40.74,
-            "percentageTokens": 47.26,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/GraphicsManager.test.ts": {
-            "lines": 45,
-            "tokens": 405,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 12,
-            "duplicatedTokens": 86,
-            "percentage": 26.67,
-            "percentageTokens": 21.23,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/GraphicsManager.physics-static-removal.test.ts": {
-            "lines": 50,
-            "tokens": 538,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/GraphicsManager.ensureInfrastructure.test.ts": {
-            "lines": 16,
-            "tokens": 156,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/ECS.test.ts": {
-            "lines": 102,
-            "tokens": 977,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 9,
-            "duplicatedTokens": 58,
-            "percentage": 8.82,
-            "percentageTokens": 5.94,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/ApplicationEventBus.test.ts": {
-            "lines": 21,
-            "tokens": 178,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/core/ApplicationEventBus.diagnostics.test.ts": {
-            "lines": 35,
-            "tokens": 419,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/UIManagerCoupling.test.ts": {
-            "lines": 23,
-            "tokens": 172,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/StudioResetScene.test.ts": {
-            "lines": 14,
-            "tokens": 127,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/StudioNoThreeImport.test.ts": {
-            "lines": 21,
-            "tokens": 166,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/StudioNoSelectedEntityState.test.ts": {
-            "lines": 15,
-            "tokens": 139,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/StudioNoRaycaster.test.ts": {
-            "lines": 11,
-            "tokens": 123,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/StudioNoDragState.test.ts": {
-            "lines": 16,
-            "tokens": 140,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/StudioNoDirectSceneResetInstantiation.test.ts": {
-            "lines": 14,
-            "tokens": 129,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/StudioNoDirectGraphicsInstantiation.test.ts": {
-            "lines": 14,
-            "tokens": 129,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/StudioEntityCreationDecoupling.test.ts": {
-            "lines": 20,
-            "tokens": 132,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/SceneInfrastructureRetention.test.ts": {
-            "lines": 52,
-            "tokens": 480,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/SafeSceneResetServiceNoThreeImport.test.ts": {
-            "lines": 20,
-            "tokens": 149,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/PropertyInspectorEfficiency.test.ts": {
-            "lines": 29,
-            "tokens": 178,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/PluginRegistryDecoupling.test.ts": {
-            "lines": 29,
-            "tokens": 200,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/NoRawConsoleUsage.test.ts": {
-            "lines": 43,
-            "tokens": 410,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/NoNodeCoreInRuntime.test.ts": {
-            "lines": 50,
-            "tokens": 483,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/NoBuildTowerReferences.guard.test.ts": {
-            "lines": 33,
-            "tokens": 364,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/NoAnyCastsCoreStudio.test.ts": {
-            "lines": 43,
-            "tokens": 415,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/LoggingStandardization.test.ts": {
-            "lines": 80,
-            "tokens": 673,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/InterfaceContracts.test.ts": {
-            "lines": 35,
-            "tokens": 358,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/InteractionSystemNoAnyThreeConstructors.test.ts": {
-            "lines": 15,
-            "tokens": 132,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/ImportConventions.test.ts": {
-            "lines": 52,
-            "tokens": 524,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/HighlightingInterface.test.ts": {
-            "lines": 45,
-            "tokens": 401,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/EventBusKnownEvents.test.ts": {
-            "lines": 96,
-            "tokens": 1071,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/CoreStudioNoPluginImports.test.ts": {
-            "lines": 103,
-            "tokens": 844,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/BrowserPluginLoaderNoNodeApis.test.ts": {
-            "lines": 17,
-            "tokens": 130,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/architecture/AnyCastUsage.test.ts": {
-            "lines": 80,
-            "tokens": 668,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/setup.ts": {
-            "lines": 147,
-            "tokens": 1420,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 12,
-            "duplicatedTokens": 86,
-            "percentage": 8.16,
-            "percentageTokens": 6.06,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "test/dummy.test.ts": {
-            "lines": 5,
-            "tokens": 45,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
           "src/plugins/rigid-body/__tests__/validation/ValidationReport.test.ts": {
             "lines": 123,
-            "tokens": 784,
+            "tokens": 792,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1302,85 +18,85 @@
           },
           "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts": {
             "lines": 202,
-            "tokens": 1723,
+            "tokens": 1725,
             "sources": 1,
-            "clones": 8,
-            "duplicatedLines": 62,
-            "duplicatedTokens": 672,
-            "percentage": 30.69,
-            "percentageTokens": 39,
+            "clones": 6,
+            "duplicatedLines": 44,
+            "duplicatedTokens": 469,
+            "percentage": 21.78,
+            "percentageTokens": 27.19,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts": {
-            "lines": 707,
-            "tokens": 6734,
+            "lines": 740,
+            "tokens": 6982,
             "sources": 1,
-            "clones": 10,
-            "duplicatedLines": 61,
-            "duplicatedTokens": 641,
-            "percentage": 8.63,
-            "percentageTokens": 9.52,
+            "clones": 13,
+            "duplicatedLines": 73,
+            "duplicatedTokens": 793,
+            "percentage": 9.86,
+            "percentageTokens": 11.36,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts": {
-            "lines": 278,
-            "tokens": 2411,
+            "lines": 277,
+            "tokens": 2443,
             "sources": 1,
-            "clones": 19,
-            "duplicatedLines": 179,
-            "duplicatedTokens": 1636,
-            "percentage": 64.39,
-            "percentageTokens": 67.86,
+            "clones": 20,
+            "duplicatedLines": 189,
+            "duplicatedTokens": 1743,
+            "percentage": 68.23,
+            "percentageTokens": 71.35,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts": {
-            "lines": 667,
-            "tokens": 5762,
+            "lines": 688,
+            "tokens": 5858,
             "sources": 1,
             "clones": 19,
-            "duplicatedLines": 128,
-            "duplicatedTokens": 1325,
-            "percentage": 19.19,
-            "percentageTokens": 23,
+            "duplicatedLines": 135,
+            "duplicatedTokens": 1400,
+            "percentage": 19.62,
+            "percentageTokens": 23.9,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts": {
             "lines": 344,
-            "tokens": 2939,
+            "tokens": 2949,
             "sources": 1,
-            "clones": 17,
-            "duplicatedLines": 225,
-            "duplicatedTokens": 1980,
-            "percentage": 65.41,
-            "percentageTokens": 67.37,
+            "clones": 18,
+            "duplicatedLines": 229,
+            "duplicatedTokens": 2025,
+            "percentage": 66.57,
+            "percentageTokens": 68.67,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/MassConsistency.test.ts": {
             "lines": 498,
-            "tokens": 4030,
+            "tokens": 4048,
             "sources": 1,
             "clones": 8,
             "duplicatedLines": 67,
-            "duplicatedTokens": 725,
+            "duplicatedTokens": 724,
             "percentage": 13.45,
-            "percentageTokens": 17.99,
+            "percentageTokens": 17.89,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/IntegrationStability.test.ts": {
             "lines": 667,
-            "tokens": 6221,
+            "tokens": 6229,
             "sources": 1,
             "clones": 10,
             "duplicatedLines": 90,
             "duplicatedTokens": 801,
             "percentage": 13.49,
-            "percentageTokens": 12.88,
+            "percentageTokens": 12.86,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1398,85 +114,85 @@
           },
           "src/plugins/rigid-body/__tests__/validation/ErrorPropagation.test.ts": {
             "lines": 638,
-            "tokens": 5036,
+            "tokens": 5060,
             "sources": 1,
             "clones": 14,
             "duplicatedLines": 134,
             "duplicatedTokens": 1072,
             "percentage": 21,
-            "percentageTokens": 21.29,
+            "percentageTokens": 21.19,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/EndToEndScenario.test.ts": {
-            "lines": 282,
-            "tokens": 2737,
+            "lines": 302,
+            "tokens": 2791,
             "sources": 1,
-            "clones": 7,
-            "duplicatedLines": 40,
-            "duplicatedTokens": 448,
-            "percentage": 14.18,
-            "percentageTokens": 16.37,
+            "clones": 3,
+            "duplicatedLines": 19,
+            "duplicatedTokens": 219,
+            "percentage": 6.29,
+            "percentageTokens": 7.85,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/DeterministicGravity.test.ts": {
             "lines": 443,
-            "tokens": 3928,
+            "tokens": 3938,
             "sources": 1,
             "clones": 6,
-            "duplicatedLines": 60,
-            "duplicatedTokens": 573,
-            "percentage": 13.54,
-            "percentageTokens": 14.59,
+            "duplicatedLines": 59,
+            "duplicatedTokens": 551,
+            "percentage": 13.32,
+            "percentageTokens": 13.99,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/DebugGating.test.ts": {
             "lines": 354,
-            "tokens": 3191,
+            "tokens": 3203,
             "sources": 1,
             "clones": 14,
             "duplicatedLines": 125,
-            "duplicatedTokens": 1121,
+            "duplicatedTokens": 1125,
             "percentage": 35.31,
-            "percentageTokens": 35.13,
+            "percentageTokens": 35.12,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/CollisionDeduplication.test.ts": {
             "lines": 343,
-            "tokens": 3473,
+            "tokens": 3481,
             "sources": 1,
             "clones": 9,
             "duplicatedLines": 108,
             "duplicatedTokens": 984,
             "percentage": 31.49,
-            "percentageTokens": 28.33,
+            "percentageTokens": 28.27,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts": {
             "lines": 560,
-            "tokens": 6161,
+            "tokens": 6205,
             "sources": 1,
             "clones": 15,
             "duplicatedLines": 118,
-            "duplicatedTokens": 1220,
+            "duplicatedTokens": 1227,
             "percentage": 21.07,
-            "percentageTokens": 19.8,
+            "percentageTokens": 19.77,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/validation/AllocationDiscipline.test.ts": {
             "lines": 334,
-            "tokens": 3145,
+            "tokens": 3153,
             "sources": 1,
-            "clones": 10,
-            "duplicatedLines": 87,
-            "duplicatedTokens": 827,
-            "percentage": 26.05,
-            "percentageTokens": 26.3,
+            "clones": 11,
+            "duplicatedLines": 93,
+            "duplicatedTokens": 890,
+            "percentage": 27.84,
+            "percentageTokens": 28.23,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1556,11 +272,11 @@
             "lines": 45,
             "tokens": 442,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 26,
-            "duplicatedTokens": 254,
-            "percentage": 57.78,
-            "percentageTokens": 57.47,
+            "clones": 2,
+            "duplicatedLines": 12,
+            "duplicatedTokens": 115,
+            "percentage": 26.67,
+            "percentageTokens": 26.02,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1568,11 +284,11 @@
             "lines": 146,
             "tokens": 1682,
             "sources": 1,
-            "clones": 5,
-            "duplicatedLines": 40,
-            "duplicatedTokens": 436,
-            "percentage": 27.4,
-            "percentageTokens": 25.92,
+            "clones": 3,
+            "duplicatedLines": 27,
+            "duplicatedTokens": 295,
+            "percentage": 18.49,
+            "percentageTokens": 17.54,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1580,11 +296,11 @@
             "lines": 64,
             "tokens": 543,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 19,
-            "duplicatedTokens": 204,
-            "percentage": 29.69,
-            "percentageTokens": 37.57,
+            "clones": 2,
+            "duplicatedLines": 12,
+            "duplicatedTokens": 115,
+            "percentage": 18.75,
+            "percentageTokens": 21.18,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2084,11 +800,11 @@
             "lines": 131,
             "tokens": 1222,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 64,
-            "percentage": 4.58,
-            "percentageTokens": 5.24,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2574,42 +1290,14 @@
           }
         },
         "total": {
-          "lines": 18971,
-          "tokens": 177310,
-          "sources": 214,
-          "clones": 159,
-          "duplicatedLines": 1300,
-          "duplicatedTokens": 12785,
-          "percentage": 6.85,
-          "percentageTokens": 7.21,
-          "newDuplicatedLines": 0,
-          "newClones": 0
-        }
-      },
-      "javascript": {
-        "sources": {
-          "test/core/__fixtures__/alt-export.js": {
-            "lines": 13,
-            "tokens": 77,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          }
-        },
-        "total": {
-          "lines": 13,
-          "tokens": 77,
-          "sources": 1,
-          "clones": 0,
-          "duplicatedLines": 0,
-          "duplicatedTokens": 0,
-          "percentage": 0,
-          "percentageTokens": 0,
+          "lines": 12853,
+          "tokens": 120412,
+          "sources": 107,
+          "clones": 124,
+          "duplicatedLines": 1041,
+          "duplicatedTokens": 10290,
+          "percentage": 8.1,
+          "percentageTokens": 8.55,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2684,1099 +1372,19 @@
       }
     },
     "total": {
-      "lines": 19445,
-      "tokens": 182203,
-      "sources": 218,
-      "clones": 159,
-      "duplicatedLines": 1300,
-      "duplicatedTokens": 12785,
-      "percentage": 6.69,
-      "percentageTokens": 7.02,
+      "lines": 13314,
+      "tokens": 125228,
+      "sources": 110,
+      "clones": 124,
+      "duplicatedLines": 1041,
+      "duplicatedTokens": 10290,
+      "percentage": 7.82,
+      "percentageTokens": 8.22,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
   },
   "duplicates": [
-    {
-      "format": "typescript",
-      "lines": 11,
-      "fragment": "\n    const world = makeWorld();\n    const scene = makeScene();\n    const renderer = createMiniVelocityVectorRenderer({\n      components: {\n        Position: require(\"@plugins/rigid-body/components/Position\").Position,\n        Rotation: require(\"@plugins/rigid-body/components/Rotation\").Rotation,\n        Velocity: require(\"@plugins/rigid-body/components/Velocity\").Velocity,\n      },\n    });\n    ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/__tests__/miniVelocityVectorRenderer.test.ts",
-        "start": 65,
-        "end": 75,
-        "startLoc": {
-          "line": 65,
-          "column": 2,
-          "position": 698
-        },
-        "endLoc": {
-          "line": 75,
-          "column": 5,
-          "position": 785
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/__tests__/miniVelocityVectorRenderer.test.ts",
-        "start": 24,
-        "end": 35,
-        "startLoc": {
-          "line": 24,
-          "column": 88,
-          "position": 189
-        },
-        "endLoc": {
-          "line": 35,
-          "column": 1,
-          "position": 276
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": ";\n        ui.createPhysicsObject?.({\n          shape: \"cube\",\n          size: { x: 1, y: 1, z: 1 },\n          mass: 1,\n          position",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 36,
-        "end": 41,
-        "startLoc": {
-          "line": 36,
-          "column": 2,
-          "position": 346
-        },
-        "endLoc": {
-          "line": 41,
-          "column": 9,
-          "position": 398
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SelectionHighlight.test.ts",
-        "start": 30,
-        "end": 35,
-        "startLoc": {
-          "line": 30,
-          "column": 3,
-          "position": 288
-        },
-        "endLoc": {
-          "line": 35,
-          "column": 6,
-          "position": 340
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": ", z: 0 },\n      rotation: { x: 0, y: 0, z: 0, w: 1 },\n      world: studio.world,\n    });\n\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
-        "start": 60,
-        "end": 65,
-        "startLoc": {
-          "line": 60,
-          "column": 2,
-          "position": 488
-        },
-        "endLoc": {
-          "line": 65,
-          "column": 1,
-          "position": 544
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/__tests__/studioLifecycle.test.ts",
-        "start": 27,
-        "end": 31,
-        "startLoc": {
-          "line": 27,
-          "column": 4,
-          "position": 306
-        },
-        "endLoc": {
-          "line": 31,
-          "column": 5,
-          "position": 362
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    studio.pause(); ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/integration/SimulationStartFalling.integration.test.ts",
-        "start": 9,
-        "end": 15,
-        "startLoc": {
-          "line": 9,
-          "column": 66,
-          "position": 50
-        },
-        "endLoc": {
-          "line": 15,
-          "column": 2,
-          "position": 110
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
-        "start": 35,
-        "end": 42,
-        "startLoc": {
-          "line": 35,
-          "column": 25,
-          "position": 274
-        },
-        "endLoc": {
-          "line": 42,
-          "column": 1,
-          "position": 334
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": "\n    (studio as any).buildScene(\"tower\", {\n      rows: 1,\n      blocksPerRow: 1,\n      spacing: 1,\n    });\n    const entity = studio.world\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/integration/SimulationStart.e2e.test.ts",
-        "start": 96,
-        "end": 103,
-        "startLoc": {
-          "line": 96,
-          "column": 40,
-          "position": 526
-        },
-        "endLoc": {
-          "line": 103,
-          "column": 1,
-          "position": 579
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SingleStepDeterminism.test.ts",
-        "start": 28,
-        "end": 34,
-        "startLoc": {
-          "line": 28,
-          "column": 2,
-          "position": 220
-        },
-        "endLoc": {
-          "line": 34,
-          "column": 2,
-          "position": 273
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n  ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/integration/RigidBodyRuntime.integration.test.ts",
-        "start": 5,
-        "end": 11,
-        "startLoc": {
-          "line": 5,
-          "column": 96,
-          "position": 34
-        },
-        "endLoc": {
-          "line": 11,
-          "column": 3,
-          "position": 87
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
-        "start": 35,
-        "end": 41,
-        "startLoc": {
-          "line": 35,
-          "column": 25,
-          "position": 274
-        },
-        "endLoc": {
-          "line": 41,
-          "column": 5,
-          "position": 327
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": ", () => {\n  let studio: Studio;\n  let tick: (dt: number) => void;\n\n  beforeEach(async () => {\n    studio",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/integration/PauseResumeBehavior.test.ts",
-        "start": 9,
-        "end": 14,
-        "startLoc": {
-          "line": 9,
-          "column": 64,
-          "position": 36
-        },
-        "endLoc": {
-          "line": 14,
-          "column": 7,
-          "position": 86
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SingleStepDeterminism.test.ts",
-        "start": 8,
-        "end": 13,
-        "startLoc": {
-          "line": 8,
-          "column": 44,
-          "position": 32
-        },
-        "endLoc": {
-          "line": 13,
-          "column": 90,
-          "position": 82
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": ", () => {\n    (studio as any).buildScene(\"tower\", {\n      rows: 1,\n      blocksPerRow: 1,\n      spacing: 1,\n    });\n    const entity = studio.world.getEntities()[0];\n    const posComp",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/integration/PauseResumeBehavior.test.ts",
-        "start": 26,
-        "end": 33,
-        "startLoc": {
-          "line": 26,
-          "column": 63,
-          "position": 209
-        },
-        "endLoc": {
-          "line": 33,
-          "column": 8,
-          "position": 282
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SingleStepDeterminism.test.ts",
-        "start": 28,
-        "end": 35,
-        "startLoc": {
-          "line": 28,
-          "column": 86,
-          "position": 212
-        },
-        "endLoc": {
-          "line": 35,
-          "column": 4,
-          "position": 285
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": ", () => {\n  let studio: Studio;\n  let tick: (dt: number) => void;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    tick",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/integration/NoDoubleStepping.test.ts",
-        "start": 7,
-        "end": 14,
-        "startLoc": {
-          "line": 7,
-          "column": 39,
-          "position": 19
-        },
-        "endLoc": {
-          "line": 14,
-          "column": 5,
-          "position": 91
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SingleStepDeterminism.test.ts",
-        "start": 8,
-        "end": 16,
-        "startLoc": {
-          "line": 8,
-          "column": 44,
-          "position": 32
-        },
-        "endLoc": {
-          "line": 16,
-          "column": 74,
-          "position": 108
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": "\n    studio = new Studio();\n    await studio.start();\n    tick = (studio as any).graphics.renderCallbacks[0];\n  });\n\n  afterEach(() => studio.pause());\n\n  it(\"invokes physics.step exactly once per frame including single-step mode\"",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/integration/NoDoubleStepping.test.ts",
-        "start": 11,
-        "end": 19,
-        "startLoc": {
-          "line": 11,
-          "column": 2,
-          "position": 67
-        },
-        "endLoc": {
-          "line": 19,
-          "column": 73,
-          "position": 137
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SingleStepDeterminism.test.ts",
-        "start": 20,
-        "end": 28,
-        "startLoc": {
-          "line": 20,
-          "column": 1,
-          "position": 141
-        },
-        "endLoc": {
-          "line": 28,
-          "column": 86,
-          "position": 211
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": "() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({})),\n    step: jest.fn(),\n  ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/studioTestHarness.ts",
-        "start": 30,
-        "end": 35,
-        "startLoc": {
-          "line": 30,
-          "column": 2,
-          "position": 206
-        },
-        "endLoc": {
-          "line": 35,
-          "column": 3,
-          "position": 278
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/PhysicsSettings.test.ts",
-        "start": 12,
-        "end": 12,
-        "startLoc": {
-          "line": 12,
-          "column": 3,
-          "position": 107
-        },
-        "endLoc": {
-          "line": 12,
-          "column": 5,
-          "position": 124
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": "{\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getCamera: jest.fn(() => ({})),\n    getScene: jest.fn(() => scene",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/studioTestHarness.ts",
-        "start": 125,
-        "end": 130,
-        "startLoc": {
-          "line": 125,
-          "column": 2,
-          "position": 1224
-        },
-        "endLoc": {
-          "line": 130,
-          "column": 6,
-          "position": 1292
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/studioTestHarness.ts",
-        "start": 17,
-        "end": 22,
-        "startLoc": {
-          "line": 17,
-          "column": 2,
-          "position": 52
-        },
-        "endLoc": {
-          "line": 22,
-          "column": 2,
-          "position": 120
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": "import { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\n\nexport",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/rigidBodyFactories.ts",
-        "start": 1,
-        "end": 7,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 7,
-          "column": 7,
-          "position": 66
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/__tests__/rigidBodyFactories.test.ts",
-        "start": 1,
-        "end": 7,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 7,
-          "column": 57,
-          "position": 66
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 13,
-      "fragment": "\n  mass?: number;\n  friction?: number;\n  restitution?: number;\n  position?: { x: number; y: number; z: number };\n  rotation?: { x: number; y: number; z: number; w: number };\n}\n\n/**\n * createRigidBody\n * Thin wrapper around the (mocked) UI entity creation service to reduce test duplication.\n * Defaults chosen to mirror common test setup values.\n */",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/rigidBodyDsl.ts",
-        "start": 17,
-        "end": 29,
-        "startLoc": {
-          "line": 17,
-          "column": 2,
-          "position": 131
-        },
-        "endLoc": {
-          "line": 29,
-          "column": 4,
-          "position": 219
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/rigidBodyFactories.ts",
-        "start": 7,
-        "end": 15,
-        "startLoc": {
-          "line": 7,
-          "column": 2,
-          "position": 73
-        },
-        "endLoc": {
-          "line": 15,
-          "column": 7,
-          "position": 161
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": " = {\n      addRenderCallback: jest.fn(),\n      start: jest.fn(),\n      stop: jest.fn(),\n      getScene: jest.fn(() => scene),\n      getCamera",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/resetTestUtils.ts",
-        "start": 71,
-        "end": 76,
-        "startLoc": {
-          "line": 71,
-          "column": 5,
-          "position": 630
-        },
-        "endLoc": {
-          "line": 76,
-          "column": 10,
-          "position": 686
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/SceneInteraction.test.ts",
-        "start": 20,
-        "end": 25,
-        "startLoc": {
-          "line": 20,
-          "column": 13,
-          "position": 136
-        },
-        "endLoc": {
-          "line": 25,
-          "column": 19,
-          "position": 192
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": "),\n      getCamera: jest.fn(() => ({})),\n      highlightSelection: jest.fn(),\n      flashCollision: jest.fn(),\n      attachVisualEffects: jest.fn(),\n      ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/interactionTestUtils.ts",
-        "start": 30,
-        "end": 35,
-        "startLoc": {
-          "line": 30,
-          "column": 2,
-          "position": 347
-        },
-        "endLoc": {
-          "line": 35,
-          "column": 7,
-          "position": 403
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/resetTestUtils.ts",
-        "start": 75,
-        "end": 80,
-        "startLoc": {
-          "line": 75,
-          "column": 6,
-          "position": 682
-        },
-        "endLoc": {
-          "line": 80,
-          "column": 5,
-          "position": 738
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": "\n\n  const { Studio: Fresh } = await import(\"@studio/Studio\");\n  const studio = new Fresh();\n  await studio.start();\n\n  function",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/helpers/interactionTestUtils.ts",
-        "start": 52,
-        "end": 58,
-        "startLoc": {
-          "line": 52,
-          "column": 2,
-          "position": 577
-        },
-        "endLoc": {
-          "line": 58,
-          "column": 9,
-          "position": 627
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/resetTestUtils.ts",
-        "start": 91,
-        "end": 97,
-        "startLoc": {
-          "line": 91,
-          "column": 67,
-          "position": 841
-        },
-        "endLoc": {
-          "line": 97,
-          "column": 6,
-          "position": 891
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": ", () => {\n  let world: World;\n  beforeEach(() => {\n    world = new World();\n  });\n\n  function makeEntity(i: number): Entity {\n    const e = new Entity();\n    e.addComponent(new Position",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/World.enriched-serialization.test.ts",
-        "start": 34,
-        "end": 42,
-        "startLoc": {
-          "line": 34,
-          "column": 68,
-          "position": 224
-        },
-        "endLoc": {
-          "line": 42,
-          "column": 9,
-          "position": 307
-        }
-      },
-      "secondFile": {
-        "name": "test/core/World.serialization.test.ts",
-        "start": 21,
-        "end": 29,
-        "startLoc": {
-          "line": 21,
-          "column": 42,
-          "position": 129
-        },
-        "endLoc": {
-          "line": 29,
-          "column": 13,
-          "position": 212
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ": 2 } },\n          ],\n        },\n      ],\n    };\n    const factories: Record<string, (d: any) => any> = {\n      Good",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/World.deserialize-negative.test.ts",
-        "start": 18,
-        "end": 24,
-        "startLoc": {
-          "line": 18,
-          "column": 2,
-          "position": 152
-        },
-        "endLoc": {
-          "line": 24,
-          "column": 5,
-          "position": 205
-        }
-      },
-      "secondFile": {
-        "name": "test/core/World.serialization-unknown-component.test.ts",
-        "start": 19,
-        "end": 25,
-        "startLoc": {
-          "line": 19,
-          "column": 2,
-          "position": 155
-        },
-        "endLoc": {
-          "line": 25,
-          "column": 4,
-          "position": 208
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ";\nimport { IUIManager } from \"@interfaces/IUIManager\";\nimport { Pane } from \"tweakpane\";\n\n// Mock Tweakpane\njest.mock(\"tweakpane\", () => ({\n  Pane: jest.fn(() => {",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/PropertyInspectorSystem.test.ts",
-        "start": 4,
-        "end": 10,
-        "startLoc": {
-          "line": 4,
-          "column": 31,
-          "position": 50
-        },
-        "endLoc": {
-          "line": 10,
-          "column": 2,
-          "position": 109
-        }
-      },
-      "secondFile": {
-        "name": "test/core/VisibilityOrchestrator.test.ts",
-        "start": 2,
-        "end": 8,
-        "startLoc": {
-          "line": 2,
-          "column": 31,
-          "position": 26
-        },
-        "endLoc": {
-          "line": 8,
-          "column": 2,
-          "position": 85
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": "\n      setupPluginSelection: jest.fn(),\n      setupApplicationSettings: jest.fn(),\n      setupSimulationControls: jest.fn(),\n      setupPhysicsSettings: jest.fn(),\n      setupDemoScenes: jest.fn(),\n    };\n    propertyInspectorSystem",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/PropertyInspectorSystem.test.ts",
-        "start": 48,
-        "end": 55,
-        "startLoc": {
-          "line": 48,
-          "column": 2,
-          "position": 447
-        },
-        "endLoc": {
-          "line": 55,
-          "column": 24,
-          "position": 508
-        }
-      },
-      "secondFile": {
-        "name": "test/core/VisibilityOrchestrator.test.ts",
-        "start": 23,
-        "end": 30,
-        "startLoc": {
-          "line": 23,
-          "column": 35,
-          "position": 225
-        },
-        "endLoc": {
-          "line": 30,
-          "column": 23,
-          "position": 286
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ";\nimport { IEntityCreationService } from \"@interfaces/IEntityCreationService\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\n\njest",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/ObjectCreationUI.test.ts",
-        "start": 3,
-        "end": 9,
-        "startLoc": {
-          "line": 3,
-          "column": 14,
-          "position": 37
-        },
-        "endLoc": {
-          "line": 9,
-          "column": 5,
-          "position": 92
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/entityCreationService.ts",
-        "start": 1,
-        "end": 10,
-        "startLoc": {
-          "line": 1,
-          "column": 15,
-          "position": 11
-        },
-        "endLoc": {
-          "line": 10,
-          "column": 4,
-          "position": 66
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": ".handlePointerDown({\n      clientX: 10,\n      clientY: 10,\n      target: {\n        getBoundingClientRect: () => ({\n          left: 0,\n          top: 0,\n          width: 100,\n          height: 50",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/InteractionSystem.selection.test.ts",
-        "start": 75,
-        "end": 83,
-        "startLoc": {
-          "line": 75,
-          "column": 7,
-          "position": 485
-        },
-        "endLoc": {
-          "line": 83,
-          "column": 3,
-          "position": 547
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/MousePicking.test.ts",
-        "start": 74,
-        "end": 82,
-        "startLoc": {
-          "line": 74,
-          "column": 2,
-          "position": 597
-        },
-        "endLoc": {
-          "line": 82,
-          "column": 4,
-          "position": 659
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 12,
-      "fragment": ",\n      target: {\n        getBoundingClientRect: () => ({\n          left: 0,\n          top: 0,\n          width: 100,\n          height: 50,\n        }),\n      },\n    });\n\n    expect(system",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/InteractionSystem.selection.test.ts",
-        "start": 77,
-        "end": 88,
-        "startLoc": {
-          "line": 77,
-          "column": 3,
-          "position": 502
-        },
-        "endLoc": {
-          "line": 88,
-          "column": 7,
-          "position": 568
-        }
-      },
-      "secondFile": {
-        "name": "test/core/InteractionSystem.selection.test.ts",
-        "start": 59,
-        "end": 70,
-        "startLoc": {
-          "line": 59,
-          "column": 3,
-          "position": 367
-        },
-        "endLoc": {
-          "line": 70,
-          "column": 12,
-          "position": 433
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": " },\n      position: { set: jest.fn() },\n    };\n    const scene = { children: [mesh] };\n    const graphics = {\n      getScene: jest.fn(() => scene),\n      getCamera: jest.fn(() => ({})),\n      getMesh: jest.fn((id: string) => (id === \"drag-ev\"",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/InteractionSystem.drag-events.test.ts",
-        "start": 15,
-        "end": 22,
-        "startLoc": {
-          "line": 15,
-          "column": 10,
-          "position": 88
-        },
-        "endLoc": {
-          "line": 22,
-          "column": 10,
-          "position": 201
-        }
-      },
-      "secondFile": {
-        "name": "test/core/InteractionSystem.drag.test.ts",
-        "start": 16,
-        "end": 23,
-        "startLoc": {
-          "line": 16,
-          "column": 10,
-          "position": 88
-        },
-        "endLoc": {
-          "line": 23,
-          "column": 10,
-          "position": 201
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 16,
-      "fragment": " ? mesh : undefined)),\n      highlightSelection: jest.fn(),\n    };\n    const raycaster = {\n      setFromCamera: jest.fn(),\n      intersectObjects: jest.fn(() => []),\n    };\n    const pointer = { set: jest.fn() };\n\n    const system = new InteractionSystem({\n      graphics: graphics as any,\n      eventBus,\n      raycaster: raycaster as any,\n      pointer: pointer as any,\n    });\n    ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/InteractionSystem.drag-events.test.ts",
-        "start": 22,
-        "end": 37,
-        "startLoc": {
-          "line": 22,
-          "column": 10,
-          "position": 202
-        },
-        "endLoc": {
-          "line": 37,
-          "column": 5,
-          "position": 348
-        }
-      },
-      "secondFile": {
-        "name": "test/core/InteractionSystem.drag.test.ts",
-        "start": 23,
-        "end": 39,
-        "startLoc": {
-          "line": 23,
-          "column": 10,
-          "position": 202
-        },
-        "endLoc": {
-          "line": 39,
-          "column": 1,
-          "position": 348
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": "\n\n// Mock Rapier's World for testing purposes\njest.mock(\"@dimforge/rapier3d-compat\", () => ({\n  World: jest.fn(() => ({\n    step: jest.fn(),\n  })),\n}));\n\n// Define a simple Component",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/core/ECS.test.ts",
-        "start": 5,
-        "end": 14,
-        "startLoc": {
-          "line": 5,
-          "column": 29,
-          "position": 72
-        },
-        "endLoc": {
-          "line": 14,
-          "column": 29,
-          "position": 130
-        }
-      },
-      "secondFile": {
-        "name": "test/core/RenderOrchestrator.test.ts",
-        "start": 5,
-        "end": 14,
-        "startLoc": {
-          "line": 5,
-          "column": 2,
-          "position": 64
-        },
-        "endLoc": {
-          "line": 14,
-          "column": 9,
-          "position": 122
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 13,
-      "fragment": ";\n});\n\njest.mock(\"three/examples/jsm/controls/OrbitControls\", () => ({\n  OrbitControls: jest.fn(() => ({\n    enableDamping: true,\n    dampingFactor: 0.05,\n    update: jest.fn(),\n    dispose: jest.fn(),\n  })),\n}));\n\n// Filter & aggregate noisy known warnings while preserving meaningful ones",
-      "tokens": 0,
-      "firstFile": {
-        "name": "test/setup.ts",
-        "start": 61,
-        "end": 73,
-        "startLoc": {
-          "line": 61,
-          "column": 10,
-          "position": 739
-        },
-        "endLoc": {
-          "line": 73,
-          "column": 76,
-          "position": 825
-        }
-      },
-      "secondFile": {
-        "name": "test/core/GraphicsManager.test.ts",
-        "start": 14,
-        "end": 26,
-        "startLoc": {
-          "line": 14,
-          "column": 2,
-          "position": 135
-        },
-        "endLoc": {
-          "line": 26,
-          "column": 9,
-          "position": 221
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": "\njest.mock(\"@core/GraphicsManager\", () => ({\n  GraphicsManager: jest.fn().mockImplementation(() => ({\n    addRenderCallback: jest.fn(),\n    start: jest.fn(),\n    stop: jest.fn(),\n    getScene",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
-        "start": 21,
-        "end": 27,
-        "startLoc": {
-          "line": 21,
-          "column": 48,
-          "position": 96
-        },
-        "endLoc": {
-          "line": 27,
-          "column": 9,
-          "position": 166
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/studioTestHarness.ts",
-        "start": 15,
-        "end": 21,
-        "startLoc": {
-          "line": 15,
-          "column": 65,
-          "position": 18
-        },
-        "endLoc": {
-          "line": 21,
-          "column": 10,
-          "position": 88
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": "),\n  })),\n}));\n\njest.mock(\"@core/PhysicsEngine\", () => ({\n  PhysicsEngine: jest.fn().mockImplementation(() => ({\n    init: jest.fn().mockResolvedValue(undefined),\n    isInitialized: jest.fn(() => true),\n    getWorld: jest.fn(() => ({\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
-        "start": 33,
-        "end": 42,
-        "startLoc": {
-          "line": 33,
-          "column": 2,
-          "position": 251
-        },
-        "endLoc": {
-          "line": 42,
-          "column": 1,
-          "position": 349
-        }
-      },
-      "secondFile": {
-        "name": "test/helpers/studioTestHarness.ts",
-        "start": 25,
-        "end": 10,
-        "startLoc": {
-          "line": 25,
-          "column": 2,
-          "position": 164
-        },
-        "endLoc": {
-          "line": 10,
-          "column": 2,
-          "position": 108
-        }
-      }
-    },
     {
       "format": "typescript",
       "lines": 7,
@@ -3789,12 +1397,12 @@
         "startLoc": {
           "line": 177,
           "column": 58,
-          "position": 1479
+          "position": 1481
         },
         "endLoc": {
           "line": 183,
           "column": 7,
-          "position": 1532
+          "position": 1534
         }
       },
       "secondFile": {
@@ -3815,145 +1423,145 @@
     },
     {
       "format": "typescript",
-      "lines": 9,
-      "fragment": ", 0);\n        const rotation = new Rotation(0, 0, 0, 1);\n        const physicsBody = new PhysicsBody(1.0, 0.5, 0.1);\n\n        entity.addComponent(position);\n        entity.addComponent(rotation);\n        entity.addComponent(physicsBody);\n\n        return",
+      "lines": 6,
+      "fragment": ", async () => {\n      await withRigidBodyHarness(() => {\n        const validator = new StatePersistenceValidator();\n\n        const entity = new Entity();\n        (entity as any).id = \"component-removal-entity\"",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
-        "start": 586,
-        "end": 594,
+        "start": 549,
+        "end": 554,
         "startLoc": {
-          "line": 586,
-          "column": 3,
-          "position": 5555
+          "line": 549,
+          "column": 39,
+          "position": 5199
         },
         "endLoc": {
-          "line": 594,
-          "column": 7,
-          "position": 5636
+          "line": 554,
+          "column": 27,
+          "position": 5264
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
-        "start": 325,
-        "end": 333,
+        "start": 505,
+        "end": 510,
         "startLoc": {
-          "line": 325,
-          "column": 4,
-          "position": 3031
-        },
-        "endLoc": {
-          "line": 333,
-          "column": 2,
-          "position": 3112
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": "\n      for (let frame = 0; frame < 10; frame++) {\n        (physicsSystem as any).execute([], 16);\n      }\n\n      // Pause (capture state to verify it doesn't change)",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
-        "start": 611,
-        "end": 616,
-        "startLoc": {
-          "line": 611,
-          "column": 18,
-          "position": 5787
-        },
-        "endLoc": {
-          "line": 616,
+          "line": 505,
           "column": 53,
-          "position": 5838
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
-        "start": 485,
-        "end": 490,
-        "startLoc": {
-          "line": 485,
-          "column": 21,
-          "position": 4667
+          "position": 4817
         },
         "endLoc": {
-          "line": 490,
-          "column": 27,
-          "position": 4718
+          "line": 510,
+          "column": 25,
+          "position": 4882
         }
       }
     },
     {
       "format": "typescript",
       "lines": 6,
-      "fragment": "\n      for (let frame = 0; frame < 10; frame++) {\n        (physicsSystem as any).execute([], 16);\n      }\n\n      const",
+      "fragment": "\n        for (let frame = 0; frame < 10; frame++) {\n          (physicsSystem as any).execute([], 16);\n        }\n\n        // Pause (capture state to verify it doesn't change)",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
-        "start": 619,
-        "end": 624,
+        "start": 633,
+        "end": 638,
         "startLoc": {
-          "line": 619,
+          "line": 633,
+          "column": 18,
+          "position": 5957
+        },
+        "endLoc": {
+          "line": 638,
+          "column": 53,
+          "position": 6008
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
+        "start": 493,
+        "end": 498,
+        "startLoc": {
+          "line": 493,
+          "column": 21,
+          "position": 4714
+        },
+        "endLoc": {
+          "line": 498,
+          "column": 27,
+          "position": 4765
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "\n        for (let frame = 0; frame < 10; frame++) {\n          (physicsSystem as any).execute([], 16);\n        }\n\n        const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
+        "start": 641,
+        "end": 646,
+        "startLoc": {
+          "line": 641,
           "column": 23,
-          "position": 5858
+          "position": 6028
         },
         "endLoc": {
-          "line": 624,
+          "line": 646,
           "column": 6,
-          "position": 5909
+          "position": 6079
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
-        "start": 485,
-        "end": 490,
+        "start": 493,
+        "end": 498,
         "startLoc": {
-          "line": 485,
+          "line": 493,
           "column": 21,
-          "position": 4667
+          "position": 4714
         },
         "endLoc": {
-          "line": 490,
+          "line": 498,
           "column": 27,
-          "position": 4718
+          "position": 4765
         }
       }
     },
     {
       "format": "typescript",
       "lines": 6,
-      "fragment": ";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport",
+      "fragment": ", async () => {\n      await withRigidBodyHarness(() => {\n        const validator = new StatePersistenceValidator();\n\n        const entity = new Entity();\n        (entity as any).id = \"validator-test-entity\"",
       "tokens": 0,
       "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 22,
-        "end": 27,
+        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
+        "start": 670,
+        "end": 675,
         "startLoc": {
-          "line": 22,
-          "column": 28,
-          "position": 13
+          "line": 670,
+          "column": 50,
+          "position": 6254
         },
         "endLoc": {
-          "line": 27,
-          "column": 7,
-          "position": 67
+          "line": 675,
+          "column": 24,
+          "position": 6319
         }
       },
       "secondFile": {
-        "name": "test/helpers/__tests__/rigidBodyFactories.test.ts",
-        "start": 1,
-        "end": 7,
+        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
+        "start": 505,
+        "end": 510,
         "startLoc": {
-          "line": 1,
-          "column": 15,
-          "position": 11
+          "line": 505,
+          "column": 53,
+          "position": 4817
         },
         "endLoc": {
-          "line": 7,
-          "column": 1,
-          "position": 65
+          "line": 510,
+          "column": 25,
+          "position": 4882
         }
       }
     },
@@ -3964,32 +1572,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 114,
-        "end": 122,
+        "start": 113,
+        "end": 121,
         "startLoc": {
-          "line": 114,
+          "line": 113,
           "column": 18,
-          "position": 863
+          "position": 873
         },
         "endLoc": {
-          "line": 122,
+          "line": 121,
           "column": 55,
-          "position": 926
+          "position": 936
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 103,
-        "end": 111,
+        "start": 102,
+        "end": 110,
         "startLoc": {
-          "line": 103,
+          "line": 102,
           "column": 18,
-          "position": 759
+          "position": 767
         },
         "endLoc": {
-          "line": 111,
+          "line": 110,
           "column": 51,
-          "position": 822
+          "position": 830
         }
       }
     },
@@ -4000,68 +1608,104 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 155,
-        "end": 163,
+        "start": 154,
+        "end": 162,
         "startLoc": {
-          "line": 155,
+          "line": 154,
           "column": 18,
-          "position": 1252
+          "position": 1270
         },
         "endLoc": {
-          "line": 163,
+          "line": 162,
           "column": 52,
-          "position": 1315
+          "position": 1333
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 144,
-        "end": 152,
+        "start": 143,
+        "end": 151,
         "startLoc": {
-          "line": 144,
+          "line": 143,
           "column": 18,
-          "position": 1147
+          "position": 1163
         },
         "endLoc": {
-          "line": 152,
+          "line": 151,
           "column": 48,
-          "position": 1210
+          "position": 1226
         }
       }
     },
     {
       "format": "typescript",
-      "lines": 10,
-      "fragment": "\nimport { Entity } from \"@core/Entity\";\nimport { ForcesQueue } from \"@plugins/rigid-body/components/ForcesQueue\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Velocity } from \"@plugins/rigid-body/components/Velocity\";\nimport { withRigidBodyHarness, type RigidBodyTestHarness } from \"test/helpers/rigidBodyDsl\";\n\n// Resource cleanup validator for memory and reference management",
+      "lines": 13,
+      "fragment": "\nimport { Entity } from \"@core/Entity\";\nimport { ForcesQueue } from \"@plugins/rigid-body/components/ForcesQueue\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Velocity } from \"@plugins/rigid-body/components/Velocity\";\nimport {\n  type RigidBodyTestHarness,\n  withRigidBodyHarness,\n} from \"../../../../../test/helpers/rigidBodyDsl\";\n\n// Resource cleanup validator for memory and reference management",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
         "start": 14,
-        "end": 23,
+        "end": 26,
         "startLoc": {
           "line": 14,
           "column": 4,
           "position": 1
         },
         "endLoc": {
-          "line": 23,
+          "line": 26,
           "column": 66,
-          "position": 99
+          "position": 102
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
         "start": 13,
-        "end": 22,
+        "end": 25,
         "startLoc": {
           "line": 13,
           "column": 4,
           "position": 1
         },
         "endLoc": {
-          "line": 22,
+          "line": 25,
           "column": 56,
-          "position": 99
+          "position": 102
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "\n          for (let frame = 0; frame < 10; frame++) {\n            (physicsSystem as any).execute([], 16);\n          }\n\n          // Remove all entities",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 245,
+        "end": 250,
+        "startLoc": {
+          "line": 245,
+          "column": 48,
+          "position": 1757
+        },
+        "endLoc": {
+          "line": 250,
+          "column": 23,
+          "position": 1808
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
+        "start": 342,
+        "end": 347,
+        "startLoc": {
+          "line": 342,
+          "column": 18,
+          "position": 3186
+        },
+        "endLoc": {
+          "line": 347,
+          "column": 32,
+          "position": 3237
         }
       }
     },
@@ -4072,104 +1716,104 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 300,
-        "end": 308,
+        "start": 311,
+        "end": 319,
         "startLoc": {
-          "line": 300,
+          "line": 311,
           "column": 2,
-          "position": 2346
+          "position": 2385
         },
         "endLoc": {
-          "line": 308,
+          "line": 319,
           "column": 47,
-          "position": 2428
+          "position": 2467
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 283,
-        "end": 291,
+        "start": 294,
+        "end": 302,
         "startLoc": {
-          "line": 283,
+          "line": 294,
           "column": 2,
-          "position": 2187
+          "position": 2226
         },
         "endLoc": {
-          "line": 291,
+          "line": 302,
           "column": 35,
-          "position": 2269
+          "position": 2308
         }
       }
     },
     {
       "format": "typescript",
       "lines": 7,
-      "fragment": ", () => {\n      withRigidBodyHarness(({ world, eventBus, adapter }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const entity1 = validator.createTestEntity(\"collision-cleanup-1\"",
+      "fragment": ", async () => {\n      await withRigidBodyHarness(({ world, eventBus, adapter }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const entity1 = validator.createTestEntity(\"collision-cleanup-1\"",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 320,
-        "end": 326,
+        "start": 331,
+        "end": 337,
         "startLoc": {
-          "line": 320,
+          "line": 331,
           "column": 62,
-          "position": 2523
+          "position": 2562
         },
         "endLoc": {
-          "line": 326,
+          "line": 337,
           "column": 22,
-          "position": 2594
+          "position": 2637
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 265,
-        "end": 271,
+        "start": 276,
+        "end": 282,
         "startLoc": {
-          "line": 265,
+          "line": 276,
           "column": 61,
-          "position": 1978
+          "position": 2013
         },
         "endLoc": {
-          "line": 271,
+          "line": 282,
           "column": 17,
-          "position": 2049
+          "position": 2088
         }
       }
     },
     {
       "format": "typescript",
       "lines": 7,
-      "fragment": ", () => {\n      withRigidBodyHarness(({ world, eventBus, adapter }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const entity",
+      "fragment": ", async () => {\n      await withRigidBodyHarness(({ world, eventBus, adapter }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const entity",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 364,
-        "end": 370,
+        "start": 375,
+        "end": 381,
         "startLoc": {
-          "line": 364,
+          "line": 375,
           "column": 48,
-          "position": 2939
+          "position": 2982
         },
         "endLoc": {
-          "line": 370,
+          "line": 381,
           "column": 7,
-          "position": 3002
+          "position": 3049
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 265,
-        "end": 271,
+        "start": 276,
+        "end": 282,
         "startLoc": {
-          "line": 265,
+          "line": 276,
           "column": 61,
-          "position": 1978
+          "position": 2013
         },
         "endLoc": {
-          "line": 271,
+          "line": 282,
           "column": 8,
-          "position": 2041
+          "position": 2080
         }
       }
     },
@@ -4180,228 +1824,228 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 373,
-        "end": 379,
+        "start": 384,
+        "end": 390,
         "startLoc": {
-          "line": 373,
+          "line": 384,
           "column": 12,
-          "position": 3048
+          "position": 3095
         },
         "endLoc": {
-          "line": 379,
+          "line": 390,
           "column": 1,
-          "position": 3110
+          "position": 3157
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
-        "start": 389,
-        "end": 394,
+        "start": 392,
+        "end": 397,
         "startLoc": {
-          "line": 389,
+          "line": 392,
           "column": 2,
-          "position": 3747
+          "position": 3753
         },
         "endLoc": {
-          "line": 394,
+          "line": 397,
           "column": 9,
-          "position": 3809
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": ", () => {\n      withRigidBodyHarness(({ world, eventBus, physicsSystem, adapter }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const entities: Entity[] = [];\n\n        // Create entities and simulate event subscriptions",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 400,
-        "end": 408,
-        "startLoc": {
-          "line": 400,
-          "column": 54,
-          "position": 3279
-        },
-        "endLoc": {
-          "line": 408,
-          "column": 52,
-          "position": 3360
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 219,
-        "end": 227,
-        "startLoc": {
-          "line": 219,
-          "column": 54,
-          "position": 1562
-        },
-        "endLoc": {
-          "line": 227,
-          "column": 44,
-          "position": 1643
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ", () => {\n      withRigidBodyHarness(({ world, eventBus, physicsSystem }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const iterations",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 488,
-        "end": 494,
-        "startLoc": {
-          "line": 488,
-          "column": 68,
-          "position": 4087
-        },
-        "endLoc": {
-          "line": 494,
-          "column": 11,
-          "position": 4150
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 443,
-        "end": 449,
-        "startLoc": {
-          "line": 443,
-          "column": 67,
-          "position": 3685
-        },
-        "endLoc": {
-          "line": 449,
-          "column": 7,
-          "position": 3748
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": ", () => {\n      withRigidBodyHarness(({ world, eventBus, physicsSystem, adapter }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const entities: Entity[] = [];\n\n        // Create entities with various component types",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 550,
-        "end": 558,
-        "startLoc": {
-          "line": 550,
-          "column": 51,
-          "position": 4675
-        },
-        "endLoc": {
-          "line": 558,
-          "column": 48,
-          "position": 4756
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 219,
-        "end": 227,
-        "startLoc": {
-          "line": 219,
-          "column": 54,
-          "position": 1562
-        },
-        "endLoc": {
-          "line": 227,
-          "column": 44,
-          "position": 1643
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": "\n        const baselineResult = validator.validateBaseline(world, eventBus);\n        expect(baselineResult.entityCountBaseline).toBe(true);\n        expect(baselineResult.entityCountDelta).toBe(0);\n      });\n    });\n  ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 598,
-        "end": 604,
-        "startLoc": {
-          "line": 598,
-          "column": 33,
-          "position": 5138
-        },
-        "endLoc": {
-          "line": 604,
-          "column": 3,
-          "position": 5195
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 212,
-        "end": 219,
-        "startLoc": {
-          "line": 212,
-          "column": 33,
-          "position": 1500
-        },
-        "endLoc": {
-          "line": 219,
-          "column": 1,
-          "position": 1557
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": ", () => {\n      withRigidBodyHarness(({ world, eventBus }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 607,
-        "end": 613,
-        "startLoc": {
-          "line": 607,
-          "column": 51,
-          "position": 5218
-        },
-        "endLoc": {
-          "line": 613,
-          "column": 6,
-          "position": 5276
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 188,
-        "end": 194,
-        "startLoc": {
-          "line": 188,
-          "column": 47,
-          "position": 1274
-        },
-        "endLoc": {
-          "line": 194,
-          "column": 22,
-          "position": 1332
+          "position": 3815
         }
       }
     },
     {
       "format": "typescript",
       "lines": 10,
-      "fragment": "\nimport { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { PhysicsQueryAdapter } from \"@plugins/rigid-body/physics/PhysicsQueryAdapter\";\nimport { PhysicsSystem } from \"@plugins/rigid-body/systems/PhysicsSystem\";\nimport",
+      "fragment": ", async () => {\n      await withRigidBodyHarness(\n        ({ world, eventBus, physicsSystem, adapter }) => {\n          // Create validator and establish baseline\n          const validator = new ResourceCleanupValidator();\n          validator.establishBaseline(world, eventBus);\n\n          const entities: Entity[] = [];\n\n          // Create entities and simulate event subscriptions",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 413,
+        "end": 422,
+        "startLoc": {
+          "line": 413,
+          "column": 54,
+          "position": 3331
+        },
+        "endLoc": {
+          "line": 422,
+          "column": 52,
+          "position": 3418
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 228,
+        "end": 237,
+        "startLoc": {
+          "line": 228,
+          "column": 54,
+          "position": 1588
+        },
+        "endLoc": {
+          "line": 237,
+          "column": 44,
+          "position": 1675
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", async () => {\n      await withRigidBodyHarness(({ world, eventBus, physicsSystem }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const iterations",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 505,
+        "end": 511,
+        "startLoc": {
+          "line": 505,
+          "column": 68,
+          "position": 4157
+        },
+        "endLoc": {
+          "line": 511,
+          "column": 11,
+          "position": 4224
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 460,
+        "end": 466,
+        "startLoc": {
+          "line": 460,
+          "column": 67,
+          "position": 3751
+        },
+        "endLoc": {
+          "line": 466,
+          "column": 7,
+          "position": 3818
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ", async () => {\n      await withRigidBodyHarness(\n        ({ world, eventBus, physicsSystem, adapter }) => {\n          // Create validator and establish baseline\n          const validator = new ResourceCleanupValidator();\n          validator.establishBaseline(world, eventBus);\n\n          const entities: Entity[] = [];\n\n          // Create entities with various component types",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 567,
+        "end": 576,
+        "startLoc": {
+          "line": 567,
+          "column": 51,
+          "position": 4749
+        },
+        "endLoc": {
+          "line": 576,
+          "column": 48,
+          "position": 4836
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 228,
+        "end": 237,
+        "startLoc": {
+          "line": 228,
+          "column": 54,
+          "position": 1588
+        },
+        "endLoc": {
+          "line": 237,
+          "column": 44,
+          "position": 1675
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "await withRigidBodyHarness(({ world, eventBus }) => {\n        // Create validator and establish baseline\n        const validator = new ResourceCleanupValidator();\n        validator.establishBaseline(world, eventBus);\n\n        const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 629,
+        "end": 634,
+        "startLoc": {
+          "line": 629,
+          "column": 7,
+          "position": 5318
+        },
+        "endLoc": {
+          "line": 634,
+          "column": 6,
+          "position": 5368
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 198,
+        "end": 203,
+        "startLoc": {
+          "line": 198,
+          "column": 2,
+          "position": 1308
+        },
+        "endLoc": {
+          "line": 203,
+          "column": 22,
+          "position": 1358
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "\nimport { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
         "start": 11,
-        "end": 20,
+        "end": 17,
         "startLoc": {
           "line": 11,
           "column": 4,
           "position": 1
+        },
+        "endLoc": {
+          "line": 17,
+          "column": 9,
+          "position": 71
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
+        "start": 12,
+        "end": 18,
+        "startLoc": {
+          "line": 12,
+          "column": 1,
+          "position": 2
+        },
+        "endLoc": {
+          "line": 18,
+          "column": 25,
+          "position": 72
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { PhysicsQueryAdapter } from \"@plugins/rigid-body/physics/PhysicsQueryAdapter\";\nimport { PhysicsSystem } from \"@plugins/rigid-body/systems/PhysicsSystem\";\nimport",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
+        "start": 13,
+        "end": 20,
+        "startLoc": {
+          "line": 13,
+          "column": 15,
+          "position": 26
         },
         "endLoc": {
           "line": 20,
@@ -4410,13 +2054,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
-        "start": 12,
+        "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
+        "start": 22,
         "end": 29,
         "startLoc": {
-          "line": 12,
-          "column": 1,
-          "position": 2
+          "line": 22,
+          "column": 28,
+          "position": 13
         },
         "endLoc": {
           "line": 29,
@@ -4447,17 +2091,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 36,
-        "end": 43,
+        "start": 34,
+        "end": 41,
         "startLoc": {
-          "line": 36,
+          "line": 34,
           "column": 44,
-          "position": 130
+          "position": 129
         },
         "endLoc": {
-          "line": 43,
+          "line": 41,
           "column": 1,
-          "position": 184
+          "position": 183
         }
       }
     },
@@ -4483,17 +2127,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 43,
-        "end": 56,
+        "start": 41,
+        "end": 54,
         "startLoc": {
-          "line": 43,
+          "line": 41,
           "column": 2,
-          "position": 194
+          "position": 193
         },
         "endLoc": {
-          "line": 56,
+          "line": 54,
           "column": 5,
-          "position": 324
+          "position": 323
         }
       }
     },
@@ -4519,17 +2163,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 57,
-        "end": 70,
+        "start": 55,
+        "end": 68,
         "startLoc": {
-          "line": 57,
+          "line": 55,
           "column": 2,
-          "position": 339
+          "position": 338
         },
         "endLoc": {
-          "line": 70,
+          "line": 68,
           "column": 9,
-          "position": 418
+          "position": 417
         }
       }
     },
@@ -4545,12 +2189,12 @@
         "startLoc": {
           "line": 144,
           "column": 3,
-          "position": 1027
+          "position": 1031
         },
         "endLoc": {
           "line": 150,
           "column": 2,
-          "position": 1089
+          "position": 1093
         }
       },
       "secondFile": {
@@ -4560,12 +2204,12 @@
         "startLoc": {
           "line": 114,
           "column": 3,
-          "position": 791
+          "position": 793
         },
         "endLoc": {
           "line": 120,
           "column": 16,
-          "position": 853
+          "position": 855
         }
       }
     },
@@ -4581,12 +2225,12 @@
         "startLoc": {
           "line": 319,
           "column": 2,
-          "position": 2696
+          "position": 2706
         },
         "endLoc": {
           "line": 329,
           "column": 54,
-          "position": 2756
+          "position": 2766
         }
       },
       "secondFile": {
@@ -4596,12 +2240,12 @@
         "startLoc": {
           "line": 295,
           "column": 2,
-          "position": 2409
+          "position": 2419
         },
         "endLoc": {
           "line": 305,
           "column": 78,
-          "position": 2469
+          "position": 2479
         }
       }
     },
@@ -4700,16 +2344,16 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
         "start": 67,
-        "end": 63,
+        "end": 61,
         "startLoc": {
           "line": 67,
           "column": 21,
           "position": 436
         },
         "endLoc": {
-          "line": 63,
+          "line": 61,
           "column": 1,
-          "position": 378
+          "position": 377
         }
       }
     },
@@ -4771,17 +2415,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 46,
-        "end": 51,
+        "start": 44,
+        "end": 49,
         "startLoc": {
-          "line": 46,
+          "line": 44,
           "column": 2,
-          "position": 227
+          "position": 226
         },
         "endLoc": {
-          "line": 51,
+          "line": 49,
           "column": 6,
-          "position": 281
+          "position": 280
         }
       }
     },
@@ -5013,12 +2657,12 @@
         "startLoc": {
           "line": 318,
           "column": 51,
-          "position": 2237
+          "position": 2243
         },
         "endLoc": {
           "line": 329,
           "column": 5,
-          "position": 2314
+          "position": 2320
         }
       },
       "secondFile": {
@@ -5028,12 +2672,12 @@
         "startLoc": {
           "line": 262,
           "column": 34,
-          "position": 1814
+          "position": 1816
         },
         "endLoc": {
           "line": 274,
           "column": 1,
-          "position": 1891
+          "position": 1893
         }
       }
     },
@@ -5049,12 +2693,12 @@
         "startLoc": {
           "line": 348,
           "column": 35,
-          "position": 2490
+          "position": 2498
         },
         "endLoc": {
           "line": 357,
           "column": 41,
-          "position": 2544
+          "position": 2552
         }
       },
       "secondFile": {
@@ -5064,12 +2708,12 @@
         "startLoc": {
           "line": 262,
           "column": 34,
-          "position": 1814
+          "position": 1816
         },
         "endLoc": {
           "line": 271,
           "column": 7,
-          "position": 1868
+          "position": 1870
         }
       }
     },
@@ -5085,12 +2729,12 @@
         "startLoc": {
           "line": 370,
           "column": 2,
-          "position": 2680
+          "position": 2690
         },
         "endLoc": {
           "line": 375,
           "column": 21,
-          "position": 2733
+          "position": 2743
         }
       },
       "secondFile": {
@@ -5100,12 +2744,12 @@
         "startLoc": {
           "line": 309,
           "column": 4,
-          "position": 2166
+          "position": 2172
         },
         "endLoc": {
           "line": 314,
           "column": 18,
-          "position": 2219
+          "position": 2225
         }
       }
     },
@@ -5121,12 +2765,12 @@
         "startLoc": {
           "line": 396,
           "column": 2,
-          "position": 2908
+          "position": 2920
         },
         "endLoc": {
           "line": 403,
           "column": 61,
-          "position": 2971
+          "position": 2983
         }
       },
       "secondFile": {
@@ -5136,12 +2780,12 @@
         "startLoc": {
           "line": 370,
           "column": 2,
-          "position": 2677
+          "position": 2687
         },
         "endLoc": {
           "line": 377,
           "column": 58,
-          "position": 2740
+          "position": 2750
         }
       }
     },
@@ -5157,12 +2801,12 @@
         "startLoc": {
           "line": 511,
           "column": 57,
-          "position": 3884
+          "position": 3900
         },
         "endLoc": {
           "line": 523,
           "column": 45,
-          "position": 3963
+          "position": 3979
         }
       },
       "secondFile": {
@@ -5172,48 +2816,48 @@
         "startLoc": {
           "line": 262,
           "column": 34,
-          "position": 1814
+          "position": 1816
         },
         "endLoc": {
           "line": 274,
           "column": 63,
-          "position": 1893
+          "position": 1895
         }
       }
     },
     {
       "format": "typescript",
-      "lines": 6,
-      "fragment": ", z: 0 },\n          rotation: { x: 0, y: 0, z: 0, w: 1 },\n        },\n      ]);\n\n      // Update physics with fixed timestep",
+      "lines": 10,
+      "fragment": "\n        adapter.setActiveBodies([\n          {\n            entityId: entity1.id,\n            translation: { x: 0, y: 0, z: 0 },\n            rotation: { x: 0, y: 0, z: 0, w: 1 },\n          },\n          {\n            entityId: entity2.id,\n            translation: { x: 1",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/EndToEndScenario.test.ts",
-        "start": 250,
-        "end": 255,
+        "start": 189,
+        "end": 198,
         "startLoc": {
-          "line": 250,
-          "column": 2,
-          "position": 2430
+          "line": 189,
+          "column": 40,
+          "position": 1757
         },
         "endLoc": {
-          "line": 255,
-          "column": 38,
-          "position": 2483
+          "line": 198,
+          "column": 2,
+          "position": 1860
         }
       },
       "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 231,
-        "end": 236,
+        "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
+        "start": 288,
+        "end": 297,
         "startLoc": {
-          "line": 231,
-          "column": 3,
-          "position": 2010
+          "line": 288,
+          "column": 35,
+          "position": 2145
         },
         "endLoc": {
-          "line": 236,
-          "column": 7,
-          "position": 2063
+          "line": 297,
+          "column": 3,
+          "position": 2248
         }
       }
     },
@@ -5275,12 +2919,12 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 36,
+        "start": 34,
         "end": 57,
         "startLoc": {
-          "line": 36,
+          "line": 34,
           "column": 44,
-          "position": 130
+          "position": 129
         },
         "endLoc": {
           "line": 57,
@@ -5327,37 +2971,37 @@
     },
     {
       "format": "typescript",
-      "lines": 7,
-      "fragment": ".id,\n          translation: { x: 0, y: position.y, z: 0 },\n          rotation: { x: 0, y: 0, z: 0, w: 1 },\n        },\n      ]);\n\n      // Update physics system with fixed timestep",
+      "lines": 6,
+      "fragment": ", z: 0 },\n          rotation: { x: 0, y: 0, z: 0, w: 1 },\n        },\n      ]);\n\n      // Update physics system with fixed timestep",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/DeterministicGravity.test.ts",
-        "start": 140,
+        "start": 141,
         "end": 146,
         "startLoc": {
-          "line": 140,
-          "column": 7,
-          "position": 1052
+          "line": 141,
+          "column": 2,
+          "position": 1076
         },
         "endLoc": {
           "line": 146,
           "column": 45,
-          "position": 1127
+          "position": 1129
         }
       },
       "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/EndToEndScenario.test.ts",
-        "start": 249,
-        "end": 236,
+        "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
+        "start": 230,
+        "end": 235,
         "startLoc": {
-          "line": 249,
-          "column": 8,
-          "position": 2408
+          "line": 230,
+          "column": 3,
+          "position": 2038
         },
         "endLoc": {
-          "line": 236,
+          "line": 235,
           "column": 7,
-          "position": 2063
+          "position": 2091
         }
       }
     },
@@ -5373,27 +3017,27 @@
         "startLoc": {
           "line": 200,
           "column": 2,
-          "position": 1596
+          "position": 1600
         },
         "endLoc": {
           "line": 205,
           "column": 2,
-          "position": 1649
+          "position": 1653
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/ResourceCleanup.test.ts",
-        "start": 286,
-        "end": 291,
+        "start": 297,
+        "end": 302,
         "startLoc": {
-          "line": 286,
+          "line": 297,
           "column": 2,
-          "position": 2216
+          "position": 2255
         },
         "endLoc": {
-          "line": 291,
+          "line": 302,
           "column": 35,
-          "position": 2269
+          "position": 2308
         }
       }
     },
@@ -5409,27 +3053,27 @@
         "startLoc": {
           "line": 364,
           "column": 2,
-          "position": 3214
+          "position": 3222
         },
         "endLoc": {
           "line": 369,
           "column": 40,
-          "position": 3267
+          "position": 3275
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 231,
-        "end": 236,
+        "start": 230,
+        "end": 235,
         "startLoc": {
-          "line": 231,
+          "line": 230,
           "column": 3,
-          "position": 2010
+          "position": 2038
         },
         "endLoc": {
-          "line": 236,
+          "line": 235,
           "column": 7,
-          "position": 2063
+          "position": 2091
         }
       }
     },
@@ -5528,23 +3172,23 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
         "start": 67,
-        "end": 68,
+        "end": 66,
         "startLoc": {
           "line": 67,
           "column": 21,
           "position": 436
         },
         "endLoc": {
-          "line": 68,
+          "line": 66,
           "column": 3,
-          "position": 411
+          "position": 410
         }
       }
     },
     {
       "format": "typescript",
       "lines": 7,
-      "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0, 10, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    entity.addComponent(new PhysicsBody(1.0, 0.5, 0.1));\n\n    // Debug flags disabled",
+      "fragment": ", async () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0, 10, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    entity.addComponent(new PhysicsBody(1.0, 0.5, 0.1));\n\n    // Debug flags disabled",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/DebugGating.test.ts",
@@ -5553,12 +3197,12 @@
         "startLoc": {
           "line": 185,
           "column": 62,
-          "position": 1624
+          "position": 1628
         },
         "endLoc": {
           "line": 191,
           "column": 24,
-          "position": 1712
+          "position": 1718
         }
       },
       "secondFile": {
@@ -5573,7 +3217,7 @@
         "endLoc": {
           "line": 112,
           "column": 34,
-          "position": 973
+          "position": 975
         }
       }
     },
@@ -5589,12 +3233,12 @@
         "startLoc": {
           "line": 228,
           "column": 39,
-          "position": 2054
+          "position": 2062
         },
         "endLoc": {
           "line": 238,
           "column": 34,
-          "position": 2127
+          "position": 2135
         }
       },
       "secondFile": {
@@ -5604,12 +3248,12 @@
         "startLoc": {
           "line": 191,
           "column": 24,
-          "position": 1713
+          "position": 1719
         },
         "endLoc": {
           "line": 201,
           "column": 32,
-          "position": 1786
+          "position": 1792
         }
       }
     },
@@ -5625,12 +3269,12 @@
         "startLoc": {
           "line": 270,
           "column": 23,
-          "position": 2470
+          "position": 2480
         },
         "endLoc": {
           "line": 279,
           "column": 23,
-          "position": 2520
+          "position": 2530
         }
       },
       "secondFile": {
@@ -5640,12 +3284,12 @@
         "startLoc": {
           "line": 150,
           "column": 2,
-          "position": 1316
+          "position": 1320
         },
         "endLoc": {
           "line": 159,
           "column": 53,
-          "position": 1366
+          "position": 1370
         }
       }
     },
@@ -5661,12 +3305,12 @@
         "startLoc": {
           "line": 295,
           "column": 1,
-          "position": 2721
+          "position": 2733
         },
         "endLoc": {
           "line": 303,
           "column": 22,
-          "position": 2772
+          "position": 2784
         }
       },
       "secondFile": {
@@ -5676,12 +3320,12 @@
         "startLoc": {
           "line": 146,
           "column": 28,
-          "position": 1282
+          "position": 1286
         },
         "endLoc": {
           "line": 154,
           "column": 9,
-          "position": 1333
+          "position": 1337
         }
       }
     },
@@ -5743,12 +3387,12 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 36,
+        "start": 34,
         "end": 100,
         "startLoc": {
-          "line": 36,
+          "line": 34,
           "column": 44,
-          "position": 130
+          "position": 129
         },
         "endLoc": {
           "line": 100,
@@ -5769,12 +3413,12 @@
         "startLoc": {
           "line": 140,
           "column": 9,
-          "position": 1309
+          "position": 1313
         },
         "endLoc": {
           "line": 148,
           "column": 66,
-          "position": 1367
+          "position": 1371
         }
       },
       "secondFile": {
@@ -5784,12 +3428,12 @@
         "startLoc": {
           "line": 75,
           "column": 2,
-          "position": 602
+          "position": 604
         },
         "endLoc": {
           "line": 83,
           "column": 70,
-          "position": 660
+          "position": 662
         }
       }
     },
@@ -5805,12 +3449,12 @@
         "startLoc": {
           "line": 152,
           "column": 58,
-          "position": 1447
+          "position": 1451
         },
         "endLoc": {
           "line": 158,
           "column": 9,
-          "position": 1499
+          "position": 1503
         }
       },
       "secondFile": {
@@ -5820,12 +3464,12 @@
         "startLoc": {
           "line": 255,
           "column": 2,
-          "position": 2021
+          "position": 2031
         },
         "endLoc": {
           "line": 261,
           "column": 7,
-          "position": 2073
+          "position": 2083
         }
       }
     },
@@ -5841,12 +3485,12 @@
         "startLoc": {
           "line": 277,
           "column": 41,
-          "position": 2688
+          "position": 2696
         },
         "endLoc": {
           "line": 292,
           "column": 34,
-          "position": 2839
+          "position": 2847
         }
       },
       "secondFile": {
@@ -5856,19 +3500,19 @@
         "startLoc": {
           "line": 65,
           "column": 2,
-          "position": 501
+          "position": 503
         },
         "endLoc": {
           "line": 83,
           "column": 70,
-          "position": 660
+          "position": 662
         }
       }
     },
     {
       "format": "typescript",
       "lines": 10,
-      "fragment": "\nimport { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { ForcesQueue } from \"@plugins/rigid-body/components/ForcesQueue\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Velocity } from \"@plugins/rigid-body/components/Velocity\";\nimport { PhysicsQueryAdapter",
+      "fragment": "\nimport { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { ForcesQueue } from \"@plugins/rigid-body/components/ForcesQueue\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Velocity } from \"@plugins/rigid-body/components/Velocity\";\nimport { ",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
@@ -5881,23 +3525,23 @@
         },
         "endLoc": {
           "line": 24,
-          "column": 20,
-          "position": 110
+          "column": 2,
+          "position": 109
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/MassConsistency.test.ts",
         "start": 12,
-        "end": 20,
+        "end": 21,
         "startLoc": {
           "line": 12,
           "column": 4,
           "position": 1
         },
         "endLoc": {
-          "line": 20,
-          "column": 21,
-          "position": 84
+          "line": 21,
+          "column": 1,
+          "position": 83
         }
       }
     },
@@ -5985,12 +3629,12 @@
         "startLoc": {
           "line": 236,
           "column": 2,
-          "position": 2350
+          "position": 2366
         },
         "endLoc": {
           "line": 241,
           "column": 7,
-          "position": 2413
+          "position": 2429
         }
       },
       "secondFile": {
@@ -6000,12 +3644,12 @@
         "startLoc": {
           "line": 197,
           "column": 2,
-          "position": 1857
+          "position": 1869
         },
         "endLoc": {
           "line": 202,
           "column": 9,
-          "position": 1920
+          "position": 1932
         }
       }
     },
@@ -6021,12 +3665,12 @@
         "startLoc": {
           "line": 285,
           "column": 55,
-          "position": 2965
+          "position": 2985
         },
         "endLoc": {
           "line": 293,
           "column": 28,
-          "position": 3023
+          "position": 3043
         }
       },
       "secondFile": {
@@ -6036,12 +3680,12 @@
         "startLoc": {
           "line": 237,
           "column": 2,
-          "position": 2372
+          "position": 2388
         },
         "endLoc": {
           "line": 245,
           "column": 28,
-          "position": 2430
+          "position": 2446
         }
       }
     },
@@ -6057,12 +3701,12 @@
         "startLoc": {
           "line": 403,
           "column": 2,
-          "position": 4481
+          "position": 4509
         },
         "endLoc": {
           "line": 408,
           "column": 51,
-          "position": 4537
+          "position": 4565
         }
       },
       "secondFile": {
@@ -6072,12 +3716,12 @@
         "startLoc": {
           "line": 379,
           "column": 50,
-          "position": 4157
+          "position": 4183
         },
         "endLoc": {
           "line": 384,
           "column": 59,
-          "position": 4213
+          "position": 4239
         }
       }
     },
@@ -6093,12 +3737,12 @@
         "startLoc": {
           "line": 486,
           "column": 7,
-          "position": 5274
+          "position": 5308
         },
         "endLoc": {
           "line": 494,
           "column": 26,
-          "position": 5341
+          "position": 5375
         }
       },
       "secondFile": {
@@ -6108,19 +3752,19 @@
         "startLoc": {
           "line": 474,
           "column": 2,
-          "position": 5162
+          "position": 5194
         },
         "endLoc": {
           "line": 482,
           "column": 36,
-          "position": 5229
+          "position": 5261
         }
       }
     },
     {
       "format": "typescript",
       "lines": 6,
-      "fragment": ", () => {\n      const entity = createRigidBodyEntity(world as any, {\n        position: { x: 0, y: 0, z: 0 },\n      });\n\n",
+      "fragment": ", async () => {\n      const entity = createRigidBodyEntity(world as any, {\n        position: { x: 0, y: 0, z: 0 },\n      });\n\n",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
@@ -6129,12 +3773,12 @@
         "startLoc": {
           "line": 494,
           "column": 26,
-          "position": 5342
+          "position": 5376
         },
         "endLoc": {
           "line": 499,
           "column": 1,
-          "position": 5400
+          "position": 5436
         }
       },
       "secondFile": {
@@ -6144,19 +3788,19 @@
         "startLoc": {
           "line": 246,
           "column": 32,
-          "position": 2444
+          "position": 2460
         },
         "endLoc": {
           "line": 250,
           "column": 7,
-          "position": 2502
+          "position": 2520
         }
       }
     },
     {
       "format": "typescript",
       "lines": 9,
-      "fragment": ", () => {\n      const entity = createRigidBodyEntity(world as any, {\n        position: { x: 0, y: 0, z: 0 },\n      });\n\n      (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n      expect(() => {\n        (physicsSystem as any).execute([], -",
+      "fragment": ", async () => {\n      const entity = createRigidBodyEntity(world as any, {\n        position: { x: 0, y: 0, z: 0 },\n      });\n\n      (world.getEntities as jest.Mock).mockReturnValue([entity]);\n\n      expect(() => {\n        (physicsSystem as any).execute([], -",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/BoundaryConditions.test.ts",
@@ -6165,12 +3809,12 @@
         "startLoc": {
           "line": 507,
           "column": 30,
-          "position": 5488
+          "position": 5524
         },
         "endLoc": {
           "line": 515,
           "column": 2,
-          "position": 5594
+          "position": 5632
         }
       },
       "secondFile": {
@@ -6180,12 +3824,12 @@
         "startLoc": {
           "line": 246,
           "column": 32,
-          "position": 2444
+          "position": 2460
         },
         "endLoc": {
           "line": 502,
           "column": 2,
-          "position": 5448
+          "position": 5484
         }
       }
     },
@@ -6284,16 +3928,16 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
         "start": 67,
-        "end": 57,
+        "end": 55,
         "startLoc": {
           "line": 67,
           "column": 21,
           "position": 436
         },
         "endLoc": {
-          "line": 57,
+          "line": 55,
           "column": 2,
-          "position": 339
+          "position": 338
         }
       }
     },
@@ -6320,16 +3964,16 @@
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/PerformanceThreshold.test.ts",
         "start": 86,
-        "end": 68,
+        "end": 66,
         "startLoc": {
           "line": 86,
           "column": 57,
           "position": 601
         },
         "endLoc": {
-          "line": 68,
+          "line": 66,
           "column": 3,
-          "position": 411
+          "position": 410
         }
       }
     },
@@ -6345,12 +3989,12 @@
         "startLoc": {
           "line": 109,
           "column": 3,
-          "position": 857
+          "position": 859
         },
         "endLoc": {
           "line": 114,
           "column": 6,
-          "position": 917
+          "position": 919
         }
       },
       "secondFile": {
@@ -6360,12 +4004,12 @@
         "startLoc": {
           "line": 126,
           "column": 3,
-          "position": 1112
+          "position": 1116
         },
         "endLoc": {
           "line": 131,
           "column": 64,
-          "position": 1172
+          "position": 1176
         }
       }
     },
@@ -6381,27 +4025,27 @@
         "startLoc": {
           "line": 172,
           "column": 56,
-          "position": 1590
+          "position": 1592
         },
         "endLoc": {
           "line": 178,
           "column": 32,
-          "position": 1653
+          "position": 1655
         }
       },
       "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/EndToEndScenario.test.ts",
-        "start": 102,
+        "name": "src/plugins/rigid-body/__tests__/validation/AllocationDiscipline.test.ts",
+        "start": 139,
         "end": 145,
         "startLoc": {
-          "line": 102,
-          "column": 18,
-          "position": 1047
+          "line": 139,
+          "column": 2,
+          "position": 1228
         },
         "endLoc": {
           "line": 145,
           "column": 43,
-          "position": 1289
+          "position": 1291
         }
       }
     },
@@ -6417,12 +4061,12 @@
         "startLoc": {
           "line": 196,
           "column": 9,
-          "position": 1855
+          "position": 1859
         },
         "endLoc": {
           "line": 204,
           "column": 29,
-          "position": 1910
+          "position": 1914
         }
       },
       "secondFile": {
@@ -6432,12 +4076,12 @@
         "startLoc": {
           "line": 121,
           "column": 9,
-          "position": 1028
+          "position": 1030
         },
         "endLoc": {
           "line": 129,
           "column": 35,
-          "position": 1083
+          "position": 1085
         }
       }
     },
@@ -6453,12 +4097,12 @@
         "startLoc": {
           "line": 236,
           "column": 2,
-          "position": 2225
+          "position": 2231
         },
         "endLoc": {
           "line": 243,
           "column": 70,
-          "position": 2283
+          "position": 2289
         }
       },
       "secondFile": {
@@ -6468,12 +4112,12 @@
         "startLoc": {
           "line": 135,
           "column": 2,
-          "position": 1256
+          "position": 1260
         },
         "endLoc": {
           "line": 142,
           "column": 36,
-          "position": 1314
+          "position": 1318
         }
       }
     },
@@ -6489,12 +4133,12 @@
         "startLoc": {
           "line": 293,
           "column": 44,
-          "position": 2768
+          "position": 2776
         },
         "endLoc": {
           "line": 304,
           "column": 1,
-          "position": 2914
+          "position": 2922
         }
       },
       "secondFile": {
@@ -6504,12 +4148,12 @@
         "startLoc": {
           "line": 333,
           "column": 2,
-          "position": 2787
+          "position": 2797
         },
         "endLoc": {
           "line": 343,
           "column": 3,
-          "position": 2933
+          "position": 2943
         }
       }
     },
@@ -6571,17 +4215,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 41,
-        "end": 50,
+        "start": 39,
+        "end": 48,
         "startLoc": {
-          "line": 41,
+          "line": 39,
           "column": 4,
-          "position": 182
+          "position": 181
         },
         "endLoc": {
-          "line": 50,
+          "line": 48,
           "column": 7,
-          "position": 269
+          "position": 268
         }
       }
     },
@@ -6678,13 +4322,13 @@
         }
       },
       "secondFile": {
-        "name": "test/helpers/__tests__/rigidBodyFactories.test.ts",
-        "start": 1,
+        "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
+        "start": 22,
         "end": 21,
         "startLoc": {
-          "line": 1,
-          "column": 15,
-          "position": 11
+          "line": 22,
+          "column": 28,
+          "position": 13
         },
         "endLoc": {
           "line": 21,
@@ -6787,12 +4431,12 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 41,
+        "start": 39,
         "end": 23,
         "startLoc": {
-          "line": 41,
+          "line": 39,
           "column": 4,
-          "position": 182
+          "position": 181
         },
         "endLoc": {
           "line": 23,
@@ -6859,12 +4503,12 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 41,
+        "start": 39,
         "end": 23,
         "startLoc": {
-          "line": 41,
+          "line": 39,
           "column": 4,
-          "position": 182
+          "position": 181
         },
         "endLoc": {
           "line": 23,
@@ -7092,78 +4736,6 @@
     {
       "format": "typescript",
       "lines": 10,
-      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    studio.pause();\n  });\n\n  afterEach(() => studio",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/integration/TransformSync.integration.test.ts",
-        "start": 9,
-        "end": 18,
-        "startLoc": {
-          "line": 9,
-          "column": 46,
-          "position": 50
-        },
-        "endLoc": {
-          "line": 18,
-          "column": 7,
-          "position": 125
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
-        "start": 35,
-        "end": 44,
-        "startLoc": {
-          "line": 35,
-          "column": 25,
-          "position": 274
-        },
-        "endLoc": {
-          "line": 44,
-          "column": 2,
-          "position": 349
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 12,
-      "fragment": "(studio as any).buildScene(\"tower\", {\n      rows: 1,\n      blocksPerRow: 1,\n      spacing: 1,\n    });\n    const entity = studio.world\n      .getEntities()\n      .find((e) => e.getComponent(PhysicsBody)?.rapierBody);\n    expect(entity).toBeDefined();\n    const pos = entity!.getComponent(Position)!;\n    const startY = pos.y;\n    ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/integration/TransformSync.integration.test.ts",
-        "start": 21,
-        "end": 32,
-        "startLoc": {
-          "line": 21,
-          "column": 2,
-          "position": 152
-        },
-        "endLoc": {
-          "line": 32,
-          "column": 5,
-          "position": 272
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SingleStepDeterminism.test.ts",
-        "start": 29,
-        "end": 109,
-        "startLoc": {
-          "line": 29,
-          "column": 5,
-          "position": 222
-        },
-        "endLoc": {
-          "line": 109,
-          "column": 1,
-          "position": 648
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
       "fragment": "import { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { ForcesQueue } from \"@plugins/rigid-body/components/ForcesQueue\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { PhysicsQueryAdapter } from \"@plugins/rigid-body/physics/PhysicsQueryAdapter\";\nimport { ForceApplicationSystem } from \"@plugins/rigid-body/systems/ForceApplicationSystem\";\nimport { MetricsSamplerSystem",
       "tokens": 0,
       "firstFile": {
@@ -7255,12 +4827,12 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/validation/SchemaNegativeTests.test.ts",
-        "start": 40,
+        "start": 38,
         "end": 23,
         "startLoc": {
-          "line": 40,
+          "line": 38,
           "column": 14,
-          "position": 173
+          "position": 172
         },
         "endLoc": {
           "line": 23,
@@ -7271,80 +4843,8 @@
     },
     {
       "format": "typescript",
-      "lines": 6,
-      "fragment": "},\n          rotation: { x: 0, y: 0, z: 0, w: 1 },\n        },\n        {\n          entityId: ground.id,\n          translation: { x: gPos",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/integration/RigidBodyEndToEnd.test.ts",
-        "start": 95,
-        "end": 100,
-        "startLoc": {
-          "line": 95,
-          "column": 11,
-          "position": 1134
-        },
-        "endLoc": {
-          "line": 100,
-          "column": 5,
-          "position": 1194
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/EndToEndScenario.test.ts",
-        "start": 83,
-        "end": 88,
-        "startLoc": {
-          "line": 83,
-          "column": 2,
-          "position": 832
-        },
-        "endLoc": {
-          "line": 88,
-          "column": 10,
-          "position": 892
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": ".y === 0 && collisionEvents.length === 0) {\n        adapter.setCollisions([\n          { aEntityId: falling.id, bEntityId: ground.id, impulse: 5 },\n        ]);\n      } else {\n        adapter.setCollisions([]);\n      }\n\n      (",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/integration/RigidBodyEndToEnd.test.ts",
-        "start": 105,
-        "end": 113,
-        "startLoc": {
-          "line": 105,
-          "column": 5,
-          "position": 1266
-        },
-        "endLoc": {
-          "line": 113,
-          "column": 2,
-          "position": 1347
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/EndToEndScenario.test.ts",
-        "start": 94,
-        "end": 102,
-        "startLoc": {
-          "line": 94,
-          "column": 11,
-          "position": 965
-        },
-        "endLoc": {
-          "line": 102,
-          "column": 18,
-          "position": 1046
-        }
-      }
-    },
-    {
-      "format": "typescript",
       "lines": 7,
-      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    studio.pause(); // establish paused baseline",
+      "fragment": ", () => {\n  let studio: Studio;\n\n  beforeEach(async () => {\n    studio = new Studio();\n    await studio.start();\n    studio.pause(); ",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/integration/RapierGravityRuntime.integration.test.ts",
@@ -7357,30 +4857,30 @@
         },
         "endLoc": {
           "line": 19,
-          "column": 29,
-          "position": 107
+          "column": 2,
+          "position": 106
         }
       },
       "secondFile": {
-        "name": "test/integration/SimulationStartHighDrop.e2e.test.ts",
-        "start": 35,
-        "end": 15,
+        "name": "src/plugins/rigid-body/__tests__/integration/TransformSync.integration.test.ts",
+        "start": 9,
+        "end": 16,
         "startLoc": {
-          "line": 35,
-          "column": 25,
-          "position": 274
+          "line": 9,
+          "column": 46,
+          "position": 50
         },
         "endLoc": {
-          "line": 15,
-          "column": 51,
-          "position": 111
+          "line": 16,
+          "column": 1,
+          "position": 110
         }
       }
     },
     {
       "format": "typescript",
       "lines": 7,
-      "fragment": "\n    await (studio as any).buildScene(\"tower\", {\n      rows: 1,\n      blocksPerRow: 1,\n      spacing: 1,\n    });\n    const entity = studio.world.getEntities().",
+      "fragment": "\n    await (studio as any).buildScene(\"tower\", {\n      rows: 1,\n      blocksPerRow: 1,\n      spacing: 1,\n    });\n    const entity = studio.world.",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/integration/RapierGravityRuntime.integration.test.ts",
@@ -7394,58 +4894,22 @@
         "endLoc": {
           "line": 33,
           "column": 2,
-          "position": 215
+          "position": 211
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/integration/TransformSync.integration.test.ts",
         "start": 20,
-        "end": 34,
+        "end": 27,
         "startLoc": {
           "line": 20,
           "column": 2,
           "position": 148
         },
         "endLoc": {
-          "line": 34,
-          "column": 2,
-          "position": 277
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": "\n    const gm: any = (studio as any).graphics;\n    const renderers = Array.isArray(gm.renderCallbacks)\n      ? gm.renderCallbacks.slice()\n      : [];\n\n    for (let i = 0; i < 180; i++) {\n      // ~3 seconds",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/integration/RapierGravityRuntime.integration.test.ts",
-        "start": 49,
-        "end": 56,
-        "startLoc": {
-          "line": 49,
-          "column": 91,
-          "position": 393
-        },
-        "endLoc": {
-          "line": 56,
-          "column": 14,
-          "position": 477
-        }
-      },
-      "secondFile": {
-        "name": "test/integration/SimulationStartFalling.integration.test.ts",
-        "start": 43,
-        "end": 50,
-        "startLoc": {
-          "line": 43,
-          "column": 65,
-          "position": 381
-        },
-        "endLoc": {
-          "line": 50,
-          "column": 33,
-          "position": 465
+          "line": 27,
+          "column": 1,
+          "position": 203
         }
       }
     },
@@ -7842,42 +5306,6 @@
           "line": 10,
           "column": 65,
           "position": 113
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 7,
-      "fragment": "({\n          shape: \"cube\",\n          size: { x: 1, y: 1, z: 1 },\n          mass: 1,\n          friction: 0.5,\n          restitution: 0.1,\n          position: { x,",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/RigidBodySceneBuilder.ts",
-        "start": 104,
-        "end": 110,
-        "startLoc": {
-          "line": 104,
-          "column": 2,
-          "position": 976
-        },
-        "endLoc": {
-          "line": 110,
-          "column": 2,
-          "position": 1040
-        }
-      },
-      "secondFile": {
-        "name": "test/studio/VelocityVectors.test.ts",
-        "start": 34,
-        "end": 40,
-        "startLoc": {
-          "line": 34,
-          "column": 20,
-          "position": 201
-        },
-        "endLoc": {
-          "line": 40,
-          "column": 2,
-          "position": 265
         }
       }
     },

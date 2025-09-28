@@ -42,3 +42,5 @@ export class Logger implements ILogger {
     if (this.shouldLog("error")) console.error(message, ...args);
   }
 }
+// Testing mandatory AI review enforcement
+// Testing mandatory AI review enforcement

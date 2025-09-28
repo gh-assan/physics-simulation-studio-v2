@@ -26,7 +26,7 @@ for file in $modified_files; do
     if [[ $file == *".test."* ]] || [[ $file == *".spec."* ]]; then
         has_test_files=true
     fi
-    if [[ $file == *"/src/"* ]] && [[ $file == *".ts" ]] && [[ $file != *".test."* ]] && [[ $file != *".spec."* ]]; then
+    if [[ $file == src/* ]] && [[ $file == *".ts" ]] && [[ $file != *".test."* ]] && [[ $file != *".spec."* ]]; then
         has_source_changes=true
     fi
 done
@@ -46,12 +46,7 @@ echo "✅ TDD presence check passed"
 if [ "$has_source_changes" = true ]; then
     echo "🤖 AI Self-Review enforcement..."
     
-    # Check for emergency bypass
-    commit_message=$(git log -1 --pretty=%B 2>/dev/null || echo "")
-    if echo "$commit_message" | grep -q "EMERGENCY_BYPASS"; then
-        echo "⚠️  EMERGENCY BYPASS detected - skipping review requirement"
-    else
-        # Smart review file detection based on staged files and git context
+    # Smart review file detection based on staged files and git context
         BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")
         DATE_TODAY=$(date +%Y%m%d)
         STAGED_FILES_HASH=$(echo "$modified_files" | sort | md5sum | cut -c1-8 2>/dev/null || echo "")
@@ -69,7 +64,11 @@ if [ "$has_source_changes" = true ]; then
                 review_basename=$(basename "$review")
                 # Match by branch name, task ID, or date
                 if echo "$review_basename" | grep -E "(${BRANCH_NAME}|${DATE_TODAY}|task-[0-9]+)" >/dev/null 2>&1; then
-                    MATCHING_REVIEWS="$MATCHING_REVIEWS $review"
+                    if [ -z "$MATCHING_REVIEWS" ]; then
+                        MATCHING_REVIEWS="$review"
+                    else
+                        MATCHING_REVIEWS="$MATCHING_REVIEWS $review"
+                    fi
                 fi
             done
         fi
@@ -92,12 +91,11 @@ if [ "$has_source_changes" = true ]; then
             echo "  cp docs/reviews/AI_CODE_REVIEW_TEMPLATE.md docs/reviews/review-${DATE_TODAY}-${BRANCH_NAME}.md" >&2
             echo "  # Complete review and set decision to APPROVED_TO_IMPLEMENT" >&2
             echo "" >&2
-            echo "🆘 Emergency: git commit -m 'EMERGENCY_BYPASS: <reason>'" >&2
             exit 1
         fi
         
         # Validate the most recent matching review
-        LATEST_REVIEW=$(echo "$MATCHING_REVIEWS" | head -1)
+        LATEST_REVIEW=$(echo "$MATCHING_REVIEWS" | tr ' ' '\n' | head -1)
         echo "📄 Found matching review: $(basename $LATEST_REVIEW)"
         
         # Use validator script if available, otherwise basic check
@@ -119,7 +117,6 @@ if [ "$has_source_changes" = true ]; then
         fi
         
         echo "✅ AI self-review requirements satisfied: $(basename $LATEST_REVIEW)"
-    fi
 fi
 
 # Fast Biome sanity (avoid waiting for full pipeline if formatting wildly off)

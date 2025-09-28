@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-09-28T08:55:27.210Z",
+    "detectionDate": "2025-09-28T11:18:30.557Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1217,8 +1217,8 @@
             "newClones": 0
           },
           "src/core/Logger.ts": {
-            "lines": 44,
-            "tokens": 472,
+            "lines": 46,
+            "tokens": 476,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1290,8 +1290,8 @@
           }
         },
         "total": {
-          "lines": 12853,
-          "tokens": 120412,
+          "lines": 12855,
+          "tokens": 120416,
           "sources": 107,
           "clones": 124,
           "duplicatedLines": 1041,
@@ -1372,8 +1372,8 @@
       }
     },
     "total": {
-      "lines": 13314,
-      "tokens": 125228,
+      "lines": 13316,
+      "tokens": 125232,
       "sources": 110,
       "clones": 124,
       "duplicatedLines": 1041,

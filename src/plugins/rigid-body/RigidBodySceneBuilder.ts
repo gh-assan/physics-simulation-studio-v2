@@ -101,7 +101,7 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
           (Math.random() * 2 - 1) * jitter;
         const y = r * spacing * 1.1 + 0.5;
         const z = (Math.random() * 2 - 1) * jitter;
-        const creation = _context.ui?.createPhysicsObject?.({
+        _context.ui?.createPhysicsObject?.({
           shape: "cube",
           size: { x: 1, y: 1, z: 1 },
           mass: 1,
@@ -111,18 +111,7 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
           rotation: { x: 0, y: 0, z: 0, w: 1 },
           world: _context.world,
         });
-        try {
-          if (creation) {
-            _context.graphics?.createPhysicsObject?.(
-              creation.id,
-              "cube",
-              { x, y, z },
-              { width: 1, height: 1, depth: 1 },
-            );
-          }
-        } catch {
-          /* ignore graphics failures */
-        }
+        // Visual creation intentionally deferred to RigidBodyRenderer (Task 22 fix: single visual creation path)
         count++;
       }
     }

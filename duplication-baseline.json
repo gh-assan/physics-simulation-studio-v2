@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-09-28T21:19:55.298Z",
+    "detectionDate": "2025-09-28T22:40:38.979Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -20,11 +20,11 @@
             "lines": 202,
             "tokens": 1725,
             "sources": 1,
-            "clones": 6,
-            "duplicatedLines": 44,
-            "duplicatedTokens": 469,
-            "percentage": 21.78,
-            "percentageTokens": 27.19,
+            "clones": 5,
+            "duplicatedLines": 38,
+            "duplicatedTokens": 387,
+            "percentage": 18.81,
+            "percentageTokens": 22.43,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -128,11 +128,11 @@
             "lines": 302,
             "tokens": 2791,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 19,
-            "duplicatedTokens": 219,
-            "percentage": 6.29,
-            "percentageTokens": 7.85,
+            "clones": 2,
+            "duplicatedLines": 14,
+            "duplicatedTokens": 161,
+            "percentage": 4.64,
+            "percentageTokens": 5.77,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -224,11 +224,11 @@
             "lines": 65,
             "tokens": 721,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 23,
-            "duplicatedTokens": 224,
-            "percentage": 35.38,
-            "percentageTokens": 31.07,
+            "clones": 1,
+            "duplicatedLines": 11,
+            "duplicatedTokens": 114,
+            "percentage": 16.92,
+            "percentageTokens": 15.81,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -253,18 +253,6 @@
             "duplicatedTokens": 179,
             "percentage": 23.29,
             "percentageTokens": 21.21,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts": {
-            "lines": 216,
-            "tokens": 2069,
-            "sources": 1,
-            "clones": 9,
-            "duplicatedLines": 61,
-            "duplicatedTokens": 632,
-            "percentage": 28.24,
-            "percentageTokens": 30.55,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -760,6 +748,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/rigid-body/__tests__/MeshDuplication.unit.test.ts": {
+            "lines": 14,
+            "tokens": 58,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/rigid-body/parameterSchema.ts": {
             "lines": 82,
             "tokens": 584,
@@ -797,8 +797,8 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/RigidBodySceneBuilder.ts": {
-            "lines": 131,
-            "tokens": 1222,
+            "lines": 120,
+            "tokens": 1127,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1241,14 +1241,14 @@
             "newClones": 0
           },
           "src/core/GraphicsManager.ts": {
-            "lines": 400,
-            "tokens": 3657,
+            "lines": 526,
+            "tokens": 4706,
             "sources": 1,
-            "clones": 4,
-            "duplicatedLines": 23,
-            "duplicatedTokens": 321,
-            "percentage": 5.75,
-            "percentageTokens": 8.78,
+            "clones": 6,
+            "duplicatedLines": 39,
+            "duplicatedTokens": 423,
+            "percentage": 7.41,
+            "percentageTokens": 8.99,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1290,14 +1290,14 @@
           }
         },
         "total": {
-          "lines": 12855,
-          "tokens": 120416,
+          "lines": 12768,
+          "tokens": 119359,
           "sources": 107,
-          "clones": 124,
-          "duplicatedLines": 1041,
-          "duplicatedTokens": 10290,
-          "percentage": 8.1,
-          "percentageTokens": 8.55,
+          "clones": 119,
+          "duplicatedLines": 1007,
+          "duplicatedTokens": 9900,
+          "percentage": 7.89,
+          "percentageTokens": 8.29,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -1372,14 +1372,14 @@
       }
     },
     "total": {
-      "lines": 13316,
-      "tokens": 125232,
+      "lines": 13229,
+      "tokens": 124175,
       "sources": 110,
-      "clones": 124,
-      "duplicatedLines": 1041,
-      "duplicatedTokens": 10290,
-      "percentage": 7.82,
-      "percentageTokens": 8.22,
+      "clones": 119,
+      "duplicatedLines": 1007,
+      "duplicatedTokens": 9900,
+      "percentage": 7.61,
+      "percentageTokens": 7.97,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -4519,222 +4519,6 @@
     },
     {
       "format": "typescript",
-      "lines": 7,
-      "fragment": "import { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { MetricsSamplerSystem",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts",
-        "start": 1,
-        "end": 7,
-        "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
-        },
-        "endLoc": {
-          "line": 7,
-          "column": 21,
-          "position": 82
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/UIInteraction.test.ts",
-        "start": 13,
-        "end": 27,
-        "startLoc": {
-          "line": 13,
-          "column": 1,
-          "position": 3
-        },
-        "endLoc": {
-          "line": 27,
-          "column": 20,
-          "position": 71
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": ";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { MetricsSamplerSystem } from \"@plugins/rigid-body/systems/MetricsSamplerSystem\";\nimport { PhysicsSystem",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts",
-        "start": 3,
-        "end": 8,
-        "startLoc": {
-          "line": 3,
-          "column": 14,
-          "position": 37
-        },
-        "endLoc": {
-          "line": 8,
-          "column": 14,
-          "position": 95
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/validation/EndToEndScenario.test.ts",
-        "start": 13,
-        "end": 18,
-        "startLoc": {
-          "line": 13,
-          "column": 44,
-          "position": 26
-        },
-        "endLoc": {
-          "line": 18,
-          "column": 21,
-          "position": 84
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 13,
-      "fragment": ": MetricsSamplerSystem;\n\n  beforeEach(() => {\n    world = {\n      addEntity: jest.fn(),\n      getEntities: jest.fn().mockReturnValue([]),\n      addSystem: jest.fn(),\n      getSystems: jest.fn().mockReturnValue([]),\n      run: jest.fn(),\n    } as any;\n    eventBus = new ApplicationEventBus();\n\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts",
-        "start": 19,
-        "end": 31,
-        "startLoc": {
-          "line": 19,
-          "column": 14,
-          "position": 150
-        },
-        "endLoc": {
-          "line": 31,
-          "column": 1,
-          "position": 260
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/systems/MetricsSamplerSystem.test.ts",
-        "start": 10,
-        "end": 23,
-        "startLoc": {
-          "line": 10,
-          "column": 7,
-          "position": 100
-        },
-        "endLoc": {
-          "line": 23,
-          "column": 5,
-          "position": 236
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": "\n    const entities: Entity[] = [];\n    for (let i = 0; i < BODY_COUNT; i++) {\n      const entity = new Entity();\n      entity.addComponent(new PhysicsBody());\n      entity.addComponent(new Position(i",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts",
-        "start": 101,
-        "end": 106,
-        "startLoc": {
-          "line": 101,
-          "column": 24,
-          "position": 972
-        },
-        "endLoc": {
-          "line": 106,
-          "column": 2,
-          "position": 1051
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts",
-        "start": 53,
-        "end": 58,
-        "startLoc": {
-          "line": 53,
-          "column": 39,
-          "position": 510
-        },
-        "endLoc": {
-          "line": 58,
-          "column": 2,
-          "position": 589
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": ", 0));\n      entity.addComponent(new Rotation());\n      entities.push(entity);\n    }\n\n    (world.getEntities as jest.Mock).mockReturnValue(entities);\n\n    // This test verifies the pattern - in real implementation,",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts",
-        "start": 106,
-        "end": 113,
-        "startLoc": {
-          "line": 106,
-          "column": 2,
-          "position": 1055
-        },
-        "endLoc": {
-          "line": 113,
-          "column": 60,
-          "position": 1109
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts",
-        "start": 58,
-        "end": 65,
-        "startLoc": {
-          "line": 58,
-          "column": 2,
-          "position": 597
-        },
-        "endLoc": {
-          "line": 65,
-          "column": 50,
-          "position": 651
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": " * 2, 0));\n      entity.addComponent(new Rotation());\n      entities.push(entity);\n    }\n\n    (world.getEntities as jest.Mock).mockReturnValue(entities);\n\n    // Measure system update time",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts",
-        "start": 175,
-        "end": 182,
-        "startLoc": {
-          "line": 175,
-          "column": 2,
-          "position": 1764
-        },
-        "endLoc": {
-          "line": 182,
-          "column": 30,
-          "position": 1822
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/performance/PerformanceThresholds.test.ts",
-        "start": 58,
-        "end": 65,
-        "startLoc": {
-          "line": 58,
-          "column": 2,
-          "position": 593
-        },
-        "endLoc": {
-          "line": 65,
-          "column": 50,
-          "position": 651
-        }
-      }
-    },
-    {
-      "format": "typescript",
       "lines": 10,
       "fragment": "import { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { ForcesQueue } from \"@plugins/rigid-body/components/ForcesQueue\";\nimport { PhysicsBody } from \"@plugins/rigid-body/components/PhysicsBody\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { PhysicsQueryAdapter } from \"@plugins/rigid-body/physics/PhysicsQueryAdapter\";\nimport { ForceApplicationSystem } from \"@plugins/rigid-body/systems/ForceApplicationSystem\";\nimport { MetricsSamplerSystem",
       "tokens": 0,
@@ -5676,17 +5460,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 150,
-        "end": 155,
+        "start": 234,
+        "end": 239,
         "startLoc": {
-          "line": 150,
+          "line": 234,
           "column": 2,
-          "position": 1249
+          "position": 2008
         },
         "endLoc": {
-          "line": 155,
+          "line": 239,
           "column": 2,
-          "position": 1333
+          "position": 2092
         }
       },
       "secondFile": {
@@ -5712,17 +5496,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 200,
-        "end": 205,
+        "start": 312,
+        "end": 317,
         "startLoc": {
-          "line": 200,
+          "line": 312,
           "column": 2,
-          "position": 1781
+          "position": 2808
         },
         "endLoc": {
-          "line": 205,
+          "line": 317,
           "column": 2,
-          "position": 1846
+          "position": 2873
         }
       },
       "secondFile": {
@@ -5748,32 +5532,68 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 253,
-        "end": 261,
+        "start": 368,
+        "end": 376,
         "startLoc": {
-          "line": 253,
+          "line": 368,
           "column": 2,
-          "position": 2225
+          "position": 3284
         },
         "endLoc": {
-          "line": 261,
+          "line": 376,
           "column": 7,
-          "position": 2321
+          "position": 3380
         }
       },
       "secondFile": {
         "name": "src/interfaces/IGraphicsManager.ts",
         "start": 36,
-        "end": 183,
+        "end": 295,
         "startLoc": {
           "line": 36,
           "column": 3,
           "position": 427
         },
         "endLoc": {
-          "line": 183,
+          "line": 295,
           "column": 41,
-          "position": 1653
+          "position": 2680
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": " = [\n      0xff6b6b, // Red\n      0x4ecdc4, // Teal\n      0x45b7d1, // Blue\n      0x96ceb4, // Green\n      0xffeaa7, // Yellow\n      0xdda0dd, // Plum\n      0xf39c12, // Orange\n      0xe74c3c, // Dark red",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/core/GraphicsManager.ts",
+        "start": 440,
+        "end": 448,
+        "startLoc": {
+          "line": 440,
+          "column": 7,
+          "position": 3915
+        },
+        "endLoc": {
+          "line": 448,
+          "column": 12,
+          "position": 3966
+        }
+      },
+      "secondFile": {
+        "name": "src/core/GraphicsManager.ts",
+        "start": 249,
+        "end": 257,
+        "startLoc": {
+          "line": 249,
+          "column": 8,
+          "position": 2170
+        },
+        "endLoc": {
+          "line": 257,
+          "column": 12,
+          "position": 2221
         }
       }
     },
@@ -5784,32 +5604,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 346,
-        "end": 351,
+        "start": 461,
+        "end": 466,
         "startLoc": {
-          "line": 346,
+          "line": 461,
           "column": 13,
-          "position": 3018
+          "position": 4077
         },
         "endLoc": {
-          "line": 351,
+          "line": 466,
           "column": 6,
-          "position": 3094
+          "position": 4153
         }
       },
       "secondFile": {
         "name": "src/interfaces/IGraphicsManager.ts",
         "start": 14,
-        "end": 180,
+        "end": 292,
         "startLoc": {
           "line": 14,
           "column": 8,
           "position": 158
         },
         "endLoc": {
-          "line": 180,
+          "line": 292,
           "column": 5,
-          "position": 1634
+          "position": 2661
         }
       }
     },

@@ -1,5 +1,4 @@
-import { Studio } from "@studio/Studio";
-import * as THREE from "three";
+import { setupInteractionStudio } from "../helpers/interactionTestUtils";
 
 /**
  * Drag Interaction Spec (initial slice):
@@ -11,62 +10,14 @@ import * as THREE from "three";
  */
 
 describe("Drag Interaction", () => {
-  let studio: Studio;
-  let graphicsMock: any;
+  let studio: any;
   let mesh: any;
 
   beforeEach(async () => {
-    mesh = { userData: { entityId: "drag-1" }, position: { set: jest.fn() } };
-    graphicsMock = {
-      addRenderCallback: jest.fn(),
-      start: jest.fn(),
-      stop: jest.fn(),
-      getScene: jest.fn(() => ({ children: [mesh] })),
-      getMesh: jest.fn((id: string) => (id === "drag-1" ? mesh : undefined)),
-      highlightSelection: jest.fn(),
-      getCamera: jest.fn(() => ({
-        position: new THREE.Vector3(0, 0, 0),
-        getWorldDirection: jest.fn(() => new THREE.Vector3(0, 0, -1)),
-        projectionMatrix: new THREE.Matrix4(), // Add this
-        matrixWorld: new THREE.Matrix4(), // Add this
-      })),
-      attachVisualEffects: jest.fn(),
-    };
-
-    // Avoid resetting modules to prevent duplicate three instances warning
-    jest.doMock("@core/GraphicsManager", () => ({
-      GraphicsManager: jest.fn().mockImplementation(() => graphicsMock),
-    }));
-    jest.doMock("@core/PhysicsEngine", () => ({
-      PhysicsEngine: jest.fn().mockImplementation(() => ({
-        init: jest.fn().mockResolvedValue(undefined),
-        isInitialized: jest.fn(() => true),
-        getWorld: jest.fn(() => ({})),
-      })),
-    }));
-    jest.doMock("@core/UIManager");
-    jest.doMock("@core/World", () => ({
-      World: jest
-        .fn()
-        .mockImplementation(() => ({ getEntities: jest.fn(() => []) })),
-    }));
-    jest.doMock("@core/RenderOrchestrator", () => ({
-      RenderOrchestrator: jest
-        .fn()
-        .mockImplementation(() => ({ update: jest.fn() })),
-    }));
-    jest.doMock("@core/VisibilityOrchestrator");
-    jest.doMock("@core/PluginRegistry", () => ({
-      PluginRegistry: jest.fn().mockImplementation(() => ({
-        autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-        getPlugins: jest.fn(() => []),
-      })),
-    }));
-
-    const { Studio: Fresh } = await import("@studio/Studio");
-    studio = new Fresh();
-    await studio.start();
-    // Pre-select entity using public API
+    const env = await setupInteractionStudio();
+    studio = env.studio;
+    mesh = env.addTestMesh("drag-1");
+    mesh.position = { set: jest.fn() };
     studio.selectEntity("drag-1");
   });
 

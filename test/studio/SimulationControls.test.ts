@@ -1,49 +1,5 @@
 import { Studio } from "@studio/Studio";
-
-jest.mock("@core/GraphicsManager", () => ({
-  GraphicsManager: jest.fn().mockImplementation(() => ({
-    addRenderCallback: jest.fn(),
-    start: jest.fn(),
-    stop: jest.fn(),
-    getCamera: jest.fn(() => ({})),
-    getScene: jest.fn(() => ({ children: [] })),
-    highlightSelection: jest.fn(),
-    flashCollision: jest.fn(),
-    attachVisualEffects: jest.fn(),
-  })),
-}));
-
-jest.mock("@core/PhysicsEngine", () => ({
-  PhysicsEngine: jest.fn().mockImplementation(() => ({
-    init: jest.fn().mockResolvedValue(undefined),
-    isInitialized: jest.fn(() => true),
-    getWorld: jest.fn(() => ({})),
-    step: jest.fn(),
-  })),
-}));
-
-jest.mock("@core/UIManager");
-jest.mock("@core/World", () => ({
-  World: jest.fn().mockImplementation(() => ({
-    addEntity: jest.fn(),
-    getEntities: jest.fn(() => []),
-    addSystem: jest.fn(),
-    getSystems: jest.fn(() => []),
-    run: jest.fn(),
-  })),
-}));
-jest.mock("@core/RenderOrchestrator", () => ({
-  RenderOrchestrator: jest
-    .fn()
-    .mockImplementation(() => ({ update: jest.fn() })),
-}));
-jest.mock("@core/VisibilityOrchestrator");
-jest.mock("@core/PluginRegistry", () => ({
-  PluginRegistry: jest.fn().mockImplementation(() => ({
-    autoRegisterPlugins: jest.fn().mockResolvedValue(undefined),
-    getPlugins: jest.fn(() => []),
-  })),
-}));
+import { createTestStudio } from "../helpers/studioTestHarness";
 
 /**
  * Simulation Controls spec: expects Studio to expose time scaling and single-step
@@ -52,7 +8,7 @@ jest.mock("@core/PluginRegistry", () => ({
 describe("Simulation Controls", () => {
   let studio: Studio;
   let renderCb: ((dt: number) => void) | undefined;
-  let graphicsMock: any;
+  let _graphicsMock: any; // renamed with underscore to satisfy linter (unused directly)
   let orchestratorMock: any;
 
   beforeEach(async () => {
@@ -66,30 +22,24 @@ describe("Simulation Controls", () => {
       .mockReturnValueOnce(1032) // second frame: another 16ms
       .mockReturnValue(1048); // subsequent frames default
 
-    const addRenderCallback = jest.fn((cb: any) => {
-      renderCb = cb;
-    });
-    graphicsMock = {
-      addRenderCallback,
+    // Prepare graphics mock capturing addRenderCallback side-effect
+    let localRenderCb: any;
+    const harness = await createTestStudio({
+      addRenderCallback: jest.fn((cb: any) => {
+        localRenderCb = cb;
+      }),
       start: jest.fn(),
       stop: jest.fn(),
+      attachVisualEffects: jest.fn(),
       getCamera: jest.fn(() => ({})),
       getScene: jest.fn(() => ({ children: [] })),
       highlightSelection: jest.fn(),
       flashCollision: jest.fn(),
-      attachVisualEffects: jest.fn(),
-    };
-
-    (
-      require("@core/GraphicsManager") as any
-    ).GraphicsManager.mockImplementation(() => graphicsMock);
-    orchestratorMock = { update: jest.fn() };
-    (
-      require("@core/RenderOrchestrator") as any
-    ).RenderOrchestrator.mockImplementation(() => orchestratorMock);
-
-    studio = new Studio();
-    await studio.start();
+    });
+    studio = harness.studio;
+    _graphicsMock = harness.graphics;
+    orchestratorMock = harness.renderOrchestrator;
+    renderCb = localRenderCb;
   });
 
   it("applies time scale to delta", () => {

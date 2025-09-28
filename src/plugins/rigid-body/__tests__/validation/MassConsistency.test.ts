@@ -125,7 +125,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
   });
 
   describe("gravitational acceleration mass independence", () => {
-    it("validates objects of different masses fall at same rate", () => {
+    it("validates objects of different masses fall at same rate", async () => {
       // Create objects with different masses
       const testCases = [
         { mass: 0.5, id: "light" },
@@ -189,7 +189,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
   });
 
   describe("force application mass dependence", () => {
-    it("validates acceleration is inversely proportional to mass", () => {
+    it("validates acceleration is inversely proportional to mass", async () => {
       const testForce = 10.0; // Newtons
       const testCases = [
         { mass: 1.0, expectedAcceleration: 10.0 },
@@ -253,7 +253,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       }
     });
 
-    it("validates impulse response varies with mass", () => {
+    it("validates impulse response varies with mass", async () => {
       const testImpulse = 5.0; // N⋅s
       const testCases = [
         { mass: 1.0, expectedVelocityChange: 5.0 },
@@ -276,7 +276,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
   });
 
   describe("collision mass interactions", () => {
-    it("validates collision impulses respect mass ratios", () => {
+    it("validates collision impulses respect mass ratios", async () => {
       // Create two entities with different masses
       const lightEntity = new Entity();
       const heavyEntity = new Entity();
@@ -369,7 +369,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
   });
 
   describe("mass parameter validation", () => {
-    it("validates consistent mass usage across systems", () => {
+    it("validates consistent mass usage across systems", async () => {
       const testMass = 2.5;
       const entity = new Entity();
 
@@ -415,7 +415,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       expect(body.mass).toBe(testMass);
     });
 
-    it("validates mass affects physics calculations predictably", () => {
+    it("validates mass affects physics calculations predictably", async () => {
       // Test various mass values and verify they produce expected physics responses
       const testMasses = [0.1, 0.5, 1.0, 2.0, 5.0, 10.0];
       const testForce = 12.0;
@@ -440,7 +440,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
   });
 
   describe("edge case mass handling", () => {
-    it("validates behavior with very small masses", () => {
+    it("validates behavior with very small masses", async () => {
       const smallMass = 0.001;
       const testForce = 1.0;
 
@@ -454,7 +454,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       expect(acceleration).toBeGreaterThan(100);
     });
 
-    it("validates behavior with very large masses", () => {
+    it("validates behavior with very large masses", async () => {
       const largeMass = 1000.0;
       const testForce = 1.0;
 
@@ -468,7 +468,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       expect(acceleration).toBeLessThan(0.01);
     });
 
-    it("validates mass ratios in collision scenarios", () => {
+    it("validates mass ratios in collision scenarios", async () => {
       const massRatios = [
         { light: 0.1, heavy: 10.0, ratio: 100 },
         { light: 1.0, heavy: 2.0, ratio: 2 },

@@ -139,7 +139,7 @@ describe("Rigid Body Plugin - UI Interaction Validation", () => {
     }).toThrow();
   });
 
-  it("validates schema parameter bounds enforcement", () => {
+  it("validates schema parameter bounds enforcement", async () => {
     // Test all parameter bounds from schema
     const schema = rigidBodyParameterSchema;
 

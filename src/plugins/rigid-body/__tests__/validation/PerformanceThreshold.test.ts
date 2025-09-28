@@ -17,6 +17,11 @@ import { Position } from "@plugins/rigid-body/components/Position";
 import { Rotation } from "@plugins/rigid-body/components/Rotation";
 import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
 import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
+import {
+  average,
+  measureSteps,
+  stats,
+} from "../../../../../test/helpers/performanceHelpers";
 
 // Mock performance timing utility
 class MockPerformanceTimer {
@@ -92,7 +97,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     );
   });
 
-  it("validates physics step performance with moderate body count", () => {
+  it("validates physics step performance with moderate body count", async () => {
     // Create moderate number of physics bodies (typical scenario)
     const bodyCount = 50;
     const entities = createPhysicsBodies(bodyCount);
@@ -105,20 +110,14 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     const expectedStepTimeMs = 2.5; // Well under threshold
     mockTimer.setStepDuration(expectedStepTimeMs);
 
-    // Measure physics step performance
-    const measurements: number[] = [];
+    // Measure physics step performance (deterministic mock timings)
     const testRuns = 10;
-
-    for (let run = 0; run < testRuns; run++) {
-      mockTimer.start();
-      (physicsSystem as any).execute([], 16);
-      const stepTime = mockTimer.end();
-      measurements.push(stepTime);
-    }
-
-    // Calculate average step time
-    const averageStepTime =
-      measurements.reduce((a, b) => a + b, 0) / measurements.length;
+    const measurements = measureSteps({
+      runs: testRuns,
+      timer: mockTimer,
+      step: () => (physicsSystem as any).execute([], 16),
+    });
+    const averageStepTime = average(measurements);
 
     // Verify performance is within threshold
     expect(averageStepTime).toBeLessThanOrEqual(
@@ -130,7 +129,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     expect(physicsEngine.step).toHaveBeenCalledTimes(testRuns);
   });
 
-  it("validates physics step performance with high body count", () => {
+  it("validates physics step performance with high body count", async () => {
     // Create high number of physics bodies (stress scenario)
     const bodyCount = 100;
     const entities = createPhysicsBodies(bodyCount);
@@ -142,20 +141,13 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     const expectedStepTimeMs = 6.0; // Under high body count threshold
     mockTimer.setStepDuration(expectedStepTimeMs);
 
-    // Measure physics step performance over multiple runs
-    const measurements: number[] = [];
     const testRuns = 20;
-
-    for (let run = 0; run < testRuns; run++) {
-      mockTimer.start();
-      (physicsSystem as any).execute([], 16);
-      const stepTime = mockTimer.end();
-      measurements.push(stepTime);
-    }
-
-    const averageStepTime =
-      measurements.reduce((a, b) => a + b, 0) / measurements.length;
-    const maxStepTime = Math.max(...measurements);
+    const measurements = measureSteps({
+      runs: testRuns,
+      timer: mockTimer,
+      step: () => (physicsSystem as any).execute([], 16),
+    });
+    const { avg: averageStepTime, max: maxStepTime } = stats(measurements);
 
     // Verify performance is within high body count threshold
     expect(averageStepTime).toBeLessThanOrEqual(
@@ -170,7 +162,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     expect(measurements.every((m) => m === expectedStepTimeMs)).toBe(true);
   });
 
-  it("fails when physics step exceeds performance threshold", () => {
+  it("fails when physics step exceeds performance threshold", async () => {
     // Create scenario that should fail performance test
     const bodyCount = 500;
     const entities = createPhysicsBodies(bodyCount);
@@ -202,7 +194,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     }).toThrow();
   });
 
-  it("validates performance consistency across multiple frames", () => {
+  it("validates performance consistency across multiple frames", async () => {
     // Test performance stability over time
     const bodyCount = 75;
     const entities = createPhysicsBodies(bodyCount);
@@ -216,20 +208,16 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
 
     // Measure performance over many frames
     const frameCount = 60; // 1 second at 60fps
-    const measurements: number[] = [];
-
-    for (let frame = 0; frame < frameCount; frame++) {
-      mockTimer.start();
-      (physicsSystem as any).execute([], 16);
-      const stepTime = mockTimer.end();
-      measurements.push(stepTime);
-    }
-
-    // Calculate performance statistics
-    const averageStepTime =
-      measurements.reduce((a, b) => a + b, 0) / measurements.length;
-    const minStepTime = Math.min(...measurements);
-    const maxStepTime = Math.max(...measurements);
+    const measurements = measureSteps({
+      runs: frameCount,
+      timer: mockTimer,
+      step: () => (physicsSystem as any).execute([], 16),
+    });
+    const {
+      avg: averageStepTime,
+      min: minStepTime,
+      max: maxStepTime,
+    } = stats(measurements);
 
     // Verify consistent performance (should be identical with mock)
     expect(averageStepTime).toBe(consistentStepTimeMs);
@@ -253,7 +241,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     expect(firstHalfAverage).toBe(secondHalfAverage); // No degradation
   });
 
-  it("validates performance with complex collision scenarios", () => {
+  it("validates performance with complex collision scenarios", async () => {
     // Create scenario with many potential collisions
     const bodyCount = 25;
     const entities = createPhysicsBodiesInCluster(bodyCount);
@@ -278,22 +266,17 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     const collisionProcessingTimeMs = 3.8; // Just under threshold
     mockTimer.setStepDuration(collisionProcessingTimeMs);
 
-    // Measure performance with collision processing
-    const measurements: number[] = [];
     const testRuns = 5;
-
-    for (let run = 0; run < testRuns; run++) {
-      mockTimer.start();
-      (physicsSystem as any).execute([], 16);
-      const stepTime = mockTimer.end();
-      measurements.push(stepTime);
-
-      // Clear collisions for next run
-      adapter.setCollisions([]);
-    }
-
-    const averageStepTime =
-      measurements.reduce((a, b) => a + b, 0) / measurements.length;
+    const measurements = measureSteps({
+      runs: testRuns,
+      timer: mockTimer,
+      step: () => {
+        (physicsSystem as any).execute([], 16);
+        // Clear collisions for next run
+        adapter.setCollisions([]);
+      },
+    });
+    const averageStepTime = average(measurements);
 
     // Verify performance with collision processing is acceptable
     expect(averageStepTime).toBeLessThanOrEqual(

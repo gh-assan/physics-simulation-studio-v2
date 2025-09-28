@@ -21,7 +21,7 @@
     "quality:security": "npm audit --audit-level=high",
     "quality:all": "npm run quality:check && npm run quality:unused && npm run quality:types && npm run quality:deps",
     "knip:gate": "node scripts/knip-gate.js",
-    "dup:scan": "jscpd src --ignore '**/dist/**' --ignore '**/coverage/**' --reporters json,html --output reports/duplication --mode strict || true",
+    "dup:scan": "jscpd src --ignore '**/dist/**' --ignore '**/coverage/**' --reporters json,html --output reports/duplication --mode strict --silent || true",
     "dup:baseline": "npm run dup:scan && cp reports/duplication/jscpd-report.json duplication-baseline.json || true",
     "dup:gate": "node scripts/duplication-gate.js",
     "lint:security": "eslint --ext .ts,.js src test --plugin security",

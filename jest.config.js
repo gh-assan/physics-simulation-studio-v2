@@ -3,6 +3,8 @@ module.exports = {
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
   testMatch: ['<rootDir>/test/**/*.test.ts', '<rootDir>/src/plugins/**/__tests__/**/*.test.ts'],
+  verbose: false,
+  silent: false,
   transform: {
     '^.+\.tsx?': 'ts-jest',
     '^.+\.js': 'ts-jest',

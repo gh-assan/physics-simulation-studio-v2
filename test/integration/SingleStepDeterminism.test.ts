@@ -1,7 +1,7 @@
 import { Position } from "@plugins/rigid-body/components/Position";
 import {
   createTowerTestScene,
-  withIntegrationStudio
+  withIntegrationStudio,
 } from "../helpers/integrationHelpers";
 
 /**

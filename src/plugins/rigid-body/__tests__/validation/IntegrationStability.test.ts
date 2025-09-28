@@ -609,7 +609,7 @@ describe("Rigid Body Plugin - Integration Stability Validation", () => {
   });
 
   describe("integration stability validator functionality", () => {
-    it("correctly calculates kinetic energy", () => {
+    it("correctly calculates kinetic energy", async () => {
       const entity = new Entity();
       entity.addComponent(new PhysicsBody(2, 0.5, 0.5, "dynamic")); // mass = 2
       entity.addComponent(new Velocity(3, 4)); // velocity = (3, 4), magnitude = 5
@@ -620,7 +620,7 @@ describe("Rigid Body Plugin - Integration Stability Validation", () => {
       expect(kineticEnergy).toBe(25);
     });
 
-    it("correctly calculates potential energy", () => {
+    it("correctly calculates potential energy", async () => {
       const entity = new Entity();
       entity.addComponent(new PhysicsBody(2, 0.5, 0.5, "dynamic")); // mass = 2
       entity.addComponent(new Position(0, 100)); // height = 100 pixels = 10 meters
@@ -631,7 +631,7 @@ describe("Rigid Body Plugin - Integration Stability Validation", () => {
       expect(potentialEnergy).toBeCloseTo(196.2, 1);
     });
 
-    it("correctly validates entity stability", () => {
+    it("correctly validates entity stability", async () => {
       // Stable entity
       const stableEntity = new Entity();
       stableEntity.addComponent(new Position(100, 100));
@@ -649,7 +649,7 @@ describe("Rigid Body Plugin - Integration Stability Validation", () => {
       expect(validator.isEntityStable(unstableEntity)).toBe(false);
     });
 
-    it("correctly checks energy conservation", () => {
+    it("correctly checks energy conservation", async () => {
       // Perfect conservation
       expect(validator.isEnergyConserved(100, 100)).toBe(true);
 

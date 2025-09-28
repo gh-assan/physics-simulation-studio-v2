@@ -13,7 +13,7 @@ import { resolve } from "path";
 
 describe("Task 12 Final Validation Report", () => {
   describe("Validation Framework Completeness", () => {
-    it("should have all 16 validation test suites implemented", () => {
+    it("should have all 16 validation test suites implemented", async () => {
       const validationDir = resolve(__dirname);
       const expectedTestFiles = [
         "UIInteraction.test.ts",
@@ -45,7 +45,7 @@ describe("Task 12 Final Validation Report", () => {
       expect(expectedTestFiles.length).toBe(15); // All validation tests plus this report test
     });
 
-    it("should have comprehensive test coverage across all validation categories", () => {
+    it("should have comprehensive test coverage across all validation categories", async () => {
       // Validate that we have covered all critical validation areas
       const validationCategories = [
         "UI Interaction",
@@ -72,7 +72,7 @@ describe("Task 12 Final Validation Report", () => {
       expect(totalExpectedTestCases).toBeGreaterThan(140);
     });
 
-    it("should generate comprehensive validation report", () => {
+    it("should generate comprehensive validation report", async () => {
       const reportPath = resolve(__dirname, "ValidationReport.md");
 
       expect(existsSync(reportPath)).toBe(true);
@@ -96,7 +96,7 @@ describe("Task 12 Final Validation Report", () => {
       expect(reportContent).toContain("16 validation categories");
     });
 
-    it("should confirm certification status for production deployment", () => {
+    it("should confirm certification status for production deployment", async () => {
       // Validate that all critical systems have been certified
       const certificationCriteria = {
         functionalCorrectness: true,

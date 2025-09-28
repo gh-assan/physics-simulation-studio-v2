@@ -107,7 +107,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
     );
   });
 
-  it("validates deterministic gravity simulation with fixed timestep", () => {
+  it("validates deterministic gravity simulation with fixed timestep", async () => {
     // Create falling entity at specific height
     const entity = new Entity();
     const initialHeight = 50;
@@ -161,7 +161,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
     );
   });
 
-  it("validates identical results across multiple simulation runs", () => {
+  it("validates identical results across multiple simulation runs", async () => {
     const simulationRuns = 5;
     const finalPositions: number[] = [];
 
@@ -222,7 +222,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
     expect(firstResult).toBeGreaterThanOrEqual(0); // Stopped at ground
   });
 
-  it("validates deterministic multi-body gravity simulation", () => {
+  it("validates deterministic multi-body gravity simulation", async () => {
     // Create multiple entities with different initial conditions
     const entityConfigs = [
       { height: 30, mass: 1.0, id: "entity-1" },
@@ -308,7 +308,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
     }
   });
 
-  it("validates deterministic behavior with collision during gravity", () => {
+  it("validates deterministic behavior with collision during gravity", async () => {
     // Create falling entity and ground
     const fallingEntity = new Entity();
     const groundEntity = new Entity();
@@ -401,7 +401,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
     ).toBeLessThanOrEqual(2);
   });
 
-  it("validates epsilon tolerance handling for edge cases", () => {
+  it("validates epsilon tolerance handling for edge cases", async () => {
     // Test scenarios that might produce floating-point precision issues
     const testCases = [
       { height: 0.1, frames: 1 }, // Very small height

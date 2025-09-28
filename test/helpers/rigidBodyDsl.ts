@@ -169,9 +169,15 @@ export async function withRigidBodyHarness<T>(
 ): Promise<T> {
   // Import dependencies dynamically to avoid core->plugin coupling
   const { ApplicationEventBus } = await import("@core/ApplicationEventBus");
-  const { PhysicsQueryAdapter } = await import("@plugins/rigid-body/physics/PhysicsQueryAdapter");
-  const { PhysicsSystem } = await import("@plugins/rigid-body/systems/PhysicsSystem");
-  const { ForceApplicationSystem } = await import("@plugins/rigid-body/systems/ForceApplicationSystem");
+  const { PhysicsQueryAdapter } = await import(
+    "@plugins/rigid-body/physics/PhysicsQueryAdapter"
+  );
+  const { PhysicsSystem } = await import(
+    "@plugins/rigid-body/systems/PhysicsSystem"
+  );
+  const { ForceApplicationSystem } = await import(
+    "@plugins/rigid-body/systems/ForceApplicationSystem"
+  );
 
   // Standard mocked World setup
   const world = {
@@ -195,7 +201,7 @@ export async function withRigidBodyHarness<T>(
     reset: jest.fn(),
     world: world,
     initialized: true,
-    timestep: 1/60,
+    timestep: 1 / 60,
     gravity: { x: 0, y: -9.81, z: 0 },
     addRigidBody: jest.fn(),
     removeRigidBody: jest.fn(),
@@ -206,7 +212,12 @@ export async function withRigidBodyHarness<T>(
   } as any;
 
   // Initialized systems
-  const physicsSystem = new PhysicsSystem(physicsEngine, world, adapter, eventBus);
+  const physicsSystem = new PhysicsSystem(
+    physicsEngine,
+    world,
+    adapter,
+    eventBus,
+  );
   const forceSystem = new ForceApplicationSystem(world, eventBus);
 
   const harness: RigidBodyTestHarness = {

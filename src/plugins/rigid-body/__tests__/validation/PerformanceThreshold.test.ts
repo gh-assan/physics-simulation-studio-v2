@@ -97,7 +97,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     );
   });
 
-  it("validates physics step performance with moderate body count", () => {
+  it("validates physics step performance with moderate body count", async () => {
     // Create moderate number of physics bodies (typical scenario)
     const bodyCount = 50;
     const entities = createPhysicsBodies(bodyCount);
@@ -129,7 +129,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     expect(physicsEngine.step).toHaveBeenCalledTimes(testRuns);
   });
 
-  it("validates physics step performance with high body count", () => {
+  it("validates physics step performance with high body count", async () => {
     // Create high number of physics bodies (stress scenario)
     const bodyCount = 100;
     const entities = createPhysicsBodies(bodyCount);
@@ -162,7 +162,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     expect(measurements.every((m) => m === expectedStepTimeMs)).toBe(true);
   });
 
-  it("fails when physics step exceeds performance threshold", () => {
+  it("fails when physics step exceeds performance threshold", async () => {
     // Create scenario that should fail performance test
     const bodyCount = 500;
     const entities = createPhysicsBodies(bodyCount);
@@ -194,7 +194,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     }).toThrow();
   });
 
-  it("validates performance consistency across multiple frames", () => {
+  it("validates performance consistency across multiple frames", async () => {
     // Test performance stability over time
     const bodyCount = 75;
     const entities = createPhysicsBodies(bodyCount);
@@ -241,7 +241,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     expect(firstHalfAverage).toBe(secondHalfAverage); // No degradation
   });
 
-  it("validates performance with complex collision scenarios", () => {
+  it("validates performance with complex collision scenarios", async () => {
     // Create scenario with many potential collisions
     const bodyCount = 25;
     const entities = createPhysicsBodiesInCluster(bodyCount);

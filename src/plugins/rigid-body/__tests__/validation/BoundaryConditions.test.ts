@@ -122,7 +122,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
   });
 
   describe("PhysicsBody parameter validation", () => {
-    it("rejects zero and negative mass", () => {
+    it("rejects zero and negative mass", async () => {
       const invalidMasses = [0, -1, -0.5, -100];
 
       for (const mass of invalidMasses) {
@@ -132,7 +132,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       }
     });
 
-    it("rejects invalid friction values", () => {
+    it("rejects invalid friction values", async () => {
       const invalidFrictions = [-0.1, -1, 1.1, 2, 100];
 
       for (const friction of invalidFrictions) {
@@ -142,7 +142,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       }
     });
 
-    it("rejects invalid restitution values", () => {
+    it("rejects invalid restitution values", async () => {
       const invalidRestitutions = [-0.1, -1, 1.1, 2, 100];
 
       for (const restitution of invalidRestitutions) {
@@ -152,7 +152,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       }
     });
 
-    it("rejects negative damping values", () => {
+    it("rejects negative damping values", async () => {
       expect(() => {
         new PhysicsBody(1.0, 0.5, 0.1, undefined, -0.1, 0);
       }).toThrow("PhysicsBody: linearDamping must be >= 0");
@@ -162,7 +162,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       }).toThrow("PhysicsBody: angularDamping must be >= 0");
     });
 
-    it("handles extreme but valid parameter values", () => {
+    it("handles extreme but valid parameter values", async () => {
       // Very small but positive mass
       expect(() => {
         new PhysicsBody(1e-10, 0, 0, undefined, 0, 0);
@@ -181,7 +181,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
   });
 
   describe("extreme position handling", () => {
-    it("handles very large position coordinates", () => {
+    it("handles very large position coordinates", async () => {
       const extremePositions = [
         { x: 1e6, y: 1e6, z: 1e6 },
         { x: -1e6, y: -1e6, z: -1e6 },
@@ -205,7 +205,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       }
     });
 
-    it("handles NaN position coordinates gracefully", () => {
+    it("handles NaN position coordinates gracefully", async () => {
       const entity = createRigidBodyEntity(world as any, {
         position: { x: NaN as any, y: NaN as any, z: NaN as any },
       });
@@ -222,7 +222,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       // At minimum, the system shouldn't crash
     });
 
-    it("handles infinite position coordinates", () => {
+    it("handles infinite position coordinates", async () => {
       const infinitePositions = [
         { x: Infinity, y: 0, z: 0 },
         { x: -Infinity, y: 0, z: 0 },
@@ -243,7 +243,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
   });
 
   describe("extreme velocity handling", () => {
-    it("handles very large velocities", () => {
+    it("handles very large velocities", async () => {
       const entity = createRigidBodyEntity(world as any, {
         position: { x: 0, y: 0, z: 0 },
       });
@@ -263,7 +263,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       expect(validator.isValidNumber(velocity.linearZ)).toBe(true);
     });
 
-    it("handles NaN and infinite velocities", () => {
+    it("handles NaN and infinite velocities", async () => {
       const problematicVelocities = [
         { linearX: NaN, linearY: 0, linearZ: 0 },
         { linearX: Infinity, linearY: 0, linearZ: 0 },
@@ -291,7 +291,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
   });
 
   describe("extreme force application", () => {
-    it("handles very large forces", () => {
+    it("handles very large forces", async () => {
       const entity = createRigidBodyEntity(world as any, {
         position: { x: 0, y: 0, z: 0 },
       });
@@ -320,7 +320,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       expect(isNaN(vz)).toBe(false);
     });
 
-    it("handles NaN and infinite forces", () => {
+    it("handles NaN and infinite forces", async () => {
       const problematicForces = [
         { x: NaN, y: 0, z: 0 },
         { x: Infinity, y: 0, z: 0 },
@@ -360,7 +360,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
   });
 
   describe("rotation boundary conditions", () => {
-    it("handles invalid quaternion values", () => {
+    it("handles invalid quaternion values", async () => {
       const invalidRotations = [
         { x: NaN, y: 0, z: 0, w: 1 },
         { x: 0, y: NaN, z: 0, w: 1 },
@@ -388,7 +388,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       }
     });
 
-    it("handles non-normalized quaternions", () => {
+    it("handles non-normalized quaternions", async () => {
       // Quaternions with magnitude != 1
       const unnormalizedRotations = [
         { x: 2, y: 2, z: 2, w: 2 }, // Magnitude = 4
@@ -421,7 +421,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
   });
 
   describe("collision boundary conditions", () => {
-    it("handles collisions with extreme impulse values", () => {
+    it("handles collisions with extreme impulse values", async () => {
       const entity1 = createRigidBodyEntity(world as any, {
         position: { x: 0, y: 0, z: 0 },
       });
@@ -470,7 +470,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
   });
 
   describe("system robustness under edge conditions", () => {
-    it("handles empty entity lists", () => {
+    it("handles empty entity lists", async () => {
       (world.getEntities as jest.Mock).mockReturnValue([]);
 
       expect(() => {
@@ -479,7 +479,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       }).not.toThrow();
     });
 
-    it("handles null/undefined components", () => {
+    it("handles null/undefined components", async () => {
       const entity = new Entity();
       // Entity with no components
 
@@ -491,7 +491,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       }).not.toThrow();
     });
 
-    it("handles zero delta time", () => {
+    it("handles zero delta time", async () => {
       const entity = createRigidBodyEntity(world as any, {
         position: { x: 0, y: 0, z: 0 },
       });
@@ -504,7 +504,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       }).not.toThrow();
     });
 
-    it("handles negative delta time", () => {
+    it("handles negative delta time", async () => {
       const entity = createRigidBodyEntity(world as any, {
         position: { x: 0, y: 0, z: 0 },
       });
@@ -519,7 +519,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
   });
 
   describe("boundary condition validator tests", () => {
-    it("correctly identifies valid numbers", () => {
+    it("correctly identifies valid numbers", async () => {
       expect(validator.isValidNumber(1.0)).toBe(true);
       expect(validator.isValidNumber(0)).toBe(true);
       expect(validator.isValidNumber(-1.0)).toBe(true);
@@ -533,7 +533,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       expect(validator.isValidNumber(null as any)).toBe(false);
     });
 
-    it("correctly validates position bounds", () => {
+    it("correctly validates position bounds", async () => {
       expect(validator.isPositionInBounds(0, 0, 0)).toBe(true);
       expect(validator.isPositionInBounds(1000, 1000, 1000)).toBe(true);
       expect(validator.isPositionInBounds(-1000, -1000, -1000)).toBe(true);
@@ -543,7 +543,7 @@ describe("Rigid Body Plugin - Boundary Condition Validation", () => {
       expect(validator.isPositionInBounds(0, 0, 1e7)).toBe(false);
     });
 
-    it("provides comprehensive extreme value test cases", () => {
+    it("provides comprehensive extreme value test cases", async () => {
       const extremeValues = validator.getExtremeValues();
       expect(extremeValues.length).toBeGreaterThan(0);
 

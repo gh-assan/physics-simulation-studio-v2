@@ -1,6 +1,6 @@
 import { advancePhysicsFrames } from "../physicsHelpers";
-import { withStartedStudio } from "../studioLifecycle";
 import type { RigidBodyTestHarness } from "../rigidBodyDsl";
+import { withStartedStudio } from "../studioLifecycle";
 
 // Local requires of component classes (kept indirect to avoid core->plugin coupling in DSL)
 const Position = require("@plugins/rigid-body/components/Position").Position;
@@ -91,7 +91,7 @@ describe("rigidBodyDsl helper (TDD)", () => {
       // Verify mocked physics engine properties
       expect(harness.physicsEngine.world).toBeDefined();
       expect(harness.physicsEngine.initialized).toBe(true);
-      expect(harness.physicsEngine.timestep).toBe(1/60);
+      expect(harness.physicsEngine.timestep).toBe(1 / 60);
       expect(harness.physicsEngine.gravity).toEqual({ x: 0, y: -9.81, z: 0 });
     });
   });

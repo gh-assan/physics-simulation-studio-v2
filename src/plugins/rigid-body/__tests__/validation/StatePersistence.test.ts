@@ -11,17 +11,16 @@
  *
  * Ensures robust state management for reliable simulation control.
  */
-import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
-import { World } from "@core/World";
 import { ForcesQueue } from "@plugins/rigid-body/components/ForcesQueue";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { Position } from "@plugins/rigid-body/components/Position";
 import { Rotation } from "@plugins/rigid-body/components/Rotation";
 import { Velocity } from "@plugins/rigid-body/components/Velocity";
-import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
-import { ForceApplicationSystem } from "@plugins/rigid-body/systems/ForceApplicationSystem";
-import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
+import {
+  type RigidBodyTestHarness,
+  withRigidBodyHarness,
+} from "../../../../../test/helpers/rigidBodyDsl";
 
 // State persistence validator for pause/resume testing
 class StatePersistenceValidator {
@@ -253,362 +252,80 @@ interface StateComparisonResult {
 }
 
 describe("Rigid Body Plugin - State Persistence Validation", () => {
-  let world: World;
-  let eventBus: ApplicationEventBus;
-  let adapter: PhysicsQueryAdapter;
-  let physicsSystem: PhysicsSystem;
-  let forceSystem: ForceApplicationSystem;
-  let physicsEngine: any;
-  let validator: StatePersistenceValidator;
-
   // Test tolerance for floating-point comparisons
   const STATE_EPSILON = 1e-10;
 
-  beforeEach(() => {
-    validator = new StatePersistenceValidator();
-
-    world = {
-      addEntity: jest.fn(),
-      getEntities: jest.fn().mockReturnValue([]),
-      addSystem: jest.fn(),
-      getSystems: jest.fn().mockReturnValue([]),
-      run: jest.fn(),
-      removeEntity: jest.fn(),
-      clear: jest.fn(),
-    } as any;
-
-    eventBus = new ApplicationEventBus();
-    adapter = new PhysicsQueryAdapter();
-    physicsEngine = {
-      step: jest.fn(),
-      getWorld: jest.fn(),
-      reset: jest.fn(),
-    };
-
-    physicsSystem = new PhysicsSystem(physicsEngine, world, adapter, eventBus);
-    forceSystem = new ForceApplicationSystem(world, eventBus);
-  });
-
   describe("basic state persistence", () => {
-    it("preserves entity state across single pause/resume cycle", () => {
-      // Create test entity
-      const entity = new Entity();
-      (entity as any).id = "test-entity";
+    it("preserves entity state across single pause/resume cycle", async () => {
+      await await withRigidBodyHarness(async ({ world, physicsSystem }) => {
+        const validator = new StatePersistenceValidator();
 
-      const position = new Position(10, 20, 30);
-      const rotation = new Rotation(0.1, 0.2, 0.3, 0.9);
-      const physicsBody = new PhysicsBody(2.5, 0.6, 0.8, undefined, 0.1, 0.2);
-      const velocity = new Velocity(1, 2, 3, 0.1, 0.2, 0.3);
-
-      entity.addComponent(position);
-      entity.addComponent(rotation);
-      entity.addComponent(physicsBody);
-      entity.addComponent(velocity);
-
-      (world.getEntities as jest.Mock).mockReturnValue([entity]);
-
-      // Capture initial state BEFORE simulation advances
-      const initialState = validator.captureEntityState(entity);
-
-      // Advance simulation frames (expected to mutate dynamic state: position, velocity)
-      for (let i = 0; i < 5; i++) {
-        (physicsSystem as any).execute([], 16);
-      }
-
-      // Simulate pause (no system updates). Capture PAUSE baseline after dynamic advancement
-      const pausedState = validator.captureEntityState(entity);
-
-      // Resume simulation
-      for (let i = 0; i < 3; i++) {
-        (physicsSystem as any).execute([], 16);
-      }
-
-      // Capture final state
-      const _resumedState = validator.captureEntityState(entity);
-
-      // Validate that immutable properties are preserved (mass/friction/restitution) while allowing motion.
-      expect(pausedState.physicsBody?.mass).toBe(
-        initialState.physicsBody?.mass,
-      );
-      expect(pausedState.physicsBody?.friction).toBe(
-        initialState.physicsBody?.friction,
-      );
-      expect(pausedState.physicsBody?.restitution).toBe(
-        initialState.physicsBody?.restitution,
-      );
-      // Position may change due to simulation advancement (gravity/velocity) but if underlying physics body lacks rapierBody it can remain static.
-      expect(isFinite(pausedState.position?.x || 0)).toBe(true);
-      expect(isFinite(pausedState.position?.y || 0)).toBe(true);
-      expect(isFinite(pausedState.position?.z || 0)).toBe(true);
-
-      // Verify entity maintained consistency
-      expect(pausedState.entityId).toBe(entity.id);
-      expect(pausedState.physicsBody?.mass).toBe(2.5);
-      expect(pausedState.physicsBody?.friction).toBe(0.6);
-      expect(pausedState.physicsBody?.restitution).toBe(0.8);
-    });
-
-    it("maintains component integrity across multiple pause/resume cycles", () => {
-      const entity = new Entity();
-      (entity as any).id = "multi-cycle-entity";
-
-      const position = new Position(0, 100, 0);
-      const rotation = new Rotation(0, 0, 0, 1);
-      const physicsBody = new PhysicsBody(1.0, 0.5, 0.1);
-
-      entity.addComponent(position);
-      entity.addComponent(rotation);
-      entity.addComponent(physicsBody);
-
-      (world.getEntities as jest.Mock).mockReturnValue([entity]);
-
-      const stateSnapshots: EntityStateSnapshot[] = [];
-
-      // Multiple pause/resume cycles
-      for (let cycle = 0; cycle < 3; cycle++) {
-        // Run simulation
-        for (let frame = 0; frame < 10; frame++) {
-          (physicsSystem as any).execute([], 16);
-        }
-
-        // Capture state during "pause"
-        const cycleState = validator.captureEntityState(entity);
-        stateSnapshots.push(cycleState);
-
-        // Verify component presence and validity
-        expect(cycleState.position).toBeTruthy();
-        expect(cycleState.rotation).toBeTruthy();
-        expect(cycleState.physicsBody).toBeTruthy();
-        expect(cycleState.entityId).toBe(entity.id);
-
-        // Verify component values are finite
-        expect(isFinite(cycleState.position!.x)).toBe(true);
-        expect(isFinite(cycleState.position!.y)).toBe(true);
-        expect(isFinite(cycleState.position!.z)).toBe(true);
-        expect(isFinite(cycleState.rotation!.w)).toBe(true);
-      }
-
-      // Verify all captured states maintain consistency
-      for (let i = 0; i < stateSnapshots.length; i++) {
-        const state = stateSnapshots[i];
-        expect(state.entityId).toBe(entity.id);
-        expect(state.physicsBody?.mass).toBe(1.0);
-        expect(state.physicsBody?.friction).toBe(0.5);
-        expect(state.physicsBody?.restitution).toBe(0.1);
-      }
-    });
-  });
-
-  describe("force queue state persistence", () => {
-    it("preserves force queue state during pause", () => {
-      const entity = new Entity();
-      (entity as any).id = "force-queue-entity";
-
-      const position = new Position(0, 0, 0);
-      const rotation = new Rotation(0, 0, 0, 1);
-      const physicsBody = new PhysicsBody(1.0, 0.5, 0.1);
-      const forces = new ForcesQueue();
-
-      entity.addComponent(position);
-      entity.addComponent(rotation);
-      entity.addComponent(physicsBody);
-      entity.addComponent(forces);
-
-      // Add forces to queue
-      forces.addImpulse({ x: 10, y: 0, z: 0 });
-      forces.addImpulse({ x: 0, y: 5, z: 0 });
-      forces.addImpulse({ x: 0, y: 0, z: 3 });
-
-      (world.getEntities as jest.Mock).mockReturnValue([entity]);
-
-      // Capture state with queued forces
-      const stateWithForces = validator.captureEntityState(entity);
-
-      // Verify forces are captured
-      expect(stateWithForces.forcesQueue?.queueLength).toBe(3);
-      expect(stateWithForces.forcesQueue?.queueContents).toHaveLength(3);
-
-      // Simulate pause (forces should remain queued)
-      const pausedState = validator.captureEntityState(entity);
-      const forceComparison = validator.compareStates(
-        stateWithForces,
-        pausedState,
-        STATE_EPSILON,
-      );
-
-      expect(forceComparison.isEqual).toBe(true);
-      expect(pausedState.forcesQueue?.queueLength).toBe(3);
-
-      // Apply forces after resume
-      forceSystem.execute([], 16);
-
-      // Capture state after force application
-      const postForceState = validator.captureEntityState(entity);
-
-      // Forces should be cleared after application
-      expect(postForceState.forcesQueue?.queueLength).toBe(0);
-
-      // But velocities should be updated
-      expect(postForceState.physicsBody?.vx).toBe(10);
-      expect(postForceState.physicsBody?.vy).toBe(5);
-      expect(postForceState.physicsBody?.vz).toBe(3);
-    });
-  });
-
-  describe("multi-entity state consistency", () => {
-    it("maintains consistency across multiple entities during pause/resume", () => {
-      // Create multiple entities
-      const entities: Entity[] = [];
-
-      for (let i = 0; i < 5; i++) {
+        // Create test entity
         const entity = new Entity();
-        (entity as any).id = `entity-${i}`;
+        (entity as any).id = "test-entity";
 
-        const position = new Position(i * 10, i * 5, 0);
-        const rotation = new Rotation(0, 0, 0, 1);
-        const physicsBody = new PhysicsBody(1.0 + i * 0.5, 0.5, 0.1);
+        const position = new Position(10, 20, 30);
+        const rotation = new Rotation(0.1, 0.2, 0.3, 0.9);
+        const physicsBody = new PhysicsBody(2.5, 0.6, 0.8, undefined, 0.1, 0.2);
+        const velocity = new Velocity(1, 2, 3, 0.1, 0.2, 0.3);
 
         entity.addComponent(position);
         entity.addComponent(rotation);
         entity.addComponent(physicsBody);
-        entities.push(entity);
-      }
+        entity.addComponent(velocity);
 
-      (world.getEntities as jest.Mock).mockReturnValue(entities);
+        (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
-      // Capture initial states
-      const initialStates = entities.map((e) =>
-        validator.captureEntityState(e),
-      );
+        // Capture initial state BEFORE simulation advances
+        const initialState = validator.captureEntityState(entity);
 
-      // Run simulation
-      for (let frame = 0; frame < 15; frame++) {
-        (physicsSystem as any).execute([], 16);
-      }
+        // Advance simulation frames (expected to mutate dynamic state: position, velocity)
+        for (let i = 0; i < 5; i++) {
+          (physicsSystem as any).execute([], 16);
+        }
 
-      // Simulate pause and capture states
-      const pausedStates = entities.map((e) => validator.captureEntityState(e));
+        // Simulate pause (no system updates). Capture PAUSE baseline after dynamic advancement
+        const pausedState = validator.captureEntityState(entity);
 
-      // Verify collection consistency
-      expect(validator.validateCollectionConsistency(entities)).toBe(true);
+        // Resume simulation
+        for (let i = 0; i < 3; i++) {
+          (physicsSystem as any).execute([], 16);
+        }
 
-      // Verify each entity maintained its identity and core properties
-      for (let i = 0; i < entities.length; i++) {
-        const initial = initialStates[i];
-        const paused = pausedStates[i];
+        // Capture final state
+        const _resumedState = validator.captureEntityState(entity);
 
-        expect(paused.entityId).toBe(initial.entityId);
-        expect(paused.physicsBody?.mass).toBe(initial.physicsBody?.mass);
-        expect(paused.physicsBody?.friction).toBe(
-          initial.physicsBody?.friction,
+        // Validate that immutable properties are preserved (mass/friction/restitution) while allowing motion.
+        expect(pausedState.physicsBody?.mass).toBe(
+          initialState.physicsBody?.mass,
         );
-        expect(paused.physicsBody?.restitution).toBe(
-          initial.physicsBody?.restitution,
+        expect(pausedState.physicsBody?.friction).toBe(
+          initialState.physicsBody?.friction,
         );
-      }
+        expect(pausedState.physicsBody?.restitution).toBe(
+          initialState.physicsBody?.restitution,
+        );
+        // Position may change due to simulation advancement (gravity/velocity) but if underlying physics body lacks rapierBody it can remain static.
+        expect(isFinite(pausedState.position?.x || 0)).toBe(true);
+        expect(isFinite(pausedState.position?.y || 0)).toBe(true);
+        expect(isFinite(pausedState.position?.z || 0)).toBe(true);
 
-      // Resume simulation
-      for (let frame = 0; frame < 10; frame++) {
-        (physicsSystem as any).execute([], 16);
-      }
-
-      // Final consistency check
-      expect(validator.validateCollectionConsistency(entities)).toBe(true);
-    });
-  });
-
-  describe("state corruption detection", () => {
-    it("detects state changes when components are modified", () => {
-      const entity = new Entity();
-      (entity as any).id = "corruption-test-entity";
-
-      const position = new Position(5, 10, 15);
-      const rotation = new Rotation(0, 0, 0, 1);
-      const physicsBody = new PhysicsBody(2.0, 0.3, 0.7);
-
-      entity.addComponent(position);
-      entity.addComponent(rotation);
-      entity.addComponent(physicsBody);
-
-      // Capture original state
-      const originalState = validator.captureEntityState(entity);
-
-      // Modify state
-      position.x = 999;
-      physicsBody.mass = 100;
-
-      // Capture modified state
-      const modifiedState = validator.captureEntityState(entity);
-
-      // Should detect differences
-      const comparison = validator.compareStates(
-        originalState,
-        modifiedState,
-        STATE_EPSILON,
-      );
-      expect(comparison.isEqual).toBe(false);
-      expect(comparison.differences.length).toBeGreaterThan(0);
-      expect(
-        comparison.differences.some((diff) => diff.includes("Position X")),
-      ).toBe(true);
-      expect(comparison.differences.some((diff) => diff.includes("Mass"))).toBe(
-        true,
-      );
+        // Verify entity maintained consistency
+        expect(pausedState.entityId).toBe(entity.id);
+        expect(pausedState.physicsBody?.mass).toBe(2.5);
+        expect(pausedState.physicsBody?.friction).toBe(0.6);
+        expect(pausedState.physicsBody?.restitution).toBe(0.8);
+      });
     });
 
-    it("handles component removal gracefully", () => {
-      const entity = new Entity();
-      (entity as any).id = "component-removal-entity";
+    it("maintains component integrity across multiple pause/resume cycles", async () => {
+      await await withRigidBodyHarness(async ({ world, physicsSystem }) => {
+        const validator = new StatePersistenceValidator();
 
-      const position = new Position(1, 2, 3);
-      const rotation = new Rotation(0, 0, 0, 1);
-      const physicsBody = new PhysicsBody(1.5, 0.4, 0.6);
-
-      entity.addComponent(position);
-      entity.addComponent(rotation);
-      entity.addComponent(physicsBody);
-
-      // Capture state with all components
-      const fullState = validator.captureEntityState(entity);
-
-      // Mock component removal by returning undefined for removed component
-      jest
-        .spyOn(entity, "getComponent")
-        .mockImplementation((componentType: any) => {
-          if (componentType === Rotation) return undefined;
-          if (componentType === Position) return position;
-          if (componentType === PhysicsBody) return physicsBody;
-          return undefined;
-        });
-
-      // Capture state after component removal
-      const partialState = validator.captureEntityState(entity);
-
-      // Should detect component presence difference
-      const comparison = validator.compareStates(
-        fullState,
-        partialState,
-        STATE_EPSILON,
-      );
-      expect(comparison.isEqual).toBe(false);
-      expect(
-        comparison.differences.some((diff) =>
-          diff.includes("Rotation component presence"),
-        ),
-      ).toBe(true);
-    });
-  });
-
-  describe("simulation determinism after pause/resume", () => {
-    it("produces identical results after pause/resume vs continuous run", () => {
-      // This test verifies that pausing and resuming doesn't affect determinism
-
-      // Setup entity for both test scenarios
-      const createTestEntity = () => {
         const entity = new Entity();
-        (entity as any).id = "determinism-test-entity";
+        (entity as any).id = "multi-cycle-entity";
 
-        const position = new Position(0, 50, 0);
+        const position = new Position(0, 100, 0);
         const rotation = new Rotation(0, 0, 0, 1);
         const physicsBody = new PhysicsBody(1.0, 0.5, 0.1);
 
@@ -616,117 +333,408 @@ describe("Rigid Body Plugin - State Persistence Validation", () => {
         entity.addComponent(rotation);
         entity.addComponent(physicsBody);
 
-        return entity;
-      };
+        (world.getEntities as jest.Mock).mockReturnValue([entity]);
 
-      // Scenario 1: Continuous simulation
-      const continuousEntity = createTestEntity();
-      (world.getEntities as jest.Mock).mockReturnValue([continuousEntity]);
+        const stateSnapshots: EntityStateSnapshot[] = [];
 
-      for (let frame = 0; frame < 20; frame++) {
-        (physicsSystem as any).execute([], 16);
-      }
+        // Multiple pause/resume cycles
+        for (let cycle = 0; cycle < 3; cycle++) {
+          // Run simulation
+          for (let frame = 0; frame < 10; frame++) {
+            (physicsSystem as any).execute([], 16);
+          }
 
-      const continuousState = validator.captureEntityState(continuousEntity);
+          // Capture state during "pause"
+          const cycleState = validator.captureEntityState(entity);
+          stateSnapshots.push(cycleState);
 
-      // Scenario 2: Simulation with pause/resume
-      const pausedEntity = createTestEntity();
-      (world.getEntities as jest.Mock).mockReturnValue([pausedEntity]);
+          // Verify component presence and validity
+          expect(cycleState.position).toBeTruthy();
+          expect(cycleState.rotation).toBeTruthy();
+          expect(cycleState.physicsBody).toBeTruthy();
+          expect(cycleState.entityId).toBe(entity.id);
 
-      // Run first half
-      for (let frame = 0; frame < 10; frame++) {
-        (physicsSystem as any).execute([], 16);
-      }
+          // Verify component values are finite
+          expect(isFinite(cycleState.position!.x)).toBe(true);
+          expect(isFinite(cycleState.position!.y)).toBe(true);
+          expect(isFinite(cycleState.position!.z)).toBe(true);
+          expect(isFinite(cycleState.rotation!.w)).toBe(true);
+        }
 
-      // Pause (capture state to verify it doesn't change)
-      const _midState = validator.captureEntityState(pausedEntity);
+        // Verify all captured states maintain consistency
+        for (let i = 0; i < stateSnapshots.length; i++) {
+          const state = stateSnapshots[i];
+          expect(state.entityId).toBe(entity.id);
+          expect(state.physicsBody?.mass).toBe(1.0);
+          expect(state.physicsBody?.friction).toBe(0.5);
+          expect(state.physicsBody?.restitution).toBe(0.1);
+        }
+      });
+    });
+  });
 
-      // Resume and complete
-      for (let frame = 0; frame < 10; frame++) {
-        (physicsSystem as any).execute([], 16);
-      }
+  describe("force queue state persistence", () => {
+    it("preserves force queue state during pause", async () => {
+      await await withRigidBodyHarness(async ({ world, forceSystem }) => {
+        const validator = new StatePersistenceValidator();
 
-      const pausedResumedState = validator.captureEntityState(pausedEntity);
+        const entity = new Entity();
+        (entity as any).id = "force-queue-entity";
 
-      // Results should be identical (within tolerance)
-      const _determinismComparison = validator.compareStates(
-        continuousState,
-        pausedResumedState,
-        1e-6, // Slightly larger tolerance for accumulated floating-point differences
-      );
+        const position = new Position(0, 0, 0);
+        const rotation = new Rotation(0, 0, 0, 1);
+        const physicsBody = new PhysicsBody(1.0, 0.5, 0.1);
+        const forces = new ForcesQueue();
 
-      // Note: In a fully deterministic physics engine, this should be exactly equal
-      // For now, we verify the test framework works and states are captured correctly
-      expect(continuousState.entityId).toBe(pausedResumedState.entityId);
-      expect(continuousState.physicsBody?.mass).toBe(
-        pausedResumedState.physicsBody?.mass,
-      );
+        entity.addComponent(position);
+        entity.addComponent(rotation);
+        entity.addComponent(physicsBody);
+        entity.addComponent(forces);
 
-      // Verify both scenarios produced valid, finite results
-      expect(isFinite(continuousState.position!.y)).toBe(true);
-      expect(isFinite(pausedResumedState.position!.y)).toBe(true);
+        // Add forces to queue
+        forces.addImpulse({ x: 10, y: 0, z: 0 });
+        forces.addImpulse({ x: 0, y: 5, z: 0 });
+        forces.addImpulse({ x: 0, y: 0, z: 3 });
+
+        (world.getEntities as jest.Mock).mockReturnValue([entity]);
+
+        // Capture state with queued forces
+        const stateWithForces = validator.captureEntityState(entity);
+
+        // Verify forces are captured
+        expect(stateWithForces.forcesQueue?.queueLength).toBe(3);
+        expect(stateWithForces.forcesQueue?.queueContents).toHaveLength(3);
+
+        // Simulate pause (forces should remain queued)
+        const pausedState = validator.captureEntityState(entity);
+        const forceComparison = validator.compareStates(
+          stateWithForces,
+          pausedState,
+          STATE_EPSILON,
+        );
+
+        expect(forceComparison.isEqual).toBe(true);
+        expect(pausedState.forcesQueue?.queueLength).toBe(3);
+
+        // Apply forces after resume
+        forceSystem!.execute([], 16);
+
+        // Capture state after force application
+        const postForceState = validator.captureEntityState(entity);
+
+        // Forces should be cleared after application
+        expect(postForceState.forcesQueue?.queueLength).toBe(0);
+
+        // But velocities should be updated
+        expect(postForceState.physicsBody?.vx).toBe(10);
+        expect(postForceState.physicsBody?.vy).toBe(5);
+        expect(postForceState.physicsBody?.vz).toBe(3);
+      });
+    });
+  });
+
+  describe("multi-entity state consistency", () => {
+    it("maintains consistency across multiple entities during pause/resume", async () => {
+      await withRigidBodyHarness(({ world, physicsSystem }) => {
+        const validator = new StatePersistenceValidator();
+
+        // Create multiple entities
+        const entities: Entity[] = [];
+
+        for (let i = 0; i < 5; i++) {
+          const entity = new Entity();
+          (entity as any).id = `entity-${i}`;
+
+          const position = new Position(i * 10, i * 5, 0);
+          const rotation = new Rotation(0, 0, 0, 1);
+          const physicsBody = new PhysicsBody(1.0 + i * 0.5, 0.5, 0.1);
+
+          entity.addComponent(position);
+          entity.addComponent(rotation);
+          entity.addComponent(physicsBody);
+          entities.push(entity);
+        }
+
+        (world.getEntities as jest.Mock).mockReturnValue(entities);
+
+        // Capture initial states
+        const initialStates = entities.map((e) =>
+          validator.captureEntityState(e),
+        );
+
+        // Run simulation
+        for (let frame = 0; frame < 15; frame++) {
+          (physicsSystem as any).execute([], 16);
+        }
+
+        // Simulate pause and capture states
+        const pausedStates = entities.map((e) =>
+          validator.captureEntityState(e),
+        );
+
+        // Verify collection consistency
+        expect(validator.validateCollectionConsistency(entities)).toBe(true);
+
+        // Verify each entity maintained its identity and core properties
+        for (let i = 0; i < entities.length; i++) {
+          const initial = initialStates[i];
+          const paused = pausedStates[i];
+
+          expect(paused.entityId).toBe(initial.entityId);
+          expect(paused.physicsBody?.mass).toBe(initial.physicsBody?.mass);
+          expect(paused.physicsBody?.friction).toBe(
+            initial.physicsBody?.friction,
+          );
+          expect(paused.physicsBody?.restitution).toBe(
+            initial.physicsBody?.restitution,
+          );
+        }
+
+        // Resume simulation
+        for (let frame = 0; frame < 10; frame++) {
+          (physicsSystem as any).execute([], 16);
+        }
+
+        // Final consistency check
+        expect(validator.validateCollectionConsistency(entities)).toBe(true);
+      });
+    });
+  });
+
+  describe("state corruption detection", () => {
+    it("detects state changes when components are modified", async () => {
+      await withRigidBodyHarness(() => {
+        const validator = new StatePersistenceValidator();
+
+        const entity = new Entity();
+        (entity as any).id = "corruption-test-entity";
+
+        const position = new Position(5, 10, 15);
+        const rotation = new Rotation(0, 0, 0, 1);
+        const physicsBody = new PhysicsBody(2.0, 0.3, 0.7);
+
+        entity.addComponent(position);
+        entity.addComponent(rotation);
+        entity.addComponent(physicsBody);
+
+        // Capture original state
+        const originalState = validator.captureEntityState(entity);
+
+        // Modify state
+        position.x = 999;
+        physicsBody.mass = 100;
+
+        // Capture modified state
+        const modifiedState = validator.captureEntityState(entity);
+
+        // Should detect differences
+        const comparison = validator.compareStates(
+          originalState,
+          modifiedState,
+          STATE_EPSILON,
+        );
+        expect(comparison.isEqual).toBe(false);
+        expect(comparison.differences.length).toBeGreaterThan(0);
+        expect(
+          comparison.differences.some((diff: any) =>
+            diff.includes("Position X"),
+          ),
+        ).toBe(true);
+        expect(
+          comparison.differences.some((diff: any) => diff.includes("Mass")),
+        ).toBe(true);
+      });
+    });
+
+    it("handles component removal gracefully", async () => {
+      await withRigidBodyHarness(() => {
+        const validator = new StatePersistenceValidator();
+
+        const entity = new Entity();
+        (entity as any).id = "component-removal-entity";
+
+        const position = new Position(1, 2, 3);
+        const rotation = new Rotation(0, 0, 0, 1);
+        const physicsBody = new PhysicsBody(1.5, 0.4, 0.6);
+
+        entity.addComponent(position);
+        entity.addComponent(rotation);
+        entity.addComponent(physicsBody);
+
+        // Capture state with all components
+        const fullState = validator.captureEntityState(entity);
+
+        // Mock component removal by returning undefined for removed component
+        jest
+          .spyOn(entity, "getComponent")
+          .mockImplementation((componentType: any) => {
+            if (componentType === Rotation) return undefined;
+            if (componentType === Position) return position;
+            if (componentType === PhysicsBody) return physicsBody;
+            return undefined;
+          });
+
+        // Capture state after component removal
+        const partialState = validator.captureEntityState(entity);
+
+        // Should detect component presence difference
+        const comparison = validator.compareStates(
+          fullState,
+          partialState,
+          STATE_EPSILON,
+        );
+        expect(comparison.isEqual).toBe(false);
+        expect(
+          comparison.differences.some((diff: any) =>
+            diff.includes("Rotation component presence"),
+          ),
+        ).toBe(true);
+      });
+    });
+  });
+
+  describe("simulation determinism after pause/resume", () => {
+    it("produces identical results after pause/resume vs continuous run", async () => {
+      await withRigidBodyHarness(({ world, physicsSystem }) => {
+        const validator = new StatePersistenceValidator();
+
+        // This test verifies that pausing and resuming doesn't affect determinism
+
+        // Setup entity for both test scenarios
+        const createTestEntity = () => {
+          const entity = new Entity();
+          (entity as any).id = "determinism-test-entity";
+
+          const position = new Position(0, 50, 0);
+          const rotation = new Rotation(0, 0, 0, 1);
+          const physicsBody = new PhysicsBody(1.0, 0.5, 0.1);
+
+          entity.addComponent(position);
+          entity.addComponent(rotation);
+          entity.addComponent(physicsBody);
+
+          return entity;
+        };
+
+        // Scenario 1: Continuous simulation
+        const continuousEntity = createTestEntity();
+        (world.getEntities as jest.Mock).mockReturnValue([continuousEntity]);
+
+        for (let frame = 0; frame < 20; frame++) {
+          (physicsSystem as any).execute([], 16);
+        }
+
+        const continuousState = validator.captureEntityState(continuousEntity);
+
+        // Scenario 2: Simulation with pause/resume
+        const pausedEntity = createTestEntity();
+        (world.getEntities as jest.Mock).mockReturnValue([pausedEntity]);
+
+        // Run first half
+        for (let frame = 0; frame < 10; frame++) {
+          (physicsSystem as any).execute([], 16);
+        }
+
+        // Pause (capture state to verify it doesn't change)
+        const _midState = validator.captureEntityState(pausedEntity);
+
+        // Resume and complete
+        for (let frame = 0; frame < 10; frame++) {
+          (physicsSystem as any).execute([], 16);
+        }
+
+        const pausedResumedState = validator.captureEntityState(pausedEntity);
+
+        // Results should be identical (within tolerance)
+        const _determinismComparison = validator.compareStates(
+          continuousState,
+          pausedResumedState,
+          1e-6, // Slightly larger tolerance for accumulated floating-point differences
+        );
+
+        // Note: In a fully deterministic physics engine, this should be exactly equal
+        // For now, we verify the test framework works and states are captured correctly
+        expect(continuousState.entityId).toBe(pausedResumedState.entityId);
+        expect(continuousState.physicsBody?.mass).toBe(
+          pausedResumedState.physicsBody?.mass,
+        );
+
+        // Verify both scenarios produced valid, finite results
+        expect(isFinite(continuousState.position!.y)).toBe(true);
+        expect(isFinite(pausedResumedState.position!.y)).toBe(true);
+      });
     });
   });
 
   describe("state validator functionality", () => {
-    it("correctly captures and compares state snapshots", () => {
-      const entity = new Entity();
-      (entity as any).id = "validator-test-entity";
+    it("correctly captures and compares state snapshots", async () => {
+      await withRigidBodyHarness(() => {
+        const validator = new StatePersistenceValidator();
 
-      const position = new Position(1.5, 2.5, 3.5);
-      const rotation = new Rotation(0.1, 0.2, 0.3, 0.9);
-      const physicsBody = new PhysicsBody(2.2, 0.7, 0.9);
+        const entity = new Entity();
+        (entity as any).id = "validator-test-entity";
 
-      entity.addComponent(position);
-      entity.addComponent(rotation);
-      entity.addComponent(physicsBody);
+        const position = new Position(1.5, 2.5, 3.5);
+        const rotation = new Rotation(0.1, 0.2, 0.3, 0.9);
+        const physicsBody = new PhysicsBody(2.2, 0.7, 0.9);
 
-      // Capture state
-      const state = validator.captureEntityState(entity);
+        entity.addComponent(position);
+        entity.addComponent(rotation);
+        entity.addComponent(physicsBody);
 
-      // Verify captured values
-      expect(state.entityId).toBe(entity.id);
-      expect(state.position?.x).toBe(1.5);
-      expect(state.position?.y).toBe(2.5);
-      expect(state.position?.z).toBe(3.5);
-      expect(state.rotation?.x).toBe(0.1);
-      expect(state.rotation?.y).toBe(0.2);
-      expect(state.rotation?.z).toBe(0.3);
-      expect(state.rotation?.w).toBe(0.9);
-      expect(state.physicsBody?.mass).toBe(2.2);
-      expect(state.physicsBody?.friction).toBe(0.7);
-      expect(state.physicsBody?.restitution).toBe(0.9);
+        // Capture state
+        const state = validator.captureEntityState(entity);
+
+        // Verify captured values
+        expect(state.entityId).toBe(entity.id);
+        expect(state.position?.x).toBe(1.5);
+        expect(state.position?.y).toBe(2.5);
+        expect(state.position?.z).toBe(3.5);
+        expect(state.rotation?.x).toBe(0.1);
+        expect(state.rotation?.y).toBe(0.2);
+        expect(state.rotation?.z).toBe(0.3);
+        expect(state.rotation?.w).toBe(0.9);
+        expect(state.physicsBody?.mass).toBe(2.2);
+        expect(state.physicsBody?.friction).toBe(0.7);
+        expect(state.physicsBody?.restitution).toBe(0.9);
+      });
     });
 
-    it("validates collection consistency correctly", () => {
-      // Valid collection
-      const validEntities = [
-        (() => {
-          const e = new Entity();
-          (e as any).id = "valid-1";
-          e.addComponent(new Position(0, 0, 0));
-          e.addComponent(new PhysicsBody(1, 0.5, 0.1));
-          return e;
-        })(),
-        (() => {
-          const e = new Entity();
-          (e as any).id = "valid-2";
-          e.addComponent(new Position(1, 1, 1));
-          e.addComponent(new PhysicsBody(2, 0.5, 0.1));
-          return e;
-        })(),
-      ];
+    it("validates collection consistency correctly", async () => {
+      await withRigidBodyHarness(() => {
+        const validator = new StatePersistenceValidator();
 
-      expect(validator.validateCollectionConsistency(validEntities)).toBe(true);
+        // Valid collection
+        const validEntities = [
+          (() => {
+            const e = new Entity();
+            (e as any).id = "valid-1";
+            e.addComponent(new Position(0, 0, 0));
+            e.addComponent(new PhysicsBody(1, 0.5, 0.1));
+            return e;
+          })(),
+          (() => {
+            const e = new Entity();
+            (e as any).id = "valid-2";
+            e.addComponent(new Position(1, 1, 1));
+            e.addComponent(new PhysicsBody(2, 0.5, 0.1));
+            return e;
+          })(),
+        ];
 
-      // Invalid collection (missing components)
-      const invalidEntity = new Entity();
-      (invalidEntity as any).id = "invalid";
-      // No components added
+        expect(validator.validateCollectionConsistency(validEntities)).toBe(
+          true,
+        );
 
-      expect(validator.validateCollectionConsistency([invalidEntity])).toBe(
-        false,
-      );
+        // Invalid collection (missing components)
+        const invalidEntity = new Entity();
+        (invalidEntity as any).id = "invalid";
+        // No components added
+
+        expect(validator.validateCollectionConsistency([invalidEntity])).toBe(
+          false,
+        );
+      });
     });
   });
 });

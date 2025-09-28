@@ -56,7 +56,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
     );
   });
 
-  it("validates no duplicate collision pairs in single frame", () => {
+  it("validates no duplicate collision pairs in single frame", async () => {
     // Create entities
     const entityA = new Entity();
     const entityB = new Entity();
@@ -121,7 +121,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
     expect(collisionEvents.length).toBe(uniquePairs.size);
   });
 
-  it("validates collision deduplication with large number of bodies", () => {
+  it("validates collision deduplication with large number of bodies", async () => {
     // Create a cluster of bodies that could all potentially collide
     const bodyCount = 10;
     const entities: Entity[] = [];
@@ -198,7 +198,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
     expect(seenPairs.size).toBeLessThanOrEqual(maxUniquePairs);
   });
 
-  it("validates collision deduplication across multiple frames", () => {
+  it("validates collision deduplication across multiple frames", async () => {
     // Create two bodies that will be in contact for multiple frames
     const entityA = new Entity();
     const entityB = new Entity();
@@ -267,7 +267,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
     }
   });
 
-  it("validates collision event ordering is deterministic", () => {
+  it("validates collision event ordering is deterministic", async () => {
     // Create entities with specific IDs to test ordering
     const entities: Entity[] = [];
     const entityIds = ["entity-c", "entity-a", "entity-b"]; // Non-alphabetical

@@ -104,7 +104,7 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
     );
   });
 
-  it("validates O(1) allocation discipline during steady-state physics loop", () => {
+  it("validates O(1) allocation discipline during steady-state physics loop", async () => {
     // Create a realistic number of physics bodies
     const bodyCount = 50;
     const entities: Entity[] = [];
@@ -180,7 +180,7 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
     expect(allocationGrowth).toBeLessThanOrEqual(maxAllowedGrowth);
   });
 
-  it("validates debug system allocation gating when disabled", () => {
+  it("validates debug system allocation gating when disabled", async () => {
     // Create entities with debug flags disabled
     const entities: Entity[] = [];
     for (let i = 0; i < 20; i++) {
@@ -228,7 +228,7 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
     expect(debugEvents.length).toBe(0);
   });
 
-  it("validates metrics system allocation discipline during sampling", () => {
+  it("validates metrics system allocation discipline during sampling", async () => {
     // Create entities
     const entities: Entity[] = [];
     for (let i = 0; i < 30; i++) {
@@ -277,7 +277,7 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
     expect(lastEnrichedEvent.bodyCount).toBe(30);
   });
 
-  it("validates physics system step allocation discipline", () => {
+  it("validates physics system step allocation discipline", async () => {
     // Create a moderate number of physics bodies
     const entities: Entity[] = [];
     for (let i = 0; i < 25; i++) {

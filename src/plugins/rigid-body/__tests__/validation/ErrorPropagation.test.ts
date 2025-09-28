@@ -248,7 +248,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
   });
 
   describe("invalid parameter handling", () => {
-    it("handles entities with NaN/Infinity parameters gracefully", () => {
+    it("handles entities with NaN/Infinity parameters gracefully", async () => {
       // Create entities with invalid parameters
       const invalidEntity1 = validator.createInvalidEntity();
       const invalidEntity2 = validator.createInvalidEntity();
@@ -279,7 +279,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       }
     });
 
-    it("handles zero mass division gracefully", () => {
+    it("handles zero mass division gracefully", async () => {
       // Create entity that causes division by zero
       const zeroMassEntity = validator.createZeroDivisionEntity();
       if (zeroMassEntity) entities.push(zeroMassEntity);
@@ -303,7 +303,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       }
     });
 
-    it("handles corrupted entity data without system crash", () => {
+    it("handles corrupted entity data without system crash", async () => {
       // Create valid entity then corrupt it
       const entity = new Entity();
       entity.addComponent(new Position(100, 100));
@@ -330,7 +330,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
   });
 
   describe("system error isolation", () => {
-    it("isolates errors between physics and force systems", () => {
+    it("isolates errors between physics and force systems", async () => {
       // Create mix of valid and invalid entities
       const validEntity = new Entity();
       validEntity.addComponent(new Position(0, 0));
@@ -364,7 +364,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       expect(filtering.filtered).toBe(1);
     });
 
-    it("handles force application errors without stopping simulation", () => {
+    it("handles force application errors without stopping simulation", async () => {
       const entity = new Entity();
       entity.addComponent(new Position(0, 0));
       entity.addComponent(new Velocity(0, 0));
@@ -390,7 +390,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
   });
 
   describe("error recovery mechanisms", () => {
-    it("recovers from transient calculation errors", () => {
+    it("recovers from transient calculation errors", async () => {
       const entity = new Entity();
       entity.addComponent(new Position(100, 100));
       entity.addComponent(new Velocity(5, 0));
@@ -429,7 +429,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       expect(filtering.filtered).toBe(0);
     });
 
-    it("maintains system stability after error bursts", () => {
+    it("maintains system stability after error bursts", async () => {
       // Create multiple entities
       const entities_local = [];
       for (let i = 0; i < 5; i++) {
@@ -490,7 +490,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
   });
 
   describe("graceful degradation", () => {
-    it("continues core operations when subsystems encounter errors", () => {
+    it("continues core operations when subsystems encounter errors", async () => {
       const validEntity = new Entity();
       validEntity.addComponent(new Position(0, 0));
       validEntity.addComponent(new Velocity(10, 5));
@@ -526,7 +526,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       expect(filtering.filtered).toBe(3);
     });
 
-    it("maintains performance during error conditions", () => {
+    it("maintains performance during error conditions", async () => {
       // Create baseline performance measurement
       const validEntity = new Entity();
       validEntity.addComponent(new Position(0, 0));
@@ -566,7 +566,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
   });
 
   describe("error propagation validator functionality", () => {
-    it("correctly monitors and counts errors", () => {
+    it("correctly monitors and counts errors", async () => {
       validator.startErrorMonitoring();
 
       // Generate known errors (silence actual stderr noise unless SHOW_TEST_LOGS=1)
@@ -592,7 +592,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       expect(validator.getErrorCount()).toBe(3);
     });
 
-    it("provides accurate entity filtering statistics", () => {
+    it("provides accurate entity filtering statistics", async () => {
       // Create mix of valid and invalid entities
       const validEntity = new Entity();
       validEntity.addComponent(new Position(0, 0));
@@ -612,7 +612,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       expect(stats.filtered).toBe(2);
     });
 
-    it("correctly tests system robustness", () => {
+    it("correctly tests system robustness", async () => {
       const mockSystem = {
         execute: jest.fn(),
         name: "TestSystem",

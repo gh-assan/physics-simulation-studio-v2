@@ -103,7 +103,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
     debugSystem = new RigidBodyDebugSystem(world as any, eventBus as any);
   });
 
-  it("validates debug flags control debug system activation", () => {
+  it("validates debug flags control debug system activation", async () => {
     const entity = new Entity();
     entity.addComponent(new Position(0, 10, 0));
     entity.addComponent(new Rotation(0, 0, 0, 1));
@@ -133,7 +133,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
     expect(debugSystem.lastOverlayCount).toBeGreaterThan(0);
   });
 
-  it("validates zero performance overhead when debug is disabled", () => {
+  it("validates zero performance overhead when debug is disabled", async () => {
     const entities: Entity[] = [];
 
     // Create multiple entities for meaningful performance measurement
@@ -182,7 +182,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
     expect(debugSystem.lastOverlayCount).toBe(0);
   });
 
-  it("validates debug event subscriptions are inert when disabled", () => {
+  it("validates debug event subscriptions are inert when disabled", async () => {
     const entity = new Entity();
     entity.addComponent(new Position(0, 10, 0));
     entity.addComponent(new Rotation(0, 0, 0, 1));
@@ -219,7 +219,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
     expect(debugSystem.lastOverlayCount).toBeGreaterThan(0);
   });
 
-  it("validates debug system behavior with different flag states", () => {
+  it("validates debug system behavior with different flag states", async () => {
     const entity = new Entity();
     entity.addComponent(new Position(5, 15, 2));
     entity.addComponent(new Rotation(0, 0, 0, 1));
@@ -252,7 +252,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
     expect(debugSystem.lastOverlayCount).toBe(0);
   });
 
-  it("validates debug system gracefully handles mixed entity debug states", () => {
+  it("validates debug system gracefully handles mixed entity debug states", async () => {
     const entities: Entity[] = [];
 
     // Create mix of entities - some with debug enabled, some disabled
@@ -284,7 +284,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
     expect(debugSystem.lastOverlayCount).toBe(entitiesWithDebugEnabled);
   });
 
-  it("validates debug system performance scales with number of debug-enabled entities", () => {
+  it("validates debug system performance scales with number of debug-enabled entities", async () => {
     // Test with all debug disabled
     const entitiesDebugDisabled: Entity[] = [];
     for (let i = 0; i < 100; i++) {

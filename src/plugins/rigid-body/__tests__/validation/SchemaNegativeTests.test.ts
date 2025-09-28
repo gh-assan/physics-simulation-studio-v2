@@ -2,7 +2,7 @@
  * Schema Negative Tests - Parameter Validation
  *
  * Validates that the rigid body system properly rejects invalid parameter ranges:
- * - Mass p    it("rejects friction values below minimum (< 0.0)", () => {
+ * - Mass p    it("rejects friction values below minimum (< 0.0)", async () => {
       expectSchemaErrors<number>({
         field: "friction",
         values: [-0.1, -1.0, -10.0, Number.NEGATIVE_INFINITY],
@@ -29,10 +29,7 @@ import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 // Rigid body factory helpers to reduce entity construction duplication
 import { createRigidBodyEntity } from "../../../../../test/helpers/rigidBodyFactories";
 // Test helper DSL to eliminate duplication in invalid parameter loops
-import {
-  expectSchemaErrors,
-  generateSchemaTestCases,
-} from "../../../../../test/helpers/schemaHelpers"; // relative path to test helpers root
+import { expectSchemaErrors } from "../../../../../test/helpers/schemaHelpers"; // relative path to test helpers root
 
 describe("Rigid Body Plugin - Schema Negative Tests", () => {
   let world: World;
@@ -69,7 +66,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
   });
 
   describe("Mass Parameter Validation", () => {
-    it("rejects mass values below or equal to zero", () => {
+    it("rejects mass values below or equal to zero", async () => {
       expectSchemaErrors<number>({
         field: "mass",
         values: [0.0, -1.0, -0.5, Number.NEGATIVE_INFINITY],
@@ -79,7 +76,8 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
           new PhysicsBody(m, 0.5, 0.1);
         },
       });
-    });    it("accepts valid positive mass values", () => {
+    });
+    it("accepts valid positive mass values", async () => {
       const validMassValues = [0.01, 0.1, 1.0, 10.0, 1000.0];
 
       for (const validMass of validMassValues) {
@@ -89,7 +87,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       }
     });
 
-    it("allows NaN mass values (no NaN validation currently)", () => {
+    it("allows NaN mass values (no NaN validation currently)", async () => {
       // Current implementation doesn't validate NaN - this documents existing behavior
       expect(() => {
         new PhysicsBody(Number.NaN, 0.5, 0.1);
@@ -98,7 +96,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
   });
 
   describe("Restitution Parameter Validation", () => {
-    it("rejects restitution values above maximum (> 1.0)", () => {
+    it("rejects restitution values above maximum (> 1.0)", async () => {
       expectSchemaErrors<number>({
         field: "restitution",
         values: [1.1, 2.0, 10.0, Number.POSITIVE_INFINITY],
@@ -109,7 +107,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       });
     });
 
-    it("rejects restitution values below minimum (< 0.0)", () => {
+    it("rejects restitution values below minimum (< 0.0)", async () => {
       expectSchemaErrors<number>({
         field: "restitution",
         values: [-0.1, -1.0, Number.NEGATIVE_INFINITY],
@@ -120,7 +118,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       });
     });
 
-    it("accepts valid restitution values in range [0.0, 1.0]", () => {
+    it("accepts valid restitution values in range [0.0, 1.0]", async () => {
       const validRestitutionValues = [0.0, 0.3, 0.5, 0.8, 1.0];
 
       for (const validRestitution of validRestitutionValues) {
@@ -130,7 +128,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       }
     });
 
-    it("allows NaN restitution values (no NaN validation currently)", () => {
+    it("allows NaN restitution values (no NaN validation currently)", async () => {
       // Current implementation doesn't validate NaN - this documents existing behavior
       expect(() => {
         new PhysicsBody(1.0, 0.5, Number.NaN);
@@ -139,7 +137,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
   });
 
   describe("Friction Parameter Validation", () => {
-    it("rejects negative friction values", () => {
+    it("rejects negative friction values", async () => {
       expectSchemaErrors<number>({
         field: "friction",
         values: [-0.1, -1.0, -10.0, Number.NEGATIVE_INFINITY],
@@ -150,7 +148,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       });
     });
 
-    it("rejects friction values above maximum (> 1.0)", () => {
+    it("rejects friction values above maximum (> 1.0)", async () => {
       expectSchemaErrors<number>({
         field: "friction",
         values: [1.1, 2.0, 10.0, Number.POSITIVE_INFINITY],
@@ -161,7 +159,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       });
     });
 
-    it("accepts valid friction values in range [0.0, 1.0]", () => {
+    it("accepts valid friction values in range [0.0, 1.0]", async () => {
       const validFrictionValues = [0.0, 0.1, 0.5, 0.8, 1.0];
 
       for (const validFriction of validFrictionValues) {
@@ -171,7 +169,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       }
     });
 
-    it("allows NaN friction values (no NaN validation currently)", () => {
+    it("allows NaN friction values (no NaN validation currently)", async () => {
       // Current implementation doesn't validate NaN - this documents existing behavior
       expect(() => {
         new PhysicsBody(1.0, Number.NaN, 0.1);
@@ -180,7 +178,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
   });
 
   describe("Position and Rotation Component Creation", () => {
-    it("accepts Position components with any numeric values", () => {
+    it("accepts Position components with any numeric values", async () => {
       // Position currently has no validation, accepts all finite values
       const positions = [
         [0, 0, 0],
@@ -196,7 +194,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       }
     });
 
-    it("accepts Rotation components with any numeric values", () => {
+    it("accepts Rotation components with any numeric values", async () => {
       // Rotation currently has no validation, accepts all finite values
       const rotations = [
         [0, 0, 0, 1], // Identity quaternion
@@ -214,7 +212,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
   });
 
   describe("Physics System Robustness", () => {
-    it("handles normal physics updates without throwing", () => {
+    it("handles normal physics updates without throwing", async () => {
       const entity = createRigidBodyEntity(world as any, {
         position: { x: 0, y: 10, z: 0 },
         rotation: { x: 0, y: 0, z: 0, w: 1 },
@@ -241,7 +239,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       expect(physicsEngine.step).toHaveBeenCalled();
     });
 
-    it("validates physics body creation with edge case values", () => {
+    it("validates physics body creation with edge case values", async () => {
       // Test very small but valid values
       expect(() => {
         new PhysicsBody(0.001, 0.0, 0.0);
@@ -258,7 +256,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       }).not.toThrow();
     });
 
-    it("demonstrates parameter validation boundary conditions", () => {
+    it("demonstrates parameter validation boundary conditions", async () => {
       // Mass exactly at boundary
       expect(() => {
         new PhysicsBody(0.0001, 0.5, 0.1); // Very small but positive

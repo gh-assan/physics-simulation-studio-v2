@@ -8,8 +8,7 @@ import { Studio } from "@studio/Studio";
 import {
   advanceFrames,
   createTowerTestScene,
-  IntegrationTestContext,
-  withIntegrationStudio,
+  withIntegrationStudio
 } from "../integrationHelpers";
 
 describe("integrationHelpers", () => {

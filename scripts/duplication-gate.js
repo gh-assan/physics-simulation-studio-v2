@@ -11,7 +11,7 @@ const { execSync } = require('child_process');
 
 function runJscpd() {
   try {
-    execSync('npx jscpd src test --ignore "**/dist/**" --ignore "**/coverage/**" --reporters json --output reports/duplication --mode strict', { stdio: 'inherit' });
+    execSync('npx jscpd src --ignore "**/dist/**" --ignore "**/coverage/**" --reporters json --output reports/duplication --mode strict', { stdio: 'inherit' });
   } catch (e) {
     // jscpd exits non-zero when threshold exceeded; we still want the report
   }

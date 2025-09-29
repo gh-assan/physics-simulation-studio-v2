@@ -90,6 +90,19 @@ describe("RigidBodyCreationService Enhancements (planned)", () => {
     expect(shape.radius).toBe(2);
   });
 
+  it("preserves provided mass for sphere (Task23)", () => {
+    const e = service.createPhysicsObject(
+      createBaseParams({
+        shape: "sphere",
+        size: undefined,
+        radius: 1.25,
+        mass: 7,
+      }),
+    );
+    const pb = e.getComponent(PhysicsBody as any) as any;
+    expect(pb.mass).toBe(7);
+  });
+
   it("creates cylinder when radius & height provided", () => {
     const e = service.createPhysicsObject(
       createBaseParams({

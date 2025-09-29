@@ -41,26 +41,62 @@ Started: 2025-09-29
 ## Objective
 Eliminate domain leakage (physics, specific shapes, simulation algorithms, plugin-specific assumptions) from `src/core` so that **any new simulation type** (alternate physics engine, non-physics simulation, AI/graph sim, fluid, soft-body, etc.) can be added **without modifying core**. Core must become a stable host platform (ECS + orchestration + UI shells + extension points) with zero hard-coded knowledge of:
 - Shapes (cube, sphere, cylinder, etc.)
+### Current Status
+**Phase:** Phase 2 (Physics Engine Extraction) – Interfaces complete, engine relocated; boundary leaks still present in UI & Graphics
+**Last Updated:** 2025-09-29 (auto-updated)
 - Physics engine implementation (Rapier specifics, gravity schema, step timing)
 - Plugin scene-building strategies
-- Simulation object creation parameters (mass, friction, restitution, etc.)
-
-## Investigation Findings (29 Sep 2025)
-
-### Confirmed Boundary Violations
-Based on codebase analysis, these specific violations were identified:
+### Current Work
+- 🔄 **Step 2: Physics Engine Extraction** – PARTIALLY COMPLETE
+   - ✅ `PhysicsEngine.ts` removed from `src/core` (confirmed by grep – no Rapier imports in core)
+   - ✅ `PhysicsEngineAdapter.ts` exists under `src/plugins/rigid-body/`
+   - ✅ `IPhysicsEngine` now generic (no concrete Rapier type leakage)
+   - ⏳ Import path refactors still required in `IStudio`, `IPluginDescriptor` (they still assume direct physics engine presence)
+### Current Status
+**Phase:** Phase 2 (Physics Engine Extraction) – Interfaces complete, engine relocated; boundary leaks still present in UI & Graphics
+**Last Updated:** 2025-09-29 (auto-updated)
+### Current Work
+- 🔄 **Step 2: Physics Engine Extraction** – PARTIALLY COMPLETE
+   - ✅ `PhysicsEngine.ts` removed from `src/core` (confirmed by grep – no Rapier imports in core)
+   - ✅ `PhysicsEngineAdapter.ts` exists under `src/plugins/rigid-body/`
+   - ✅ `IPhysicsEngine` now generic (no concrete Rapier type leakage)
+   - ✅ `IPluginDescriptor` now supports optional `factoryWithServices(CoreServiceBag)`
+   - ✅ `CoreServiceBag` introduced (`ICoreServiceBag.ts`) – initial shape (logger, world, optional physics engine)
+   - ✅ `PluginRegistry` now constructs & passes service bag; prefers `registerWithServices` / `factoryWithServices` when present
+   - ⏳ Rigid-body plugin still using legacy `register(world, studio)` path (needs `registerWithServices` implementation)
+   - ⏳ Rendering host still placeholder (not yet extracted)
+- ⏸️ Step 3: UI Decoupling – Not started (hard-coded shape & physics params still in `UIManager`)
+- ⏸️ Step 4: Rendering Separation – Not started (`GraphicsManager` still creates geometry & physics-colored materials; shape tokens present)
+- ⏸️ Step 5: Service Container – Partially started (bag + registry, but no renderingHost/ui delegation)
+- ⏸️ Step 6: Cleanup & Documentation – Not started
+- ⏸️ Step 7: Boundary Enforcement – Not started (pattern guard tokens not yet added; tests exist but later phases skipped)
 
 1. **src/core/PhysicsEngine.ts**:
    - Direct import: `import RAPIER, { World as RapierWorld } from "@dimforge/rapier3d-compat"`
    - Physics-specific logic embedded in core
 
+### Next Actions (Updated)
+1. Add `registerWithServices(bag)` implementation to rigid-body plugin; remove reliance on direct physics world param
+2. Introduce minimal `RenderingHost` wrapper delegating to existing `GraphicsManager` methods (scene get/add/remove) and expose via service bag
+3. Update plugin renderer registration to prefer `renderingHost` when present
+4. Begin UI decoupling: factor out spawn action into plugin-provided action descriptor (leave existing panel controls intact temporarily)
+5. Replace direct shape branching in `UIManager` with delegated factory/action call (first occurrence only – incremental safety)
+6. Add pattern guard (warn mode) for shape & physics tokens under `src/core` with TODO to escalate to error once replaced
+7. Start extracting geometry creation from `GraphicsManager` (introduce deprecation comments around `createPhysicsObject` / `addMesh`)
+8. Add architecture test (skipped initially) detecting legacy plugin registration path usage for future enforcement
+9. Continue updating this document after each safe commit slice
 2. **src/core/UIManager.ts** (lines 182, 203-205, 211, 218):
+### Next Actions (Updated)
+1. Refactor `IStudio` / `IPluginDescriptor` usage to treat physics engine as plugin capability (remove implicit always-present assumption)
+2. Introduce `CoreServiceBag` & update `PluginRegistry` (or new bootstrapper) to pass dependencies instead of a physics world
+4. Replace shape & physics param tokens in `UIManager` with interim delegated calls (prepare for full control panel provider integration)
+5. Start splitting `GraphicsManager`: introduce thin `RenderingHost` wrapper exposing only scene graph operations; leave old methods deprecated
+6. Add pattern guard rules (initially allow legacy tokens behind TODO annotation) & architecture test toggled to warn mode
+7. Commit in small slices using safe commit protocol; update this document after each sub-step
    - Hard-coded shapes: `"cube"`, `"sphere"`, `"cylinder"`
-   - Physics parameters: `mass`, `friction`, `restitution`
-
-3. **src/core/GraphicsManager.ts** (lines 238, 241):
-   - Geometry coupling: `geometryType: "cube" | "sphere"`
-
+| `GraphicsManager.ts` | Rendering | Hard-coded physics object & shapes (cube/sphere/cylinder) + random colors for "physics objects" | ❌❌ (UNTOUCHED) |
+| `UIManager.ts` | UI composition | Explicit physics settings (gravity, timestep), shape branching, mass/friction/restitution, spawn logic | ❌❌ (UNTOUCHED) |
+| `PhysicsEngine.ts` | Physics impl | Entirely physics (belongs in plugin layer, not core) | ✅ (MOVED) |
 4. **src/core/PluginRegistry.ts** (line 1):
    - Direct Rapier dependency: `import { World } from "@dimforge/rapier3d-compat"`
 
@@ -70,17 +106,11 @@ Based on codebase analysis, these specific violations were identified:
 ### Existing Safety Infrastructure
 - ✅ Pattern guard system in `scripts/pattern-guard.js` (96 checks passing)
 - ✅ 96 architecture tests in `test/architecture/`
-- ✅ TDD compliance system with safe commit workflow
 - ❌ No core boundary enforcement rules (yet)
 - ❌ Interface contract test expects wrong pattern (`unknown` vs `World`)
 
 ## Current Core File Inventory & Leakage Assessment
 | File | Role | Leakage Observed | Severity |
-|------|------|------------------|----------|
-| `ApplicationEventBus.ts` | Infra | None | ✅ | 
-| `Component.ts` | ECS primitive | None | ✅ |
-| `Entity.ts` | ECS primitive | None | ✅ |
-| `World.ts` | ECS container | None (generic) | ✅ |
 | `System.ts` | ECS base | None | ✅ |
 | `Logger.ts` / `SharedLogger.ts` | Infra | None | ✅ |
 | `ApplicationEventBus.ts` | Event infra | None | ✅ |

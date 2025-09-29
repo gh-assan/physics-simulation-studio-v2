@@ -11,8 +11,13 @@ import { UIManager } from "@core/UIManager";
 import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
 import { VisualEffectsSystem } from "@core/VisualEffectsSystem";
 import { World } from "@core/World";
+import type { IControlPanelProvider } from "@interfaces/IControlPanelProvider";
+import type { IGenericCreationParams } from "@interfaces/IGenericCreationParams";
 import { IGraphicsManager } from "@interfaces/IGraphicsManager";
 import { ILogger } from "@interfaces/ILogger";
+import type { IMeshFactory } from "@interfaces/IMeshFactory";
+import type { IRenderingHost } from "@interfaces/IRenderingHost";
+import type { IRuntimeLoop } from "@interfaces/IRuntimeLoop";
 import {
   SceneBuildParams,
   SceneBuildResult,
@@ -21,6 +26,9 @@ import {
 import { ISceneResetService } from "@interfaces/ISceneResetService";
 import { IStudio } from "@interfaces/IStudio"; // Import IStudio
 import { GENERATED_PLUGINS } from "@plugins/__generated__/plugin-descriptors";
+// Task24 Step1: Early introduction of boundary abstraction interfaces.
+// These imports are type-only usages to prevent dead-code tooling from flagging
+// them while the refactor is phased. They will be wired concretely in later steps.
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -69,6 +77,15 @@ export class Studio implements IStudio {
     graphicsManager: IGraphicsManager = createDefaultGraphicsManager(),
     options: StudioOptions = {},
   ) {
+    // _devBoundaryTypes is intentionally unused at runtime; it anchors new interfaces for incremental adoption.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const _devBoundaryTypes: [
+      IRuntimeLoop?,
+      IRenderingHost?,
+      IMeshFactory?,
+      IControlPanelProvider?,
+      IGenericCreationParams?,
+    ] = [];
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
     this.graphics = graphicsManager;

@@ -1,4 +1,3 @@
-import { World } from "@dimforge/rapier3d-compat";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { ISceneBuilder } from "../interfaces/ISceneBuilder";
 import { ISimulationPlugin } from "../interfaces/ISimulationPlugin";
@@ -7,12 +6,12 @@ import { IStudio } from "../interfaces/IStudio";
 export class PluginRegistry {
   private plugins: ISimulationPlugin[] = [];
   private studio: IStudio;
-  private physicsWorld: World;
+  private physicsWorld: unknown; // generalized to decouple from Rapier type
   private creationServices: IEntityCreationService[] = [];
   private ready = false;
   private sceneBuilder: ISceneBuilder | undefined;
 
-  constructor(studio: IStudio, physicsWorld: World) {
+  constructor(studio: IStudio, physicsWorld: unknown) {
     this.studio = studio;
     this.physicsWorld = physicsWorld;
   }
@@ -20,9 +19,9 @@ export class PluginRegistry {
   public registerPlugin(plugin: ISimulationPlugin): void {
     this.plugins.push(plugin);
     try {
-      plugin.register(this.physicsWorld, this.studio); // Register the plugin with the world and studio
+      // Pass through underlying physics world handle (plugin responsible for narrowing)
+      (plugin as any).register?.(this.physicsWorld, this.studio);
     } catch (e) {
-      // Log but continue attempting to harvest capabilities (entity creation, scene builder)
       const pluginName = plugin.getName?.() ?? "unknown plugin";
       this.studio.logger.warn?.(`PluginRegistry: plugin.register threw for ${pluginName}`, e);
     }
@@ -34,7 +33,6 @@ export class PluginRegistry {
     } catch (e) {
       this.studio.logger.warn?.(`PluginRegistry: failed to obtain entity creation service for ${plugin.getName?.()}`, e);
     }
-    // Scene builder resolution: auto-select first available
     if (!this.sceneBuilder && typeof (plugin as any).getSceneBuilder === "function") {
       try {
         const builder = (plugin as any).getSceneBuilder();
@@ -51,14 +49,10 @@ export class PluginRegistry {
     return this.plugins;
   }
 
-  /** Return all registered entity creation services */
   public getEntityCreationServices(): IEntityCreationService[] {
     return this.creationServices;
   }
 
-  // autoRegisterPlugins removed (Task 14) – static registration only.
-
-  /** Register plugins using statically generated descriptors (Task 14). */
   public registerGenerated(
     descriptors: Array<{
       id: string;
@@ -88,15 +82,11 @@ export class PluginRegistry {
     this.ready = true;
   }
 
-  /** Return whether static/dynamic registration has completed */
   public isReady(): boolean {
     return this.ready;
   }
 
-  /** Return the active scene builder if any (Task 18). */
   public getActiveSceneBuilder(): ISceneBuilder | undefined {
     return this.sceneBuilder;
   }
-
-  // loadFromManifest removed.
 }

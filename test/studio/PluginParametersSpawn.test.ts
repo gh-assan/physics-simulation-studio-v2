@@ -24,7 +24,7 @@ describe("Plugin Parameter Panel Spawn (Task23)", () => {
 
     // Run one render cycle so renderer can create meshes for new entities
     // (Physics world may be initialized; provide small delta)
-    studio.renderOrchestrator.update(studio.physics.getWorld(), 1 / 60);
+    studio.renderOrchestrator.update((studio.physics as any).getWorldHandle(), 1 / 60);
 
     // Find at least one sphere entity and verify mesh geometry type
     const worldEntities = studio.world.getEntities();

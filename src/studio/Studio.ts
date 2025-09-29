@@ -3,7 +3,6 @@ import { CompositeEntityCreationService } from "@core/CompositeEntityCreationSer
 import { createDefaultGraphicsManager } from "@core/createGraphicsManager";
 import { createDefaultSceneResetService } from "@core/createSceneResetService";
 import { InteractionSystem } from "@core/InteractionSystem";
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import { PluginRegistry } from "@core/PluginRegistry";
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
 import { getLogger } from "@core/SharedLogger";
@@ -13,6 +12,7 @@ import { VisualEffectsSystem } from "@core/VisualEffectsSystem";
 import { World } from "@core/World";
 import { IGraphicsManager } from "@interfaces/IGraphicsManager";
 import { ILogger } from "@interfaces/ILogger";
+import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { SceneBuildParams, SceneBuildResult, SceneType } from "@interfaces/ISceneBuilder";
 import { ISceneResetService } from "@interfaces/ISceneResetService";
 import { IStudio } from "@interfaces/IStudio"; // Import IStudio
@@ -25,7 +25,7 @@ export interface StudioOptions {
 export class Studio implements IStudio {
   public readonly eventBus: ApplicationEventBus;
   public readonly graphics: IGraphicsManager;
-  public readonly physics: PhysicsEngine;
+  public physics: IPhysicsEngine; // removed readonly to allow lazy substitution
   public readonly ui: UIManager;
   public readonly world: World;
   public readonly renderOrchestrator: RenderOrchestrator;
@@ -60,11 +60,17 @@ export class Studio implements IStudio {
 
   private performanceStatsIntervalMs: number;
 
-  constructor(sceneResetService: ISceneResetService = createDefaultSceneResetService(), graphicsManager: IGraphicsManager = createDefaultGraphicsManager(), options: StudioOptions = {}) {
+  constructor(
+    physicsEngine?: IPhysicsEngine,
+    sceneResetService: ISceneResetService = createDefaultSceneResetService(),
+    graphicsManager: IGraphicsManager = createDefaultGraphicsManager(),
+    options: StudioOptions = {}
+  ) {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
     this.graphics = graphicsManager;
-    this.physics = new PhysicsEngine(this.logger);
+    this.physics = physicsEngine ?? this.createDefaultPhysicsEngine();
+    this._physicsLazy = !physicsEngine; // mark if we supplied placeholder
     this.world = new World();
     this.ui = new UIManager();
     try {
@@ -92,17 +98,28 @@ export class Studio implements IStudio {
   async start(): Promise<void> {
     this.logger.info("Studio: Application starting...");
 
-    // Initialize physics engine first
+    // If physics is the lightweight placeholder we created, attempt lazy dynamic load of real adapter
+    if (this._physicsLazy) {
+      try {
+        const mod = await import("@plugins/rigid-body/PhysicsEngineAdapter");
+        if (mod?.PhysicsEngineAdapter) {
+          this.logger.info("Studio: Lazy loading PhysicsEngineAdapter");
+          const adapter: IPhysicsEngine = new mod.PhysicsEngineAdapter(this.logger);
+          this.physics = adapter; // internal reassignment acceptable during bootstrap
+          this._physicsLazy = false;
+        }
+      } catch (e) {
+        this.logger.warn?.("Studio: Failed to lazy load PhysicsEngineAdapter, continuing with placeholder", e);
+      }
+    }
+
     try {
       await this.physics.init();
       this.logger.info("Studio: Physics engine initialized.");
-
-      // Now initialize plugin registry with the ready physics world
-      this._pluginRegistry = new PluginRegistry(this, this.physics.getWorld());
+      this._pluginRegistry = new PluginRegistry(this, this.physics.getWorldHandle());
       this.logger.info("Studio: Plugin registry initialized.");
     } catch (error) {
       this.logger.error("Studio: Failed to initialize physics engine:", error);
-      // Continue without physics for basic rendering
     }
 
     // Static plugin registration path (Task 14) - unconditional, tests should use real PluginRegistry now.
@@ -215,7 +232,7 @@ export class Studio implements IStudio {
           /* swallow system execution errors to keep frame rendering */
         }
         // Render orchestrated visuals using current Rapier world state (PhysicsSystem already populated adapter)
-        this.renderOrchestrator.update(this.physics.getWorld(), this.currentDeltaTime);
+        this.renderOrchestrator.update(this.physics.getWorldHandle(), this.currentDeltaTime); // TODO: Fix RenderOrchestrator boundary violation
       }
 
       // Advance visual effects (collision flashes etc.)
@@ -567,5 +584,40 @@ export class Studio implements IStudio {
       const avgFps = this.performanceMetrics.fpsHistory.reduce((a, b) => a + b, 0) / this.performanceMetrics.fpsHistory.length;
       this.performanceMetrics.fps = avgFps;
     }
+
+    /** Create default physics engine - temporary bridge during core boundary hardening */
+  }
+
+  private _physicsLazy = false;
+
+  private createDefaultPhysicsEngine(): IPhysicsEngine {
+    // Minimal placeholder implementation; provides stable shape until real adapter loaded.
+    const fallbackWorld = {
+      // Provide stub APIs used by RigidBodyCreationService to avoid runtime errors.
+      createRigidBody: () => ({
+        translation: () => ({ x: 0, y: 0, z: 0 }),
+        setTranslation: () => {},
+        setLinvel: () => {},
+        setGravityScale: () => {},
+        wakeUp: () => {},
+      }),
+      createCollider: () => ({}),
+      gravity: { x: 0, y: -9.81, z: 0 },
+    };
+    const placeholder: IPhysicsEngine = {
+      init: async () => {},
+      isInitialized: () => false,
+      getWorldHandle: () => fallbackWorld,
+      step: () => {},
+      setTimestep: () => {},
+      getTimestep: () => 1 / 60,
+      getGravity: () => ({ x: fallbackWorld.gravity.x, y: fallbackWorld.gravity.y, z: fallbackWorld.gravity.z }),
+      setGravity: (g: { x: number; y: number; z: number }) => {
+        fallbackWorld.gravity.x = g.x;
+        fallbackWorld.gravity.y = g.y;
+        fallbackWorld.gravity.z = g.z;
+      },
+    };
+    return placeholder;
   }
 }

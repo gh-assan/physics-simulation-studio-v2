@@ -47,13 +47,6 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
   jest.doMock("@core/GraphicsManager", () => ({
     GraphicsManager: jest.fn().mockImplementation(() => graphics),
   }));
-  jest.doMock("@core/PhysicsEngine", () => ({
-    PhysicsEngine: jest.fn().mockImplementation(() => ({
-      init: jest.fn().mockResolvedValue(undefined),
-      isInitialized: jest.fn(() => true),
-      getWorld: jest.fn(() => ({})),
-    })),
-  }));
   jest.doMock("@core/UIManager", () => ({
     UIManager: jest.fn().mockImplementation(() => ui),
   }));

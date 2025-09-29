@@ -1,12 +1,12 @@
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import { System } from "@core/System";
 import { World as ECSWorld } from "@core/World";
 import { World as RapierWorld } from "@dimforge/rapier3d-compat";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { IParameterSchema } from "@interfaces/IParameterSchema";
+import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { IStudio } from "@interfaces/IStudio";
-import { ensureGroundPlane } from "./improvements/ground";
+import { ensureGroundPlane, maintainGround } from "./improvements/ground";
 import { rigidBodyParameterSchema } from "./parameterSchema";
 import { PhysicsQueryAdapter } from "./physics/PhysicsQueryAdapter";
 import { RigidBodyCreationService } from "./RigidBodyCreationService";
@@ -25,7 +25,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   private adapter: PhysicsQueryAdapter | undefined;
   private sceneBuilder: RigidBodySceneBuilder | undefined;
   constructor(
-    private physicsEngine: PhysicsEngine,
+    private physicsEngine: IPhysicsEngine,
     private ecsWorld: ECSWorld
   ) {
     // Systems are now lazily created during register() when the true event bus is available.
@@ -51,11 +51,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     for (const system of this.systems) context.world.addSystem(system);
 
     // Task 17: Ensure ground plane exists (idempotent)
-    try {
-      ensureGroundPlane(context.world as any, this.physicsEngine);
-    } catch {
-      /* non-fatal */
-    }
+    maintainGround(context.world as any, this.physicsEngine);
 
     // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
     try {

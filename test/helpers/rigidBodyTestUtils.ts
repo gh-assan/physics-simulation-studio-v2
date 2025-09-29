@@ -1,7 +1,7 @@
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import { World } from "@core/World";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { Position } from "@plugins/rigid-body/components/Position";
+import { PhysicsEngineAdapter } from "@plugins/rigid-body/PhysicsEngineAdapter";
 import { RigidBodyCreationService } from "@plugins/rigid-body/RigidBodyCreationService";
 
 /**
@@ -9,7 +9,7 @@ import { RigidBodyCreationService } from "@plugins/rigid-body/RigidBodyCreationS
  * Creates a physics-enabled sphere entity at y=3 and returns components plus engine/world for manual stepping.
  */
 export async function spawnTestSphere() {
-  const engine = new PhysicsEngine();
+  const engine = new PhysicsEngineAdapter();
   await engine.init();
   const ecsWorld = new World();
   const creation = new RigidBodyCreationService(engine);
@@ -31,7 +31,7 @@ export async function spawnTestSphere() {
 /**
  * stepEngineAndSync updates the Position component from the Rapier body translation for N steps.
  */
-export function stepEngineAndSync(engine: PhysicsEngine, body: any, pos: Position, steps: number) {
+export function stepEngineAndSync(engine: PhysicsEngineAdapter, body: any, pos: Position, steps: number) {
   for (let i = 0; i < steps; i++) {
     engine.step();
     const rb = body.rapierBody;

@@ -1,13 +1,13 @@
 import RAPIER, { World as RapierWorld } from "@dimforge/rapier3d-compat";
-import { ILogger } from "../interfaces/ILogger";
-import { IPhysicsEngine } from "../interfaces/IPhysicsEngine";
+import { ILogger } from "@interfaces/ILogger";
+import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 
 /**
- * Concrete Rapier-backed implementation of the generic IPhysicsEngine.
- * NOTE: This still resides in core pending Task24 extraction phase; will be
- * moved to a plugin adapter (`plugins/rigid-body`) so core has zero Rapier imports.
+ * Rapier-backed implementation of IPhysicsEngine for rigid-body physics simulation
+ * Moved from src/core/PhysicsEngine.ts as part of core boundary hardening
+ * This isolates Rapier dependencies to the rigid-body plugin only
  */
-export class PhysicsEngine implements IPhysicsEngine<RapierWorld> {
+export class PhysicsEngineAdapter implements IPhysicsEngine<RapierWorld> {
   private world: RapierWorld | null = null;
   private initialized = false;
   private timestep = 1 / 60;
@@ -24,30 +24,32 @@ export class PhysicsEngine implements IPhysicsEngine<RapierWorld> {
       await RAPIER.init();
       this.world = new RAPIER.World(this.gravity);
       this.initialized = true;
-      this.logger?.info("✅ PhysicsEngine: Rapier initialized successfully");
+      this.logger?.info("✅ PhysicsEngineAdapter: Rapier initialized successfully");
     } catch (error) {
-      this.logger?.error("❌ PhysicsEngine: Failed to initialize Rapier:", error);
+      this.logger?.error("❌ PhysicsEngineAdapter: Failed to initialize Rapier:", error);
       throw error;
     }
   }
 
-  /** Temporary method bridging old name getWorld() -> new getWorldHandle() */
+  /** Get opaque world handle for plugin adapters needing low-level access */
   public getWorldHandle(): RapierWorld {
     if (!this.world) {
-      throw new Error("PhysicsEngine not initialized. Call init() first.");
+      throw new Error("PhysicsEngineAdapter not initialized. Call init() first.");
     }
     return this.world;
   }
 
-  /** Backwards compatibility (will be removed): existing callers may still invoke getWorld(). */
+  /** Backwards compatibility: existing callers may still invoke getWorld() */
   // @deprecated Use getWorldHandle() – will be removed after Task24 completion
   public getWorld(): RapierWorld {
     return this.getWorldHandle();
   }
 
-  public step(): void {
+  public step(dt?: number): void {
     if (this.world) {
-      this.world.timestep = this.timestep; // rapier property if available
+      // Use provided dt or fall back to configured timestep
+      const deltaTime = dt ?? this.timestep;
+      this.world.timestep = deltaTime; // Set rapier timestep if property exists
       this.world.step();
     }
   }

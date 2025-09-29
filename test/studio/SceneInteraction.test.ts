@@ -17,15 +17,10 @@ describe("Scene Interaction", () => {
       children: [{ name: "mesh-1" }, { name: "mesh-2" }],
       remove: jest.fn(),
     };
-    graphicsMock = {
-      addRenderCallback: jest.fn(),
-      start: jest.fn(),
-      stop: jest.fn(),
-      getScene: jest.fn(() => scene),
-      highlightSelection: jest.fn(),
-      attachVisualEffects: jest.fn(),
-    };
-    ({ studio } = await createTestStudio(graphicsMock));
+    const harness = await createTestStudio();
+    studio = harness.studio;
+    graphicsMock = harness.graphics;
+    graphicsMock.getScene.mockReturnValue(scene);
   });
 
   it("selects an entity and emits event", () => {

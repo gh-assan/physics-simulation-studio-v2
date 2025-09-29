@@ -52,15 +52,14 @@ describe("Collision Highlighting", () => {
 
       const { step, simulateCollision, getMesh } = installCollisionFlashTestSupport(studio, { ttlFrames: 1 });
 
-      // Publish synthetic collision event and advance one frame
+      // Publish synthetic collision event; flag should be set immediately
       simulateCollision(first.id, second.id);
-      step(1);
       const m1 = getMesh(first.id);
       const m2 = getMesh(second.id);
       expect(m1.userData.__collisionFlash).toBe(true);
       expect(m2.userData.__collisionFlash).toBe(true);
 
-      // Advance one more frame -> cleared
+      // Advance one frame -> should clear (ttlFrames = 1 means cleared after next frame)
       step(1);
       const m1After = getMesh(first.id);
       const m2After = getMesh(second.id);

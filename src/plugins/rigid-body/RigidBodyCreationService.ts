@@ -1,8 +1,8 @@
 import { Entity } from "@core/Entity";
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import { getLogger } from "@core/SharedLogger";
 import RAPIER from "@dimforge/rapier3d-compat";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
+import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { PhysicsCreationParamsBase } from "@interfaces/PhysicsCreationParams";
 import { PhysicsBody } from "./components/PhysicsBody";
 import { Position } from "./components/Position";
@@ -23,7 +23,7 @@ import { buildColliderDesc } from "./shapeSupport";
  * real pipeline is fully wired).
  */
 export class RigidBodyCreationService implements IEntityCreationService {
-  constructor(private physicsEngine?: PhysicsEngine) {
+  constructor(private physicsEngine?: IPhysicsEngine) {
     // no-op
   }
   getName(): string {
@@ -87,7 +87,7 @@ export class RigidBodyCreationService implements IEntityCreationService {
       // Attempt real Rapier body + collider creation only if PhysicsEngine is supplied & initialized.
       if (this.physicsEngine?.isInitialized()) {
         try {
-          const rapierWorld = this.physicsEngine.getWorld();
+          const rapierWorld = this.physicsEngine.getWorldHandle() as any; // Cast needed for plugin-specific world access
           const rbDesc = RAPIER.RigidBodyDesc.dynamic();
           rbDesc.setTranslation(positionComp.x, positionComp.y, positionComp.z);
           const body = rapierWorld.createRigidBody(rbDesc);

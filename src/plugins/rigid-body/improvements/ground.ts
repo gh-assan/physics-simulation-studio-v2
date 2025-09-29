@@ -1,18 +1,15 @@
 import { Entity } from "@core/Entity";
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import { World } from "@core/World";
 import RAPIER from "@dimforge/rapier3d-compat";
-import { PhysicsBody } from "../components/PhysicsBody";
-import { Position } from "../components/Position";
-import { Rotation } from "../components/Rotation";
-import { Shape } from "../components/Shape";
+import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
+import { PhysicsBody, Position, Rotation, Shape } from "../components";
 
 /**
  * ensureGroundPlane
  * Creates a single static-like ground entity if one does not already exist.
  * Criteria: Position.y ~ 0 AND (mass === Infinity OR isStatic flag) counts as existing.
  */
-export function ensureGroundPlane(world: World, physicsEngine?: PhysicsEngine): void {
+export function ensureGroundPlane(world: World, physicsEngine?: IPhysicsEngine): void {
   let existing = world.getEntities().find((e) => {
     const pos = e.getComponent(Position as any) as Position | undefined;
     const body = e.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
@@ -38,7 +35,7 @@ export function ensureGroundPlane(world: World, physicsEngine?: PhysicsEngine): 
     if (physicsEngine?.isInitialized()) {
       const bodyComp = existing!.getComponent(PhysicsBody as any) as any;
       if (!bodyComp.rapierBody) {
-        const rapierWorld = physicsEngine.getWorld();
+        const rapierWorld = physicsEngine.getWorldHandle() as any; // Cast needed for plugin-specific world access
         const shape = existing!.getComponent(Shape as any) as any;
         const size = shape?.size || { x: 200, y: 0.2, z: 200 };
         const halfX = (size.x || 200) / 2;
@@ -57,5 +54,21 @@ export function ensureGroundPlane(world: World, physicsEngine?: PhysicsEngine): 
     }
   } catch {
     /* non-fatal ground rapier creation */
+  }
+}
+
+/**
+ * maintainGround
+ * Lightweight wrapper used each frame (PhysicsSystem) or during plugin registration
+ * to ensure the ground plane still exists after potential destructive operations
+ * (like world clears) without duplicating the try/catch & initialization guard logic
+ * across multiple call sites (reduces jscpd duplication noise).
+ */
+export function maintainGround(world: World, physicsEngine?: IPhysicsEngine): void {
+  try {
+    // Always ensure the ECS ground entity exists (test expects creation regardless of initialization state)
+    ensureGroundPlane(world, physicsEngine);
+  } catch {
+    /* non-fatal maintain ground failure */
   }
 }

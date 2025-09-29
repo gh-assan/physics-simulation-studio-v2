@@ -1,17 +1,14 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import { System } from "@core/System";
 import { World } from "@core/World";
-import { PhysicsBody } from "../components/PhysicsBody";
-import { Position } from "../components/Position";
-import { Rotation } from "../components/Rotation";
-import { Velocity } from "../components/Velocity";
-import { ensureGroundPlane } from "../improvements/ground";
+import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
+import { PhysicsBody, Position, Rotation, Velocity } from "../components";
+import { maintainGround } from "../improvements/ground";
 import { PhysicsQueryAdapter } from "../physics/PhysicsQueryAdapter";
 
 export class PhysicsSystem extends System {
   constructor(
-    private physicsEngine: PhysicsEngine,
+    private physicsEngine: IPhysicsEngine,
     private world: World,
     private adapter?: PhysicsQueryAdapter,
     private eventBus?: ApplicationEventBus
@@ -29,13 +26,7 @@ export class PhysicsSystem extends System {
   execute = (_entities: any[], deltaTime: number): void => {
     // Auto-idempotent ground presence / collider assurance each frame (cheap guard):
     // If initialization succeeded but ground somehow missing (e.g., cleared manually) recreate it.
-    try {
-      if (this.physicsEngine.isInitialized()) {
-        ensureGroundPlane(this.world as any, this.physicsEngine as any);
-      }
-    } catch {
-      /* non-fatal ground ensure failure */
-    }
+    maintainGround(this.world as any, this.physicsEngine as any);
     this.physicsEngine.step();
 
     // Precompute dt & gravity early so we can use during snapshot construction

@@ -42,9 +42,7 @@ describe("miniVelocityVectorRenderer", () => {
     (world as any).add(e);
 
     renderer.update(world, scene);
-    const line = scene.children.find(
-      (c: any) => c.userData && c.userData.__velocityVector === e.id,
-    );
+    const line = scene.children.find((c: any) => c.userData && c.userData.__velocityVector === e.id);
     expect(line).toBeDefined();
     const attr = line.geometry.getAttribute("position");
     expect(attr.getX(0)).toBe(0);
@@ -83,15 +81,11 @@ describe("miniVelocityVectorRenderer", () => {
     (world as any).add(e);
 
     renderer.update(world, scene);
-    expect(
-      scene.children.find((c: any) => c.userData?.__velocityVector === e.id),
-    ).toBeDefined();
+    expect(scene.children.find((c: any) => c.userData?.__velocityVector === e.id)).toBeDefined();
 
     // remove velocity component (simulate)
     e.removeComponent(Vel);
     renderer.update(world, scene);
-    expect(
-      scene.children.find((c: any) => c.userData?.__velocityVector === e.id),
-    ).toBeUndefined();
+    expect(scene.children.find((c: any) => c.userData?.__velocityVector === e.id)).toBeUndefined();
   });
 });

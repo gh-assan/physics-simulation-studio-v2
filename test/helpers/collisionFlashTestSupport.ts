@@ -6,15 +6,11 @@ import { advancePhysicsFrames } from "./physicsHelpers";
  * Provides deterministic synthetic collision flash behavior for tests without embedding
  * complex inline logic in each spec. Highlights meshes for ttlFrames after last collision event.
  */
-export function installCollisionFlashTestSupport(
-  studio: Studio,
-  { ttlFrames = 1 }: { ttlFrames?: number } = {},
-) {
+export function installCollisionFlashTestSupport(studio: Studio, { ttlFrames = 1 }: { ttlFrames?: number } = {}) {
   const gm: any = (studio as any).graphics;
   // Mesh registry fallback only (do not alter existing meshes if already present)
   const meshStore: Record<string, any> = {};
-  const originalGetMesh =
-    typeof gm.getMesh === "function" ? gm.getMesh.bind(gm) : undefined;
+  const originalGetMesh = typeof gm.getMesh === "function" ? gm.getMesh.bind(gm) : undefined;
   gm.getMesh = (id: string) => {
     const existing = originalGetMesh ? originalGetMesh(id) : undefined;
     if (existing) return existing;

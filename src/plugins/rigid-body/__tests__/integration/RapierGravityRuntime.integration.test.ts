@@ -14,9 +14,7 @@ describe("Rapier Gravity Runtime (Task16)", () => {
   let studio: Studio;
   function runFrames(frameCount: number) {
     const gm: any = (studio as any).graphics;
-    const renderers = Array.isArray(gm.renderCallbacks)
-      ? gm.renderCallbacks.slice()
-      : [];
+    const renderers = Array.isArray(gm.renderCallbacks) ? gm.renderCallbacks.slice() : [];
     for (let i = 0; i < frameCount; i++) {
       renderers.forEach((cb: any) => cb(1 / 60));
     }
@@ -72,13 +70,10 @@ describe("Rapier Gravity Runtime (Task16)", () => {
       blocksPerRow: 1,
       spacing: 1,
     });
-    // Manually create a sphere using plugin creation service (access through studio world services)
-    const creationServices = (studio as any).entityCreation as any;
-    const rigidService = creationServices?.services?.find?.(
-      (s: any) => s?.createPhysicsObject,
-    );
-    expect(rigidService).toBeDefined();
-    const sphereEntity = rigidService.createPhysicsObject({
+    // Manually create a sphere via composite entityCreation service (Task24 adjusted API)
+    const composite = (studio as any).entityCreation;
+    expect(composite).toBeDefined();
+    const sphereEntity = composite.createPhysicsObject({
       shape: "sphere",
       radius: 0.5,
       mass: 1,

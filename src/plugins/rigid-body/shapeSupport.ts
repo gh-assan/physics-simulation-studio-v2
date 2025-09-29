@@ -5,9 +5,7 @@ import { Shape } from "./components/Shape";
  * Resolve graphics geometry type from a Shape component.
  * Centralized to avoid spreading switch statements across renderer & creation service.
  */
-export function resolveGeometryType(
-  shape: Shape | undefined,
-): "cube" | "sphere" {
+export function resolveGeometryType(shape: Shape | undefined): "cube" | "sphere" {
   return shape?.kind === "sphere" ? "sphere" : "cube";
 }
 

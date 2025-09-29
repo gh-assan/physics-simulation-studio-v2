@@ -9,9 +9,7 @@ describe("PerformanceStatsPanel", () => {
     });
     await studio.start();
     const panel = studio.enablePerformanceStatsPanel();
-    const el = document.querySelector(
-      '[data-perf-panel="true"]',
-    ) as HTMLElement | null;
+    const el = document.querySelector('[data-perf-panel="true"]') as HTMLElement | null;
     expect(el).toBeTruthy();
 
     // advance enough time for at least one performance-stats event

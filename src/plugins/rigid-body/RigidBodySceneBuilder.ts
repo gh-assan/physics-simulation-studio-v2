@@ -1,10 +1,5 @@
 // Task 18: RigidBodySceneBuilder (initial RED support test will expect canBuildScene + buildScene success)
-import {
-  ISceneBuilder,
-  SceneBuildParams,
-  SceneBuildResult,
-  SceneType,
-} from "@interfaces/ISceneBuilder";
+import { ISceneBuilder, SceneBuildParams, SceneBuildResult, SceneType } from "@interfaces/ISceneBuilder";
 import { ensureGroundPlane } from "./improvements/ground";
 
 // Narrow interface of studio we need; avoid importing full Studio to keep layering
@@ -12,12 +7,7 @@ interface SceneBuilderContext {
   ui?: { createPhysicsObject?: (spec: any) => { id: string } };
   world?: any;
   graphics?: {
-    createPhysicsObject?: (
-      id: string,
-      shape: string,
-      position: any,
-      size: any,
-    ) => void;
+    createPhysicsObject?: (id: string, shape: string, position: any, size: any) => void;
   };
   physicsEngine?: any;
 }
@@ -33,19 +23,11 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
     return scene === SceneType.TOWER || scene === "tower";
   }
 
-  async buildScene(
-    scene: SceneType | string,
-    params: SceneBuildParams,
-  ): Promise<SceneBuildResult> {
+  async buildScene(scene: SceneType | string, params: SceneBuildParams): Promise<SceneBuildResult> {
     if (!this.canBuildScene(scene)) {
       return { success: false, entityCount: 0, message: "Unsupported scene" };
     }
-    const {
-      rows = 0,
-      blocksPerRow = 0,
-      spacing = 1,
-      jitter = 0,
-    } = params as any;
+    const { rows = 0, blocksPerRow = 0, spacing = 1, jitter = 0 } = params as any;
     if (!_context) {
       return {
         success: false,
@@ -61,18 +43,9 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
         const hasGround =
           typeof world.getEntities === "function" &&
           world.getEntities().some((e: any) => {
-            const pos = e.getComponent?.(
-              require("./components/Position").Position as any,
-            ); // lazy require to avoid cycle
-            const body = e.getComponent?.(
-              require("./components/PhysicsBody").PhysicsBody as any,
-            );
-            return (
-              pos &&
-              Math.abs(pos.y) < 0.0001 &&
-              body &&
-              (body.mass === Infinity || (body as any).isStatic)
-            );
+            const pos = e.getComponent?.(require("./components/Position").Position as any); // lazy require to avoid cycle
+            const body = e.getComponent?.(require("./components/PhysicsBody").PhysicsBody as any);
+            return pos && Math.abs(pos.y) < 0.0001 && body && (body.mass === Infinity || (body as any).isStatic);
           });
         if (!hasGround && _context.physicsEngine) {
           ensureGroundPlane(world, _context.physicsEngine);
@@ -96,9 +69,7 @@ export class RigidBodySceneBuilder implements ISceneBuilder {
     let count = 0;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < blocksPerRow; c++) {
-        const x =
-          (c - (blocksPerRow - 1) / 2) * spacing +
-          (Math.random() * 2 - 1) * jitter;
+        const x = (c - (blocksPerRow - 1) / 2) * spacing + (Math.random() * 2 - 1) * jitter;
         const y = r * spacing * 1.1 + 0.5;
         const z = (Math.random() * 2 - 1) * jitter;
         _context.ui?.createPhysicsObject?.({

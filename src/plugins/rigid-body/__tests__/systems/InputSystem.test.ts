@@ -36,10 +36,7 @@ describe("InputSystem", () => {
     // Simulate input (e.g., pressing a key)
     inputSystem.handleInput("moveForward");
 
-    expect(mockRapierBody.applyImpulse).toHaveBeenCalledWith(
-      { x: 0, y: 0, z: -0.1 },
-      true,
-    );
+    expect(mockRapierBody.applyImpulse).toHaveBeenCalledWith({ x: 0, y: 0, z: -0.1 }, true);
   });
 
   it("should apply a force when an input-command event is published", () => {
@@ -48,9 +45,6 @@ describe("InputSystem", () => {
     entity.addComponent(new PhysicsBody(1, 0.5, 0.1, mockRapierBody));
     world.getEntities.mockReturnValue([entity]);
     eventBus.publish("input-command" as any, { command: "moveForward" });
-    expect(mockRapierBody.applyImpulse).toHaveBeenCalledWith(
-      { x: 0, y: 0, z: -0.1 },
-      true,
-    );
+    expect(mockRapierBody.applyImpulse).toHaveBeenCalledWith({ x: 0, y: 0, z: -0.1 }, true);
   });
 });

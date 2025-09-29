@@ -23,9 +23,7 @@ describe("Integration: Transform Sync (Rapier -> ECS)", () => {
       blocksPerRow: 1,
       spacing: 1,
     });
-    const entity = studio.world
-      .getEntities()
-      .find((e) => e.getComponent(PhysicsBody)?.rapierBody);
+    const entity = studio.world.getEntities().find((e) => e.getComponent(PhysicsBody)?.rapierBody);
     expect(entity).toBeDefined();
     const pos = entity!.getComponent(Position)!;
     const startY = pos.y;
@@ -34,9 +32,7 @@ describe("Integration: Transform Sync (Rapier -> ECS)", () => {
     expect(studio.isPaused()).toBe(false);
 
     const gm: any = (studio as any).graphics;
-    const cbs = Array.isArray(gm.renderCallbacks)
-      ? gm.renderCallbacks.slice()
-      : [];
+    const cbs = Array.isArray(gm.renderCallbacks) ? gm.renderCallbacks.slice() : [];
     for (let i = 0; i < 180; i++) cbs.forEach((cb: any) => cb(1 / 60));
 
     const endY = pos.y;

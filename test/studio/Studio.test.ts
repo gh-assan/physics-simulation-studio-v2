@@ -75,8 +75,7 @@ describe("Studio Application Loop", () => {
     } else {
       jest.spyOn(studio.world as any, "run");
     }
-    const renderCallback = (studio.graphics.addRenderCallback as jest.Mock).mock
-      .calls[0][0];
+    const renderCallback = (studio.graphics.addRenderCallback as jest.Mock).mock.calls[0][0];
     renderCallback(0.016);
     expect((studio.world as any).run).toHaveBeenCalled();
   });

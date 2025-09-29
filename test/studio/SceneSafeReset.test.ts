@@ -1,7 +1,4 @@
-import {
-  countInfrastructure,
-  setupResetTestEnvironment,
-} from "../helpers/resetTestUtils";
+import { countInfrastructure, setupResetTestEnvironment } from "../helpers/resetTestUtils";
 
 /**
  * Safe Scene Reset Spec (expected FAIL initially):

@@ -11,10 +11,7 @@ import { rigidBodyParameterSchema } from "./parameterSchema";
 import { PhysicsQueryAdapter } from "./physics/PhysicsQueryAdapter";
 import { RigidBodyCreationService } from "./RigidBodyCreationService";
 import { RigidBodyRenderer } from "./RigidBodyRenderer";
-import {
-  __setRigidBodySceneBuilderContext,
-  RigidBodySceneBuilder,
-} from "./RigidBodySceneBuilder";
+import { __setRigidBodySceneBuilderContext, RigidBodySceneBuilder } from "./RigidBodySceneBuilder";
 import { ForceApplicationSystem } from "./systems/ForceApplicationSystem";
 import { InputSystem } from "./systems/InputSystem";
 import { MetricsSamplerSystem } from "./systems/MetricsSamplerSystem";
@@ -29,7 +26,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   private sceneBuilder: RigidBodySceneBuilder | undefined;
   constructor(
     private physicsEngine: PhysicsEngine,
-    private ecsWorld: ECSWorld,
+    private ecsWorld: ECSWorld
   ) {
     // Systems are now lazily created during register() when the true event bus is available.
     // This avoids constructing systems with invalid placeholder dependencies.
@@ -46,12 +43,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     // Construct systems in explicit order: force application -> physics -> debug -> metrics -> input
     this.systems = [
       new ForceApplicationSystem(context.world as any, context.eventBus as any),
-      new PhysicsSystem(
-        this.physicsEngine,
-        context.world,
-        this.adapter,
-        context.eventBus as any,
-      ),
+      new PhysicsSystem(this.physicsEngine, context.world, this.adapter, context.eventBus as any),
       new RigidBodyDebugSystem(context.world as any, context.eventBus as any),
       new MetricsSamplerSystem(context.world as any, context.eventBus as any),
       new InputSystem(context.world as any, context.eventBus as any),
@@ -67,28 +59,18 @@ export class RigidBodyPlugin implements ISimulationPlugin {
 
     // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
     try {
-      const rbRenderer = new RigidBodyRenderer(
-        context.graphics as any,
-        context.world as any,
-      );
+      const rbRenderer = new RigidBodyRenderer(context.graphics as any, context.world as any);
       (context as any).renderOrchestrator?.registerRenderer(rbRenderer);
-      context.logger.info?.(
-        "RigidBodyPlugin: RigidBodyRenderer registered via plugin.",
-      );
+      context.logger.info?.("RigidBodyPlugin: RigidBodyRenderer registered via plugin.");
     } catch {
       /* swallow renderer registration issues (e.g., headless test env) */
     }
 
     // Register velocity vector renderer (moved out of Studio to avoid plugin-layer import in core/studio)
     try {
-      const velocityRenderer = new VelocityVectorRenderer(
-        context.graphics as any,
-        context.world as any,
-      );
+      const velocityRenderer = new VelocityVectorRenderer(context.graphics as any, context.world as any);
       (context as any).renderOrchestrator?.registerRenderer(velocityRenderer);
-      context.logger.info?.(
-        "RigidBodyPlugin: VelocityVectorRenderer registered via plugin.",
-      );
+      context.logger.info?.("RigidBodyPlugin: VelocityVectorRenderer registered via plugin.");
     } catch {
       /* swallow velocity renderer issues */
     }

@@ -15,19 +15,16 @@ export class RigidBodyRenderer implements IRenderer {
   private colors: Map<string, string> = new Map(); // Task17: mass-based coloring cache
 
   // Test hook (added by Task 17). Returns hex color string if present.
-  public __test_getColor = (id: string): string | undefined =>
-    this.colors.get(id);
+  public __test_getColor = (id: string): string | undefined => this.colors.get(id);
 
   constructor(
     private graphicsManager: GraphicsManager,
-    private world: ECSWorld,
-  ) {}
+    private world: ECSWorld
+  ) {
+    // constructor intentionally empty; dependencies injected for rendering operations
+  }
 
-  update(
-    rapierWorld: RapierWorld,
-    scene: THREE.Scene,
-    deltaTime: number,
-  ): void {
+  update(rapierWorld: RapierWorld, scene: THREE.Scene, deltaTime: number): void {
     const entities = this.world.getEntities();
 
     // Fallback: ensure any entities missing meshes are created (addresses studio tests that
@@ -41,21 +38,13 @@ export class RigidBodyRenderer implements IRenderer {
       if ((entity as any).__rbGround) continue;
       // Determine geometry type from Shape (defaults to cube for backward compatibility)
       const geometryType: "cube" | "sphere" = resolveGeometryType(shape);
-      this.graphicsManager.addMesh(
-        entity.id,
-        { x: position.x, y: position.y, z: position.z },
-        { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
-        geometryType,
-      );
+      this.graphicsManager.addMesh(entity.id, { x: position.x, y: position.y, z: position.z }, { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w }, geometryType);
       this.created.add(entity.id);
     }
 
     // Task17: Mass-based color gradient (flag RB_MASS_COLORING)
     let massColoring = false;
-    if (
-      typeof process !== "undefined" &&
-      process?.env?.RB_MASS_COLORING === "1"
-    ) {
+    if (typeof process !== "undefined" && process?.env?.RB_MASS_COLORING === "1") {
       massColoring = true;
     }
     let minMass = Infinity,
@@ -63,12 +52,7 @@ export class RigidBodyRenderer implements IRenderer {
     if (massColoring) {
       for (const e of entities) {
         const pb: any = e.getComponent?.(PhysicsBody as any);
-        if (
-          pb &&
-          typeof pb.mass === "number" &&
-          isFinite(pb.mass) &&
-          pb.mass !== Infinity
-        ) {
+        if (pb && typeof pb.mass === "number" && isFinite(pb.mass) && pb.mass !== Infinity) {
           if (pb.mass < minMass) minMass = pb.mass;
           if (pb.mass > maxMass) maxMass = pb.mass;
         }
@@ -104,12 +88,7 @@ export class RigidBodyRenderer implements IRenderer {
       // Derive color (store even if mesh already created so tests can inspect)
       if (massColoring) {
         const pb: any = (entity as any).getComponent?.(PhysicsBody as any);
-        if (
-          pb &&
-          typeof pb.mass === "number" &&
-          isFinite(pb.mass) &&
-          pb.mass !== Infinity
-        ) {
+        if (pb && typeof pb.mass === "number" && isFinite(pb.mass) && pb.mass !== Infinity) {
           const norm = (pb.mass - minMass) / (maxMass - minMass);
           this.colors.set(entity.id, gradient(Math.min(1, Math.max(0, norm))));
         } else {
@@ -123,19 +102,10 @@ export class RigidBodyRenderer implements IRenderer {
         // Guard: ensure addMesh only runs once per id
         const shape = entity.getComponent?.(Shape as any) as Shape | undefined;
         const geometryType: "cube" | "sphere" = resolveGeometryType(shape);
-        this.graphicsManager.addMesh(
-          entity.id,
-          { x: position.x, y: position.y, z: position.z },
-          { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
-          geometryType,
-        );
+        this.graphicsManager.addMesh(entity.id, { x: position.x, y: position.y, z: position.z }, { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w }, geometryType);
         this.created.add(entity.id);
       } else {
-        this.graphicsManager.updateMesh(
-          entity.id,
-          { x: position.x, y: position.y, z: position.z },
-          { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
-        );
+        this.graphicsManager.updateMesh(entity.id, { x: position.x, y: position.y, z: position.z }, { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w });
       }
     }
 
@@ -146,9 +116,7 @@ export class RigidBodyRenderer implements IRenderer {
         if (!entityIds.has(id) && !this.warned.has(id)) {
           // dangling mesh id (would represent duplication or stale)
           this.warned.add(id);
-          throw new Error(
-            `RigidBodyRenderer invariant: mesh id ${id} no longer mapped to entity`,
-          );
+          throw new Error(`RigidBodyRenderer invariant: mesh id ${id} no longer mapped to entity`);
         }
       }
     }

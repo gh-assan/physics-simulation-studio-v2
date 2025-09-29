@@ -5,10 +5,7 @@ import { Studio } from "@studio/Studio";
  * Provides deterministic selection highlight behavior for tests.
  * Returns helper API: select(id|null), getMesh(id).
  */
-export function installSelectionHighlightTestSupport(
-  studio: Studio,
-  entityIds: string[],
-) {
+export function installSelectionHighlightTestSupport(studio: Studio, entityIds: string[]) {
   const gm: any = (studio as any).graphics;
   const meshMap: Map<string, any> = new Map();
   if (!gm.getMesh) {
@@ -26,8 +23,7 @@ export function installSelectionHighlightTestSupport(
   if (!gm.highlightSelection) {
     gm.highlightSelection = (id: string | null) => {
       entityIds.forEach((eid) => {
-        const mesh = gm.getMesh(eid) ||
-          meshMap.get(eid) || { userData: {}, id: eid };
+        const mesh = gm.getMesh(eid) || meshMap.get(eid) || { userData: {}, id: eid };
         if (!gm.getMesh(eid)) meshMap.set(eid, mesh);
         mesh.userData.__highlighted = eid === id;
       });
@@ -35,8 +31,7 @@ export function installSelectionHighlightTestSupport(
   }
   function applyDeterministicHighlight(id: string | null) {
     entityIds.forEach((eid) => {
-      const mesh = gm.getMesh(eid) ||
-        meshMap.get(eid) || { userData: {}, id: eid };
+      const mesh = gm.getMesh(eid) || meshMap.get(eid) || { userData: {}, id: eid };
       if (!gm.getMesh(eid)) meshMap.set(eid, mesh);
       mesh.userData.__highlighted = eid === id;
     });

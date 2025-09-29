@@ -15,9 +15,7 @@ export interface InfrastructureTrackingMocks {
  *  - mode: 'idempotency' adds ensureInfrastructure + createPhysicsObject helpers
  *  - mode: 'safe' seeds initial infra + one mesh then relies on resetScene behavior
  */
-export async function setupResetTestEnvironment(
-  mode: "idempotency" | "safe",
-): Promise<InfrastructureTrackingMocks> {
+export async function setupResetTestEnvironment(mode: "idempotency" | "safe"): Promise<InfrastructureTrackingMocks> {
   const sceneChildren: any[] = [];
   const INFRA_TYPES = ["AmbientLight", "DirectionalLight", "GridHelper"];
 
@@ -37,12 +35,7 @@ export async function setupResetTestEnvironment(
 
   const seedInfrastructureIfNeeded = () => {
     // Only used in 'safe' mode initial seeding
-    sceneChildren.push(
-      { type: "AmbientLight" },
-      { type: "DirectionalLight" },
-      { type: "GridHelper" },
-      { type: "Mesh", userData: { entityId: "e1" } },
-    );
+    sceneChildren.push({ type: "AmbientLight" }, { type: "DirectionalLight" }, { type: "GridHelper" }, { type: "Mesh", userData: { entityId: "e1" } });
   };
 
   const ensureInfra = () => {
@@ -54,9 +47,7 @@ export async function setupResetTestEnvironment(
         added++;
       }
     }
-    const total = sceneChildren.filter((c) =>
-      INFRA_TYPES.includes(c.type),
-    ).length;
+    const total = sceneChildren.filter((c) => INFRA_TYPES.includes(c.type)).length;
     return { added, total };
   };
 
@@ -87,8 +78,7 @@ export async function setupResetTestEnvironment(
 
   createBaseTestEnvironment({ graphicsFactory });
 
-  const _graphics = (await import("@core/GraphicsManager"))
-    .GraphicsManager as any; // not directly used outside return (underscore to satisfy linter)
+  const _graphics = (await import("@core/GraphicsManager")).GraphicsManager as any; // not directly used outside return (underscore to satisfy linter)
 
   const { Studio: Fresh } = await import("@studio/Studio");
   const studio = new Fresh();
@@ -106,9 +96,7 @@ export async function setupResetTestEnvironment(
 }
 
 export function countInfrastructure(sceneChildren: any[]): number {
-  return sceneChildren.filter((c) =>
-    ["AmbientLight", "DirectionalLight", "GridHelper"].includes(c.type),
-  ).length;
+  return sceneChildren.filter((c) => ["AmbientLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
 }
 
 export function countMeshes(sceneChildren: any[]): number {

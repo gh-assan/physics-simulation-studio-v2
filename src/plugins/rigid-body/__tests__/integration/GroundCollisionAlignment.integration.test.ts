@@ -32,9 +32,7 @@ describe("Ground collision alignment", () => {
       return pb && pb.mass !== Infinity && !(pb as any).isStatic;
     });
     expect(dynamicBlocks.length).toBeGreaterThanOrEqual(1);
-    const positions = dynamicBlocks
-      .map((e) => e.getComponent(Position as any) as Position | undefined)
-      .filter(Boolean) as Position[];
+    const positions = dynamicBlocks.map((e) => e.getComponent(Position as any) as Position | undefined).filter(Boolean) as Position[];
     // Expect at least one block at or above small negative tolerance (since ground top is near 0)
     const anySupported = positions.some((p) => p.y > -0.15);
     expect(anySupported).toBe(true);

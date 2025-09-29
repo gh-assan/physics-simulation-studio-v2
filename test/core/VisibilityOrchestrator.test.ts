@@ -27,10 +27,7 @@ describe("VisibilityOrchestrator", () => {
       setupPhysicsSettings: jest.fn(),
       setupDemoScenes: jest.fn(),
     };
-    visibilityOrchestrator = new VisibilityOrchestrator(
-      graphicsManager,
-      mockUIManager,
-    );
+    visibilityOrchestrator = new VisibilityOrchestrator(graphicsManager, mockUIManager);
   });
 
   it("should be initialized", () => {
@@ -39,20 +36,14 @@ describe("VisibilityOrchestrator", () => {
 
   it("should show and hide 3D objects", () => {
     const mockObject = { visible: true }; // Mock the object with a visible property
-    (graphicsManager.getScene() as any).getObjectByName.mockReturnValue(
-      mockObject,
-    ); // Mock getObjectByName to return our mock object
+    (graphicsManager.getScene() as any).getObjectByName.mockReturnValue(mockObject); // Mock getObjectByName to return our mock object
 
     visibilityOrchestrator.hide("testObject");
-    expect(
-      (graphicsManager.getScene() as any).getObjectByName,
-    ).toHaveBeenCalledWith("testObject");
+    expect((graphicsManager.getScene() as any).getObjectByName).toHaveBeenCalledWith("testObject");
     expect(mockObject.visible).toBe(false);
 
     visibilityOrchestrator.show("testObject");
-    expect(
-      (graphicsManager.getScene() as any).getObjectByName,
-    ).toHaveBeenCalledWith("testObject");
+    expect((graphicsManager.getScene() as any).getObjectByName).toHaveBeenCalledWith("testObject");
     expect(mockObject.visible).toBe(true);
   });
 

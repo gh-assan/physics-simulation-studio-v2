@@ -39,9 +39,7 @@ describe("Task17: Mass Color Gradient Flag", () => {
     masses.forEach((m) => world.addEntity(makeEntity(m)));
     renderer.update({} as any, {} as any, 16);
     const testRenderer = renderer as TestableRigidBodyRenderer;
-    const colors: string[] = masses.map(
-      (_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "",
-    );
+    const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "");
     const unique = new Set(colors.filter(Boolean));
     expect(unique.size).toBe(1); // all same when disabled
   });
@@ -54,9 +52,7 @@ describe("Task17: Mass Color Gradient Flag", () => {
     masses.forEach((m) => world.addEntity(makeEntity(m)));
     renderer.update({} as any, {} as any, 16);
     const testRenderer = renderer as TestableRigidBodyRenderer;
-    const colors: string[] = masses.map(
-      (_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "",
-    );
+    const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "");
     const unique = new Set(colors.filter(Boolean));
     expect(unique.size).toBeGreaterThan(2); // at least 3 distinct buckets
     delete (process as any).env.RB_MASS_COLORING;

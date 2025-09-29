@@ -8,12 +8,7 @@ import { PhysicsBody } from "./components/PhysicsBody";
 import { Position } from "./components/Position";
 import { Rotation } from "./components/Rotation";
 import { Shape } from "./components/Shape";
-import {
-  MASS_RANDOMIZE_FLAG,
-  RIGID_BODY_DEFAULT_SEED,
-  RIGID_BODY_MASS_MAX,
-  RIGID_BODY_MASS_MIN,
-} from "./improvements/config";
+import { MASS_RANDOMIZE_FLAG, RIGID_BODY_DEFAULT_SEED, RIGID_BODY_MASS_MAX, RIGID_BODY_MASS_MIN } from "./improvements/config";
 import { generateSingleMass } from "./improvements/massRandomizer";
 import { buildColliderDesc } from "./shapeSupport";
 
@@ -28,7 +23,9 @@ import { buildColliderDesc } from "./shapeSupport";
  * real pipeline is fully wired).
  */
 export class RigidBodyCreationService implements IEntityCreationService {
-  constructor(private physicsEngine?: PhysicsEngine) {}
+  constructor(private physicsEngine?: PhysicsEngine) {
+    // no-op
+  }
   getName(): string {
     return "RigidBodyEntityCreation";
   }
@@ -36,29 +33,16 @@ export class RigidBodyCreationService implements IEntityCreationService {
     return ["cube", "sphere", "cylinder"].includes(kind);
   }
   createPhysicsObject(params: PhysicsCreationParamsBase): Entity {
-    const count =
-      params.spawnCount === null || params.spawnCount === undefined
-        ? 1
-        : params.spawnCount;
-    if (count <= 0)
-      throw new Error("RigidBodyCreation: spawnCount must be > 0");
+    const count = params.spawnCount === null || params.spawnCount === undefined ? 1 : params.spawnCount;
+    if (count <= 0) throw new Error("RigidBodyCreation: spawnCount must be > 0");
 
     let first: Entity | null = null;
     for (let i = 0; i < count; i++) {
       const entity = new Entity();
 
       // Component instantiation (pure, may throw). We delay world insertion until Rapier body succeeds.
-      const positionComp = new Position(
-        params.position.x,
-        params.position.y,
-        params.position.z,
-      );
-      const rotationComp = new Rotation(
-        params.rotation.x,
-        params.rotation.y,
-        params.rotation.z,
-        params.rotation.w,
-      );
+      const positionComp = new Position(params.position.x, params.position.y, params.position.z);
+      const rotationComp = new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w);
 
       let shapeComp: Shape;
       switch (params.shape) {
@@ -68,21 +52,12 @@ export class RigidBodyCreationService implements IEntityCreationService {
           break;
         }
         case "sphere": {
-          if (params.radius === null || params.radius === undefined)
-            throw new Error("RigidBodyCreation: sphere requires radius");
+          if (params.radius === null || params.radius === undefined) throw new Error("RigidBodyCreation: sphere requires radius");
           shapeComp = new Shape("sphere", { radius: params.radius });
           break;
         }
         case "cylinder": {
-          if (
-            params.radius === null ||
-            params.radius === undefined ||
-            params.height === null ||
-            params.height === undefined
-          )
-            throw new Error(
-              "RigidBodyCreation: cylinder requires radius & height",
-            );
+          if (params.radius === null || params.radius === undefined || params.height === null || params.height === undefined) throw new Error("RigidBodyCreation: cylinder requires radius & height");
           shapeComp = new Shape("cylinder", {
             radius: params.radius,
             height: params.height,
@@ -90,47 +65,24 @@ export class RigidBodyCreationService implements IEntityCreationService {
           break;
         }
         default:
-          throw new Error(
-            `RigidBodyCreation: unsupported shape kind ${(params as any).shape}`,
-          );
+          throw new Error(`RigidBodyCreation: unsupported shape kind ${(params as any).shape}`);
       }
 
       // Conditional random mass assignment (Task 17)
       let resolvedMass = params.mass;
       try {
-        if (
-          typeof process !== "undefined" &&
-          process?.env?.[MASS_RANDOMIZE_FLAG] === "1"
-        ) {
-          const globalIndex = ((
-            RigidBodyCreationService as any
-          )._rbMassCounter =
-            ((RigidBodyCreationService as any)._rbMassCounter || 0) + 1);
-          const seedBase =
-            (typeof process !== "undefined" &&
-              process?.env?.RIGID_BODY_RNG_SEED) ||
-            RIGID_BODY_DEFAULT_SEED;
+        if (typeof process !== "undefined" && process?.env?.[MASS_RANDOMIZE_FLAG] === "1") {
+          const globalIndex = ((RigidBodyCreationService as any)._rbMassCounter = ((RigidBodyCreationService as any)._rbMassCounter || 0) + 1);
+          const seedBase = (typeof process !== "undefined" && process?.env?.RIGID_BODY_RNG_SEED) || RIGID_BODY_DEFAULT_SEED;
           // derive per-entity seed to keep order sensitivity explicit
           const derivedSeed = `${seedBase}:${globalIndex}`;
-          resolvedMass = generateSingleMass(
-            derivedSeed,
-            RIGID_BODY_MASS_MIN,
-            RIGID_BODY_MASS_MAX,
-            3,
-          );
+          resolvedMass = generateSingleMass(derivedSeed, RIGID_BODY_MASS_MIN, RIGID_BODY_MASS_MAX, 3);
         }
       } catch {
         /* fallback silently keeps provided mass */
       }
 
-      const physicsBodyComp = new PhysicsBody(
-        resolvedMass,
-        params.friction,
-        params.restitution,
-        undefined,
-        params.linearDamping ?? 0,
-        params.angularDamping ?? 0,
-      );
+      const physicsBodyComp = new PhysicsBody(resolvedMass, params.friction, params.restitution, undefined, params.linearDamping ?? 0, params.angularDamping ?? 0);
 
       // Attempt real Rapier body + collider creation only if PhysicsEngine is supplied & initialized.
       if (this.physicsEngine?.isInitialized()) {
@@ -174,10 +126,7 @@ export class RigidBodyCreationService implements IEntityCreationService {
           }
           physicsBodyComp.rapierBody = body;
         } catch (e) {
-          getLogger().warn?.(
-            "RigidBodyCreation: real Rapier body creation failed; continuing with fallback-only entity",
-            e,
-          );
+          getLogger().warn?.("RigidBodyCreation: real Rapier body creation failed; continuing with fallback-only entity", e);
         }
       }
 

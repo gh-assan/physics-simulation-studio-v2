@@ -17,12 +17,7 @@ describe("Architecture: Scene Infrastructure Retention & Idempotency", () => {
     // Ensure initial infra
     graphics.ensureInfrastructure();
 
-    const classify = () =>
-      scene.children.filter((c) =>
-        ["AmbientLight", "DirectionalLight", "GridHelper"].includes(
-          (c as any).type,
-        ),
-      );
+    const classify = () => scene.children.filter((c) => ["AmbientLight", "DirectionalLight", "GridHelper"].includes((c as any).type));
 
     const baseline = classify()
       .map((c) => (c as any).type)
@@ -45,8 +40,6 @@ describe("Architecture: Scene Infrastructure Retention & Idempotency", () => {
       const t = (c as any).type;
       typeCounts[t] = (typeCounts[t] || 0) + 1;
     });
-    Object.values(typeCounts).forEach((count) =>
-      expect(count).toBeLessThanOrEqual(1),
-    );
+    Object.values(typeCounts).forEach((count) => expect(count).toBeLessThanOrEqual(1));
   });
 });

@@ -8,10 +8,7 @@ import * as path from "path";
  */
 
 describe("Architecture / PluginRegistry decoupling (Phase 3)", () => {
-  const registryPath = path.resolve(
-    __dirname,
-    "../../src/core/PluginRegistry.ts",
-  );
+  const registryPath = path.resolve(__dirname, "../../src/core/PluginRegistry.ts");
   const content = fs.readFileSync(registryPath, "utf8");
 
   test("should not import fs or path directly", () => {
@@ -21,8 +18,7 @@ describe("Architecture / PluginRegistry decoupling (Phase 3)", () => {
 
   test("should not have empty catch blocks swallowing errors", () => {
     // Pattern: catch (err) { } or catch { } with only comments/whitespace
-    const emptyCatch =
-      /catch\s*(?:\([^)]*\))?\s*{\s*(?:\/\/[^\n]*\n|\/\*[\s\S]*?\*\/|\s)*}/g;
+    const emptyCatch = /catch\s*(?:\([^)]*\))?\s*{\s*(?:\/\/[^\n]*\n|\/\*[\s\S]*?\*\/|\s)*}/g;
     const matches = content.match(emptyCatch) || [];
     expect(matches.length).toBe(0);
   });

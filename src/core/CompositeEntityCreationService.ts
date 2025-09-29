@@ -11,7 +11,12 @@ import { PhysicsCreationParamsBase } from "@interfaces/PhysicsCreationParams";
  * and still create entities in a decoupled fashion.
  */
 export class CompositeEntityCreationService implements IEntityCreationService {
-  constructor(private readonly services: IEntityCreationService[]) {}
+  // Public readonly exposure required for existing integration tests that
+  // introspect underlying plugin creation services. (Task24 note: consider
+  // replacing with explicit accessor in future to reduce surface.)
+  constructor(public readonly services: IEntityCreationService[]) {
+    // no-op constructor; services injected
+  }
 
   getName(): string {
     return "CompositeEntityCreationService";
@@ -27,8 +32,15 @@ export class CompositeEntityCreationService implements IEntityCreationService {
         return svc.createPhysicsObject(params);
       }
     }
-    throw new Error(
-      `No IEntityCreationService is available that supports shape '${params.shape}'.`,
-    );
+    throw new Error(`No IEntityCreationService is available that supports shape '${params.shape}'.`);
+  }
+
+  /**
+   * Backwards compatibility accessor used by certain integration tests that expect
+   * a single service-like object exposing createPhysicsObject directly on the composite.
+   * Prefer calling createPhysicsObject() on the composite itself.
+   */
+  public get createPhysicsObjectDirect() {
+    return (spec: PhysicsCreationParamsBase) => this.createPhysicsObject(spec);
   }
 }

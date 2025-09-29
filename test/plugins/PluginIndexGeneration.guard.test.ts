@@ -5,13 +5,7 @@ import * as path from "path";
 // We test properties of the generated file & absence of removed dynamic discovery artifacts.
 
 const projectRoot = path.resolve(__dirname, "../..");
-const genFile = path.join(
-  projectRoot,
-  "src",
-  "plugins",
-  "__generated__",
-  "plugin-descriptors.ts",
-);
+const genFile = path.join(projectRoot, "src", "plugins", "__generated__", "plugin-descriptors.ts");
 
 function hash(content: string): string {
   // Lightweight deterministic hash (not crypto strong) for idempotency check

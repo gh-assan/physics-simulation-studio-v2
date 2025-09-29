@@ -10,9 +10,7 @@ describe("Studio.buildScene event emission", () => {
     await studio.start();
     // Skip if plugin registry not available (should not happen in normal runtime)
     const events: any[] = [];
-    studio.eventBus.subscribe("demo-scene-built", (payload) =>
-      events.push(payload),
-    );
+    studio.eventBus.subscribe("demo-scene-built", (payload) => events.push(payload));
 
     const result = await studio.buildScene(SceneType.TOWER, {
       rows: 2,

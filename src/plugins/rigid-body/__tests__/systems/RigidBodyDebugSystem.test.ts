@@ -49,9 +49,7 @@ describe("RigidBodyDebugSystem (gating & overlays)", () => {
     (system as any).execute([], 16);
     expect((system as any).lastOverlayCount).toBeGreaterThan(0);
     // Should emit a debug snapshot event (to be added) summarizing overlays
-    const debugEvents = (eventBus.getDiagnosticsSnapshot?.() || []).filter(
-      (d) => d.event === "rigid-body-debug",
-    );
+    const debugEvents = (eventBus.getDiagnosticsSnapshot?.() || []).filter((d) => d.event === "rigid-body-debug");
     // Failing expectation until event is implemented
     expect(debugEvents.length).toBeGreaterThan(0);
   });

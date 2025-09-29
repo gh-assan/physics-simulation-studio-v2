@@ -1,8 +1,4 @@
-import {
-  countInfrastructure,
-  countMeshes,
-  setupResetTestEnvironment,
-} from "../helpers/resetTestUtils";
+import { countInfrastructure, countMeshes, setupResetTestEnvironment } from "../helpers/resetTestUtils";
 
 /**
  * Scene Reset Idempotency & Infrastructure Retention Test

@@ -43,9 +43,7 @@ describe("Architecture: Core & Studio must not import plugin code", () => {
 
   // Allowlist: explicit plugin descriptor hydration is temporarily permitted until
   // a bootstrap layer owns static plugin registration. We ignore ONLY this exact path.
-  const allowlistPatterns: RegExp[] = [
-    /from\s+['"]@plugins\/__generated__\/plugin-descriptors['"]/,
-  ];
+  const allowlistPatterns: RegExp[] = [/from\s+['"]@plugins\/__generated__\/plugin-descriptors['"]/];
 
   // Forbidden import matchers
   const patterns: { desc: string; regex: RegExp }[] = [
@@ -90,13 +88,11 @@ describe("Architecture: Core & Studio must not import plugin code", () => {
     });
 
     if (violations.length) {
-      const report = violations
-        .map((v) => `${v.file}:${v.line} [${v.pattern}] => ${v.content}`)
-        .join("\n");
+      const report = violations.map((v) => `${v.file}:${v.line} [${v.pattern}] => ${v.content}`).join("\n");
       throw new Error(
         "Core/Studio must not import plugin implementations. Found violations:\n" +
           report +
-          "\n\nRemediation: Move shared contracts to interfaces layer, or introduce extension points in PluginRegistry.",
+          "\n\nRemediation: Move shared contracts to interfaces layer, or introduce extension points in PluginRegistry."
       );
     }
   });

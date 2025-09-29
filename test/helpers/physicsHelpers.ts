@@ -6,11 +6,7 @@ import { Studio } from "@studio/Studio";
  * Deterministically advances the physics/render loop a fixed number of frames.
  * Uses the mocked renderOrchestrator.update exposed via Studio instance.
  */
-export function advancePhysicsFrames(
-  studio: Studio,
-  frames: number,
-  dt = 1 / 60,
-): void {
+export function advancePhysicsFrames(studio: Studio, frames: number, dt = 1 / 60): void {
   if (!Number.isInteger(frames) || frames <= 0) {
     throw new Error("frames must be a positive integer");
   }
@@ -47,9 +43,6 @@ export function runRenderCycle(studio: Studio, dt = 1 / 60): void {
  * Placeholder for potential future convergence detection (e.g., velocities below threshold).
  * Currently a no-op to keep API stable; can be expanded when needed by tests.
  */
-export function waitForStablePhysics(
-  _studio: Studio,
-  _maxIterations = 120,
-): void {
+export function waitForStablePhysics(_studio: Studio, _maxIterations = 120): void {
   // No-op: Implementation deferred until a test demands physical stabilization semantics.
 }

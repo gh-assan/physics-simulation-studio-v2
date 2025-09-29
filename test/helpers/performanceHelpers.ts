@@ -8,11 +8,7 @@ export interface MeasureStepsParams {
   step: () => void | Promise<void>; // executes one physics/system step
 }
 
-export function measureSteps({
-  runs,
-  timer,
-  step,
-}: MeasureStepsParams): number[] {
+export function measureSteps({ runs, timer, step }: MeasureStepsParams): number[] {
   if (runs <= 0) throw new Error("measureSteps: runs must be > 0");
   const measurements: number[] = [];
   for (let i = 0; i < runs; i++) {

@@ -36,15 +36,8 @@ describe("Task17: Ground Plane Creation", () => {
     const entities = world.getEntities();
     const groundCandidates = entities.filter((e) => {
       const pos = e.getComponent(Position as any) as Position | undefined;
-      const body = e.getComponent(PhysicsBody as any) as
-        | PhysicsBody
-        | undefined;
-      return (
-        pos &&
-        Math.abs(pos.y) < 0.0001 &&
-        body &&
-        (body.mass === Infinity || (body as any).isStatic === true)
-      );
+      const body = e.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
+      return pos && Math.abs(pos.y) < 0.0001 && body && (body.mass === Infinity || (body as any).isStatic === true);
     });
     expect(groundCandidates.length).toBeGreaterThanOrEqual(1);
   });

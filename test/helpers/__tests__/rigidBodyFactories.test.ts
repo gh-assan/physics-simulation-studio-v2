@@ -5,11 +5,7 @@ import { Position } from "@plugins/rigid-body/components/Position";
 import { Rotation } from "@plugins/rigid-body/components/Rotation";
 
 // These imports will fail until helpers are implemented
-import {
-  createRigidBodiesBatch,
-  createRigidBodiesGrid,
-  createRigidBodyEntity,
-} from "../rigidBodyFactories";
+import { createRigidBodiesBatch, createRigidBodiesGrid, createRigidBodyEntity } from "../rigidBodyFactories";
 
 describe("Rigid Body Factory Helpers (TDD)", () => {
   let world: World;

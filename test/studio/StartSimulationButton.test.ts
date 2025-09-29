@@ -1,9 +1,6 @@
 // Use shared harness to eliminate duplicated mock boilerplate
 import { Studio } from "@studio/Studio";
-import {
-  createTestStudio,
-  mockBasicEnvironment,
-} from "../helpers/studioTestHarness";
+import { createTestStudio, mockBasicEnvironment } from "../helpers/studioTestHarness";
 
 describe("Start Simulation UI Trigger", () => {
   let studio: Studio;
@@ -11,9 +8,7 @@ describe("Start Simulation UI Trigger", () => {
 
   beforeEach(async () => {
     // Provide both legacy DOM button and tweakpane container so either path can work
-    mockBasicEnvironment(
-      '<div id="tp"></div><button id="start-sim-btn">Start Simulation</button>',
-    );
+    mockBasicEnvironment('<div id="tp"></div><button id="start-sim-btn">Start Simulation</button>');
     // Provide custom graphics to capture start() invocation separately
     const harness = await createTestStudio();
     studio = harness.studio;

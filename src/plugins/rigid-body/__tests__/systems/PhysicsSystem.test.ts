@@ -30,12 +30,7 @@ describe("PhysicsSystem", () => {
     } as unknown as World; // Cast to unknown first to bypass private property checks
     eventBus = new ApplicationEventBus();
     adapter = new PhysicsQueryAdapter();
-    physicsSystem = new PhysicsSystem(
-      physicsEngine,
-      world,
-      adapter as any,
-      eventBus as any,
-    );
+    physicsSystem = new PhysicsSystem(physicsEngine, world, adapter as any, eventBus as any);
   });
 
   it("should call physicsEngine.step on system execute", () => {
@@ -72,8 +67,7 @@ describe("PhysicsSystem", () => {
     const b = new Entity();
     adapter.setCollisions([{ aEntityId: a.id, bEntityId: b.id, impulse: 10 }]);
     const spy = jest.fn();
-    (eventBus as any).subscribe &&
-      (eventBus as any).subscribe("collision", spy);
+    (eventBus as any).subscribe && (eventBus as any).subscribe("collision", spy);
     (physicsSystem as any).execute([], 16);
 
     // Verify collision event was published with consistent entity ordering

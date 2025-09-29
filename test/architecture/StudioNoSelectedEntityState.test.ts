@@ -7,9 +7,7 @@ describe("Architecture: Studio should not maintain selectedEntityId (delegated t
     const content = fs.readFileSync(studioPath, "utf8");
     const pattern = /selectedEntityId:\s*string \| null/;
     if (pattern.test(content)) {
-      throw new Error(
-        "selectedEntityId still declared in Studio.ts – delegate to InteractionSystem entirely.",
-      );
+      throw new Error("selectedEntityId still declared in Studio.ts – delegate to InteractionSystem entirely.");
     }
   });
 });

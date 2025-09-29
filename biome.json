@@ -3,12 +3,7 @@
   "files": {
     "includes": ["src/**/*.{ts,tsx,js,jsx}", "test/**/*.{ts,tsx,js,jsx}"],
     "ignoreUnknown": false,
-    "experimentalScannerIgnores": [
-      "dist/**",
-      "coverage/**",
-      "node_modules/**",
-      "src/plugins/__generated__/plugin-descriptors.ts"
-    ]
+    "experimentalScannerIgnores": ["dist/**", "coverage/**", "node_modules/**", "src/plugins/__generated__/plugin-descriptors.ts"]
   },
   "linter": {
     "enabled": true,
@@ -28,6 +23,26 @@
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
-    "indentWidth": 2
-  }
+    "indentWidth": 2,
+    "lineWidth": 200,
+    "lineEnding": "lf"
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "trailingCommas": "es5",
+      "semicolons": "always",
+      "arrowParentheses": "always",
+      "bracketSpacing": true,
+      "bracketSameLine": false
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/**/*.{ts,tsx,js,jsx}", "test/**/*.{ts,tsx,js,jsx}"],
+      "formatter": {
+        "lineWidth": 200
+      }
+    }
+  ]
 }

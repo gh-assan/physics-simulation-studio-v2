@@ -1,17 +1,27 @@
-import { World } from "@dimforge/rapier3d-compat";
-
-export interface IPhysicsEngine {
+/**
+ * Generic physics (or simulation) engine abstraction.
+ * No concrete external engine types may appear in this interface.
+ * Implementations may wrap any underlying library and expose only
+ * opaque handles or primitive data to the rest of core.
+ */
+export interface IPhysicsEngine<TWorldHandle = unknown> {
+  /** One-time async initialization for underlying engine/resources. */
   init(): Promise<void>;
-  /**
-   * Returns the underlying Rapier world. Exposed in a typed way intentionally;
-   * higher layers should still treat this as opaque simulation state and avoid
-   * direct mutation of global settings outside provided engine methods.
-   */
-  getWorld(): World;
-  step(): void;
+  /** Advance simulation by current timestep (or provided dt if implementation supports). */
+  step(dt?: number): void;
+  /** Whether the engine has completed initialization. */
   isInitialized(): boolean;
+  /** Set gravitational acceleration vector (if supported). */
   setGravity(g: { x: number; y: number; z: number }): void;
+  /** Get current gravity vector (stable copy). */
   getGravity(): { x: number; y: number; z: number };
+  /** Set fixed timestep (if engine supports fixed stepping). */
   setTimestep(dt: number): void;
+  /** Retrieve configured timestep (seconds). */
   getTimestep(): number;
+  /**
+   * Return an opaque handle to underlying world/state for adapters needing
+   * low-level access. Core must treat this as opaque; no assumptions about type.
+   */
+  getWorldHandle(): TWorldHandle;
 }

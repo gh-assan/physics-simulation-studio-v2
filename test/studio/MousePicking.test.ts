@@ -58,9 +58,7 @@ describe("Mouse Picking", () => {
     });
 
     expect(selectSpy).toHaveBeenCalledWith({ id: "ent-1" });
-    expect((studio as any).graphics.highlightSelection).toHaveBeenCalledWith(
-      "ent-1",
-    );
+    expect((studio as any).graphics.highlightSelection).toHaveBeenCalledWith("ent-1");
   });
 
   it("clears selection on empty click", () => {

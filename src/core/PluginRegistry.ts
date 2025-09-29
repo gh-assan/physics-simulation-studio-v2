@@ -19,26 +19,30 @@ export class PluginRegistry {
 
   public registerPlugin(plugin: ISimulationPlugin): void {
     this.plugins.push(plugin);
-    plugin.register(this.physicsWorld, this.studio); // Register the plugin with the world and studio
-    if (typeof plugin.getEntityCreationService === "function") {
-      const svc = plugin.getEntityCreationService();
-      if (svc) this.creationServices.push(svc);
+    try {
+      plugin.register(this.physicsWorld, this.studio); // Register the plugin with the world and studio
+    } catch (e) {
+      // Log but continue attempting to harvest capabilities (entity creation, scene builder)
+      const pluginName = plugin.getName?.() ?? "unknown plugin";
+      this.studio.logger.warn?.(`PluginRegistry: plugin.register threw for ${pluginName}`, e);
+    }
+    try {
+      if (typeof plugin.getEntityCreationService === "function") {
+        const svc = plugin.getEntityCreationService();
+        if (svc) this.creationServices.push(svc);
+      }
+    } catch (e) {
+      this.studio.logger.warn?.(`PluginRegistry: failed to obtain entity creation service for ${plugin.getName?.()}`, e);
     }
     // Scene builder resolution: auto-select first available
-    if (
-      !this.sceneBuilder &&
-      typeof (plugin as any).getSceneBuilder === "function"
-    ) {
+    if (!this.sceneBuilder && typeof (plugin as any).getSceneBuilder === "function") {
       try {
         const builder = (plugin as any).getSceneBuilder();
         if (builder && typeof builder.canBuildScene === "function") {
           this.sceneBuilder = builder as ISceneBuilder;
         }
       } catch (e) {
-        this.studio.logger.warn?.(
-          "PluginRegistry: error obtaining scene builder",
-          e,
-        );
+        this.studio.logger.warn?.("PluginRegistry: error obtaining scene builder", e);
       }
     }
   }
@@ -61,12 +65,10 @@ export class PluginRegistry {
       displayName: string;
       exportName: string;
       factory: (deps: any) => ISimulationPlugin;
-    }>,
+    }>
   ): void {
     if (this.ready) {
-      this.studio.logger.warn?.(
-        "PluginRegistry: registerGenerated called after readiness established; ignoring",
-      );
+      this.studio.logger.warn?.("PluginRegistry: registerGenerated called after readiness established; ignoring");
       return;
     }
     for (const d of descriptors) {
@@ -80,9 +82,7 @@ export class PluginRegistry {
         });
         this.registerPlugin(instance);
       } catch (e) {
-        throw new Error(
-          `Failed to register generated plugin '${d.id}': ${(e as Error).message}`,
-        );
+        throw new Error(`Failed to register generated plugin '${d.id}': ${(e as Error).message}`);
       }
     }
     this.ready = true;

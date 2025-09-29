@@ -50,8 +50,7 @@ describe("Collision Highlighting", () => {
       }
       expect(first && second).toBeTruthy();
 
-      const { step, simulateCollision, getMesh } =
-        installCollisionFlashTestSupport(studio, { ttlFrames: 1 });
+      const { step, simulateCollision, getMesh } = installCollisionFlashTestSupport(studio, { ttlFrames: 1 });
 
       // Publish synthetic collision event and advance one frame
       simulateCollision(first.id, second.id);

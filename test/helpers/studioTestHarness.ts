@@ -143,17 +143,11 @@ export function mockBasicEnvironment(html = '<div id="tp"></div>') {
  * Creates and starts a Studio instance using centralized mocks.
  * Allows injection of a prepared graphics mock (for capturing render callback) via parameter.
  */
-export async function createTestStudio(
-  customGraphics?: any,
-): Promise<TestStudioResult> {
+export async function createTestStudio(customGraphics?: any): Promise<TestStudioResult> {
   const graphicsImpl = customGraphics ?? mockGraphics();
-  (require("@core/GraphicsManager") as any).GraphicsManager.mockImplementation(
-    () => graphicsImpl,
-  );
+  (require("@core/GraphicsManager") as any).GraphicsManager.mockImplementation(() => graphicsImpl);
   const renderOrchestratorImpl = { update: jest.fn() };
-  (
-    require("@core/RenderOrchestrator") as any
-  ).RenderOrchestrator.mockImplementation(() => renderOrchestratorImpl);
+  (require("@core/RenderOrchestrator") as any).RenderOrchestrator.mockImplementation(() => renderOrchestratorImpl);
   const studio = new Studio();
   await studio.start();
   return {

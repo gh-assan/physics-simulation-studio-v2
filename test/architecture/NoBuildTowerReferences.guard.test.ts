@@ -19,8 +19,7 @@ describe("Architecture Guard: no legacy tower builder symbol", () => {
             stack.push(path.join(current, entry));
           }
         } else if (stat.isFile() && current.endsWith(".ts")) {
-          if (current.endsWith("NoBuildTowerReferences.guard.test.ts"))
-            continue; // skip self just in case
+          if (current.endsWith("NoBuildTowerReferences.guard.test.ts")) continue; // skip self just in case
           const content = fs.readFileSync(current, "utf8");
           if (content.includes(TARGET)) {
             occurrences++;

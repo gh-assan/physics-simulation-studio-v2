@@ -42,9 +42,7 @@ describe("Integration: Simulation start triggers falling motion (Task 16)", () =
 
     // Manually invoke frames; rely on existing render callback list
     const gm: any = (studio as any).graphics;
-    const renderers = Array.isArray(gm.renderCallbacks)
-      ? gm.renderCallbacks.slice()
-      : [];
+    const renderers = Array.isArray(gm.renderCallbacks) ? gm.renderCallbacks.slice() : [];
 
     for (let i = 0; i < 180; i++) {
       // simulate ~3 seconds at 60 FPS

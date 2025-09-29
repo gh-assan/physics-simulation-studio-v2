@@ -7,10 +7,7 @@ import { createDeterministicEntityCreationService } from "./entityCreationServic
 import { createMiniVelocityVectorRenderer } from "./renderers/miniVelocityVectorRenderer";
 import { createTestStudio } from "./studioTestHarness";
 
-export type WithStartedStudioCallback<T> = (
-  studio: Studio,
-  ctx: { graphics: any; renderOrchestrator: any },
-) => Promise<T> | T;
+export type WithStartedStudioCallback<T> = (studio: Studio, ctx: { graphics: any; renderOrchestrator: any }) => Promise<T> | T;
 
 /**
  * withStartedStudio
@@ -18,9 +15,7 @@ export type WithStartedStudioCallback<T> = (
  * and disposes any DOM scaffolding after execution. Designed for single-test usage.
  * No try/catch swallowing: surfaces underlying failures to preserve test clarity.
  */
-export async function withStartedStudio<T>(
-  cb: WithStartedStudioCallback<T>,
-): Promise<T> {
+export async function withStartedStudio<T>(cb: WithStartedStudioCallback<T>): Promise<T> {
   const { studio, graphics, renderOrchestrator } = await createTestStudio();
   // Ensure an entity creation service exists if test expects UI creation capability
   const svc = createDeterministicEntityCreationService();
@@ -49,10 +44,7 @@ export async function withStartedStudio<T>(
  * Optional opt-in for tests that need velocity vectors; caller supplies component constructors
  * to avoid hard dependency on plugin paths inside shared helper.
  */
-export function installMiniVelocityRenderer(
-  studio: Studio,
-  components: { Position: any; Rotation: any; Velocity: any },
-): void {
+export function installMiniVelocityRenderer(studio: Studio, components: { Position: any; Rotation: any; Velocity: any }): void {
   const ro: any = studio.renderOrchestrator as any;
   const renderer = createMiniVelocityVectorRenderer({ components });
   if (typeof ro.registerRenderer === "function") {

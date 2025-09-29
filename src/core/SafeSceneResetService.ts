@@ -6,11 +6,7 @@
 import { ISceneResetService } from "@interfaces/ISceneResetService";
 
 export class SafeSceneResetService implements ISceneResetService {
-  private INFRA_TYPES = new Set([
-    "AmbientLight",
-    "DirectionalLight",
-    "GridHelper",
-  ]);
+  private INFRA_TYPES = new Set(["AmbientLight", "DirectionalLight", "GridHelper"]);
 
   /**
    * Reset the scene by removing dynamic (non-infrastructure) children. Optionally ensure infra via callback.
@@ -23,7 +19,7 @@ export class SafeSceneResetService implements ISceneResetService {
       add?: (...objs: any[]) => void;
       remove?: (obj: any) => void;
     },
-    ensureInfrastructure?: () => { added: number; total: number },
+    ensureInfrastructure?: () => { added: number; total: number }
   ): { removed: number; infraCount: number; skippedInfra: boolean } {
     let removed = 0;
     const children: any[] = scene.children || [];
@@ -51,9 +47,7 @@ export class SafeSceneResetService implements ISceneResetService {
 
     // If we cannot add new objects, we skip infra recreation entirely.
     if (!hasAdd) {
-      const infraCount = (scene.children || []).filter((c) =>
-        this.INFRA_TYPES.has(c?.type),
-      ).length;
+      const infraCount = (scene.children || []).filter((c) => this.INFRA_TYPES.has(c?.type)).length;
       return { removed, infraCount, skippedInfra: true };
     }
 
@@ -65,14 +59,10 @@ export class SafeSceneResetService implements ISceneResetService {
         infraCount = result.total;
       } catch {
         // Fallback: count existing infra only.
-        infraCount = (scene.children || []).filter((c) =>
-          this.INFRA_TYPES.has(c?.type),
-        ).length;
+        infraCount = (scene.children || []).filter((c) => this.INFRA_TYPES.has(c?.type)).length;
       }
     } else {
-      infraCount = (scene.children || []).filter((c) =>
-        this.INFRA_TYPES.has(c?.type),
-      ).length;
+      infraCount = (scene.children || []).filter((c) => this.INFRA_TYPES.has(c?.type)).length;
     }
 
     return { removed, infraCount, skippedInfra: !ensureInfrastructure };

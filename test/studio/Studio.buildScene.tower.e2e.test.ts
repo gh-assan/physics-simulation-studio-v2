@@ -20,10 +20,7 @@ describe("Studio.buildScene tower", () => {
     expect(result).toBeDefined();
     expect(result.success).toBe(true);
     expect(result.entityCount).toBeGreaterThanOrEqual(6);
-    const worldEntities =
-      (studio.world as any).entities?.size ||
-      (studio.world as any).entities?.length ||
-      0;
+    const worldEntities = (studio.world as any).entities?.size || (studio.world as any).entities?.length || 0;
     expect(worldEntities).toBeGreaterThanOrEqual(6); // at least all blocks (ground plane may add +1)
   });
 });

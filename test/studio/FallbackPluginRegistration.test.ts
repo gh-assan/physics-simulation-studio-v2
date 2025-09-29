@@ -7,10 +7,7 @@ import { createBaseTestEnvironment } from "../helpers/baseTestEnv";
 
 const buildFallbackUI = () => ({
   // Slight renames to reduce clone overlap token-for-token with base env/UIInteraction
-  setEntityCreationService: jest.fn(function (
-    this: any,
-    svc: IEntityCreationService,
-  ) {
+  setEntityCreationService: jest.fn(function (this: any, svc: IEntityCreationService) {
     this._svc = svc;
   }),
   setupPluginSelection: jest.fn(),

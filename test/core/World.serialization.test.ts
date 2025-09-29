@@ -5,7 +5,7 @@ import { World } from "@core/World";
 class TestPosition extends Component {
   constructor(
     public x: number,
-    public y: number,
+    public y: number
   ) {
     super();
   }
@@ -68,9 +68,7 @@ describe("World Removal & Serialization (Phase 4)", () => {
     expect(after.entities.length).toBe(2);
     // Validate restored values
     const entitySnapshot = after.entities.find((e: any) => e.id === e1.id)!;
-    const pos = entitySnapshot.components.find(
-      (c: any) => c.type === "TestPosition",
-    );
+    const pos = entitySnapshot.components.find((c: any) => c.type === "TestPosition");
     expect(pos).toBeDefined();
     expect((pos as any).data.x).toBe(5);
   });

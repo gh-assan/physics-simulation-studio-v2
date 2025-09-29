@@ -17,12 +17,7 @@ describe("RigidBody PhysicsSystem Gravity Influence (ECS fallback)", () => {
 
     const world = new World();
     const eventBus = new ApplicationEventBus();
-    const system = new PhysicsSystem(
-      physics as any,
-      world as any,
-      undefined,
-      eventBus as any,
-    );
+    const system = new PhysicsSystem(physics as any, world as any, undefined, eventBus as any);
 
     const e = new Entity();
     e.addComponent(new Position(0, 0, 0));

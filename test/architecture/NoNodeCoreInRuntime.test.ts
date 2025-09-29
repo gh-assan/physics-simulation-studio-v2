@@ -9,10 +9,7 @@ import * as path from "path";
 describe("Architecture: No direct fs/path imports in core & studio runtime", () => {
   const projectRoot = path.resolve(__dirname, "../..");
   const _forbidden = ["fs", "path"];
-  const targetDirs = [
-    path.join(projectRoot, "src", "core"),
-    path.join(projectRoot, "src", "studio"),
-  ];
+  const targetDirs = [path.join(projectRoot, "src", "core"), path.join(projectRoot, "src", "studio")];
 
   function collectTsFiles(dir: string, acc: string[] = []): string[] {
     if (!fs.existsSync(dir)) return acc;
@@ -33,18 +30,14 @@ describe("Architecture: No direct fs/path imports in core & studio runtime", () 
         if (/from\s+'fs'|from\s+"fs"|require\(['"]fs['"]\)/.test(content)) {
           violations.push(`${file}: imports fs`);
         }
-        if (
-          /from\s+'path'|from\s+"path"|require\(['"]path['"]\)/.test(content)
-        ) {
+        if (/from\s+'path'|from\s+"path"|require\(['"]path['"]\)/.test(content)) {
           violations.push(`${file}: imports path`);
         }
       });
     });
 
     if (violations.length) {
-      throw new Error(
-        "Forbidden Node imports detected:\n" + violations.join("\n"),
-      );
+      throw new Error("Forbidden Node imports detected:\n" + violations.join("\n"));
     }
   });
 });

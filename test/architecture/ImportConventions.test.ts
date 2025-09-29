@@ -28,12 +28,7 @@ function gatherTsFiles(root: string): string[] {
 
 describe("Architecture: Import Conventions", () => {
   test("No deep ../../../src style imports (use aliases)", () => {
-    const files = [
-      ...gatherTsFiles(TEST_DIR),
-      ...gatherTsFiles(path.join(SRC_DIR, "plugins")),
-    ].filter(
-      (f) => !f.endsWith(path.join("__generated__", "plugin-descriptors.ts")),
-    );
+    const files = [...gatherTsFiles(TEST_DIR), ...gatherTsFiles(path.join(SRC_DIR, "plugins"))].filter((f) => !f.endsWith(path.join("__generated__", "plugin-descriptors.ts")));
     const violations: string[] = [];
     const pattern = /from\s+['"](?:\.\.\/){1,}src\//; // ../../src/ or deeper
     for (const file of files) {
@@ -43,10 +38,7 @@ describe("Architecture: Import Conventions", () => {
       }
     }
     if (violations.length) {
-      throw new Error(
-        "Import path convention violated (use path aliases):\n" +
-          violations.join("\n"),
-      );
+      throw new Error("Import path convention violated (use path aliases):\n" + violations.join("\n"));
     }
   });
 });

@@ -23,18 +23,14 @@ export interface TowerConfig {
  * Provides a started Studio instance with render callback for integration tests.
  * Automatically cleans up after the test completes.
  */
-export async function withIntegrationStudio<T>(
-  testFn: (context: IntegrationTestContext) => Promise<T> | T,
-): Promise<T> {
+export async function withIntegrationStudio<T>(testFn: (context: IntegrationTestContext) => Promise<T> | T): Promise<T> {
   const studio = new Studio();
   try {
     await studio.start();
     const tick = (studio as any).graphics.renderCallbacks[0];
 
     if (!tick) {
-      throw new Error(
-        "No render callback found - Studio may not have started properly",
-      );
+      throw new Error("No render callback found - Studio may not have started properly");
     }
 
     studio.pause(); // Start in paused state for deterministic testing
@@ -54,11 +50,7 @@ export async function withIntegrationStudio<T>(
  * Advances the simulation by the specified number of frames.
  * Uses consistent timing for deterministic results.
  */
-export function advanceFrames(
-  tick: (dt: number) => void,
-  frames: number,
-  dt: number = 1000 / 60,
-): void {
+export function advanceFrames(tick: (dt: number) => void, frames: number, dt: number = 1000 / 60): void {
   if (!Number.isInteger(frames) || frames <= 0) {
     throw new Error("frames must be a positive integer");
   }
@@ -72,10 +64,7 @@ export function advanceFrames(
  * createTowerTestScene
  * Creates a tower scene for integration testing and returns the first dynamic entity
  */
-export async function createTowerTestScene(
-  studio: Studio,
-  config: TowerConfig = { rows: 1, blocksPerRow: 1, spacing: 1 },
-): Promise<any> {
+export async function createTowerTestScene(studio: Studio, config: TowerConfig = { rows: 1, blocksPerRow: 1, spacing: 1 }): Promise<any> {
   const defaultConfig = { rows: 1, blocksPerRow: 1, spacing: 1 };
   const finalConfig = { ...defaultConfig, ...config };
 

@@ -29,9 +29,7 @@ describe("Plugin Parameter Panel Spawn (Task23)", () => {
     // Find at least one sphere entity and verify mesh geometry type
     const worldEntities = studio.world.getEntities();
     const sphereEntities = worldEntities.filter((e: any) => {
-      const shape = e.getComponent?.(
-        require("@plugins/rigid-body/components/Shape").Shape,
-      );
+      const shape = e.getComponent?.(require("@plugins/rigid-body/components/Shape").Shape);
       return shape && shape.kind === "sphere";
     });
     expect(sphereEntities.length).toBeGreaterThan(0);

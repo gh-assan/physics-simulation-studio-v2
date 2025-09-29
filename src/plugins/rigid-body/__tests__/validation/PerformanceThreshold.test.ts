@@ -17,11 +17,7 @@ import { Position } from "@plugins/rigid-body/components/Position";
 import { Rotation } from "@plugins/rigid-body/components/Rotation";
 import { PhysicsQueryAdapter } from "@plugins/rigid-body/physics/PhysicsQueryAdapter";
 import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
-import {
-  average,
-  measureSteps,
-  stats,
-} from "../../../../../test/helpers/performanceHelpers";
+import { average, measureSteps, stats } from "../../../../../test/helpers/performanceHelpers";
 
 // Mock performance timing utility
 class MockPerformanceTimer {
@@ -89,12 +85,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
       reset: jest.fn(),
     };
 
-    physicsSystem = new PhysicsSystem(
-      physicsEngine,
-      world as any,
-      adapter as any,
-      eventBus as any,
-    );
+    physicsSystem = new PhysicsSystem(physicsEngine, world as any, adapter as any, eventBus as any);
   });
 
   it("validates physics step performance with moderate body count", async () => {
@@ -120,9 +111,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     const averageStepTime = average(measurements);
 
     // Verify performance is within threshold
-    expect(averageStepTime).toBeLessThanOrEqual(
-      PERFORMANCE_THRESHOLDS.maxPhysicsStepMs,
-    );
+    expect(averageStepTime).toBeLessThanOrEqual(PERFORMANCE_THRESHOLDS.maxPhysicsStepMs);
     expect(averageStepTime).toBe(expectedStepTimeMs); // Deterministic with mock timer
 
     // Verify physics engine was called for each measurement
@@ -150,12 +139,8 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     const { avg: averageStepTime, max: maxStepTime } = stats(measurements);
 
     // Verify performance is within high body count threshold
-    expect(averageStepTime).toBeLessThanOrEqual(
-      PERFORMANCE_THRESHOLDS.maxPhysicsStepMs100Bodies,
-    );
-    expect(maxStepTime).toBeLessThanOrEqual(
-      PERFORMANCE_THRESHOLDS.maxPhysicsStepMs100Bodies,
-    );
+    expect(averageStepTime).toBeLessThanOrEqual(PERFORMANCE_THRESHOLDS.maxPhysicsStepMs100Bodies);
+    expect(maxStepTime).toBeLessThanOrEqual(PERFORMANCE_THRESHOLDS.maxPhysicsStepMs100Bodies);
 
     // Verify consistent performance (deterministic with mock)
     expect(averageStepTime).toBe(expectedStepTimeMs);
@@ -180,16 +165,12 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     const stepTime = mockTimer.end();
 
     // This should fail the performance test
-    expect(stepTime).toBeGreaterThan(
-      PERFORMANCE_THRESHOLDS.maxPhysicsStepMs500Bodies,
-    );
+    expect(stepTime).toBeGreaterThan(PERFORMANCE_THRESHOLDS.maxPhysicsStepMs500Bodies);
 
     // Verify the test correctly identifies performance issues
     expect(() => {
       if (stepTime > PERFORMANCE_THRESHOLDS.maxPhysicsStepMs500Bodies) {
-        throw new Error(
-          `Physics step time ${stepTime}ms exceeds threshold ${PERFORMANCE_THRESHOLDS.maxPhysicsStepMs500Bodies}ms`,
-        );
+        throw new Error(`Physics step time ${stepTime}ms exceeds threshold ${PERFORMANCE_THRESHOLDS.maxPhysicsStepMs500Bodies}ms`);
       }
     }).toThrow();
   });
@@ -213,11 +194,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
       timer: mockTimer,
       step: () => (physicsSystem as any).execute([], 16),
     });
-    const {
-      avg: averageStepTime,
-      min: minStepTime,
-      max: maxStepTime,
-    } = stats(measurements);
+    const { avg: averageStepTime, min: minStepTime, max: maxStepTime } = stats(measurements);
 
     // Verify consistent performance (should be identical with mock)
     expect(averageStepTime).toBe(consistentStepTimeMs);
@@ -225,18 +202,14 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     expect(maxStepTime).toBe(consistentStepTimeMs);
 
     // Verify all measurements are within threshold
-    expect(
-      measurements.every((m) => m <= PERFORMANCE_THRESHOLDS.maxPhysicsStepMs),
-    ).toBe(true);
+    expect(measurements.every((m) => m <= PERFORMANCE_THRESHOLDS.maxPhysicsStepMs)).toBe(true);
 
     // Verify no performance degradation over time
     const firstHalf = measurements.slice(0, frameCount / 2);
     const secondHalf = measurements.slice(frameCount / 2);
 
-    const firstHalfAverage =
-      firstHalf.reduce((a, b) => a + b, 0) / firstHalf.length;
-    const secondHalfAverage =
-      secondHalf.reduce((a, b) => a + b, 0) / secondHalf.length;
+    const firstHalfAverage = firstHalf.reduce((a, b) => a + b, 0) / firstHalf.length;
+    const secondHalfAverage = secondHalf.reduce((a, b) => a + b, 0) / secondHalf.length;
 
     expect(firstHalfAverage).toBe(secondHalfAverage); // No degradation
   });
@@ -279,9 +252,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     const averageStepTime = average(measurements);
 
     // Verify performance with collision processing is acceptable
-    expect(averageStepTime).toBeLessThanOrEqual(
-      PERFORMANCE_THRESHOLDS.maxPhysicsStepMs,
-    );
+    expect(averageStepTime).toBeLessThanOrEqual(PERFORMANCE_THRESHOLDS.maxPhysicsStepMs);
     expect(averageStepTime).toBe(collisionProcessingTimeMs);
   });
 
@@ -327,10 +298,7 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
   }
 
   // Helper function to set up active bodies in adapter
-  function setupActiveBodies(
-    adapter: PhysicsQueryAdapter,
-    entities: Entity[],
-  ): void {
+  function setupActiveBodies(adapter: PhysicsQueryAdapter, entities: Entity[]): void {
     const activeBodies = entities.map((entity) => {
       const pos = entity.getComponent(Position);
       return {

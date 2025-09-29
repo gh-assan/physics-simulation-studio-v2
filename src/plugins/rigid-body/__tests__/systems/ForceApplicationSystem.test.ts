@@ -58,7 +58,7 @@ describe("ForceApplicationSystem", () => {
         entityId: e.id,
         applied: { x: 1, y: 2, z: 0 },
         count: 2,
-      }),
+      })
     );
   });
 

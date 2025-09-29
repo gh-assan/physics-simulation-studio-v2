@@ -47,8 +47,6 @@ describe("performanceHelpers", () => {
 
   it("measureSteps throws on invalid runs", () => {
     const timer = new FixedTimer(1);
-    expect(() => measureSteps({ runs: 0, timer, step: () => {} })).toThrow(
-      /runs must be > 0/,
-    );
+    expect(() => measureSteps({ runs: 0, timer, step: () => {} })).toThrow(/runs must be > 0/);
   });
 });

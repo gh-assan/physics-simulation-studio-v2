@@ -22,12 +22,8 @@ describe("physicsHelpers", () => {
 
   test("advancePhysicsFrames rejects invalid frame counts", async () => {
     await withStartedStudio(async (studio) => {
-      expect(() => advancePhysicsFrames(studio, 0)).toThrow(
-        /frames must be a positive integer/i,
-      );
-      expect(() => advancePhysicsFrames(studio, -2)).toThrow(
-        /frames must be a positive integer/i,
-      );
+      expect(() => advancePhysicsFrames(studio, 0)).toThrow(/frames must be a positive integer/i);
+      expect(() => advancePhysicsFrames(studio, -2)).toThrow(/frames must be a positive integer/i);
     });
   });
 });

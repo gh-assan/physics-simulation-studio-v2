@@ -17,8 +17,7 @@ export interface InteractionEnv {
 
 export async function setupInteractionStudio(): Promise<InteractionEnv> {
   const sceneChildren: any[] = [];
-  const findMesh = (id: string) =>
-    sceneChildren.find((c) => c.userData?.entityId === id);
+  const findMesh = (id: string) => sceneChildren.find((c) => c.userData?.entityId === id);
   const graphicsFactory = () => {
     const g: any = {
       addRenderCallback: jest.fn(),
@@ -43,9 +42,7 @@ export async function setupInteractionStudio(): Promise<InteractionEnv> {
       inputEvents.push({ type, handler });
     }),
     emit: (type: string, data: any) => {
-      inputEvents
-        .filter((e) => e.type === type)
-        .forEach((e) => e.handler(data));
+      inputEvents.filter((e) => e.type === type).forEach((e) => e.handler(data));
     },
   };
 

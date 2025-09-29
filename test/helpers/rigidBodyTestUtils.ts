@@ -31,12 +31,7 @@ export async function spawnTestSphere() {
 /**
  * stepEngineAndSync updates the Position component from the Rapier body translation for N steps.
  */
-export function stepEngineAndSync(
-  engine: PhysicsEngine,
-  body: any,
-  pos: Position,
-  steps: number,
-) {
+export function stepEngineAndSync(engine: PhysicsEngine, body: any, pos: Position, steps: number) {
   for (let i = 0; i < steps; i++) {
     engine.step();
     const rb = body.rapierBody;

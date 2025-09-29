@@ -12,19 +12,11 @@ import { Shape } from "../components/Shape";
  * Creates a single static-like ground entity if one does not already exist.
  * Criteria: Position.y ~ 0 AND (mass === Infinity OR isStatic flag) counts as existing.
  */
-export function ensureGroundPlane(
-  world: World,
-  physicsEngine?: PhysicsEngine,
-): void {
+export function ensureGroundPlane(world: World, physicsEngine?: PhysicsEngine): void {
   let existing = world.getEntities().find((e) => {
     const pos = e.getComponent(Position as any) as Position | undefined;
     const body = e.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
-    return (
-      pos &&
-      Math.abs(pos.y) < 0.0001 &&
-      body &&
-      (body.mass === Infinity || (body as any).isStatic)
-    );
+    return pos && Math.abs(pos.y) < 0.0001 && body && (body.mass === Infinity || (body as any).isStatic);
   });
 
   if (!existing) {
@@ -33,9 +25,7 @@ export function ensureGroundPlane(
     // Position at y=0; collider (half-height 0.1) will be centered slightly below so top surface ~ y=0
     ground.addComponent(new Position(0, 0, 0));
     ground.addComponent(new Rotation(0, 0, 0, 1));
-    ground.addComponent(
-      new Shape("cube", { size: { x: 200, y: 0.2, z: 200 } }),
-    );
+    ground.addComponent(new Shape("cube", { size: { x: 200, y: 0.2, z: 200 } }));
     const pb = new PhysicsBody(Infinity, 0.8, 0.1);
     (pb as any).isStatic = true;
     ground.addComponent(pb);
@@ -60,9 +50,7 @@ export function ensureGroundPlane(
         const epsilon = 0.005; // small visual offset
         rbDesc.setTranslation(0, -halfY - epsilon, 0);
         const rb = rapierWorld.createRigidBody(rbDesc);
-        const colDesc = RAPIER.ColliderDesc.cuboid(halfX, halfY, halfZ)
-          .setFriction(0.9)
-          .setRestitution(0.05);
+        const colDesc = RAPIER.ColliderDesc.cuboid(halfX, halfY, halfZ).setFriction(0.9).setRestitution(0.05);
         rapierWorld.createCollider(colDesc, rb);
         bodyComp.rapierBody = rb;
       }

@@ -30,12 +30,7 @@ describe("RigidBody Integration: force -> physics -> collision -> metrics", () =
     eventBus = new ApplicationEventBus();
     adapter = new PhysicsQueryAdapter();
     physicsEngine = { step: jest.fn(), getWorld: jest.fn() };
-    physicsSystem = new PhysicsSystem(
-      physicsEngine,
-      world as any,
-      adapter as any,
-      eventBus as any,
-    );
+    physicsSystem = new PhysicsSystem(physicsEngine, world as any, adapter as any, eventBus as any);
     forceSystem = new ForceApplicationSystem(world as any, eventBus as any);
     metricsSystem = new MetricsSamplerSystem(world as any, eventBus as any, {
       sampleEvery: 2,
@@ -103,9 +98,7 @@ describe("RigidBody Integration: force -> physics -> collision -> metrics", () =
       ]);
       // Trigger a collision event exactly once when y hits 0
       if (fPos.y === 0 && collisionEvents.length === 0) {
-        adapter.setCollisions([
-          { aEntityId: falling.id, bEntityId: ground.id, impulse: 5 },
-        ]);
+        adapter.setCollisions([{ aEntityId: falling.id, bEntityId: ground.id, impulse: 5 }]);
       } else {
         adapter.setCollisions([]);
       }
@@ -136,7 +129,7 @@ describe("RigidBody Integration: force -> physics -> collision -> metrics", () =
         a: entityIds[0],
         b: entityIds[1],
         impulse: expect.any(Number),
-      }),
+      })
     );
     // Metrics enriched at least once with bodyCount
     const enriched = perfEvents.find((e) => typeof e.bodyCount === "number");

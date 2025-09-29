@@ -8,10 +8,7 @@ export interface ISerializableComponent<TData = any> {
   toJSON(): TData;
 }
 
-export interface ISerializableComponentStatic<
-  C extends ISerializableComponent<TData>,
-  TData = any,
-> {
+export interface ISerializableComponentStatic<C extends ISerializableComponent<TData>, TData = any> {
   new (...args: any[]): C;
   /** Reconstruct component from serialized data */
   fromJSON(data: TData): C;

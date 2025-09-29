@@ -7,13 +7,8 @@ import * as path from "path";
  */
 
 describe("Architecture: No raw console usage outside Logger", () => {
-  const ROOTS = [
-    path.resolve(__dirname, "../../src/core"),
-    path.resolve(__dirname, "../../src/studio"),
-  ];
-  const allowList = new Set([
-    path.resolve(__dirname, "../../src/core/Logger.ts"),
-  ]);
+  const ROOTS = [path.resolve(__dirname, "../../src/core"), path.resolve(__dirname, "../../src/studio")];
+  const allowList = new Set([path.resolve(__dirname, "../../src/core/Logger.ts")]);
   const pattern = /console\.(log|info|warn|error|debug)\s*\(/;
 
   function walk(dir: string, files: string[] = []): string[] {
@@ -33,9 +28,7 @@ describe("Architecture: No raw console usage outside Logger", () => {
         if (allowList.has(f)) return;
         const content = fs.readFileSync(f, "utf8");
         if (pattern.test(content)) {
-          throw new Error(
-            `Raw console usage found in ${path.relative(process.cwd(), f)} – use ILogger abstraction.`,
-          );
+          throw new Error(`Raw console usage found in ${path.relative(process.cwd(), f)} – use ILogger abstraction.`);
         }
       });
     });

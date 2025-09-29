@@ -19,9 +19,5 @@ export interface IPluginDescriptor {
    * Factory creates an instance of the plugin.
    * Must perform only construction logic; no world / studio mutation beyond new instance creation.
    */
-  factory: (deps: {
-    physicsEngine: PhysicsEngine;
-    world: World;
-    studio: IStudio;
-  }) => ISimulationPlugin;
+  factory: (deps: { physicsEngine: PhysicsEngine; world: World; studio: IStudio }) => ISimulationPlugin;
 }

@@ -47,9 +47,7 @@ jest.mock("@core/PhysicsEngine", () => ({
 
 jest.mock("@core/UIManager");
 jest.mock("@core/RenderOrchestrator", () => ({
-  RenderOrchestrator: jest
-    .fn()
-    .mockImplementation(() => ({ update: jest.fn() })),
+  RenderOrchestrator: jest.fn().mockImplementation(() => ({ update: jest.fn() })),
 }));
 jest.mock("@core/VisibilityOrchestrator");
 jest.mock("@core/PluginRegistry", () => ({
@@ -84,11 +82,7 @@ describe("Rigid Body Plugin - UI Interaction Validation", () => {
     // This simulates what the UI would do when user clicks "Create Cube"
     const createdEntity = new Entity();
     const position = new Position(0, 5, 0);
-    const physicsBody = new PhysicsBody(
-      cubeParameters.mass,
-      cubeParameters.friction,
-      cubeParameters.restitution,
-    );
+    const physicsBody = new PhysicsBody(cubeParameters.mass, cubeParameters.friction, cubeParameters.restitution);
 
     createdEntity.addComponent(position);
     createdEntity.addComponent(physicsBody);
@@ -132,9 +126,7 @@ describe("Rigid Body Plugin - UI Interaction Validation", () => {
     // This should be rejected by schema validation
     expect(() => {
       if (invalidMass < rigidBodyParameterSchema.mass.min) {
-        throw new Error(
-          `Mass ${invalidMass} is below minimum ${rigidBodyParameterSchema.mass.min}`,
-        );
+        throw new Error(`Mass ${invalidMass} is below minimum ${rigidBodyParameterSchema.mass.min}`);
       }
     }).toThrow();
   });

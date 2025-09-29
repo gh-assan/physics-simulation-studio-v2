@@ -6,6 +6,8 @@ import * as THREE from "three";
 import { PhysicsBody } from "./components/PhysicsBody";
 import { Position } from "./components/Position";
 import { Rotation } from "./components/Rotation";
+import { Shape } from "./components/Shape";
+import { resolveGeometryType } from "./shapeSupport";
 
 export class RigidBodyRenderer implements IRenderer {
   private created: Set<string> = new Set();
@@ -34,13 +36,16 @@ export class RigidBodyRenderer implements IRenderer {
       if (this.created.has(entity.id)) continue;
       const position = entity.getComponent(Position);
       const rotation = entity.getComponent(Rotation);
+      const shape = entity.getComponent?.(Shape as any) as Shape | undefined;
       if (!position || !rotation) continue;
       if ((entity as any).__rbGround) continue;
+      // Determine geometry type from Shape (defaults to cube for backward compatibility)
+      const geometryType: "cube" | "sphere" = resolveGeometryType(shape);
       this.graphicsManager.addMesh(
         entity.id,
         { x: position.x, y: position.y, z: position.z },
         { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
-        "cube",
+        geometryType,
       );
       this.created.add(entity.id);
     }
@@ -116,11 +121,13 @@ export class RigidBodyRenderer implements IRenderer {
 
       if (!this.created.has(entity.id)) {
         // Guard: ensure addMesh only runs once per id
+        const shape = entity.getComponent?.(Shape as any) as Shape | undefined;
+        const geometryType: "cube" | "sphere" = resolveGeometryType(shape);
         this.graphicsManager.addMesh(
           entity.id,
           { x: position.x, y: position.y, z: position.z },
           { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
-          "cube",
+          geometryType,
         );
         this.created.add(entity.id);
       } else {

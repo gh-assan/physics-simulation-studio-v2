@@ -1,9 +1,9 @@
 import { Entity } from "@core/Entity";
 import { PhysicsEngine } from "@core/PhysicsEngine";
 import { getLogger } from "@core/SharedLogger";
-import { World } from "@core/World";
 import RAPIER from "@dimforge/rapier3d-compat";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
+import { PhysicsCreationParamsBase } from "@interfaces/PhysicsCreationParams";
 import { PhysicsBody } from "./components/PhysicsBody";
 import { Position } from "./components/Position";
 import { Rotation } from "./components/Rotation";
@@ -15,6 +15,7 @@ import {
   RIGID_BODY_MASS_MIN,
 } from "./improvements/config";
 import { generateSingleMass } from "./improvements/massRandomizer";
+import { buildColliderDesc } from "./shapeSupport";
 
 /**
  * RigidBodyCreationService
@@ -34,21 +35,7 @@ export class RigidBodyCreationService implements IEntityCreationService {
   supports(kind: string): boolean {
     return ["cube", "sphere", "cylinder"].includes(kind);
   }
-  createPhysicsObject(params: {
-    shape: "cube" | "sphere" | "cylinder";
-    size?: { x: number; y: number; z: number };
-    radius?: number;
-    height?: number;
-    spawnCount?: number;
-    mass: number;
-    friction: number;
-    restitution: number;
-    linearDamping?: number;
-    angularDamping?: number;
-    position: { x: number; y: number; z: number };
-    rotation: { x: number; y: number; z: number; w: number };
-    world: World;
-  }): Entity {
+  createPhysicsObject(params: PhysicsCreationParamsBase): Entity {
     const count =
       params.spawnCount === null || params.spawnCount === undefined
         ? 1
@@ -163,32 +150,8 @@ export class RigidBodyCreationService implements IEntityCreationService {
             /* ignore translation adjustment issues */
           }
 
-          // Collider selection based on Shape.kind
-          let colliderDesc: any;
-          switch (shapeComp.kind) {
-            case "cube": {
-              const size = shapeComp.size || { x: 1, y: 1, z: 1 };
-              const hx = (size.x || 1) / 2;
-              const hy = (size.y || 1) / 2;
-              const hz = (size.z || 1) / 2;
-              colliderDesc = RAPIER.ColliderDesc.cuboid(hx, hy, hz);
-              break;
-            }
-            case "sphere": {
-              const r = shapeComp.radius ?? 0.5;
-              colliderDesc = RAPIER.ColliderDesc.ball(r);
-              break;
-            }
-            case "cylinder": {
-              const r = shapeComp.radius ?? 0.5;
-              const h = shapeComp.height ?? 1;
-              colliderDesc = RAPIER.ColliderDesc.cylinder(h / 2, r);
-              break;
-            }
-            default:
-              // Should not reach due to earlier validation
-              break;
-          }
+          // Collider selection derived from shape (centralized helper)
+          const colliderDesc = buildColliderDesc(shapeComp);
           if (colliderDesc) {
             colliderDesc.setFriction(params.friction);
             colliderDesc.setRestitution(params.restitution);

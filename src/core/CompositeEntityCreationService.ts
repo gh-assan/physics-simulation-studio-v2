@@ -1,6 +1,6 @@
 import { Entity } from "@core/Entity";
-import { World } from "@core/World";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
+import { PhysicsCreationParamsBase } from "@interfaces/PhysicsCreationParams";
 
 /**
  * CompositeEntityCreationService
@@ -21,16 +21,7 @@ export class CompositeEntityCreationService implements IEntityCreationService {
     return this.services.some((s) => s.supports(kind));
   }
 
-  createPhysicsObject(params: {
-    shape: "cube" | "sphere" | "cylinder";
-    size?: any;
-    mass: number;
-    friction: number;
-    restitution: number;
-    position: { x: number; y: number; z: number };
-    rotation: { x: number; y: number; z: number; w: number };
-    world: World;
-  }): Entity {
+  createPhysicsObject(params: PhysicsCreationParamsBase): Entity {
     for (const svc of this.services) {
       if (svc.supports(params.shape)) {
         return svc.createPhysicsObject(params);

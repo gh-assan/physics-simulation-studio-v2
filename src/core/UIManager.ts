@@ -12,8 +12,14 @@ export class UIManager implements IUIManager {
   private physicsFolder: any;
   private demoFolder: any;
   private creationService: IEntityCreationService | null = null;
+  private parameterFolders: Map<string, any> = new Map();
+  private pluginParameterState: Record<string, any> = {};
+  // Test hook: expose last parameter folder title for assertions
+  public __test_lastParameterFolderTitle: string | null = null;
 
-  constructor() {
+  private worldRef: World | null = null;
+
+  constructor(world?: World) {
     this.pane = new Pane();
     this.setupInitialUI();
     // DOM level start button (non-tweakpane) wiring if present - dispatch custom event
@@ -101,21 +107,160 @@ export class UIManager implements IUIManager {
     this.creationService = service;
   }
 
+  /**
+   * Provide a world reference for spawn operations (set by Studio after world creation).
+   */
+  public setWorld(world: World): void {
+    this.worldRef = world;
+  }
+
+  /**
+   * Generic plugin parameter panel creation (Task23 UI integration).
+   * Uses neutral naming ("Plugin Parameters") to avoid plugin-specific coupling.
+   * Subsequent calls with the same key replace the folder.
+   */
+  public setupPluginParameters(
+    key: string,
+    schema: import("@interfaces/IParameterSchema").IParameterSchema,
+    onChange?: (state: Record<string, any>) => void,
+  ): void {
+    if (!schema) return;
+    // Remove existing folder for key if present
+    const existing = this.parameterFolders.get(key);
+    try {
+      existing?.dispose?.();
+    } catch {
+      /* ignore */
+    }
+    const folderTitle = "Plugin Parameters";
+    const folder = this.pane.addFolder({ title: folderTitle });
+    this.__test_lastParameterFolderTitle = folderTitle;
+    this.parameterFolders.set(key, folder);
+
+    // Build initial state from defaults
+    const state: Record<string, any> = {};
+    for (const k of Object.keys(schema)) {
+      state[k] = schema[k].default;
+    }
+    this.pluginParameterState = state;
+
+    // Group folders (optional) — for simplicity keep flat; grouping can be added later
+    Object.entries(schema).forEach(([paramKey, def]) => {
+      const bindingTarget = state;
+      const common: any = { label: def.label };
+      if (def.type === "number") {
+        if (typeof def.min === "number") common.min = def.min;
+        if (typeof def.max === "number") common.max = def.max;
+        if (typeof def.step === "number") common.step = def.step;
+        folder
+          .addBinding(bindingTarget, paramKey, common)
+          .on("change", () => onChange?.({ ...state }));
+      } else if (def.type === "select") {
+        const opts: Record<string, string> = {};
+        (def.options || []).forEach((o) => (opts[o] = o));
+        folder
+          .addBinding(bindingTarget, paramKey, { ...common, options: opts })
+          .on("change", () => onChange?.({ ...state }));
+      } else {
+        folder
+          .addBinding(bindingTarget, paramKey, common)
+          .on("change", () => onChange?.({ ...state }));
+      }
+    });
+
+    // Spawn button (generic). Only added if an entity creation service exists and required core params present.
+    folder.addButton({ title: "Spawn" }).on("click", () => {
+      this.spawnFromCurrentState();
+    });
+  }
+
+  /** Internal helper used by UI button & test hook to perform spawn using current parameter state. */
+  private spawnFromCurrentState(): void {
+    const state = this.pluginParameterState || {};
+    if (!this.creationService) return;
+    try {
+      const shape = state.shape || "cube";
+      // Parse size if available
+      let size: any = undefined;
+      if (typeof state.size === "string") {
+        try {
+          size = JSON.parse(state.size);
+        } catch {
+          /* ignore parse error */
+        }
+      }
+      // Parse initial velocity if present (currently unused)
+      if (typeof state.initialVelocity === "string") {
+        try {
+          JSON.parse(state.initialVelocity);
+        } catch {
+          /* ignore */
+        }
+      }
+      const count = Math.min(Math.max(1, state.spawnCount || 1), 500);
+      for (let i = 0; i < count; i++) {
+        const common = {
+          mass: state.mass ?? 1,
+          friction: state.friction ?? 0.5,
+          restitution: state.restitution ?? 0.1,
+          position: { x: 0, y: 3 + i * 1.2, z: 0 },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
+          world: this.worldRef as World,
+        };
+        // Provide shape-specific required params (radius/height) if present in schema
+        if (shape === "sphere") {
+          this.creationService.createPhysicsObject({
+            shape,
+            size,
+            radius: state.radius ?? 0.5,
+            ...common,
+          });
+        } else if (shape === "cylinder") {
+          this.creationService.createPhysicsObject({
+            shape,
+            size,
+            radius: state.radius ?? 0.5,
+            height: state.height ?? 1,
+            ...common,
+          });
+        } else {
+          this.creationService.createPhysicsObject({
+            shape,
+            size,
+            ...common,
+          });
+        }
+      }
+    } catch {
+      /* swallow spawn errors for now */
+    }
+  }
+
+  // ---------------- TEST HOOKS (Task23) ----------------
+  /** Set a plugin parameter programmatically for testing (mutates live state object). */
+  public __test_setParameter(key: string, value: any): void {
+    if (!this.pluginParameterState) return;
+    (this.pluginParameterState as Record<string, unknown>)[key] = value;
+  }
+  /** Trigger a spawn using the current parameter state (bypasses Tweakpane button). */
+  public __test_triggerSpawn(): void {
+    this.spawnFromCurrentState();
+  }
+
   /** Delegated programmatic API for spawning physics-enabled entities (Phase 2). */
-  public createPhysicsObject(params: {
-    shape: "cube" | "sphere" | "cylinder";
-    size?: any;
-    mass: number;
-    friction: number;
-    restitution: number;
-    position: { x: number; y: number; z: number };
-    rotation: { x: number; y: number; z: number; w: number };
-    world: World;
-  }): Entity {
+  public createPhysicsObject(
+    // re-exporting underlying creation shape for forward compatibility
+    params: import("@interfaces/PhysicsCreationParams").PhysicsCreationParamsBase,
+  ): Entity {
     if (!this.creationService) {
       throw new Error("UIManager: No entity creation service registered");
     }
     return this.creationService.createPhysicsObject(params);
+  }
+
+  /** Retrieve current plugin parameter state (shallow copy). */
+  public getPluginParameters(): Record<string, any> {
+    return { ...(this.pluginParameterState || {}) };
   }
 
   public setupSimulationControls(api: {
@@ -259,22 +404,20 @@ export class UIManager implements IUIManager {
     ): void;
   }): void {
     if (!this.demoFolder) return;
-    const state = { rows: 5, blocksPerRow: 5, spacing: 1.2, jitter: 0.05 };
-    this.demoFolder.addBinding(state, "rows", { min: 1, max: 50, step: 1 });
-    this.demoFolder.addBinding(state, "blocksPerRow", {
-      min: 1,
-      max: 50,
-      step: 1,
-    });
-    this.demoFolder.addBinding(state, "spacing", {
-      min: 0.5,
-      max: 5,
-      step: 0.1,
-    });
-    this.demoFolder.addBinding(state, "jitter", { min: 0, max: 1, step: 0.01 });
-    this.demoFolder.addButton({ title: "Build Tower" }).on("click", () => {
-      api.buildScene("tower", { ...state });
-    });
+    // Tower parameters now live in plugin parameter panel (Task23 migration).
+    // Provide a single build button that reads from pluginParameterState if present, else fallback defaults.
+    this.demoFolder
+      .addButton({ title: "Build Tower (Plugin Params)" })
+      .on("click", () => {
+        const src = this.pluginParameterState || {};
+        const tower = {
+          rows: src.rows ?? 5,
+          blocksPerRow: src.blocksPerRow ?? 5,
+          spacing: src.spacing ?? 1.2,
+          jitter: src.jitter ?? 0.05,
+        };
+        api.buildScene("tower", tower);
+      });
   }
 
   // External sync point so Studio can reflect pause/resume changes triggered elsewhere

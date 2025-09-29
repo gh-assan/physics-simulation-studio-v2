@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-09-28T22:40:38.979Z",
+    "detectionDate": "2025-09-29T09:03:38.435Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -701,14 +701,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/RigidBodyRenderer.test.ts": {
-            "lines": 95,
-            "tokens": 1024,
+            "lines": 114,
+            "tokens": 1245,
             "sources": 1,
             "clones": 1,
-            "duplicatedLines": 9,
-            "duplicatedTokens": 113,
-            "percentage": 9.47,
-            "percentageTokens": 11.04,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 90,
+            "percentage": 5.26,
+            "percentageTokens": 7.23,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -717,10 +717,10 @@
             "tokens": 810,
             "sources": 1,
             "clones": 1,
-            "duplicatedLines": 9,
-            "duplicatedTokens": 113,
-            "percentage": 10.84,
-            "percentageTokens": 13.95,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 90,
+            "percentage": 7.23,
+            "percentageTokens": 11.11,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -751,6 +751,18 @@
           "src/plugins/rigid-body/__tests__/MeshDuplication.unit.test.ts": {
             "lines": 14,
             "tokens": 58,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/rigid-body/shapeSupport.ts": {
+            "lines": 39,
+            "tokens": 359,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -809,26 +821,26 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/RigidBodyRenderer.ts": {
-            "lines": 164,
-            "tokens": 1785,
+            "lines": 171,
+            "tokens": 1898,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 14,
-            "duplicatedTokens": 122,
-            "percentage": 8.54,
-            "percentageTokens": 6.83,
+            "clones": 3,
+            "duplicatedLines": 20,
+            "duplicatedTokens": 179,
+            "percentage": 11.7,
+            "percentageTokens": 9.43,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/RigidBodyCreationService.ts": {
-            "lines": 232,
-            "tokens": 2043,
+            "lines": 209,
+            "tokens": 1780,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 1,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 57,
+            "percentage": 2.87,
+            "percentageTokens": 3.2,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1290,13 +1302,13 @@
           }
         },
         "total": {
-          "lines": 12768,
-          "tokens": 119359,
-          "sources": 107,
-          "clones": 119,
-          "duplicatedLines": 1007,
-          "duplicatedTokens": 9900,
-          "percentage": 7.89,
+          "lines": 12810,
+          "tokens": 119789,
+          "sources": 108,
+          "clones": 120,
+          "duplicatedLines": 1010,
+          "duplicatedTokens": 9934,
+          "percentage": 7.88,
           "percentageTokens": 8.29,
           "newDuplicatedLines": 0,
           "newClones": 0
@@ -1372,12 +1384,12 @@
       }
     },
     "total": {
-      "lines": 13229,
-      "tokens": 124175,
-      "sources": 110,
-      "clones": 119,
-      "duplicatedLines": 1007,
-      "duplicatedTokens": 9900,
+      "lines": 13271,
+      "tokens": 124605,
+      "sources": 111,
+      "clones": 120,
+      "duplicatedLines": 1010,
+      "duplicatedTokens": 9934,
       "percentage": 7.61,
       "percentageTokens": 7.97,
       "newDuplicatedLines": 0,
@@ -5059,37 +5071,37 @@
     },
     {
       "format": "typescript",
-      "lines": 10,
-      "fragment": "import { Entity } from \"@core/Entity\";\nimport { GraphicsManager } from \"@core/GraphicsManager\";\nimport { World as ECSWorld } from \"@core/World\";\nimport { World as RapierWorld } from \"@dimforge/rapier3d-compat\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { RigidBodyRenderer } from \"@plugins/rigid-body/RigidBodyRenderer\";\nimport * as THREE from \"three\";\n\njest",
+      "lines": 7,
+      "fragment": "import { Entity } from \"@core/Entity\";\nimport { GraphicsManager } from \"@core/GraphicsManager\";\nimport { World as ECSWorld } from \"@core/World\";\nimport { World as RapierWorld } from \"@dimforge/rapier3d-compat\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { RigidBodyRenderer",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.sync.test.ts",
         "start": 1,
-        "end": 10,
+        "end": 7,
         "startLoc": {
           "line": 1,
           "column": 1,
           "position": 0
         },
         "endLoc": {
-          "line": 10,
-          "column": 5,
-          "position": 113
+          "line": 7,
+          "column": 18,
+          "position": 90
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.test.ts",
         "start": 1,
-        "end": 10,
+        "end": 7,
         "startLoc": {
           "line": 1,
           "column": 1,
           "position": 0
         },
         "endLoc": {
-          "line": 10,
-          "column": 65,
-          "position": 113
+          "line": 7,
+          "column": 6,
+          "position": 90
         }
       }
     },
@@ -5100,32 +5112,68 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
-        "start": 101,
-        "end": 108,
+        "start": 106,
+        "end": 113,
         "startLoc": {
-          "line": 101,
+          "line": 106,
           "column": 2,
-          "position": 1101
+          "position": 1172
         },
         "endLoc": {
-          "line": 108,
+          "line": 113,
           "column": 6,
-          "position": 1162
+          "position": 1233
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
-        "start": 60,
-        "end": 67,
+        "start": 65,
+        "end": 72,
         "startLoc": {
-          "line": 60,
+          "line": 65,
           "column": 2,
-          "position": 635
+          "position": 706
         },
         "endLoc": {
-          "line": 67,
+          "line": 72,
           "column": 3,
-          "position": 696
+          "position": 767
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ";\nimport { PhysicsBody } from \"./components/PhysicsBody\";\nimport { Position } from \"./components/Position\";\nimport { Rotation } from \"./components/Rotation\";\nimport { Shape } from \"./components/Shape\";\nimport {\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyCreationService.ts",
+        "start": 6,
+        "end": 12,
+        "startLoc": {
+          "line": 6,
+          "column": 37,
+          "position": 72
+        },
+        "endLoc": {
+          "line": 12,
+          "column": 1,
+          "position": 129
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 5,
+        "end": 10,
+        "startLoc": {
+          "line": 5,
+          "column": 8,
+          "position": 73
+        },
+        "endLoc": {
+          "line": 10,
+          "column": 2,
+          "position": 130
         }
       }
     },
@@ -5188,16 +5236,16 @@
       "secondFile": {
         "name": "src/interfaces/IEntityCreationService.ts",
         "start": 22,
-        "end": 52,
+        "end": 53,
         "startLoc": {
           "line": 22,
           "column": 61,
           "position": 100
         },
         "endLoc": {
-          "line": 52,
+          "line": 53,
           "column": 6,
-          "position": 437
+          "position": 450
         }
       }
     },
@@ -5656,16 +5704,16 @@
       "secondFile": {
         "name": "src/core/UIManager.ts",
         "start": 105,
-        "end": 52,
+        "end": 53,
         "startLoc": {
           "line": 105,
           "column": 2,
           "position": 926
         },
         "endLoc": {
-          "line": 52,
+          "line": 53,
           "column": 6,
-          "position": 437
+          "position": 450
         }
       }
     }

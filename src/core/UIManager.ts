@@ -258,6 +258,11 @@ export class UIManager implements IUIManager {
     return this.creationService.createPhysicsObject(params);
   }
 
+  /** Retrieve current plugin parameter state (shallow copy). */
+  public getPluginParameters(): Record<string, any> {
+    return { ...(this.pluginParameterState || {}) };
+  }
+
   public setupSimulationControls(api: {
     getTimeScale(): number;
     setTimeScale(scale: number): void;
@@ -399,22 +404,20 @@ export class UIManager implements IUIManager {
     ): void;
   }): void {
     if (!this.demoFolder) return;
-    const state = { rows: 5, blocksPerRow: 5, spacing: 1.2, jitter: 0.05 };
-    this.demoFolder.addBinding(state, "rows", { min: 1, max: 50, step: 1 });
-    this.demoFolder.addBinding(state, "blocksPerRow", {
-      min: 1,
-      max: 50,
-      step: 1,
-    });
-    this.demoFolder.addBinding(state, "spacing", {
-      min: 0.5,
-      max: 5,
-      step: 0.1,
-    });
-    this.demoFolder.addBinding(state, "jitter", { min: 0, max: 1, step: 0.01 });
-    this.demoFolder.addButton({ title: "Build Tower" }).on("click", () => {
-      api.buildScene("tower", { ...state });
-    });
+    // Tower parameters now live in plugin parameter panel (Task23 migration).
+    // Provide a single build button that reads from pluginParameterState if present, else fallback defaults.
+    this.demoFolder
+      .addButton({ title: "Build Tower (Plugin Params)" })
+      .on("click", () => {
+        const src = this.pluginParameterState || {};
+        const tower = {
+          rows: src.rows ?? 5,
+          blocksPerRow: src.blocksPerRow ?? 5,
+          spacing: src.spacing ?? 1.2,
+          jitter: src.jitter ?? 0.05,
+        };
+        api.buildScene("tower", tower);
+      });
   }
 
   // External sync point so Studio can reflect pause/resume changes triggered elsewhere

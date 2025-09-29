@@ -2,7 +2,30 @@
 
 Date: 2025-09-29
 Branch: impl-task-24
-Status: Draft (Generated)
+Status: In Progress
+Started: 2025-09-29
+
+## Progress Tracking
+
+### Current Status
+**Phase:** Just Started - Foundation Setup
+**Last Updated:** 2025-09-29
+
+### Completed Steps
+- ✅ Task document analysis and boundary violation identification
+- ✅ Detailed implementation roadmap created
+
+### Current Work
+- 🔄 **Step 1: Foundation Interfaces** - Creating core abstraction interfaces
+- ⏸️ Step 2: Physics Engine Extraction - Pending foundation
+- ⏸️ Step 3: UI Decoupling - Pending physics extraction
+- ⏸️ Step 4: Rendering Separation - Pending UI decoupling
+- ⏸️ Step 5: Service Container - Pending rendering separation
+- ⏸️ Step 6: Cleanup & Documentation - Pending service container
+- ⏸️ Step 7: Boundary Enforcement - Final safety validation
+
+### Next Action
+Creating foundation interfaces: IRuntimeLoop, IControlPanelProvider, IMeshFactory, IRenderingHost, IGenericCreationParams
 
 ## Objective
 Eliminate domain leakage (physics, specific shapes, simulation algorithms, plugin-specific assumptions) from `src/core` so that **any new simulation type** (alternate physics engine, non-physics simulation, AI/graph sim, fluid, soft-body, etc.) can be added **without modifying core**. Core must become a stable host platform (ECS + orchestration + UI shells + extension points) with zero hard-coded knowledge of:

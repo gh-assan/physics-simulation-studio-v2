@@ -10,6 +10,7 @@ export const GENERATED_PLUGINS: IPluginDescriptor[] = [
     id: "rigid-body",
     displayName: "Rigid Body Physics",
     exportName: "RigidBodyPlugin",
-    factory: ({ physicsEngine, world }) => new RigidBodyPlugin(physicsEngine, world) as any,
+    factory: ({ physicsEngine, world }) =>
+      new RigidBodyPlugin(physicsEngine, world) as any,
   },
 ];

@@ -4,6 +4,7 @@ import { World as ECSWorld } from "@core/World";
 import { World as RapierWorld } from "@dimforge/rapier3d-compat";
 import { Position } from "@plugins/rigid-body/components/Position";
 import { Rotation } from "@plugins/rigid-body/components/Rotation";
+import { Shape } from "@plugins/rigid-body/components/Shape";
 import { RigidBodyRenderer } from "@plugins/rigid-body/RigidBodyRenderer";
 import * as THREE from "three";
 
@@ -70,6 +71,24 @@ describe("RigidBodyRenderer", () => {
       { x: 4, y: 5, z: 6 },
       { x: 0, y: 0, z: 0, w: 1 },
       "cube",
+    );
+  });
+
+  it("adds a sphere mesh when entity has Shape.kind==='sphere' (Task23)", () => {
+    const sphereEntity = new Entity();
+    sphereEntity.addComponent(new Position(0, 1, 0));
+    sphereEntity.addComponent(new Rotation(0, 0, 0, 1));
+    sphereEntity.addComponent(new Shape("sphere", { radius: 0.5 }));
+
+    world.getEntities.mockReturnValue([sphereEntity]);
+
+    rigidBodyRenderer.update(mockRapierWorld, mockThreeScene, 16);
+
+    expect(graphicsManager.addMesh).toHaveBeenCalledWith(
+      sphereEntity.id,
+      { x: 0, y: 1, z: 0 },
+      { x: 0, y: 0, z: 0, w: 1 },
+      "sphere",
     );
   });
 

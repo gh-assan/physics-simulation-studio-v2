@@ -1,9 +1,5 @@
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import { World as ECSWorld } from "@core/World";
-import {
-  IApplicationEventBus,
-  IStudioEventMap,
-} from "@interfaces/IApplicationEventBus";
+import { IApplicationEventBus, IStudioEventMap } from "@interfaces/IApplicationEventBus";
 import { IGraphicsManager } from "@interfaces/IGraphicsManager";
 import { ILogger } from "@interfaces/ILogger";
 import { IStudio } from "@interfaces/IStudio";
@@ -15,11 +11,12 @@ import { InputSystem } from "@plugins/rigid-body/systems/InputSystem";
 import { MetricsSamplerSystem } from "@plugins/rigid-body/systems/MetricsSamplerSystem";
 import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 import { RigidBodyDebugSystem } from "@plugins/rigid-body/systems/RigidBodyDebugSystem";
+import { PhysicsEngineAdapter } from "../PhysicsEngineAdapter";
 
 describe("RigidBodyPlugin", () => {
   let plugin: RigidBodyPlugin;
   let mockECSWorld: jest.Mocked<ECSWorld>;
-  let mockPhysicsEngine: jest.Mocked<PhysicsEngine>;
+  let mockPhysicsEngine: jest.Mocked<PhysicsEngineAdapter>;
   let mockStudioContext: jest.Mocked<IStudio>;
 
   beforeEach(() => {
@@ -34,7 +31,7 @@ describe("RigidBodyPlugin", () => {
     mockPhysicsEngine = {
       step: jest.fn(),
       getWorld: jest.fn(),
-    } as unknown as jest.Mocked<PhysicsEngine>;
+    } as unknown as jest.Mocked<PhysicsEngineAdapter>;
 
     const eventBusStub: any = {
       publish: jest.fn(),
@@ -44,9 +41,7 @@ describe("RigidBodyPlugin", () => {
     };
 
     mockStudioContext = {
-      eventBus: eventBusStub as jest.Mocked<
-        IApplicationEventBus<IStudioEventMap>
-      >,
+      eventBus: eventBusStub as jest.Mocked<IApplicationEventBus<IStudioEventMap>>,
       graphics: {} as jest.Mocked<IGraphicsManager>,
       physics: mockPhysicsEngine,
       ui: {} as jest.Mocked<IUIManager>,

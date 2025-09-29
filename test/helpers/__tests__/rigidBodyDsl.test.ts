@@ -32,9 +32,7 @@ describe("rigidBodyDsl helper (TDD)", () => {
 
       // Should have position & rotation components
       const pos = entity.getComponent?.(Position);
-      const rot = entity.getComponent?.(
-        require("@plugins/rigid-body/components/Rotation").Rotation,
-      );
+      const rot = entity.getComponent?.(require("@plugins/rigid-body/components/Rotation").Rotation);
       expect(pos).toBeDefined();
       expect(rot).toBeDefined();
       expect(pos.x).toBeCloseTo(0);
@@ -50,11 +48,7 @@ describe("rigidBodyDsl helper (TDD)", () => {
     await withStartedStudio(async (studio) => {
       const dsl = require("../rigidBodyDsl");
       expect(typeof dsl.createRigidBody).toBe("function");
-      const entity = dsl.createRigidBody(
-        studio,
-        { shape: { type: "sphere", radius: 0.5 }, mass: 10 },
-        components,
-      );
+      const entity = dsl.createRigidBody(studio, { shape: { type: "sphere", radius: 0.5 }, mass: 10 }, components);
       expect(entity).toBeDefined();
       const shape = entity.getComponent?.(Shape);
       expect(shape?.type).toBe("sphere");

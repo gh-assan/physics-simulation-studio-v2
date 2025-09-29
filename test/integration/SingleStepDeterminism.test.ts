@@ -1,8 +1,5 @@
 import { Position } from "@plugins/rigid-body/components/Position";
-import {
-  createTowerTestScene,
-  withIntegrationStudio,
-} from "../helpers/integrationHelpers";
+import { createTowerTestScene, withIntegrationStudio } from "../helpers/integrationHelpers";
 
 /**
  * Task 15 – Single-step determinism integration test (RED phase)

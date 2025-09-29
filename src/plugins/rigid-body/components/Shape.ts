@@ -12,11 +12,7 @@ interface CylinderParams {
 }
 
 // Union helper type for constructor param
-export type ShapeParams =
-  | CubeParams
-  | SphereParams
-  | CylinderParams
-  | undefined;
+export type ShapeParams = CubeParams | SphereParams | CylinderParams | undefined;
 
 export class Shape {
   public size?: { x: number; y: number; z: number };
@@ -25,7 +21,7 @@ export class Shape {
 
   constructor(
     public kind: ShapeKind,
-    params?: ShapeParams,
+    params?: ShapeParams
   ) {
     switch (kind) {
       case "cube": {
@@ -35,21 +31,13 @@ export class Shape {
       }
       case "sphere": {
         const radius = (params as SphereParams)?.radius;
-        if (radius === null || radius === undefined)
-          throw new Error("Shape: sphere requires radius");
+        if (radius === null || radius === undefined) throw new Error("Shape: sphere requires radius");
         this.radius = radius;
         break;
       }
       case "cylinder": {
-        const { radius, height } =
-          (params as CylinderParams) || ({} as CylinderParams);
-        if (
-          radius === null ||
-          radius === undefined ||
-          height === null ||
-          height === undefined
-        )
-          throw new Error("Shape: cylinder requires radius & height");
+        const { radius, height } = (params as CylinderParams) || ({} as CylinderParams);
+        if (radius === null || radius === undefined || height === null || height === undefined) throw new Error("Shape: cylinder requires radius & height");
         this.radius = radius;
         this.height = height;
         break;

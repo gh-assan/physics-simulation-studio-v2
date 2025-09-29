@@ -51,7 +51,7 @@ describe("Selection Highlight", () => {
 
       const { select, getMesh } = installSelectionHighlightTestSupport(
         studio,
-        dynamic.map((d) => d.id),
+        dynamic.map((d) => d.id)
       );
 
       // Pre-conditions

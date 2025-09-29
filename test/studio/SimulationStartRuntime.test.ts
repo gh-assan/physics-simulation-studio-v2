@@ -17,9 +17,7 @@ describe("SimulationStartRuntime (Task 16 pre-fix failing test)", () => {
     studio.pause();
 
     // Subscribe to events to capture resume semantics
-    studio.eventBus.subscribe("application-resumed", (p) =>
-      published.push({ event: "application-resumed", payload: p }),
-    );
+    studio.eventBus.subscribe("application-resumed", (p) => published.push({ event: "application-resumed", payload: p }));
   });
 
   afterEach(() => {
@@ -34,9 +32,7 @@ describe("SimulationStartRuntime (Task 16 pre-fix failing test)", () => {
 
     // Resume should have been invoked
     expect(studio.isPaused()).toBe(false);
-    const resumeEvents = published.filter(
-      (e) => e.event === "application-resumed",
-    );
+    const resumeEvents = published.filter((e) => e.event === "application-resumed");
     expect(resumeEvents.length).toBeGreaterThan(0);
   });
 

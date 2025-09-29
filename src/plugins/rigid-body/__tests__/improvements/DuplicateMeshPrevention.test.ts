@@ -39,8 +39,6 @@ describe("Task17: Duplicate Mesh Prevention", () => {
     renderer.update({} as any, {} as any, 16);
 
     expect(gm.addCalls.filter((id) => id === e.id).length).toBe(1);
-    expect(
-      gm.updateCalls.filter((id) => id === e.id).length,
-    ).toBeGreaterThanOrEqual(1);
+    expect(gm.updateCalls.filter((id) => id === e.id).length).toBeGreaterThanOrEqual(1);
   });
 });

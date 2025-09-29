@@ -39,17 +39,8 @@ class BoundaryConditionValidator {
   /**
    * Check if a position is within reasonable simulation bounds
    */
-  public isPositionInBounds(
-    x: number,
-    y: number,
-    z: number,
-    maxCoordinate = 1e6,
-  ): boolean {
-    return (
-      Math.abs(x) <= maxCoordinate &&
-      Math.abs(y) <= maxCoordinate &&
-      Math.abs(z) <= maxCoordinate
-    );
+  public isPositionInBounds(x: number, y: number, z: number, maxCoordinate = 1e6): boolean {
+    return Math.abs(x) <= maxCoordinate && Math.abs(y) <= maxCoordinate && Math.abs(z) <= maxCoordinate;
   }
 
   /**

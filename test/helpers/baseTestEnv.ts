@@ -22,9 +22,7 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
         getMesh: jest.fn(),
       };
 
-  const world = deps.worldFactory
-    ? deps.worldFactory()
-    : { clear: jest.fn(), getEntities: jest.fn(() => []) };
+  const world = deps.worldFactory ? deps.worldFactory() : { clear: jest.fn(), getEntities: jest.fn(() => []) };
   const ui = deps.uiFactory
     ? deps.uiFactory()
     : {
@@ -49,13 +47,6 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
   jest.doMock("@core/GraphicsManager", () => ({
     GraphicsManager: jest.fn().mockImplementation(() => graphics),
   }));
-  jest.doMock("@core/PhysicsEngine", () => ({
-    PhysicsEngine: jest.fn().mockImplementation(() => ({
-      init: jest.fn().mockResolvedValue(undefined),
-      isInitialized: jest.fn(() => true),
-      getWorld: jest.fn(() => ({})),
-    })),
-  }));
   jest.doMock("@core/UIManager", () => ({
     UIManager: jest.fn().mockImplementation(() => ui),
   }));
@@ -63,9 +54,7 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
     World: jest.fn().mockImplementation(() => world),
   }));
   jest.doMock("@core/RenderOrchestrator", () => ({
-    RenderOrchestrator: jest
-      .fn()
-      .mockImplementation(() => ({ update: jest.fn() })),
+    RenderOrchestrator: jest.fn().mockImplementation(() => ({ update: jest.fn() })),
   }));
   jest.doMock("@core/VisibilityOrchestrator");
   jest.doMock("@core/PluginRegistry", () => ({

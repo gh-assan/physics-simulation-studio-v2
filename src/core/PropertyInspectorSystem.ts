@@ -32,9 +32,7 @@ export class PropertyInspectorSystem extends System {
         // componentType is a constructor function for a Component
         const component = entity.getComponent(componentType);
         // Schema is an optional static property on the constructor; retain guarded access
-        const schema: IParameterSchema | undefined = (
-          componentType as unknown as { schema?: IParameterSchema }
-        ).schema;
+        const schema: IParameterSchema | undefined = (componentType as unknown as { schema?: IParameterSchema }).schema;
         if (!component || !schema) continue;
 
         const typeName = componentType.name || "Component";

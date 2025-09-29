@@ -13,7 +13,7 @@ export class RigidBodyDebugSystem extends System {
 
   constructor(
     private world: World,
-    private eventBus: ApplicationEventBus,
+    private eventBus: ApplicationEventBus
   ) {
     super();
     // Self-subscribe so diagnostics snapshot lists this event even if no external listeners.
@@ -34,9 +34,7 @@ export class RigidBodyDebugSystem extends System {
       if (!flags) continue;
       if (flags.showVelocity) {
         anyFlagsActive = true;
-        const pb = e.getComponent(PhysicsBody as any) as
-          | PhysicsBody
-          | undefined;
+        const pb = e.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
         const pos = e.getComponent(Position as any) as Position | undefined;
         if (pb && pos) {
           overlayCount += 1; // One overlay per velocity flag

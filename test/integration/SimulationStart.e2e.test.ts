@@ -72,15 +72,9 @@ describe("E2E: Simulation Start Regression (Task16)", () => {
     studio = new Studio();
     await studio.start();
     // Tap into event bus for diagnostics
-    (studio.eventBus as any).subscribe("simulation-start", () =>
-      events.push("simulation-start"),
-    );
-    (studio.eventBus as any).subscribe("application-resumed", () =>
-      events.push("application-resumed"),
-    );
-    (studio.eventBus as any).subscribe("application-paused", () =>
-      events.push("application-paused"),
-    );
+    (studio.eventBus as any).subscribe("simulation-start", () => events.push("simulation-start"));
+    (studio.eventBus as any).subscribe("application-resumed", () => events.push("application-resumed"));
+    (studio.eventBus as any).subscribe("application-paused", () => events.push("application-paused"));
     studio.pause(); // Ensure known paused baseline
   });
 
@@ -99,9 +93,7 @@ describe("E2E: Simulation Start Regression (Task16)", () => {
       blocksPerRow: 1,
       spacing: 1,
     });
-    const entity = studio.world
-      .getEntities()
-      .find((e) => e.getComponent(PhysicsBody)?.rapierBody);
+    const entity = studio.world.getEntities().find((e) => e.getComponent(PhysicsBody)?.rapierBody);
     expect(entity).toBeDefined();
     const pos = entity!.getComponent(Position)!;
     const startY = pos.y;

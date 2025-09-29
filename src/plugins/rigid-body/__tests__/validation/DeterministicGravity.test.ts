@@ -46,20 +46,14 @@ class DeterministicGravitySimulator {
   private readonly gravityAcceleration = -9.81; // m/s²
   private readonly pixelsPerMeter = 10; // Scale factor
 
-  public simulateGravity(
-    initialY: number,
-    frames: number,
-    deltaTimeMs: number,
-  ): number {
+  public simulateGravity(initialY: number, frames: number, deltaTimeMs: number): number {
     const deltaTimeSeconds = deltaTimeMs / 1000;
     const totalTimeSeconds = frames * deltaTimeSeconds;
 
     // Using kinematic equation: y = y0 + v0*t + (1/2)*a*t²
     // Assuming initial velocity = 0
-    const gravityPixelsPerSecondSquared =
-      this.gravityAcceleration * this.pixelsPerMeter;
-    const displacement =
-      0.5 * gravityPixelsPerSecondSquared * totalTimeSeconds * totalTimeSeconds;
+    const gravityPixelsPerSecondSquared = this.gravityAcceleration * this.pixelsPerMeter;
+    const displacement = 0.5 * gravityPixelsPerSecondSquared * totalTimeSeconds * totalTimeSeconds;
 
     return Math.max(0, initialY + displacement); // Stop at ground level
   }
@@ -99,12 +93,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
       reset: jest.fn(),
     };
 
-    physicsSystem = new PhysicsSystem(
-      physicsEngine,
-      world as any,
-      adapter as any,
-      eventBus as any,
-    );
+    physicsSystem = new PhysicsSystem(physicsEngine, world as any, adapter as any, eventBus as any);
   });
 
   it("validates deterministic gravity simulation with fixed timestep", async () => {
@@ -127,11 +116,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
 
     for (let frame = 0; frame < frameCount; frame++) {
       // Apply deterministic gravity
-      const expectedY = gravitySimulator.simulateGravity(
-        initialHeight,
-        frame + 1,
-        deltaTime,
-      );
+      const expectedY = gravitySimulator.simulateGravity(initialHeight, frame + 1, deltaTime);
       position.y = expectedY;
 
       // Update adapter with new position
@@ -148,17 +133,11 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
     }
 
     // Calculate expected final position
-    const expectedFinalY = gravitySimulator.simulateGravity(
-      initialHeight,
-      frameCount,
-      deltaTime,
-    );
+    const expectedFinalY = gravitySimulator.simulateGravity(initialHeight, frameCount, deltaTime);
 
     // Verify deterministic result within epsilon
     expect(position.y).toBeCloseTo(expectedFinalY, 2);
-    expect(Math.abs(position.y - expectedFinalY)).toBeLessThanOrEqual(
-      POSITION_EPSILON,
-    );
+    expect(Math.abs(position.y - expectedFinalY)).toBeLessThanOrEqual(POSITION_EPSILON);
   });
 
   it("validates identical results across multiple simulation runs", async () => {
@@ -187,11 +166,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
       const deltaTime = timestepHarness.advanceFrame();
 
       for (let frame = 0; frame < frameCount; frame++) {
-        const expectedY = gravitySimulator.simulateGravity(
-          initialHeight,
-          frame + 1,
-          deltaTime,
-        );
+        const expectedY = gravitySimulator.simulateGravity(initialHeight, frame + 1, deltaTime);
         position.y = expectedY;
 
         adapter.setActiveBodies([
@@ -212,9 +187,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
     const firstResult = finalPositions[0];
     for (let i = 1; i < finalPositions.length; i++) {
       expect(finalPositions[i]).toBeCloseTo(firstResult, 6); // High precision
-      expect(Math.abs(finalPositions[i] - firstResult)).toBeLessThanOrEqual(
-        POSITION_EPSILON,
-      );
+      expect(Math.abs(finalPositions[i] - firstResult)).toBeLessThanOrEqual(POSITION_EPSILON);
     }
 
     // Verify results are not trivial (object actually fell)
@@ -265,11 +238,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
         const position = entity.getComponent(Position);
 
         if (position) {
-          const expectedY = gravitySimulator.simulateGravity(
-            config.height,
-            frame + 1,
-            deltaTime,
-          );
+          const expectedY = gravitySimulator.simulateGravity(config.height, frame + 1, deltaTime);
           position.y = expectedY;
 
           activeBodies.push({
@@ -290,17 +259,11 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
       const config = entityConfigs[i];
       const position = entity.getComponent(Position);
 
-      const expectedFinalY = gravitySimulator.simulateGravity(
-        config.height,
-        frameCount,
-        deltaTime,
-      );
+      const expectedFinalY = gravitySimulator.simulateGravity(config.height, frameCount, deltaTime);
 
       expect(position?.y).toBeCloseTo(expectedFinalY, 2);
       if (position) {
-        expect(Math.abs(position.y - expectedFinalY)).toBeLessThanOrEqual(
-          POSITION_EPSILON,
-        );
+        expect(Math.abs(position.y - expectedFinalY)).toBeLessThanOrEqual(POSITION_EPSILON);
       }
 
       // Verify entity fell from initial height
@@ -324,10 +287,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
     groundEntity.addComponent(new Rotation(0, 0, 0, 1));
     groundEntity.addComponent(new PhysicsBody(100, 0.5, 0.8)); // Heavy ground
 
-    (world.getEntities as jest.Mock).mockReturnValue([
-      fallingEntity,
-      groundEntity,
-    ]);
+    (world.getEntities as jest.Mock).mockReturnValue([fallingEntity, groundEntity]);
 
     // Track collision events
     const collisionEvents: any[] = [];
@@ -344,11 +304,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
 
       // Apply gravity to falling entity
       if (fallingPos.y > 0) {
-        const expectedY = gravitySimulator.simulateGravity(
-          20,
-          frame + 1,
-          deltaTime,
-        );
+        const expectedY = gravitySimulator.simulateGravity(20, frame + 1, deltaTime);
         fallingPos.y = Math.max(0, expectedY);
       }
 
@@ -394,11 +350,9 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
 
     // Verify collision occurred at deterministic frame
     const expectedCollisionFrame = Math.floor(
-      Math.sqrt((2 * 20) / (9.81 * 10)) * 60, // Calculate when object hits ground
+      Math.sqrt((2 * 20) / (9.81 * 10)) * 60 // Calculate when object hits ground
     );
-    expect(
-      Math.abs(collisionFrame - expectedCollisionFrame),
-    ).toBeLessThanOrEqual(2);
+    expect(Math.abs(collisionFrame - expectedCollisionFrame)).toBeLessThanOrEqual(2);
   });
 
   it("validates epsilon tolerance handling for edge cases", async () => {
@@ -420,24 +374,14 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
       // Run short simulation
       const deltaTime = 16;
       for (let frame = 0; frame < testCase.frames; frame++) {
-        const expectedY = gravitySimulator.simulateGravity(
-          testCase.height,
-          frame + 1,
-          deltaTime,
-        );
+        const expectedY = gravitySimulator.simulateGravity(testCase.height, frame + 1, deltaTime);
         position.y = Math.max(0, expectedY);
       }
 
-      const expectedFinalY = gravitySimulator.simulateGravity(
-        testCase.height,
-        testCase.frames,
-        deltaTime,
-      );
+      const expectedFinalY = gravitySimulator.simulateGravity(testCase.height, testCase.frames, deltaTime);
 
       // Verify epsilon tolerance works for edge cases
-      expect(Math.abs(position.y - expectedFinalY)).toBeLessThanOrEqual(
-        POSITION_EPSILON,
-      );
+      expect(Math.abs(position.y - expectedFinalY)).toBeLessThanOrEqual(POSITION_EPSILON);
     }
   });
 });

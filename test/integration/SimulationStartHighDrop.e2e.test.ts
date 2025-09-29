@@ -19,8 +19,7 @@ interface Sample {
 
 function getRenderCallbacks(studio: Studio): Array<(dt: number) => void> {
   const gm: any = (studio as any).graphics;
-  if (!gm || !Array.isArray(gm.renderCallbacks))
-    throw new Error("renderCallbacks missing");
+  if (!gm || !Array.isArray(gm.renderCallbacks)) throw new Error("renderCallbacks missing");
   return gm.renderCallbacks.slice();
 }
 

@@ -8,12 +8,7 @@ import * as path from "path";
  */
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
-const FILE_PATH = path.join(
-  PROJECT_ROOT,
-  "src",
-  "core",
-  "PropertyInspectorSystem.ts",
-);
+const FILE_PATH = path.join(PROJECT_ROOT, "src", "core", "PropertyInspectorSystem.ts");
 
 describe("Architecture: PropertyInspector incremental update", () => {
   test("should not dispose entire pane each frame", () => {
@@ -21,9 +16,7 @@ describe("Architecture: PropertyInspector incremental update", () => {
     // Heuristic: direct call to pane.dispose() within execute body is an inefficiency violation
     const disposeRegex = /pane\.dispose\s*\(/;
     if (disposeRegex.test(content)) {
-      throw new Error(
-        "Inefficient inspector: pane.dispose() detected in execute(). Replace with incremental update strategy.",
-      );
+      throw new Error("Inefficient inspector: pane.dispose() detected in execute(). Replace with incremental update strategy.");
     }
   });
 });

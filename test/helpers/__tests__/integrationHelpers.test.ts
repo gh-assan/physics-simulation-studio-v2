@@ -5,11 +5,7 @@
 
 import { Position } from "@plugins/rigid-body/components/Position";
 import { Studio } from "@studio/Studio";
-import {
-  advanceFrames,
-  createTowerTestScene,
-  withIntegrationStudio,
-} from "../integrationHelpers";
+import { advanceFrames, createTowerTestScene, withIntegrationStudio } from "../integrationHelpers";
 
 describe("integrationHelpers", () => {
   describe("withIntegrationStudio", () => {
@@ -34,7 +30,7 @@ describe("integrationHelpers", () => {
       await expect(
         withIntegrationStudio(async () => {
           throw new Error("Test error");
-        }),
+        })
       ).rejects.toThrow("Test error");
     });
   });
@@ -93,9 +89,7 @@ describe("integrationHelpers", () => {
         (studio as any).buildScene = jest.fn();
         jest.spyOn(studio.world, "getEntities").mockReturnValue([]);
 
-        await expect(createTowerTestScene(studio)).rejects.toThrow(
-          "No dynamic entities found",
-        );
+        await expect(createTowerTestScene(studio)).rejects.toThrow("No dynamic entities found");
       });
     });
   });

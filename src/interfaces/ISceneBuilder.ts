@@ -18,10 +18,7 @@ export interface SceneBuildResult {
 
 export interface ISceneBuilder {
   canBuildScene(scene: SceneType | string): boolean;
-  buildScene(
-    scene: SceneType | string,
-    params: SceneBuildParams,
-  ): Promise<SceneBuildResult>;
+  buildScene(scene: SceneType | string, params: SceneBuildParams): Promise<SceneBuildResult>;
 }
 
 // Re-exporting a type alias to ensure symbol presence for reflective tests if needed.

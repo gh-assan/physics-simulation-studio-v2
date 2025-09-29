@@ -75,8 +75,8 @@ class ErrorPropagationValidator {
             -1, // Invalid negative mass
             NaN, // Invalid friction
             Infinity, // Invalid restitution
-            "dynamic",
-          ),
+            "dynamic"
+          )
         );
       } catch {
         // If PhysicsBody constructor throws, add a valid one and corrupt it after
@@ -157,15 +157,8 @@ class ErrorPropagationValidator {
       const position = entity.getComponent(Position);
 
       if (physicsBody && position) {
-        const hasValidMass =
-          typeof physicsBody.mass === "number" &&
-          physicsBody.mass > 0 &&
-          isFinite(physicsBody.mass);
-        const hasValidPosition =
-          typeof position.x === "number" &&
-          typeof position.y === "number" &&
-          isFinite(position.x) &&
-          isFinite(position.y);
+        const hasValidMass = typeof physicsBody.mass === "number" && physicsBody.mass > 0 && isFinite(physicsBody.mass);
+        const hasValidPosition = typeof position.x === "number" && typeof position.y === "number" && isFinite(position.x) && isFinite(position.y);
 
         if (hasValidMass && hasValidPosition) {
           validCount++;
@@ -260,10 +253,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       validator.startErrorMonitoring();
 
       // Test physics system robustness
-      const physicsRobust = validator.testSystemRobustness(
-        physicsSystem,
-        entities,
-      );
+      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
       const forceRobust = validator.testSystemRobustness(forceSystem, entities);
 
       validator.stopErrorMonitoring();
@@ -287,10 +277,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       validator.startErrorMonitoring();
 
       // Should not crash on physics calculations
-      const physicsRobust = validator.testSystemRobustness(
-        physicsSystem,
-        entities,
-      );
+      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
 
       validator.stopErrorMonitoring();
 
@@ -316,10 +303,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       validator.startErrorMonitoring();
 
       // Systems should handle corrupted data gracefully
-      const physicsRobust = validator.testSystemRobustness(
-        physicsSystem,
-        entities,
-      );
+      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
       const forceRobust = validator.testSystemRobustness(forceSystem, entities);
 
       validator.stopErrorMonitoring();
@@ -346,10 +330,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       validator.startErrorMonitoring();
 
       // Test both systems independently
-      const physicsRobust = validator.testSystemRobustness(
-        physicsSystem,
-        entities,
-      );
+      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
       const forceRobust = validator.testSystemRobustness(forceSystem, entities);
 
       validator.stopErrorMonitoring();
@@ -450,10 +431,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       }
 
       // Test system robustness during error burst
-      const duringErrorsRobust = validator.testSystemRobustness(
-        physicsSystem,
-        entities,
-      );
+      const duringErrorsRobust = validator.testSystemRobustness(physicsSystem, entities);
 
       // Restore entities (simulating error recovery)
       for (let i = 0; i < entities_local.length; i++) {
@@ -472,10 +450,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       }
 
       // Test system robustness after recovery
-      const afterRecoveryRobust = validator.testSystemRobustness(
-        physicsSystem,
-        entities,
-      );
+      const afterRecoveryRobust = validator.testSystemRobustness(physicsSystem, entities);
 
       validator.stopErrorMonitoring();
 
@@ -498,21 +473,14 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       validEntity.addComponent(new ForcesQueue());
 
       // Add some invalid entities to stress subsystems
-      const invalidEntities = [
-        validator.createInvalidEntity(),
-        validator.createInvalidEntity(),
-        validator.createZeroDivisionEntity(),
-      ].filter((entity): entity is Entity => entity !== null);
+      const invalidEntities = [validator.createInvalidEntity(), validator.createInvalidEntity(), validator.createZeroDivisionEntity()].filter((entity): entity is Entity => entity !== null);
 
       entities.push(validEntity, ...invalidEntities);
 
       validator.startErrorMonitoring();
 
       // Core physics should continue despite subsystem issues
-      const physicsRobust = validator.testSystemRobustness(
-        physicsSystem,
-        entities,
-      );
+      const physicsRobust = validator.testSystemRobustness(physicsSystem, entities);
       const forceRobust = validator.testSystemRobustness(forceSystem, entities);
 
       validator.stopErrorMonitoring();
@@ -587,8 +555,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       validator.stopErrorMonitoring();
 
       // Should stop counting after monitoring stops
-      if (process.env.SHOW_TEST_LOGS === "1")
-        console.error("This error should not be counted");
+      if (process.env.SHOW_TEST_LOGS === "1") console.error("This error should not be counted");
       expect(validator.getErrorCount()).toBe(3);
     });
 
@@ -601,9 +568,7 @@ describe("Rigid Body Plugin - Error Propagation Validation", () => {
       const invalidEntity1 = validator.createInvalidEntity();
       const invalidEntity2 = validator.createInvalidEntity();
 
-      const testEntities = [validEntity, invalidEntity1, invalidEntity2].filter(
-        (entity): entity is Entity => entity !== null,
-      );
+      const testEntities = [validEntity, invalidEntity1, invalidEntity2].filter((entity): entity is Entity => entity !== null);
 
       const stats = validator.validateEntityFiltering(testEntities);
 

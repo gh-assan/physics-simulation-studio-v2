@@ -13,9 +13,7 @@ describe("Object Creation UI", () => {
     const ui = new UIManager();
     const world = new World() as jest.Mocked<World>;
     const entities: Entity[] = [];
-    (world.addEntity as any).mockImplementation((e: Entity) =>
-      entities.push(e),
-    );
+    (world.addEntity as any).mockImplementation((e: Entity) => entities.push(e));
 
     // Provide a minimal creation service (simulating plugin-provided implementation)
     const svc: IEntityCreationService = {
@@ -23,20 +21,9 @@ describe("Object Creation UI", () => {
       supports: () => true,
       createPhysicsObject: (params: any) => {
         const entity = new Entity();
-        entity.addComponent(
-          new Position(params.position.x, params.position.y, params.position.z),
-        );
-        entity.addComponent(
-          new Rotation(
-            params.rotation.x,
-            params.rotation.y,
-            params.rotation.z,
-            params.rotation.w,
-          ),
-        );
-        entity.addComponent(
-          new PhysicsBody(params.mass, params.friction, params.restitution),
-        );
+        entity.addComponent(new Position(params.position.x, params.position.y, params.position.z));
+        entity.addComponent(new Rotation(params.rotation.x, params.rotation.y, params.rotation.z, params.rotation.w));
+        entity.addComponent(new PhysicsBody(params.mass, params.friction, params.restitution));
         params.world.addEntity(entity);
         return entity;
       },

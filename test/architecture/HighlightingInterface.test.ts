@@ -9,19 +9,12 @@ import * as path from "path";
 describe("Architecture: Highlighting Interface Contract", () => {
   const projectRoot = path.resolve(__dirname, "../..");
   const interfacesDir = path.join(projectRoot, "src", "interfaces");
-  const graphicsFile = path.join(
-    projectRoot,
-    "src",
-    "core",
-    "GraphicsManager.ts",
-  );
+  const graphicsFile = path.join(projectRoot, "src", "core", "GraphicsManager.ts");
 
   it("defines IHighlighting with required methods", () => {
     const file = path.join(interfacesDir, "IHighlighting.ts");
     if (!fs.existsSync(file)) {
-      throw new Error(
-        "Missing IHighlighting.ts interface definition (expected to be created in phase 10).",
-      );
+      throw new Error("Missing IHighlighting.ts interface definition (expected to be created in phase 10).");
     }
     const content = fs.readFileSync(file, "utf8");
     ["highlightSelection", "flashCollision"].forEach((method) => {

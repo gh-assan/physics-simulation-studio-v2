@@ -6,7 +6,7 @@ class Position extends Component {
   constructor(
     public x: number,
     public y: number,
-    public z: number,
+    public z: number
   ) {
     super();
   }
@@ -16,7 +16,7 @@ class Rotation extends Component {
     public x: number,
     public y: number,
     public z: number,
-    public w: number,
+    public w: number
   ) {
     super();
   }
@@ -25,7 +25,7 @@ class Velocity extends Component {
   constructor(
     public vx: number,
     public vy: number,
-    public vz: number,
+    public vz: number
   ) {
     super();
   }

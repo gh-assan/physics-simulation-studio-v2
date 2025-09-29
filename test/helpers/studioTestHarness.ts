@@ -1,4 +1,5 @@
 import { Studio } from "@studio/Studio";
+import { createMockPhysicsEngine } from "./createMockPhysicsEngine";
 
 /**
  * Shared Studio test harness to reduce duplication across UI & simulation tests.
@@ -26,14 +27,7 @@ jest.mock("@core/GraphicsManager", () => ({
   })),
 }));
 
-jest.mock("@core/PhysicsEngine", () => ({
-  PhysicsEngine: jest.fn().mockImplementation(() => ({
-    init: jest.fn().mockResolvedValue(undefined),
-    isInitialized: jest.fn(() => true),
-    getWorld: jest.fn(() => ({})),
-    step: jest.fn(),
-  })),
-}));
+// Removed obsolete @core/PhysicsEngine mock – physics now injected via helper createMockPhysicsEngine()
 
 jest.mock("@core/UIManager", () => ({
   UIManager: jest.fn().mockImplementation(() => ({
@@ -119,46 +113,40 @@ export function mockGraphics(overrides: Partial<any> = {}) {
     },
     remove(obj: any) {
       const idx = this.children.indexOf(obj);
-      if (idx >= 0) this.children.splice(idx, 1);
+      if (idx >= 0) {
+        this.children.splice(idx, 1);
+      }
+      obj.parent = undefined;
     },
   };
-  const base = {
+  return {
     addRenderCallback: jest.fn(),
     start: jest.fn(),
     stop: jest.fn(),
-    getCamera: jest.fn(() => ({})),
+    getCamera: jest.fn(() => ({ position: { set: jest.fn() } })),
     getScene: jest.fn(() => scene),
     highlightSelection: jest.fn(),
     flashCollision: jest.fn(),
     attachVisualEffects: jest.fn(),
+    getMesh: jest.fn(() => ({ position: { set: jest.fn() } })),
+    ...overrides,
   };
-  return { ...base, ...overrides };
 }
 
-export function mockBasicEnvironment(html = '<div id="tp"></div>') {
-  document.body.innerHTML = html;
+export function mockBasicEnvironment() {
+  // Provide minimal DOM scaffolding required by UIManager & panel features
+  const container = document.createElement("div");
+  container.id = "app";
+  document.body.appendChild(container);
+  return { container };
 }
 
-/**
- * Creates and starts a Studio instance using centralized mocks.
- * Allows injection of a prepared graphics mock (for capturing render callback) via parameter.
- */
-export async function createTestStudio(
-  customGraphics?: any,
-): Promise<TestStudioResult> {
-  const graphicsImpl = customGraphics ?? mockGraphics();
-  (require("@core/GraphicsManager") as any).GraphicsManager.mockImplementation(
-    () => graphicsImpl,
-  );
-  const renderOrchestratorImpl = { update: jest.fn() };
-  (
-    require("@core/RenderOrchestrator") as any
-  ).RenderOrchestrator.mockImplementation(() => renderOrchestratorImpl);
-  const studio = new Studio();
+export async function createTestStudio(): Promise<TestStudioResult> {
+  const graphics = mockGraphics();
+  const physics = createMockPhysicsEngine();
+  // Inject graphics & physics. Rely on Studio's default scene reset + graphics manager fallback patterns if needed.
+  const studio = new Studio(physics as any, undefined, graphics as any, { performanceStatsIntervalMs: 200 });
   await studio.start();
-  return {
-    studio,
-    graphics: graphicsImpl,
-    renderOrchestrator: renderOrchestratorImpl,
-  };
+  const renderOrchestrator: any = studio.renderOrchestrator;
+  return { studio, graphics, renderOrchestrator };
 }

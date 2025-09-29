@@ -1,8 +1,5 @@
 import { Shape } from "@plugins/rigid-body/components/Shape";
-import {
-  spawnTestSphere,
-  stepEngineAndSync,
-} from "@test/helpers/rigidBodyTestUtils";
+import { spawnTestSphere, stepEngineAndSync } from "@test/helpers/rigidBodyTestUtils";
 
 // Full Rapier integration (avoid mocking) – regression guard that a spawned sphere experiences gravity.
 

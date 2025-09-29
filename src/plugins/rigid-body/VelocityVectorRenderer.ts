@@ -18,7 +18,7 @@ export class VelocityVectorRenderer implements IRenderer {
 
   constructor(
     private graphics: IGraphicsManager,
-    private world: ECSWorld,
+    private world: ECSWorld
   ) {}
 
   update(_physicsWorld: RapierWorld, scene: THREE.Scene, _delta: number): void {
@@ -30,37 +30,25 @@ export class VelocityVectorRenderer implements IRenderer {
       const vel = e.getComponent(Velocity);
       if (!pos || !rot || !vel) continue;
       stillPresent.add(e.id);
-      const _magnitude = Math.sqrt(
-        vel.linearX ** 2 + vel.linearY ** 2 + vel.linearZ ** 2,
-      );
+      const _magnitude = Math.sqrt(vel.linearX ** 2 + vel.linearY ** 2 + vel.linearZ ** 2);
       // Create or update
       let line = this.created.get(e.id);
       if (!line) {
         const geometry = new THREE.BufferGeometry();
         const positions = new Float32Array(2 * 3); // two points
-        geometry.setAttribute(
-          "position",
-          new THREE.BufferAttribute(positions, 3),
-        );
+        geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
         const material = new THREE.LineBasicMaterial({ color: 0xff0000 });
         line = new THREE.Line(geometry, material);
         line.userData.__velocityVector = e.id;
         scene.add(line);
         this.created.set(e.id, line);
       }
-      const arr = (line.geometry as THREE.BufferGeometry).getAttribute(
-        "position",
-      ) as THREE.BufferAttribute;
+      const arr = (line.geometry as THREE.BufferGeometry).getAttribute("position") as THREE.BufferAttribute;
       // Start point (entity position)
       arr.setXYZ(0, pos.x, pos.y, pos.z);
       // End point position + velocity (scaled by 1 for test expectations)
       const scale = 1; // direct mapping
-      arr.setXYZ(
-        1,
-        pos.x + vel.linearX * scale,
-        pos.y + vel.linearY * scale,
-        pos.z + vel.linearZ * scale,
-      );
+      arr.setXYZ(1, pos.x + vel.linearX * scale, pos.y + vel.linearY * scale, pos.z + vel.linearZ * scale);
       arr.needsUpdate = true;
     }
     // Remove lines whose entities lost velocity component or were removed

@@ -10,28 +10,19 @@ export class Entity {
   }
 
   public addComponent<T extends Component>(component: T): T {
-    this.components.set(
-      component.constructor as new () => Component,
-      component,
-    );
+    this.components.set(component.constructor as new () => Component, component);
     return component;
   }
 
-  public getComponent<T extends Component>(
-    componentType: new () => T,
-  ): T | undefined {
+  public getComponent<T extends Component>(componentType: new () => T): T | undefined {
     return this.components.get(componentType) as T;
   }
 
-  public hasComponent<T extends Component>(
-    componentType: new () => T,
-  ): boolean {
+  public hasComponent<T extends Component>(componentType: new () => T): boolean {
     return this.components.has(componentType);
   }
 
-  public removeComponent<T extends Component>(
-    componentType: new () => T,
-  ): void {
+  public removeComponent<T extends Component>(componentType: new () => T): void {
     this.components.delete(componentType);
   }
 

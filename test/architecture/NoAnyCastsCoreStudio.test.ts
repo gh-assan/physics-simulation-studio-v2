@@ -11,10 +11,7 @@ describe("Architecture: No unnecessary (as any) casts in core/studio", () => {
   // Align root with repository root (three levels up already from test/architecture/*)
   const projectRoot = path.resolve(__dirname, "../..");
   const targets = ["src/studio/Studio.ts", "src/core/RenderOrchestrator.ts"];
-  const allowedPatterns: RegExp[] = [
-    /new \(THREE as any\)\.Raycaster/,
-    /new \(THREE as any\)\.Vector2/,
-  ];
+  const allowedPatterns: RegExp[] = [/new \(THREE as any\)\.Raycaster/, /new \(THREE as any\)\.Vector2/];
 
   it("contains no disallowed (as any) casts", () => {
     const violations: { file: string; line: number; content: string }[] = [];
@@ -34,9 +31,7 @@ describe("Architecture: No unnecessary (as any) casts in core/studio", () => {
     });
 
     if (violations.length) {
-      const message = violations
-        .map((v) => `${v.file}:${v.line} => ${v.content}`)
-        .join("\n");
+      const message = violations.map((v) => `${v.file}:${v.line} => ${v.content}`).join("\n");
       throw new Error(`Disallowed (as any) cast(s) found:\n${message}`);
     }
   });

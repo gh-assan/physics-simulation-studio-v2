@@ -28,18 +28,13 @@ describe("UIManager", () => {
   });
 
   it("should setup plugin selection dropdown", () => {
-    const mockPlugins = [
-      { getName: () => "Plugin 1" },
-      { getName: () => "Plugin 2" },
-    ];
+    const mockPlugins = [{ getName: () => "Plugin 1" }, { getName: () => "Plugin 2" }];
 
     // Test that setupPluginSelection method exists
     expect(typeof uiManager.setupPluginSelection).toBe("function");
 
     // Should not throw when setting up plugin selection
-    expect(() =>
-      uiManager.setupPluginSelection(mockPlugins, jest.fn()),
-    ).not.toThrow();
+    expect(() => uiManager.setupPluginSelection(mockPlugins, jest.fn())).not.toThrow();
   });
 
   it("should setup application settings", () => {
@@ -52,8 +47,6 @@ describe("UIManager", () => {
     expect(typeof uiManager.setupApplicationSettings).toBe("function");
 
     // Should not throw when setting up application settings
-    expect(() =>
-      uiManager.setupApplicationSettings(mockSettings, jest.fn()),
-    ).not.toThrow();
+    expect(() => uiManager.setupApplicationSettings(mockSettings, jest.fn())).not.toThrow();
   });
 });

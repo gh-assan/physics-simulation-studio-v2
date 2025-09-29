@@ -7,12 +7,7 @@ function findGround(world: any) {
   return world.getEntities().find((e: any) => {
     const pos = e.getComponent(Position as any);
     const body = e.getComponent(PhysicsBody as any);
-    return (
-      pos &&
-      Math.abs(pos.y) < 0.0001 &&
-      body &&
-      (body.mass === Infinity || (body as any).isStatic)
-    );
+    return pos && Math.abs(pos.y) < 0.0001 && body && (body.mass === Infinity || (body as any).isStatic);
   });
 }
 

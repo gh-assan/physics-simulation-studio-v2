@@ -23,10 +23,7 @@ export class GraphicsManager implements IGraphicsManager {
   private cameraControls!: OrbitControls;
   private meshes: Map<string, THREE.Mesh> = new Map();
   private highlightedId: string | null = null;
-  private originalMaterialCache: Map<
-    string,
-    THREE.Material | THREE.Material[]
-  > = new Map();
+  private originalMaterialCache: Map<string, THREE.Material | THREE.Material[]> = new Map();
   // Collision flash tracking
   // Delegated visual effects handler (optional). Allows extraction of collision flash logic.
   private visualEffectsDelegate?: {
@@ -38,12 +35,7 @@ export class GraphicsManager implements IGraphicsManager {
 
   constructor() {
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(
-      75,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000,
-    );
+    this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.setClearColor(0x202020);
@@ -79,10 +71,7 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   private setupCameraControls(): void {
-    this.cameraControls = new OrbitControls(
-      this.camera,
-      this.renderer.domElement,
-    );
+    this.cameraControls = new OrbitControls(this.camera, this.renderer.domElement);
     this.cameraControls.enableDamping = true;
     this.cameraControls.dampingFactor = 0.05;
     this.cameraControls.enableZoom = true;
@@ -108,16 +97,12 @@ export class GraphicsManager implements IGraphicsManager {
       const srgb = threeDyn.SRGBColorSpace || threeDyn.sRGBEncoding;
       const rendererExt = this.renderer as unknown as RendererExt;
       if ("outputColorSpace" in rendererExt && srgb) {
-        (rendererExt as unknown as Record<string, unknown>).outputColorSpace =
-          srgb as unknown;
+        (rendererExt as unknown as Record<string, unknown>).outputColorSpace = srgb as unknown;
       }
       const aces = threeDyn.ACESFilmicToneMapping;
       if ("toneMapping" in rendererExt && aces !== undefined) {
-        (rendererExt as unknown as Record<string, unknown>).toneMapping =
-          aces as unknown;
-        (
-          rendererExt as unknown as Record<string, unknown>
-        ).toneMappingExposure = 1.0;
+        (rendererExt as unknown as Record<string, unknown>).toneMapping = aces as unknown;
+        (rendererExt as unknown as Record<string, unknown>).toneMappingExposure = 1.0;
       }
     } catch {
       /* ignore in headless/mocked environments */
@@ -231,12 +216,7 @@ export class GraphicsManager implements IGraphicsManager {
     this.renderCallbacks = this.renderCallbacks.filter((cb) => cb !== callback);
   }
 
-  public addMesh(
-    id: string,
-    position: { x: number; y: number; z: number },
-    rotation: { x: number; y: number; z: number; w: number },
-    geometryType: "cube" | "sphere",
-  ): void {
+  public addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: "cube" | "sphere"): void {
     let geometry: THREE.BufferGeometry;
     if (geometryType === "cube") {
       geometry = new THREE.BoxGeometry();
@@ -266,9 +246,7 @@ export class GraphicsManager implements IGraphicsManager {
     const color = palette[(baseIndex + existingCount) % palette.length];
     const material = new THREE.MeshLambertMaterial({ color });
     // Explicit flag for tests in environments where Three's prototype flag may differ
-    (
-      material as unknown as { isMeshLambertMaterial?: boolean }
-    ).isMeshLambertMaterial = true;
+    (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(position.x, position.y, position.z);
     mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
@@ -284,11 +262,7 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   /** Generic mesh transform update kept for backwards compatibility. */
-  public updateMesh(
-    id: string,
-    position: { x: number; y: number; z: number },
-    rotation: { x: number; y: number; z: number; w: number },
-  ): void {
+  public updateMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
     this.setTransform(id, position, rotation);
   }
 
@@ -309,32 +283,18 @@ export class GraphicsManager implements IGraphicsManager {
     }
   }
 
-  public createPhysicsObject(
-    id: string,
-    type: "cube" | "sphere" | "cylinder",
-    position: { x: number; y: number; z: number },
-    size: any,
-  ): THREE.Mesh {
+  public createPhysicsObject(id: string, type: "cube" | "sphere" | "cylinder", position: { x: number; y: number; z: number }, size: any): THREE.Mesh {
     let geometry: THREE.BufferGeometry;
 
     switch (type) {
       case "cube":
-        geometry = new THREE.BoxGeometry(
-          size.width || 1,
-          size.height || 1,
-          size.depth || 1,
-        );
+        geometry = new THREE.BoxGeometry(size.width || 1, size.height || 1, size.depth || 1);
         break;
       case "sphere":
         geometry = new THREE.SphereGeometry(size.radius || 0.5, 32, 32);
         break;
       case "cylinder":
-        geometry = new THREE.CylinderGeometry(
-          size.radius || 0.5,
-          size.radius || 0.5,
-          size.height || 1,
-          32,
-        );
+        geometry = new THREE.CylinderGeometry(size.radius || 0.5, size.radius || 0.5, size.height || 1, 32);
         break;
       default:
         throw new Error(`Unsupported physics object type: ${type}`);
@@ -345,9 +305,7 @@ export class GraphicsManager implements IGraphicsManager {
       color: this.getRandomColor(),
       transparent: false,
     });
-    (
-      material as unknown as { isMeshLambertMaterial?: boolean }
-    ).isMeshLambertMaterial = true;
+    (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
 
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(position.x, position.y, position.z);
@@ -365,11 +323,7 @@ export class GraphicsManager implements IGraphicsManager {
     this.removeMeshInternal(id);
   }
   /** Public API: update object transform delegates to shared transform helper. */
-  public updateObjectTransform(
-    id: string,
-    position: { x: number; y: number; z: number },
-    rotation: { x: number; y: number; z: number; w: number },
-  ): void {
+  public updateObjectTransform(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
     this.setTransform(id, position, rotation);
   }
 
@@ -428,10 +382,7 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   /** Attach a visual effects delegate (one-time). */
-  public attachVisualEffects(delegate: {
-    flashCollision(ids: string[]): void;
-    update(): void;
-  }): void {
+  public attachVisualEffects(delegate: { flashCollision(ids: string[]): void; update(): void }): void {
     this.visualEffectsDelegate = delegate;
   }
 
@@ -458,11 +409,7 @@ export class GraphicsManager implements IGraphicsManager {
     this.meshes.delete(id);
   }
 
-  private setTransform(
-    id: string,
-    position: { x: number; y: number; z: number },
-    rotation: { x: number; y: number; z: number; w: number },
-  ): void {
+  private setTransform(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
     const mesh = this.meshes.get(id);
     if (!mesh) return;
     mesh.position.set(position.x, position.y, position.z);
@@ -479,14 +426,7 @@ export class GraphicsManager implements IGraphicsManager {
 
   public ensureInfrastructure(): { added: number; total: number } {
     if (this.infrastructureEnsured) {
-      const totalExisting = this.scene.children.filter((c) =>
-        [
-          "AmbientLight",
-          "HemisphereLight",
-          "DirectionalLight",
-          "GridHelper",
-        ].includes(c.type),
-      ).length;
+      const totalExisting = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
       return { added: 0, total: totalExisting };
     }
     let added = 0;
@@ -513,14 +453,7 @@ export class GraphicsManager implements IGraphicsManager {
       /* ignore if three unavailable */
     }
     this.infrastructureEnsured = true; // mark as ensured regardless of partial adds
-    const total = this.scene.children.filter((c) =>
-      [
-        "AmbientLight",
-        "HemisphereLight",
-        "DirectionalLight",
-        "GridHelper",
-      ].includes(c.type),
-    ).length;
+    const total = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
     return { added, total };
   }
 }

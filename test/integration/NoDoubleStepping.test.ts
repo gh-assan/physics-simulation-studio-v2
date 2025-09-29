@@ -1,7 +1,4 @@
-import {
-  advanceFrames,
-  withIntegrationStudio,
-} from "../helpers/integrationHelpers";
+import { advanceFrames, withIntegrationStudio } from "../helpers/integrationHelpers";
 
 /**
  * Task 15 – No double physics stepping guard test.

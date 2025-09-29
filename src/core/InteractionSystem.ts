@@ -54,7 +54,7 @@ export class InteractionSystem {
   static createWithThree(
     deps: Omit<IInteractionSystemDeps, "raycaster" | "pointer"> & {
       three?: any;
-    },
+    }
   ): InteractionSystem | null {
     interface ThreeLike {
       Raycaster: new () => {
@@ -132,8 +132,7 @@ export class InteractionSystem {
     }
     let intersects: any[] = [];
     try {
-      intersects =
-        this.raycaster.intersectObjects(scene.children || [], true) || [];
+      intersects = this.raycaster.intersectObjects(scene.children || [], true) || [];
     } catch {
       /* ignore */
     }
@@ -165,11 +164,7 @@ export class InteractionSystem {
     const deltaX = (screenX - this.dragState.screenX) * 0.01;
     const deltaY = (screenY - this.dragState.screenY) * 0.01;
     try {
-      mesh.position.set?.(
-        mesh.position.x + deltaX,
-        mesh.position.y - deltaY,
-        mesh.position.z,
-      );
+      mesh.position.set?.(mesh.position.x + deltaX, mesh.position.y - deltaY, mesh.position.z);
     } catch {
       /* ignore positioning errors in test env */
     }

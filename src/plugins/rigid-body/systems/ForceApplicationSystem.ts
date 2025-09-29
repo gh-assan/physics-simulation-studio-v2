@@ -7,7 +7,7 @@ import { PhysicsBody } from "../components/PhysicsBody";
 export class ForceApplicationSystem extends System {
   constructor(
     private world: World,
-    private eventBus: ApplicationEventBus,
+    private eventBus: ApplicationEventBus
   ) {
     super();
   }

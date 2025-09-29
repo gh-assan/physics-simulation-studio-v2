@@ -1,8 +1,4 @@
-import {
-  expectSchemaErrors,
-  expectValidationError,
-  generateSchemaTestCases,
-} from "../schemaHelpers";
+import { expectSchemaErrors, expectValidationError, generateSchemaTestCases } from "../schemaHelpers";
 
 // These tests define desired behavior of schemaHelpers (fail-first until implementation exists).
 
@@ -19,11 +15,7 @@ describe("schemaHelpers", () => {
         },
       });
       expect(cases).toHaveLength(3);
-      expect(cases.map((c) => c.name)).toEqual([
-        "mass: 0",
-        "mass: -1",
-        "mass: -0.5",
-      ]);
+      expect(cases.map((c) => c.name)).toEqual(["mass: 0", "mass: -1", "mass: -0.5"]);
     });
 
     it("supports custom name formatter", () => {
@@ -36,10 +28,7 @@ describe("schemaHelpers", () => {
           if (r > 1) throw new Error("restitution must be in [0,1]");
         },
       });
-      expect(cases.map((c) => c.name)).toEqual([
-        "rest invalid -> 1.1",
-        "rest invalid -> 2",
-      ]);
+      expect(cases.map((c) => c.name)).toEqual(["rest invalid -> 1.1", "rest invalid -> 2"]);
     });
 
     it("passes context object through to factory when provided", () => {
@@ -62,7 +51,7 @@ describe("schemaHelpers", () => {
       expect(() =>
         expectValidationError(() => {
           throw new Error("mass must be > 0");
-        }, /mass must be > 0/),
+        }, /mass must be > 0/)
       ).not.toThrow();
     });
 
@@ -70,7 +59,7 @@ describe("schemaHelpers", () => {
       expect(() =>
         expectValidationError(() => {
           /* no throw */
-        }, /boom/),
+        }, /boom/)
       ).toThrow(/Expected function to throw/);
     });
 
@@ -78,7 +67,7 @@ describe("schemaHelpers", () => {
       expect(() =>
         expectValidationError(() => {
           throw new Error("wrong message");
-        }, /expected/),
+        }, /expected/)
       ).toThrow(/Expected error message to match/);
     });
   });
@@ -94,7 +83,7 @@ describe("schemaHelpers", () => {
           factory: (mass: number) => () => {
             if (mass <= 0) throw new Error("mass must be > 0");
           },
-        }),
+        })
       ).not.toThrow();
     });
 
@@ -108,7 +97,7 @@ describe("schemaHelpers", () => {
             if (r > 1) throw new Error("restitution must be in [0,1]");
             // 0.5 doesn't throw, which will make the test fail
           },
-        }),
+        })
       ).toThrow(); // Should fail because 0.5 doesn't throw expected error
     });
   });

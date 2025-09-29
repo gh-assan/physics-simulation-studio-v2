@@ -20,17 +20,12 @@ export interface GenerateSchemaTestCasesParams<TValue, TContext = unknown> {
   field: string; // semantic field name, e.g. "mass"
   values: readonly TValue[]; // values to expand into cases
   message: RegExp; // expected error message pattern
-  factory: (
-    value: TValue,
-    context: TContext | undefined,
-  ) => () => void | Promise<void>; // produces executable
+  factory: (value: TValue, context: TContext | undefined) => () => void | Promise<void>; // produces executable
   name?: (value: TValue, field: string) => string; // optional name formatter
   context?: TContext; // optional shared context passed through
 }
 
-export function generateSchemaTestCases<TValue, TContext = unknown>(
-  params: GenerateSchemaTestCasesParams<TValue, TContext>,
-): GeneratedSchemaTestCase<TValue, TContext>[] {
+export function generateSchemaTestCases<TValue, TContext = unknown>(params: GenerateSchemaTestCasesParams<TValue, TContext>): GeneratedSchemaTestCase<TValue, TContext>[] {
   if (!params || !Array.isArray(params.values)) {
     throw new Error("generateSchemaTestCases requires a values array");
   }
@@ -59,15 +54,11 @@ export function expectValidationError(fn: () => any, pattern: RegExp): void {
     threw = true;
     const msg = (err && err.message) || String(err);
     if (!pattern.test(msg)) {
-      throw new Error(
-        `Expected error message to match ${pattern}, received: ${msg}`,
-      );
+      throw new Error(`Expected error message to match ${pattern}, received: ${msg}`);
     }
   }
   if (!threw) {
-    throw new Error(
-      `Expected function to throw error matching ${pattern}, but it did not throw`,
-    );
+    throw new Error(`Expected function to throw error matching ${pattern}, but it did not throw`);
   }
 }
 
@@ -76,9 +67,7 @@ export function expectValidationError(fn: () => any, pattern: RegExp): void {
  * Generates test cases for invalid values and validates they all throw expected errors.
  * Saves ~3-4 lines per validation test by eliminating the for-loop + expect boilerplate.
  */
-export function expectSchemaErrors<TValue, TContext = unknown>(
-  params: GenerateSchemaTestCasesParams<TValue, TContext>,
-): void {
+export function expectSchemaErrors<TValue, TContext = unknown>(params: GenerateSchemaTestCasesParams<TValue, TContext>): void {
   const cases = generateSchemaTestCases(params);
   for (const c of cases) {
     expect(() => c.run()).toThrow(c.message);

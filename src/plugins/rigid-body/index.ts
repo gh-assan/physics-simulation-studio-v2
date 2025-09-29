@@ -1,20 +1,17 @@
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import { System } from "@core/System";
 import { World as ECSWorld } from "@core/World";
 import { World as RapierWorld } from "@dimforge/rapier3d-compat";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { IParameterSchema } from "@interfaces/IParameterSchema";
+import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { IStudio } from "@interfaces/IStudio";
-import { ensureGroundPlane } from "./improvements/ground";
+import { ensureGroundPlane, maintainGround } from "./improvements/ground";
 import { rigidBodyParameterSchema } from "./parameterSchema";
 import { PhysicsQueryAdapter } from "./physics/PhysicsQueryAdapter";
 import { RigidBodyCreationService } from "./RigidBodyCreationService";
 import { RigidBodyRenderer } from "./RigidBodyRenderer";
-import {
-  __setRigidBodySceneBuilderContext,
-  RigidBodySceneBuilder,
-} from "./RigidBodySceneBuilder";
+import { __setRigidBodySceneBuilderContext, RigidBodySceneBuilder } from "./RigidBodySceneBuilder";
 import { ForceApplicationSystem } from "./systems/ForceApplicationSystem";
 import { InputSystem } from "./systems/InputSystem";
 import { MetricsSamplerSystem } from "./systems/MetricsSamplerSystem";
@@ -28,8 +25,8 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   private adapter: PhysicsQueryAdapter | undefined;
   private sceneBuilder: RigidBodySceneBuilder | undefined;
   constructor(
-    private physicsEngine: PhysicsEngine,
-    private ecsWorld: ECSWorld,
+    private physicsEngine: IPhysicsEngine,
+    private ecsWorld: ECSWorld
   ) {
     // Systems are now lazily created during register() when the true event bus is available.
     // This avoids constructing systems with invalid placeholder dependencies.
@@ -46,12 +43,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     // Construct systems in explicit order: force application -> physics -> debug -> metrics -> input
     this.systems = [
       new ForceApplicationSystem(context.world as any, context.eventBus as any),
-      new PhysicsSystem(
-        this.physicsEngine,
-        context.world,
-        this.adapter,
-        context.eventBus as any,
-      ),
+      new PhysicsSystem(this.physicsEngine, context.world, this.adapter, context.eventBus as any),
       new RigidBodyDebugSystem(context.world as any, context.eventBus as any),
       new MetricsSamplerSystem(context.world as any, context.eventBus as any),
       new InputSystem(context.world as any, context.eventBus as any),
@@ -59,36 +51,22 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     for (const system of this.systems) context.world.addSystem(system);
 
     // Task 17: Ensure ground plane exists (idempotent)
-    try {
-      ensureGroundPlane(context.world as any, this.physicsEngine);
-    } catch {
-      /* non-fatal */
-    }
+    maintainGround(context.world as any, this.physicsEngine);
 
     // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
     try {
-      const rbRenderer = new RigidBodyRenderer(
-        context.graphics as any,
-        context.world as any,
-      );
+      const rbRenderer = new RigidBodyRenderer(context.graphics as any, context.world as any);
       (context as any).renderOrchestrator?.registerRenderer(rbRenderer);
-      context.logger.info?.(
-        "RigidBodyPlugin: RigidBodyRenderer registered via plugin.",
-      );
+      context.logger.info?.("RigidBodyPlugin: RigidBodyRenderer registered via plugin.");
     } catch {
       /* swallow renderer registration issues (e.g., headless test env) */
     }
 
     // Register velocity vector renderer (moved out of Studio to avoid plugin-layer import in core/studio)
     try {
-      const velocityRenderer = new VelocityVectorRenderer(
-        context.graphics as any,
-        context.world as any,
-      );
+      const velocityRenderer = new VelocityVectorRenderer(context.graphics as any, context.world as any);
       (context as any).renderOrchestrator?.registerRenderer(velocityRenderer);
-      context.logger.info?.(
-        "RigidBodyPlugin: VelocityVectorRenderer registered via plugin.",
-      );
+      context.logger.info?.("RigidBodyPlugin: VelocityVectorRenderer registered via plugin.");
     } catch {
       /* swallow velocity renderer issues */
     }

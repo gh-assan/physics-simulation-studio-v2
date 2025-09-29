@@ -4,7 +4,7 @@ jest.useFakeTimers();
 
 describe("Custom performanceStatsIntervalMs", () => {
   it("emits more frequent events with shorter interval", async () => {
-    const studio = new Studio(undefined, undefined, {
+    const studio = new Studio(undefined, undefined, undefined, {
       performanceStatsIntervalMs: 200,
     });
     const received: any[] = [];

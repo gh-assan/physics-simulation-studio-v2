@@ -46,8 +46,7 @@ class AllocationCounter {
   }
 
   public static simulateAllocation(): void {
-    (global as any).__mockObjectCount =
-      ((global as any).__mockObjectCount || 0) + 1;
+    (global as any).__mockObjectCount = ((global as any).__mockObjectCount || 0) + 1;
   }
 
   public static reset(): void {
@@ -90,17 +89,12 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
       reset: jest.fn(),
     };
 
-    physicsSystem = new PhysicsSystem(
-      physicsEngine,
-      world as any,
-      adapter as any,
-      eventBus as any,
-    );
+    physicsSystem = new PhysicsSystem(physicsEngine, world as any, adapter as any, eventBus as any);
     debugSystem = new RigidBodyDebugSystem(world as any, eventBus as any);
     metricsSystem = new MetricsSamplerSystem(
       world as any,
       eventBus as any,
-      { sampleEvery: 30 }, // Longer interval to minimize event allocations
+      { sampleEvery: 30 } // Longer interval to minimize event allocations
     );
   });
 
@@ -267,9 +261,7 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
     expect(allocationGrowth).toBeLessThanOrEqual(3); // Allow for event handling overhead
 
     // Verify metrics were enriched
-    const enrichedEvents = performanceEvents.filter(
-      (event) => typeof event.bodyCount === "number",
-    );
+    const enrichedEvents = performanceEvents.filter((event) => typeof event.bodyCount === "number");
     expect(enrichedEvents.length).toBeGreaterThan(0);
 
     // Verify enrichment didn't cause excessive allocations

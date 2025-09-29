@@ -46,13 +46,7 @@ class MassAwarePhysicsValidator {
    * Calculate gravitational displacement (same for all masses)
    */
   public calculateGravityDisplacement(timeSeconds: number): number {
-    return (
-      0.5 *
-      this.gravityAcceleration *
-      this.pixelsPerMeter *
-      timeSeconds *
-      timeSeconds
-    );
+    return 0.5 * this.gravityAcceleration * this.pixelsPerMeter * timeSeconds * timeSeconds;
   }
 
   /**
@@ -65,21 +59,9 @@ class MassAwarePhysicsValidator {
   /**
    * Validate conservation of momentum in collision
    */
-  public validateMomentumConservation(
-    mass1: number,
-    velocity1Before: number,
-    mass2: number,
-    velocity2Before: number,
-    velocity1After: number,
-    velocity2After: number,
-    tolerance = 0.01,
-  ): boolean {
-    const momentumBefore =
-      this.calculateMomentum(mass1, velocity1Before) +
-      this.calculateMomentum(mass2, velocity2Before);
-    const momentumAfter =
-      this.calculateMomentum(mass1, velocity1After) +
-      this.calculateMomentum(mass2, velocity2After);
+  public validateMomentumConservation(mass1: number, velocity1Before: number, mass2: number, velocity2Before: number, velocity1After: number, velocity2After: number, tolerance = 0.01): boolean {
+    const momentumBefore = this.calculateMomentum(mass1, velocity1Before) + this.calculateMomentum(mass2, velocity2Before);
+    const momentumAfter = this.calculateMomentum(mass1, velocity1After) + this.calculateMomentum(mass2, velocity2After);
 
     return Math.abs(momentumBefore - momentumAfter) <= tolerance;
   }
@@ -155,8 +137,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
 
       // Simulate gravity for fixed time
       const simulationTime = 1.0; // 1 second
-      const expectedDisplacement =
-        validator.calculateGravityDisplacement(simulationTime);
+      const expectedDisplacement = validator.calculateGravityDisplacement(simulationTime);
 
       // All objects should have same displacement regardless of mass
       for (const entity of entities) {
@@ -168,9 +149,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
 
         // Verify all objects fell the same distance
         const actualDisplacement = initialHeight - position.y;
-        expect(
-          Math.abs(actualDisplacement - Math.abs(expectedDisplacement)),
-        ).toBeLessThanOrEqual(VELOCITY_EPSILON);
+        expect(Math.abs(actualDisplacement - Math.abs(expectedDisplacement))).toBeLessThanOrEqual(VELOCITY_EPSILON);
       }
 
       // Verify no object had different behavior due to mass
@@ -181,9 +160,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
 
       const referenceDisplacement = displacements[0];
       for (let i = 1; i < displacements.length; i++) {
-        expect(
-          Math.abs(displacements[i] - referenceDisplacement),
-        ).toBeLessThanOrEqual(VELOCITY_EPSILON);
+        expect(Math.abs(displacements[i] - referenceDisplacement)).toBeLessThanOrEqual(VELOCITY_EPSILON);
       }
     });
   });
@@ -230,16 +207,10 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
 
         // The current system stores velocity directly on the physics body
         // In a proper physics engine, we'd calculate acceleration = force/mass
-        const expectedAcceleration = validator.calculateAcceleration(
-          testForce,
-          testCase.mass,
-        );
+        const expectedAcceleration = validator.calculateAcceleration(testForce, testCase.mass);
 
         // Verify the expected acceleration calculation is correct
-        expect(expectedAcceleration).toBeCloseTo(
-          testCase.expectedAcceleration,
-          3,
-        );
+        expect(expectedAcceleration).toBeCloseTo(testCase.expectedAcceleration, 3);
 
         // Note: Current implementation doesn't actually use mass in force calculations
         // This test documents the expected behavior for future physics engine integration
@@ -262,15 +233,9 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       ];
 
       for (const testCase of testCases) {
-        const expectedVelocityChange = validator.calculateVelocityChange(
-          testImpulse,
-          testCase.mass,
-        );
+        const expectedVelocityChange = validator.calculateVelocityChange(testImpulse, testCase.mass);
 
-        expect(expectedVelocityChange).toBeCloseTo(
-          testCase.expectedVelocityChange,
-          3,
-        );
+        expect(expectedVelocityChange).toBeCloseTo(testCase.expectedVelocityChange, 3);
       }
     });
   });
@@ -301,10 +266,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       heavyEntity.addComponent(new Rotation(0, 0, 0, 1));
       heavyEntity.addComponent(heavyBody);
 
-      (world.getEntities as jest.Mock).mockReturnValue([
-        lightEntity,
-        heavyEntity,
-      ]);
+      (world.getEntities as jest.Mock).mockReturnValue([lightEntity, heavyEntity]);
 
       // Simulate collision scenario
       const initialLightVelocity = -10; // Moving down
@@ -337,32 +299,18 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       // For the light object: v_light_final = ((1-5)/(1+5))*(-10) + ((2*5)/(1+5))*0 = (-4/6)*(-10) = 6.67
       // For the heavy object: v_heavy_final = ((2*1)/(1+5))*(-10) + ((5-1)/(1+5))*0 = (2/6)*(-10) = -3.33
 
-      const expectedLightVelocityAfter =
-        ((lightMass - heavyMass) / (lightMass + heavyMass)) *
-        initialLightVelocity;
-      const expectedHeavyVelocityAfter =
-        ((2 * lightMass) / (lightMass + heavyMass)) * initialLightVelocity;
+      const expectedLightVelocityAfter = ((lightMass - heavyMass) / (lightMass + heavyMass)) * initialLightVelocity;
+      const expectedHeavyVelocityAfter = ((2 * lightMass) / (lightMass + heavyMass)) * initialLightVelocity;
 
       // Verify momentum conservation principle
-      const isConserved = validator.validateMomentumConservation(
-        lightMass,
-        initialLightVelocity,
-        heavyMass,
-        initialHeavyVelocity,
-        expectedLightVelocityAfter,
-        expectedHeavyVelocityAfter,
-      );
+      const isConserved = validator.validateMomentumConservation(lightMass, initialLightVelocity, heavyMass, initialHeavyVelocity, expectedLightVelocityAfter, expectedHeavyVelocityAfter);
 
       expect(isConserved).toBe(true);
 
       // Verify the collision impulse affects objects differently based on mass
       // Lighter object should experience larger velocity change
-      const lightVelocityChange = Math.abs(
-        expectedLightVelocityAfter - initialLightVelocity,
-      );
-      const heavyVelocityChange = Math.abs(
-        expectedHeavyVelocityAfter - initialHeavyVelocity,
-      );
+      const lightVelocityChange = Math.abs(expectedLightVelocityAfter - initialLightVelocity);
+      const heavyVelocityChange = Math.abs(expectedHeavyVelocityAfter - initialHeavyVelocity);
 
       expect(lightVelocityChange).toBeGreaterThan(heavyVelocityChange);
     });
@@ -421,10 +369,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       const testForce = 12.0;
 
       for (const mass of testMasses) {
-        const expectedAcceleration = validator.calculateAcceleration(
-          testForce,
-          mass,
-        );
+        const expectedAcceleration = validator.calculateAcceleration(testForce, mass);
 
         // Verify calculation is inverse relationship
         expect(expectedAcceleration).toBeCloseTo(testForce / mass, 6);
@@ -444,10 +389,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       const smallMass = 0.001;
       const testForce = 1.0;
 
-      const acceleration = validator.calculateAcceleration(
-        testForce,
-        smallMass,
-      );
+      const acceleration = validator.calculateAcceleration(testForce, smallMass);
 
       // Very small mass should produce very large acceleration
       expect(acceleration).toBeCloseTo(1000, 1);
@@ -458,10 +400,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
       const largeMass = 1000.0;
       const testForce = 1.0;
 
-      const acceleration = validator.calculateAcceleration(
-        testForce,
-        largeMass,
-      );
+      const acceleration = validator.calculateAcceleration(testForce, largeMass);
 
       // Very large mass should produce very small acceleration
       expect(acceleration).toBeCloseTo(0.001, 6);
@@ -481,14 +420,8 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
 
         // Verify momentum calculations scale correctly
         const velocity = 5.0;
-        const lightMomentum = validator.calculateMomentum(
-          testCase.light,
-          velocity,
-        );
-        const heavyMomentum = validator.calculateMomentum(
-          testCase.heavy,
-          velocity,
-        );
+        const lightMomentum = validator.calculateMomentum(testCase.light, velocity);
+        const heavyMomentum = validator.calculateMomentum(testCase.heavy, velocity);
 
         const momentumRatio = heavyMomentum / lightMomentum;
         expect(momentumRatio).toBeCloseTo(testCase.ratio, 1);

@@ -5,6 +5,6 @@ export interface ISceneResetService {
       add?: (...objs: any[]) => void;
       remove?: (obj: any) => void;
     },
-    ensureInfrastructure?: () => { added: number; total: number },
+    ensureInfrastructure?: () => { added: number; total: number }
   ): { removed: number; infraCount: number; skippedInfra: boolean };
 }

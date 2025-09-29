@@ -80,9 +80,7 @@ describe("Task 12 Final Validation Report", () => {
       const reportContent = readFileSync(reportPath, "utf-8");
 
       // Verify report contains all required sections
-      expect(reportContent).toContain(
-        "# Task 12 Validation Framework - Final Report",
-      );
+      expect(reportContent).toContain("# Task 12 Validation Framework - Final Report");
       expect(reportContent).toContain("## Executive Summary");
       expect(reportContent).toContain("## Detailed Validation Results");
       expect(reportContent).toContain("## Hard Constraint Validation Status");
@@ -114,9 +112,7 @@ describe("Task 12 Final Validation Report", () => {
       });
 
       // Overall certification status
-      const overallCertification = Object.values(certificationCriteria).every(
-        (c) => c,
-      );
+      const overallCertification = Object.values(certificationCriteria).every((c) => c);
       expect(overallCertification).toBe(true);
     });
   });

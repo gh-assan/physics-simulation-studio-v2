@@ -48,12 +48,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
       reset: jest.fn(),
     };
 
-    physicsSystem = new PhysicsSystem(
-      physicsEngine,
-      world as any,
-      adapter as any,
-      eventBus as any,
-    );
+    physicsSystem = new PhysicsSystem(physicsEngine, world as any, adapter as any, eventBus as any);
   });
 
   it("validates no duplicate collision pairs in single frame", async () => {
@@ -68,11 +63,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
       entity.addComponent(new PhysicsBody(1, 0.5, 0.1));
     });
 
-    (world.getEntities as jest.Mock).mockReturnValue([
-      entityA,
-      entityB,
-      entityC,
-    ]);
+    (world.getEntities as jest.Mock).mockReturnValue([entityA, entityB, entityC]);
 
     // Set up collision events listener
     const collisionEvents: CollisionEvent[] = [];
@@ -214,8 +205,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
     (world.getEntities as jest.Mock).mockReturnValue([entityA, entityB]);
 
     // Track collision events across frames
-    const allCollisionEvents: Array<{ frame: number; event: CollisionEvent }> =
-      [];
+    const allCollisionEvents: Array<{ frame: number; event: CollisionEvent }> = [];
     let frameCounter = 0;
 
     eventBus.subscribe("collision", (event: CollisionEvent) => {

@@ -3,19 +3,13 @@ import path from "path";
 
 // Dynamically extract allowed event names from IStudioEventMap to avoid duplication
 function extractAllowedEvents(): string[] {
-  const ifacePath = path.join(
-    process.cwd(),
-    "src",
-    "interfaces",
-    "IApplicationEventBus.ts",
-  );
+  const ifacePath = path.join(process.cwd(), "src", "interfaces", "IApplicationEventBus.ts");
   const content = readFileSync(ifacePath, "utf-8");
   const startMarker = "export interface IStudioEventMap";
   const startIdx = content.indexOf(startMarker);
   if (startIdx === -1) throw new Error("IStudioEventMap interface not found");
   const braceStart = content.indexOf("{", startIdx);
-  if (braceStart === -1)
-    throw new Error("IStudioEventMap opening brace not found");
+  if (braceStart === -1) throw new Error("IStudioEventMap opening brace not found");
   let depth = 0;
   let endIdx = -1;
   for (let i = braceStart; i < content.length; i++) {
@@ -37,8 +31,7 @@ function extractAllowedEvents(): string[] {
   while ((km = keyRegex.exec(body)) !== null) {
     keys.push(km[1]);
   }
-  if (keys.length === 0)
-    throw new Error("No events extracted from IStudioEventMap");
+  if (keys.length === 0) throw new Error("No events extracted from IStudioEventMap");
   return keys;
 }
 const allowedEvents = extractAllowedEvents();

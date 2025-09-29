@@ -57,12 +57,7 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
       reset: jest.fn(),
     };
 
-    physicsSystem = new PhysicsSystem(
-      physicsEngine,
-      world as any,
-      adapter as any,
-      eventBus as any,
-    );
+    physicsSystem = new PhysicsSystem(physicsEngine, world as any, adapter as any, eventBus as any);
   });
 
   describe("Mass Parameter Validation", () => {

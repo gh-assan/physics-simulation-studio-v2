@@ -25,12 +25,8 @@ describe("RigidBodyRenderer physics-graphics sync", () => {
     jest.clearAllMocks();
     graphicsManager = new GraphicsManager();
     // Wrap methods with spies
-    graphicsManager.addMesh = jest.fn(
-      graphicsManager.addMesh.bind(graphicsManager),
-    ) as any;
-    graphicsManager.updateMesh = jest.fn(
-      graphicsManager.updateMesh.bind(graphicsManager),
-    ) as any;
+    graphicsManager.addMesh = jest.fn(graphicsManager.addMesh.bind(graphicsManager)) as any;
+    graphicsManager.updateMesh = jest.fn(graphicsManager.updateMesh.bind(graphicsManager)) as any;
 
     world = new ECSWorld() as jest.Mocked<ECSWorld>;
     mockRapierWorld = {} as any;
@@ -49,9 +45,7 @@ describe("RigidBodyRenderer physics-graphics sync", () => {
     renderer.update(mockRapierWorld, threeScene, 16);
     expect(graphicsManager.addMesh).toHaveBeenCalledTimes(1);
     // Implementation now may perform an immediate update; allow 0 or 1 update calls on first frame.
-    const firstFrameUpdateCalls = (
-      graphicsManager.updateMesh as unknown as jest.Mock
-    ).mock.calls.length;
+    const firstFrameUpdateCalls = (graphicsManager.updateMesh as unknown as jest.Mock).mock.calls.length;
     expect([0, 1]).toContain(firstFrameUpdateCalls);
 
     // Mutate components to simulate physics step
@@ -70,14 +64,8 @@ describe("RigidBodyRenderer physics-graphics sync", () => {
     // Should not add a new mesh (still exactly one add)
     expect(graphicsManager.addMesh).toHaveBeenCalledTimes(1);
     // Should have at least one cumulative update call now
-    const totalUpdateCalls = (
-      graphicsManager.updateMesh as unknown as jest.Mock
-    ).mock.calls.length;
+    const totalUpdateCalls = (graphicsManager.updateMesh as unknown as jest.Mock).mock.calls.length;
     expect(totalUpdateCalls).toBeGreaterThanOrEqual(1);
-    expect(graphicsManager.updateMesh).toHaveBeenCalledWith(
-      entity.id,
-      { x: 1, y: 2, z: 3 },
-      { x: 0.1, y: 0.2, z: 0.3, w: 0.9 },
-    );
+    expect(graphicsManager.updateMesh).toHaveBeenCalledWith(entity.id, { x: 1, y: 2, z: 3 }, { x: 0.1, y: 0.2, z: 0.3, w: 0.9 });
   });
 });

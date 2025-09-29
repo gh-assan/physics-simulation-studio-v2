@@ -23,15 +23,9 @@ describe("RigidBodyRenderer", () => {
 
     graphicsManager = new GraphicsManager(); // Instantiate the globally mocked GraphicsManager
     // Wrap relevant methods with spies if they exist on prototype
-    graphicsManager.addMesh = jest.fn(
-      graphicsManager.addMesh.bind(graphicsManager),
-    ) as any;
-    graphicsManager.removeMesh = jest.fn(
-      graphicsManager.removeMesh.bind(graphicsManager),
-    ) as any;
-    graphicsManager.updateMesh = jest.fn(
-      graphicsManager.updateMesh.bind(graphicsManager),
-    ) as any;
+    graphicsManager.addMesh = jest.fn(graphicsManager.addMesh.bind(graphicsManager)) as any;
+    graphicsManager.removeMesh = jest.fn(graphicsManager.removeMesh.bind(graphicsManager)) as any;
+    graphicsManager.updateMesh = jest.fn(graphicsManager.updateMesh.bind(graphicsManager)) as any;
     world = new ECSWorld() as jest.Mocked<ECSWorld>;
     world.getEntities.mockReturnValue([]);
 
@@ -60,18 +54,8 @@ describe("RigidBodyRenderer", () => {
     rigidBodyRenderer.update(mockRapierWorld, mockThreeScene, 16);
 
     expect(graphicsManager.addMesh).toHaveBeenCalledTimes(2);
-    expect(graphicsManager.addMesh).toHaveBeenCalledWith(
-      entity1.id,
-      { x: 1, y: 2, z: 3 },
-      { x: 0, y: 0, z: 0, w: 1 },
-      "cube",
-    );
-    expect(graphicsManager.addMesh).toHaveBeenCalledWith(
-      entity2.id,
-      { x: 4, y: 5, z: 6 },
-      { x: 0, y: 0, z: 0, w: 1 },
-      "cube",
-    );
+    expect(graphicsManager.addMesh).toHaveBeenCalledWith(entity1.id, { x: 1, y: 2, z: 3 }, { x: 0, y: 0, z: 0, w: 1 }, "cube");
+    expect(graphicsManager.addMesh).toHaveBeenCalledWith(entity2.id, { x: 4, y: 5, z: 6 }, { x: 0, y: 0, z: 0, w: 1 }, "cube");
   });
 
   it("adds a sphere mesh when entity has Shape.kind==='sphere' (Task23)", () => {
@@ -84,12 +68,7 @@ describe("RigidBodyRenderer", () => {
 
     rigidBodyRenderer.update(mockRapierWorld, mockThreeScene, 16);
 
-    expect(graphicsManager.addMesh).toHaveBeenCalledWith(
-      sphereEntity.id,
-      { x: 0, y: 1, z: 0 },
-      { x: 0, y: 0, z: 0, w: 1 },
-      "sphere",
-    );
+    expect(graphicsManager.addMesh).toHaveBeenCalledWith(sphereEntity.id, { x: 0, y: 1, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
   });
 
   it("should remove meshes when clear is called", () => {
@@ -144,8 +123,6 @@ describe("RigidBodyRenderer", () => {
     // Second update should not create duplicates
     rigidBodyRenderer.update(mockRapierWorld, mockThreeScene, 16);
     expect(graphicsManager.addMesh).toHaveBeenCalledTimes(3);
-    expect(
-      (graphicsManager.updateMesh as jest.Mock).mock.calls.length,
-    ).toBeGreaterThan(0);
+    expect((graphicsManager.updateMesh as jest.Mock).mock.calls.length).toBeGreaterThan(0);
   });
 });

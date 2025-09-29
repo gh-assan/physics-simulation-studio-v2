@@ -27,9 +27,7 @@ describe("World.deserialize negative paths", () => {
       },
     };
     const logger = getLogger();
-    const errorSpy = jest
-      .spyOn(logger, "error" as any)
-      .mockImplementation(() => {});
+    const errorSpy = jest.spyOn(logger, "error" as any).mockImplementation(() => {});
     // Should not throw
     world.deserialize(snapshot as any, factories);
     const entities = world.getEntities();

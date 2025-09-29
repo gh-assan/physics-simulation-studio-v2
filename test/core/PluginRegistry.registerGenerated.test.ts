@@ -1,9 +1,9 @@
 // Jest globals are available automatically; explicit import caused lint error.
 
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import { PluginRegistry } from "@core/PluginRegistry";
 import { World } from "@dimforge/rapier3d-compat";
 import { IPluginDescriptor } from "@interfaces/IPluginDescriptor";
+import { PhysicsEngineAdapter } from "@plugins/rigid-body/PhysicsEngineAdapter";
 import { Studio } from "@studio/Studio";
 
 // This test will fail until registerGenerated is implemented.
@@ -13,7 +13,7 @@ describe("PluginRegistry.registerGenerated", () => {
     const studio = new Studio();
     // Initialize physics engine before accessing world (was previously uninitialized, causing error)
     return studio.physics.init().then(() => {
-      const registry = new PluginRegistry(studio, studio.physics.getWorld());
+      const registry = new PluginRegistry(studio, studio.physics.getWorldHandle());
 
       const fakePlugin = {
         getName: () => "Fake Plugin",

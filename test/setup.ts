@@ -4,9 +4,7 @@ jest.mock("three", () => {
     ...originalThree,
     WebGLRenderer: jest.fn(() => ({
       setSize: jest.fn(),
-      domElement: (global as any).document?.createElement
-        ? document.createElement("div")
-        : {},
+      domElement: (global as any).document?.createElement ? document.createElement("div") : {},
       render: jest.fn(),
       setPixelRatio: jest.fn(),
       setClearColor: jest.fn(),
@@ -84,21 +82,17 @@ const suppressedPatterns: {
     full: true,
   },
   {
-    test: (m) =>
-      m.includes("deprecated parameters for the initialization function"),
+    test: (m) => m.includes("deprecated parameters for the initialization function"),
     full: true,
   },
   // Fully suppress RigidBodyCreation fallback spam (still debuggable with SHOW_TEST_LOGS=1)
   {
-    test: (m) =>
-      m.startsWith("RigidBodyCreation: real Rapier body creation failed"),
+    test: (m) => m.startsWith("RigidBodyCreation: real Rapier body creation failed"),
     full: true,
   },
   // Suppress TypeScript estree unsupported version warning (common noise; controlled by dependency alignment)
   {
-    test: (m) =>
-      m.includes("@typescript-eslint/typescript-estree") &&
-      m.includes("not officially supported"),
+    test: (m) => m.includes("@typescript-eslint/typescript-estree") && m.includes("not officially supported"),
     full: true,
   },
 ];
@@ -126,10 +120,7 @@ console.error = (...args: any[]) => {
   if (process.env.SHOW_TEST_LOGS === "1") return originalError(...args);
   const first = args[0];
   if (typeof first === "string") {
-    if (
-      /^Test error [0-9]+$/.test(first) ||
-      first === "This error should not be counted"
-    ) {
+    if (/^Test error [0-9]+$/.test(first) || first === "This error should not be counted") {
       // Swallow synthetic noise
       return;
     }

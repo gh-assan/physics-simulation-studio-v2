@@ -1,5 +1,5 @@
-import { PhysicsEngine } from "@core/PhysicsEngine";
 import * as RAPIER from "@dimforge/rapier3d-compat";
+import { PhysicsEngineAdapter } from "../PhysicsEngineAdapter";
 
 // Top-level lightweight mocks used by jest.mock factory
 // Use 'any' to avoid strict coupling to full Rapier types (we only need a few methods/fields)
@@ -44,15 +44,15 @@ jest.mock("@dimforge/rapier3d-compat", () => {
   return { __esModule: true, ...actualRapier, ...mocked, default: mocked };
 });
 
-describe("PhysicsEngine", () => {
-  let physicsEngine: PhysicsEngine;
+describe("PhysicsEngineAdapter", () => {
+  let physicsEngine: PhysicsEngineAdapter;
   let mockRapier: jest.Mocked<typeof RAPIER>;
   let mockRapierWorldInstance: any; // world instance shape is partial
 
   beforeEach(async () => {
     jest.clearAllMocks();
     mockRapier = RAPIER as jest.Mocked<typeof RAPIER>;
-    physicsEngine = new PhysicsEngine();
+    physicsEngine = new PhysicsEngineAdapter();
     await physicsEngine.init();
     // Retrieve the world directly via the public API instead of relying on mock metadata
     mockRapierWorldInstance = physicsEngine.getWorld();

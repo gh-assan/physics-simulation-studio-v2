@@ -8,47 +8,29 @@ import { createTestStudio } from "../helpers/studioTestHarness";
 describe("Simulation Controls", () => {
   let studio: Studio;
   let renderCb: ((dt: number) => void) | undefined;
-  let _graphicsMock: any; // renamed with underscore to satisfy linter (unused directly)
   let orchestratorMock: any;
 
   beforeEach(async () => {
-    // Spy on existing performance.now
     const nowSpy = jest.spyOn(performance, "now");
     nowSpy.mockReset();
-    // Sequence of frame times (ms): start, frame1, frame2, frame3...
-    nowSpy
-      .mockReturnValueOnce(1000) // start sets lastFrameTime
-      .mockReturnValueOnce(1016) // first frame: 16ms
-      .mockReturnValueOnce(1032) // second frame: another 16ms
-      .mockReturnValue(1048); // subsequent frames default
+    nowSpy.mockReturnValueOnce(1000).mockReturnValueOnce(1016).mockReturnValueOnce(1032).mockReturnValue(1048);
 
-    // Prepare graphics mock capturing addRenderCallback side-effect
-    let localRenderCb: any;
-    const harness = await createTestStudio({
-      addRenderCallback: jest.fn((cb: any) => {
-        localRenderCb = cb;
-      }),
-      start: jest.fn(),
-      stop: jest.fn(),
-      attachVisualEffects: jest.fn(),
-      getCamera: jest.fn(() => ({})),
-      getScene: jest.fn(() => ({ children: [] })),
-      highlightSelection: jest.fn(),
-      flashCollision: jest.fn(),
-    });
+    const harness = await createTestStudio();
     studio = harness.studio;
-    _graphicsMock = harness.graphics;
     orchestratorMock = harness.renderOrchestrator;
-    renderCb = localRenderCb;
+
+    // Intercept addRenderCallback from graphics mock
+    const graphics: any = harness.graphics;
+    const addCb = graphics.addRenderCallback.mock.calls[0]?.[0];
+    renderCb = addCb;
   });
 
   it("applies time scale to delta", () => {
     expect(renderCb).toBeDefined();
-    studio.setTimeScale?.(2); // double speed
-    renderCb!(0); // dt ignored; Studio computes its own
+    studio.setTimeScale?.(2);
+    renderCb!(0);
     expect(orchestratorMock.update).toHaveBeenCalled();
     const passedDt = orchestratorMock.update.mock.calls[0][1];
-    // 16ms -> 0.016s * 2 = 0.032
     expect(passedDt).toBeCloseTo(0.032, 3);
   });
 
@@ -61,7 +43,6 @@ describe("Simulation Controls", () => {
     renderCb!(0);
     expect(orchestratorMock.update).toHaveBeenCalledTimes(1);
 
-    // Further frames while still paused do nothing
     renderCb!(0);
     expect(orchestratorMock.update).toHaveBeenCalledTimes(1);
   });

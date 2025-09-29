@@ -20,7 +20,7 @@ export class MetricsSamplerSystem extends System {
   constructor(
     private world: World,
     private eventBus: ApplicationEventBus,
-    options: MetricsSamplerOptions = {},
+    options: MetricsSamplerOptions = {}
   ) {
     super();
     this.sampleEvery = options.sampleEvery ?? 30;

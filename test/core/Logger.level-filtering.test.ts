@@ -34,23 +34,14 @@ describe("Logger level filtering", () => {
     const logger = new Logger();
     logger.setLevel("debug");
     exerciseAll(logger);
-    expect(outputs.map((o) => o.split(":")[0])).toEqual([
-      "debug",
-      "info",
-      "warn",
-      "error",
-    ]);
+    expect(outputs.map((o) => o.split(":")[0])).toEqual(["debug", "info", "warn", "error"]);
   });
 
   it("suppresses debug at info level", () => {
     const logger = new Logger();
     logger.setLevel("info");
     exerciseAll(logger);
-    expect(outputs.map((o) => o.split(":")[0])).toEqual([
-      "info",
-      "warn",
-      "error",
-    ]);
+    expect(outputs.map((o) => o.split(":")[0])).toEqual(["info", "warn", "error"]);
   });
 
   it("only warns+errors at warn level", () => {

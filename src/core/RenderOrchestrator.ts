@@ -1,4 +1,3 @@
-import { World } from "@dimforge/rapier3d-compat";
 import { IGraphicsManager } from "../interfaces/IGraphicsManager";
 import { IRenderer } from "../interfaces/IRenderer";
 
@@ -18,16 +17,12 @@ export class RenderOrchestrator {
     this.renderers = this.renderers.filter((r) => r !== renderer);
   }
 
-  public update(physicsWorld: World, deltaTime: number): void {
-    // Added physicsWorld
+  public update(physicsWorld: unknown, deltaTime: number): void {
     const scene = this.graphicsManager.getScene();
-    // Clear scene (handled by GraphicsManager in real impl)
-    // Render all registered renderers
     this.renderers.forEach((renderer) => {
-      renderer.update(physicsWorld, scene, deltaTime); // Pass physicsWorld and scene
+      // Allow renderer to accept unknown world without casting; interface update ensures compatibility.
+      renderer.update(physicsWorld as unknown, scene, deltaTime);
     });
-    // Update transient visual effects (collision flashes)
     this.graphicsManager.updateCollisionFlashes?.();
-    // Render the scene (handled by GraphicsManager in real impl)
   }
 }

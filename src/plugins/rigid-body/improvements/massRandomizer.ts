@@ -37,10 +37,8 @@ function toSeed(input: string | number): number {
 export function generateDeterministicMasses(params: MassGenParams): number[] {
   const { count, seed, min, max } = params;
   const precision = params.precision ?? 3;
-  if (count <= 0)
-    throw new Error("generateDeterministicMasses: count must be > 0");
-  if (!(max > min))
-    throw new Error("generateDeterministicMasses: max must be > min");
+  if (count <= 0) throw new Error("generateDeterministicMasses: count must be > 0");
+  if (!(max > min)) throw new Error("generateDeterministicMasses: max must be > min");
   const rng = mulberry32(toSeed(seed));
   const masses: number[] = [];
   const factor = Math.pow(10, precision);
@@ -52,12 +50,7 @@ export function generateDeterministicMasses(params: MassGenParams): number[] {
   return masses;
 }
 
-export function generateSingleMass(
-  seed: string | number,
-  min: number,
-  max: number,
-  precision = 3,
-): number {
+export function generateSingleMass(seed: string | number, min: number, max: number, precision = 3): number {
   return generateDeterministicMasses({
     count: 1,
     seed,

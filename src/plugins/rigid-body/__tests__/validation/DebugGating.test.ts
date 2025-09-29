@@ -45,10 +45,7 @@ class DebugOverheadMeter {
     return times.reduce((sum, time) => sum + time, 0) / times.length;
   }
 
-  public getOverheadComparison(
-    baseOperation: string,
-    debugOperation: string,
-  ): number {
+  public getOverheadComparison(baseOperation: string, debugOperation: string): number {
     const baseTime = this.getAverageTime(baseOperation);
     const debugTime = this.getAverageTime(debugOperation);
 
@@ -93,12 +90,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
       reset: jest.fn(),
     };
 
-    physicsSystem = new PhysicsSystem(
-      physicsEngine,
-      world as any,
-      adapter as any,
-      eventBus as any,
-    );
+    physicsSystem = new PhysicsSystem(physicsEngine, world as any, adapter as any, eventBus as any);
 
     debugSystem = new RigidBodyDebugSystem(world as any, eventBus as any);
   });
@@ -321,8 +313,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
     (world.getEntities as jest.Mock).mockReturnValue(entitiesDebugDisabled);
     const runs = 30;
     for (let i = 0; i < runs; i++) {
-      const endMeasurement =
-        overheadMeter.startMeasurement("all-debug-disabled");
+      const endMeasurement = overheadMeter.startMeasurement("all-debug-disabled");
       (debugSystem as any).execute([], 16);
       endMeasurement();
     }
@@ -330,18 +321,14 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
     // Measure performance with 10% debug enabled
     (world.getEntities as jest.Mock).mockReturnValue(entitiesPartialDebug);
     for (let i = 0; i < runs; i++) {
-      const endMeasurement = overheadMeter.startMeasurement(
-        "partial-debug-enabled",
-      );
+      const endMeasurement = overheadMeter.startMeasurement("partial-debug-enabled");
       (debugSystem as any).execute([], 16);
       endMeasurement();
     }
 
     // Performance should scale reasonably
     const disabledTime = overheadMeter.getAverageTime("all-debug-disabled");
-    const partialDebugTime = overheadMeter.getAverageTime(
-      "partial-debug-enabled",
-    );
+    const partialDebugTime = overheadMeter.getAverageTime("partial-debug-enabled");
 
     // Performance test is mostly about ensuring no crashes and reasonable behavior
     // Micro-benchmarks are unreliable, so focus on functional correctness

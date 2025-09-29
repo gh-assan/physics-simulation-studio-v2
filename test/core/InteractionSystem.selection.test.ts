@@ -33,9 +33,7 @@ describe("InteractionSystem Selection (TDD - expected FAIL initially)", () => {
     };
 
     // First call returns a hit, second call returns empty array
-    raycastImpl.intersectObjects
-      .mockReturnValueOnce([{ object: hitMesh }])
-      .mockReturnValueOnce([]);
+    raycastImpl.intersectObjects.mockReturnValueOnce([{ object: hitMesh }]).mockReturnValueOnce([]);
 
     const graphics = {
       getScene: jest.fn(() => scene),

@@ -77,7 +77,7 @@ export class World {
         components: Array<{ type: string; data: any }>;
       }>;
     },
-    componentFactories: Record<string, (data: any) => any>,
+    componentFactories: Record<string, (data: any) => any>
   ): void {
     this.clear();
     const logger = getLogger();

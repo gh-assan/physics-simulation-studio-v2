@@ -1,10 +1,6 @@
 import { Velocity } from "@plugins/rigid-body/components/Velocity";
 import { advancePhysicsFrames } from "../helpers/physicsHelpers";
-import {
-  createMockEntityService,
-  installMiniVelocityRenderer,
-  withStartedStudio,
-} from "../helpers/studioLifecycle";
+import { createMockEntityService, installMiniVelocityRenderer, withStartedStudio } from "../helpers/studioLifecycle";
 
 /**
  * Spec: Velocity Vector Visualization
@@ -61,9 +57,7 @@ describe("Velocity Vector Visualization", () => {
       advancePhysicsFrames(studio, 1);
 
       const scene: any = (studio as any).graphics.getScene();
-      const vectorObj = scene.children.find(
-        (c: any) => c.userData && c.userData.__velocityVector === entity.id,
-      );
+      const vectorObj = scene.children.find((c: any) => c.userData && c.userData.__velocityVector === entity.id);
       expect(vectorObj).toBeDefined();
 
       const geom: any = vectorObj.geometry;
@@ -88,18 +82,14 @@ describe("Velocity Vector Visualization", () => {
       advancePhysicsFrames(studio, 1);
       advancePhysicsFrames(studio, 1);
 
-      const vectorObjUpdated = scene.children.find(
-        (c: any) => c.userData && c.userData.__velocityVector === entity.id,
-      );
+      const vectorObjUpdated = scene.children.find((c: any) => c.userData && c.userData.__velocityVector === entity.id);
       expect(vectorObjUpdated).toBeDefined();
 
       // Remove Velocity component and ensure line removed
       entity.removeComponent(Velocity as any);
       advancePhysicsFrames(studio, 1);
       advancePhysicsFrames(studio, 1);
-      const removed = scene.children.find(
-        (c: any) => c.userData && c.userData.__velocityVector === entity.id,
-      );
+      const removed = scene.children.find((c: any) => c.userData && c.userData.__velocityVector === entity.id);
       expect(removed).toBeUndefined();
     });
   });

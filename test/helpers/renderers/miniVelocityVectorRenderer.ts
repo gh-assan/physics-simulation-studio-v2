@@ -19,13 +19,9 @@ export interface MiniVelocityRendererOptions {
   components: MiniVelocityRendererComponents;
 }
 
-export function createMiniVelocityVectorRenderer(
-  opts: MiniVelocityRendererOptions,
-) {
+export function createMiniVelocityVectorRenderer(opts: MiniVelocityRendererOptions) {
   if (!opts || !opts.components) {
-    throw new Error(
-      "miniVelocityVectorRenderer requires component constructors (Position, Rotation, Velocity) to be injected",
-    );
+    throw new Error("miniVelocityVectorRenderer requires component constructors (Position, Rotation, Velocity) to be injected");
   }
   const { Position, Rotation, Velocity } = opts.components;
 
@@ -37,9 +33,7 @@ export function createMiniVelocityVectorRenderer(
         const rot: any = e.getComponent?.(Rotation); // kept for future orientation logic
         const vel: any = e.getComponent?.(Velocity);
         if (!pos || !rot || !vel) continue;
-        let line = scene.children.find(
-          (c: any) => c.userData && c.userData.__velocityVector === e.id,
-        );
+        let line = scene.children.find((c: any) => c.userData && c.userData.__velocityVector === e.id);
         if (!line) {
           const positions = new Float32Array(6);
           const bufferAttr = {
@@ -53,8 +47,7 @@ export function createMiniVelocityVectorRenderer(
             },
           };
           const geometry = {
-            getAttribute: (name: string) =>
-              name === "position" ? bufferAttr : undefined,
+            getAttribute: (name: string) => (name === "position" ? bufferAttr : undefined),
           };
           line = {
             type: "Line",
@@ -65,19 +58,12 @@ export function createMiniVelocityVectorRenderer(
         }
         const attr = line.geometry.getAttribute("position");
         attr.setXYZ(0, pos.x, pos.y, pos.z);
-        attr.setXYZ(
-          1,
-          pos.x + vel.linearX,
-          pos.y + vel.linearY,
-          pos.z + vel.linearZ,
-        );
+        attr.setXYZ(1, pos.x + vel.linearX, pos.y + vel.linearY, pos.z + vel.linearZ);
       }
       // Sweep orphan lines
       scene.children = scene.children.filter((c: any) => {
         if (!c.userData || !c.userData.__velocityVector) return true;
-        const owner = entities.find(
-          (en: any) => en.id === c.userData.__velocityVector,
-        );
+        const owner = entities.find((en: any) => en.id === c.userData.__velocityVector);
         if (!owner) return false;
         const hasVel = !!owner.getComponent?.(Velocity);
         return hasVel;

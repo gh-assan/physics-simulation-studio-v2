@@ -48,10 +48,7 @@ export class UIManager implements IUIManager {
     return this.pane;
   }
 
-  public setupPluginSelection(
-    plugins: Array<{ getName(): string }>,
-    onPluginChange: (pluginName: string) => void,
-  ): void {
+  public setupPluginSelection(plugins: Array<{ getName(): string }>, onPluginChange: (pluginName: string) => void): void {
     if (plugins.length === 0) return;
 
     // Create dropdown options from plugin names
@@ -73,10 +70,7 @@ export class UIManager implements IUIManager {
       });
   }
 
-  public setupApplicationSettings(
-    settings: { theme: string; backgroundColor: string },
-    onSettingsChange: (settings: any) => void,
-  ): void {
+  public setupApplicationSettings(settings: { theme: string; backgroundColor: string }, onSettingsChange: (settings: any) => void): void {
     // Theme selection
     this.settingsFolder
       .addBinding(settings, "theme", {
@@ -119,11 +113,7 @@ export class UIManager implements IUIManager {
    * Uses neutral naming ("Plugin Parameters") to avoid plugin-specific coupling.
    * Subsequent calls with the same key replace the folder.
    */
-  public setupPluginParameters(
-    key: string,
-    schema: import("@interfaces/IParameterSchema").IParameterSchema,
-    onChange?: (state: Record<string, any>) => void,
-  ): void {
+  public setupPluginParameters(key: string, schema: import("@interfaces/IParameterSchema").IParameterSchema, onChange?: (state: Record<string, any>) => void): void {
     if (!schema) return;
     // Remove existing folder for key if present
     const existing = this.parameterFolders.get(key);
@@ -152,19 +142,13 @@ export class UIManager implements IUIManager {
         if (typeof def.min === "number") common.min = def.min;
         if (typeof def.max === "number") common.max = def.max;
         if (typeof def.step === "number") common.step = def.step;
-        folder
-          .addBinding(bindingTarget, paramKey, common)
-          .on("change", () => onChange?.({ ...state }));
+        folder.addBinding(bindingTarget, paramKey, common).on("change", () => onChange?.({ ...state }));
       } else if (def.type === "select") {
         const opts: Record<string, string> = {};
         (def.options || []).forEach((o) => (opts[o] = o));
-        folder
-          .addBinding(bindingTarget, paramKey, { ...common, options: opts })
-          .on("change", () => onChange?.({ ...state }));
+        folder.addBinding(bindingTarget, paramKey, { ...common, options: opts }).on("change", () => onChange?.({ ...state }));
       } else {
-        folder
-          .addBinding(bindingTarget, paramKey, common)
-          .on("change", () => onChange?.({ ...state }));
+        folder.addBinding(bindingTarget, paramKey, common).on("change", () => onChange?.({ ...state }));
       }
     });
 
@@ -250,7 +234,7 @@ export class UIManager implements IUIManager {
   /** Delegated programmatic API for spawning physics-enabled entities (Phase 2). */
   public createPhysicsObject(
     // re-exporting underlying creation shape for forward compatibility
-    params: import("@interfaces/PhysicsCreationParams").PhysicsCreationParamsBase,
+    params: import("@interfaces/PhysicsCreationParams").PhysicsCreationParamsBase
   ): Entity {
     if (!this.creationService) {
       throw new Error("UIManager: No entity creation service registered");
@@ -281,30 +265,26 @@ export class UIManager implements IUIManager {
     };
 
     // Start Simulation button (explicit start trigger via DOM custom event). Does NOT directly resume; relies on Studio listener.
-    this.simulationFolder
-      .addButton({ title: "Start Simulation" })
-      .on("click", () => {
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(new Event("studio-start-simulation"));
-        } else {
-          // Non-DOM environment fallback
-          api.resume();
-        }
-      });
+    this.simulationFolder.addButton({ title: "Start Simulation" }).on("click", () => {
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("studio-start-simulation"));
+      } else {
+        // Non-DOM environment fallback
+        api.resume();
+      }
+    });
 
     // Play/Pause toggle
-    this.simulationFolder
-      .addBinding(state, "paused", { label: "Paused" })
-      .on("change", (ev: any) => {
-        if (ev.value) {
-          api.pause();
-        } else {
-          api.resume();
-        }
-        state.paused = api.isPaused();
-        state.status = state.paused ? "Paused" : "Running";
-        this.updateSimulationStatusDisplay(state.status);
-      });
+    this.simulationFolder.addBinding(state, "paused", { label: "Paused" }).on("change", (ev: any) => {
+      if (ev.value) {
+        api.pause();
+      } else {
+        api.resume();
+      }
+      state.paused = api.isPaused();
+      state.status = state.paused ? "Paused" : "Running";
+      this.updateSimulationStatusDisplay(state.status);
+    });
 
     // Read-only status display (bind to status string)
     this.simulationFolder.addBinding(state, "status", {
@@ -331,9 +311,7 @@ export class UIManager implements IUIManager {
     });
 
     if (api.resetScene) {
-      this.simulationFolder
-        .addButton({ title: "Reset Scene" })
-        .on("click", () => api.resetScene && api.resetScene());
+      this.simulationFolder.addButton({ title: "Reset Scene" }).on("click", () => api.resetScene && api.resetScene());
     }
   }
 
@@ -400,24 +378,22 @@ export class UIManager implements IUIManager {
         blocksPerRow: number;
         spacing: number;
         jitter?: number;
-      },
+      }
     ): void;
   }): void {
     if (!this.demoFolder) return;
     // Tower parameters now live in plugin parameter panel (Task23 migration).
     // Provide a single build button that reads from pluginParameterState if present, else fallback defaults.
-    this.demoFolder
-      .addButton({ title: "Build Tower (Plugin Params)" })
-      .on("click", () => {
-        const src = this.pluginParameterState || {};
-        const tower = {
-          rows: src.rows ?? 5,
-          blocksPerRow: src.blocksPerRow ?? 5,
-          spacing: src.spacing ?? 1.2,
-          jitter: src.jitter ?? 0.05,
-        };
-        api.buildScene("tower", tower);
-      });
+    this.demoFolder.addButton({ title: "Build Tower (Plugin Params)" }).on("click", () => {
+      const src = this.pluginParameterState || {};
+      const tower = {
+        rows: src.rows ?? 5,
+        blocksPerRow: src.blocksPerRow ?? 5,
+        spacing: src.spacing ?? 1.2,
+        jitter: src.jitter ?? 0.05,
+      };
+      api.buildScene("tower", tower);
+    });
   }
 
   // External sync point so Studio can reflect pause/resume changes triggered elsewhere
@@ -449,7 +425,6 @@ export class UIManager implements IUIManager {
       document.body.appendChild(badge);
     }
     badge.textContent = `Simulation: ${status}`;
-    badge.style.background =
-      status === "Running" ? "rgba(0,128,0,0.7)" : "rgba(128,0,0,0.7)";
+    badge.style.background = status === "Running" ? "rgba(0,128,0,0.7)" : "rgba(128,0,0,0.7)";
   }
 }

@@ -8,9 +8,7 @@ describe("Studio.resetScene invokes infrastructure callback", () => {
     const studio = new Studio();
     // Monkey patch graphics.ensureInfrastructure to observe calls
     const calls: any[] = [];
-    const original = (studio.graphics as any).ensureInfrastructure?.bind(
-      studio.graphics,
-    );
+    const original = (studio.graphics as any).ensureInfrastructure?.bind(studio.graphics);
     (studio.graphics as any).ensureInfrastructure = () => {
       calls.push({ time: Date.now() });
       return { added: 0, total: 3 };

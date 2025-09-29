@@ -13,9 +13,7 @@ describe("Architecture: Studio should not import three directly", () => {
     const importPattern = new RegExp("from\\s+['\"]three['\"]");
     const namespacePattern = /import\s+\*\s+as\s+THREE/;
     if (importPattern.test(content) || namespacePattern.test(content)) {
-      throw new Error(
-        "Studio.ts must not import from three; use GraphicsManager abstractions.",
-      );
+      throw new Error("Studio.ts must not import from three; use GraphicsManager abstractions.");
     }
   });
 });

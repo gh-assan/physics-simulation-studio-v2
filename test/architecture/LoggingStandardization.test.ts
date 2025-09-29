@@ -13,14 +13,7 @@ import * as path from "path";
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 const SRC_DIR = path.join(PROJECT_ROOT, "src");
 const LOGGER_FILE = path.join(SRC_DIR, "core", "Logger.ts");
-const ERROR_PROPAGATION_TEST = path.join(
-  SRC_DIR,
-  "plugins",
-  "rigid-body",
-  "__tests__",
-  "validation",
-  "ErrorPropagation.test.ts",
-);
+const ERROR_PROPAGATION_TEST = path.join(SRC_DIR, "plugins", "rigid-body", "__tests__", "validation", "ErrorPropagation.test.ts");
 const TEMP_ALLOWED = [LOGGER_FILE, ERROR_PROPAGATION_TEST];
 
 function readFileSafe(p: string) {
@@ -31,20 +24,16 @@ describe("Architecture: Logging Standardization", () => {
   test("ILogger declares all standard methods", () => {
     const ifacePath = path.join(SRC_DIR, "interfaces", "ILogger.ts");
     const content = readFileSafe(ifacePath);
-    ["setLevel", "getLevel", "debug", "info", "warn", "error"].forEach(
-      (method) => {
-        expect(content).toMatch(new RegExp(`\\b${method}\\s*\\(`));
-      },
-    );
+    ["setLevel", "getLevel", "debug", "info", "warn", "error"].forEach((method) => {
+      expect(content).toMatch(new RegExp(`\\b${method}\\s*\\(`));
+    });
   });
 
   test("Logger implements all standard methods", () => {
     const content = readFileSafe(LOGGER_FILE);
-    ["setLevel", "getLevel", "debug", "info", "warn", "error"].forEach(
-      (method) => {
-        expect(content).toMatch(new RegExp(`${method}\\s*\\(`));
-      },
-    );
+    ["setLevel", "getLevel", "debug", "info", "warn", "error"].forEach((method) => {
+      expect(content).toMatch(new RegExp(`${method}\\s*\\(`));
+    });
   });
 
   test("No raw console usage outside approved files", () => {
@@ -58,10 +47,7 @@ describe("Architecture: Logging Standardization", () => {
           walk(full);
         } else if (e.isFile() && full.endsWith(".ts")) {
           const text = readFileSafe(full);
-          if (
-            /console\.(log|info|warn|error|debug)\s*\(/.test(text) &&
-            !TEMP_ALLOWED.includes(full)
-          ) {
+          if (/console\.(log|info|warn|error|debug)\s*\(/.test(text) && !TEMP_ALLOWED.includes(full)) {
             violations.push(full.replace(SRC_DIR + path.sep, "src/"));
           }
         }
@@ -71,10 +57,7 @@ describe("Architecture: Logging Standardization", () => {
     walk(SRC_DIR);
 
     if (violations.length) {
-      throw new Error(
-        "Raw console usage found in files (must use ILogger):\n" +
-          violations.join("\n"),
-      );
+      throw new Error("Raw console usage found in files (must use ILogger):\n" + violations.join("\n"));
     }
   });
 });

@@ -12,9 +12,7 @@ describe("Architecture: Studio entity creation decoupling", () => {
   it("does not call new Entity()", () => {
     const content = fs.readFileSync(STUDIO_FILE, "utf8");
     if (/new\s+Entity\s*\(/.test(content)) {
-      throw new Error(
-        "Studio.ts must not directly instantiate Entity; use IEntityCreationService abstraction.",
-      );
+      throw new Error("Studio.ts must not directly instantiate Entity; use IEntityCreationService abstraction.");
     }
   });
 });

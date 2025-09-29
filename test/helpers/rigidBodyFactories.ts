@@ -12,10 +12,7 @@ export interface RigidBodyParams {
   rotation?: { x: number; y: number; z: number; w: number };
 }
 
-export function createRigidBodyEntity(
-  world: World,
-  params: RigidBodyParams,
-): Entity {
+export function createRigidBodyEntity(world: World, params: RigidBodyParams): Entity {
   const entity = new Entity();
   const pos = params.position ?? { x: 0, y: 0, z: 0 };
   const rot = params.rotation ?? { x: 0, y: 0, z: 0, w: 1 };
@@ -34,10 +31,7 @@ export interface BatchParams extends RigidBodyParams {
   map?: (entity: Entity, index: number) => void;
 }
 
-export function createRigidBodiesBatch(
-  world: World,
-  params: BatchParams,
-): Entity[] {
+export function createRigidBodiesBatch(world: World, params: BatchParams): Entity[] {
   const result: Entity[] = [];
   for (let i = 0; i < params.count; i++) {
     const e = createRigidBodyEntity(world, params);
@@ -56,18 +50,8 @@ export interface GridParams extends RigidBodyParams {
   massStep?: number; // optional additive mass step per X increment for deterministic variation
 }
 
-export function createRigidBodiesGrid(
-  world: World,
-  params: GridParams,
-): Entity[] {
-  const {
-    x,
-    y,
-    z,
-    spacing = 1,
-    baseMass = params.mass ?? 1,
-    massStep = 0,
-  } = params;
+export function createRigidBodiesGrid(world: World, params: GridParams): Entity[] {
+  const { x, y, z, spacing = 1, baseMass = params.mass ?? 1, massStep = 0 } = params;
   const entities: Entity[] = [];
   for (let ix = 0; ix < x; ix++) {
     for (let iy = 0; iy < y; iy++) {

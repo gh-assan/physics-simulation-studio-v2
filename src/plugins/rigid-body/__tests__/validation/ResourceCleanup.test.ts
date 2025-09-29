@@ -18,10 +18,7 @@ import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { Position } from "@plugins/rigid-body/components/Position";
 import { Rotation } from "@plugins/rigid-body/components/Rotation";
 import { Velocity } from "@plugins/rigid-body/components/Velocity";
-import {
-  type RigidBodyTestHarness,
-  withRigidBodyHarness,
-} from "../../../../../test/helpers/rigidBodyDsl";
+import { type RigidBodyTestHarness, withRigidBodyHarness } from "../../../../../test/helpers/rigidBodyDsl";
 
 // Resource cleanup validator for memory and reference management
 class ResourceCleanupValidator {
@@ -41,12 +38,7 @@ class ResourceCleanupValidator {
   /**
    * Track references to objects that should be cleaned up
    */
-  public trackReference(
-    entity: any,
-    component?: any,
-    world?: any,
-    debugMessage?: string,
-  ): void {
+  public trackReference(entity: any, component?: any, world?: any, debugMessage?: string): void {
     this.trackedReferences.push({
       entity,
       component,
@@ -79,11 +71,9 @@ class ResourceCleanupValidator {
 
     return {
       entityCountBaseline: currentEntityCount === this.initialEntityCount,
-      eventListenerBaseline:
-        currentEventListenerCount === this.initialEventListenerCount,
+      eventListenerBaseline: currentEventListenerCount === this.initialEventListenerCount,
       entityCountDelta: currentEntityCount - this.initialEntityCount,
-      eventListenerDelta:
-        currentEventListenerCount - this.initialEventListenerCount,
+      eventListenerDelta: currentEventListenerCount - this.initialEventListenerCount,
     };
   }
 
@@ -122,17 +112,9 @@ class ResourceCleanupValidator {
     const entity = new Entity();
     (entity as any).id = id;
 
-    const position = new Position(
-      Math.random() * 100,
-      Math.random() * 100,
-      Math.random() * 100,
-    );
+    const position = new Position(Math.random() * 100, Math.random() * 100, Math.random() * 100);
     const rotation = new Rotation(0, 0, 0, 1);
-    const physicsBody = new PhysicsBody(
-      1.0 + Math.random(),
-      Math.random(),
-      Math.random(),
-    );
+    const physicsBody = new PhysicsBody(1.0 + Math.random(), Math.random(), Math.random());
     const velocity = new Velocity(Math.random(), Math.random(), Math.random());
     const forces = new ForcesQueue();
 
@@ -156,10 +138,7 @@ class ResourceCleanupValidator {
   /**
    * Validate adapter has cleaned up entity references
    */
-  public validateAdapterCleanup(
-    adapter: any,
-    removedEntityIds: string[],
-  ): boolean {
+  public validateAdapterCleanup(adapter: any, removedEntityIds: string[]): boolean {
     const activeBodies = adapter.consumeActiveBodies();
     const collisions = adapter.consumeCollisions();
 
@@ -172,10 +151,7 @@ class ResourceCleanupValidator {
 
     // Check that removed entities don't appear in collisions
     for (const collision of collisions) {
-      if (
-        removedEntityIds.includes(collision.aEntityId) ||
-        removedEntityIds.includes(collision.bEntityId)
-      ) {
+      if (removedEntityIds.includes(collision.aEntityId) || removedEntityIds.includes(collision.bEntityId)) {
         return false;
       }
     }
@@ -226,49 +202,45 @@ describe("Rigid Body Plugin - Resource Cleanup Validation", () => {
     });
 
     it("cleans up component references after entity removal", async () => {
-      await withRigidBodyHarness(
-        ({ world, eventBus, physicsSystem, adapter }) => {
-          // Create validator and establish baseline
-          const validator = new ResourceCleanupValidator();
-          validator.establishBaseline(world, eventBus);
+      await withRigidBodyHarness(({ world, eventBus, physicsSystem, adapter }) => {
+        // Create validator and establish baseline
+        const validator = new ResourceCleanupValidator();
+        validator.establishBaseline(world, eventBus);
 
-          const entities: Entity[] = [];
+        const entities: Entity[] = [];
 
-          // Create multiple entities with components
-          for (let i = 0; i < 5; i++) {
-            const entity = validator.createTestEntity(`cleanup-entity-${i}`);
-            entities.push(entity);
-          }
+        // Create multiple entities with components
+        for (let i = 0; i < 5; i++) {
+          const entity = validator.createTestEntity(`cleanup-entity-${i}`);
+          entities.push(entity);
+        }
 
-          (world.getEntities as jest.Mock).mockReturnValue(entities);
+        (world.getEntities as jest.Mock).mockReturnValue(entities);
 
-          // Run simulation to ensure components are used
-          for (let frame = 0; frame < 10; frame++) {
-            (physicsSystem as any).execute([], 16);
-          }
+        // Run simulation to ensure components are used
+        for (let frame = 0; frame < 10; frame++) {
+          (physicsSystem as any).execute([], 16);
+        }
 
-          // Remove all entities
-          const removedEntityIds = entities.map((e) => e.id);
-          entities.length = 0;
-          (world.getEntities as jest.Mock).mockReturnValue(entities);
+        // Remove all entities
+        const removedEntityIds = entities.map((e) => e.id);
+        entities.length = 0;
+        (world.getEntities as jest.Mock).mockReturnValue(entities);
 
-          // Validate adapter cleanup
-          expect(
-            validator.validateAdapterCleanup(adapter, removedEntityIds),
-          ).toBe(true);
+        // Validate adapter cleanup
+        expect(validator.validateAdapterCleanup(adapter, removedEntityIds)).toBe(true);
 
-          // Force garbage collection attempt
-          validator.forceGarbageCollection();
+        // Force garbage collection attempt
+        validator.forceGarbageCollection();
 
-          // Check if references were cleaned up
-          const gcResult = validator.checkGarbageCollection();
+        // Check if references were cleaned up
+        const gcResult = validator.checkGarbageCollection();
 
-          // Note: GC behavior is not deterministic, so we mainly verify the test framework works
-          expect(gcResult.collected + gcResult.remaining).toBeGreaterThan(0);
-          expect(typeof gcResult.collected).toBe("number");
-          expect(typeof gcResult.remaining).toBe("number");
-        },
-      );
+        // Note: GC behavior is not deterministic, so we mainly verify the test framework works
+        expect(gcResult.collected + gcResult.remaining).toBeGreaterThan(0);
+        expect(typeof gcResult.collected).toBe("number");
+        expect(typeof gcResult.remaining).toBe("number");
+      });
     });
   });
 
@@ -317,9 +289,7 @@ describe("Rigid Body Plugin - Resource Cleanup Validation", () => {
         ]);
 
         // Adapter should not reference removed entity
-        expect(validator.validateAdapterCleanup(adapter, [entity1.id])).toBe(
-          true,
-        );
+        expect(validator.validateAdapterCleanup(adapter, [entity1.id])).toBe(true);
 
         // Verify updated adapter state
         activeBodies = adapter.consumeActiveBodies();
@@ -349,19 +319,13 @@ describe("Rigid Body Plugin - Resource Cleanup Validation", () => {
         expect(collisions.length).toBe(2);
 
         // Remove entity1
-        expect(validator.validateAdapterCleanup(adapter, [entity1.id])).toBe(
-          false,
-        ); // Should find entity1 in collisions
+        expect(validator.validateAdapterCleanup(adapter, [entity1.id])).toBe(false); // Should find entity1 in collisions
 
         // Clean up collisions after entity removal
-        adapter.setCollisions([
-          { aEntityId: entity2.id, bEntityId: entity3.id, impulse: 3.0 },
-        ]);
+        adapter.setCollisions([{ aEntityId: entity2.id, bEntityId: entity3.id, impulse: 3.0 }]);
 
         // Now validation should pass
-        expect(validator.validateAdapterCleanup(adapter, [entity1.id])).toBe(
-          true,
-        );
+        expect(validator.validateAdapterCleanup(adapter, [entity1.id])).toBe(true);
 
         collisions = adapter.consumeCollisions();
         expect(collisions.length).toBe(1);
@@ -402,57 +366,51 @@ describe("Rigid Body Plugin - Resource Cleanup Validation", () => {
         (world.getEntities as jest.Mock).mockReturnValue(entities);
 
         // Validate no lingering force references
-        expect(validator.validateAdapterCleanup(adapter, [entity.id])).toBe(
-          true,
-        );
+        expect(validator.validateAdapterCleanup(adapter, [entity.id])).toBe(true);
       });
     });
   });
 
   describe("event listener cleanup", () => {
     it("handles entity removal without event listener leaks", async () => {
-      await withRigidBodyHarness(
-        ({ world, eventBus, physicsSystem, adapter }) => {
-          // Create validator and establish baseline
-          const validator = new ResourceCleanupValidator();
-          validator.establishBaseline(world, eventBus);
+      await withRigidBodyHarness(({ world, eventBus, physicsSystem, adapter }) => {
+        // Create validator and establish baseline
+        const validator = new ResourceCleanupValidator();
+        validator.establishBaseline(world, eventBus);
 
-          const entities: Entity[] = [];
+        const entities: Entity[] = [];
 
-          // Create entities and simulate event subscriptions
-          for (let i = 0; i < 3; i++) {
-            const entity = validator.createTestEntity(`event-entity-${i}`);
-            entities.push(entity);
+        // Create entities and simulate event subscriptions
+        for (let i = 0; i < 3; i++) {
+          const entity = validator.createTestEntity(`event-entity-${i}`);
+          entities.push(entity);
 
-            // Simulate event listener registration
-            const listener = jest.fn();
-            eventBus.subscribe("collision" as any, listener);
-          }
+          // Simulate event listener registration
+          const listener = jest.fn();
+          eventBus.subscribe("collision" as any, listener);
+        }
 
-          (world.getEntities as jest.Mock).mockReturnValue(entities);
+        (world.getEntities as jest.Mock).mockReturnValue(entities);
 
-          // Run simulation to generate events
-          for (let frame = 0; frame < 5; frame++) {
-            (physicsSystem as any).execute([], 16);
-          }
+        // Run simulation to generate events
+        for (let frame = 0; frame < 5; frame++) {
+          (physicsSystem as any).execute([], 16);
+        }
 
-          // Remove all entities
-          const removedIds = entities.map((e) => e.id);
-          entities.length = 0;
-          (world.getEntities as jest.Mock).mockReturnValue(entities);
+        // Remove all entities
+        const removedIds = entities.map((e) => e.id);
+        entities.length = 0;
+        (world.getEntities as jest.Mock).mockReturnValue(entities);
 
-          // Validate cleanup
-          expect(validator.validateAdapterCleanup(adapter, removedIds)).toBe(
-            true,
-          );
+        // Validate cleanup
+        expect(validator.validateAdapterCleanup(adapter, removedIds)).toBe(true);
 
-          // In a real implementation, we'd verify event listeners were cleaned up
-          // For now, we verify the system handles empty entity lists gracefully
-          expect(() => {
-            (physicsSystem as any).execute([], 16);
-          }).not.toThrow();
-        },
-      );
+        // In a real implementation, we'd verify event listeners were cleaned up
+        // For now, we verify the system handles empty entity lists gracefully
+        expect(() => {
+          (physicsSystem as any).execute([], 16);
+        }).not.toThrow();
+      });
     });
   });
 
@@ -471,9 +429,7 @@ describe("Rigid Body Plugin - Resource Cleanup Validation", () => {
 
           // Add entities
           for (let i = 0; i < entitiesPerCycle; i++) {
-            const entity = validator.createTestEntity(
-              `cycle-${cycle}-entity-${i}`,
-            );
+            const entity = validator.createTestEntity(`cycle-${cycle}-entity-${i}`);
             entities.push(entity);
           }
 
@@ -540,9 +496,7 @@ describe("Rigid Body Plugin - Resource Cleanup Validation", () => {
         }
 
         // Analyze performance data (main goal is ensuring no crashes during repeated operations)
-        const avgFrameTime =
-          performanceMeasurements.reduce((a, b) => a + b) /
-          performanceMeasurements.length;
+        const avgFrameTime = performanceMeasurements.reduce((a, b) => a + b) / performanceMeasurements.length;
         const maxFrameTime = Math.max(...performanceMeasurements);
         const minFrameTime = Math.min(...performanceMeasurements);
 
@@ -552,9 +506,7 @@ describe("Rigid Body Plugin - Resource Cleanup Validation", () => {
         expect(maxFrameTime).toBeGreaterThanOrEqual(minFrameTime);
 
         // Main validation: system remained stable throughout repeated operations
-        expect(
-          performanceMeasurements.every((time) => time > 0 && isFinite(time)),
-        ).toBe(true);
+        expect(performanceMeasurements.every((time) => time > 0 && isFinite(time))).toBe(true);
 
         // Validate final cleanup
         const finalResult = validator.validateBaseline(world, eventBus);
@@ -565,62 +517,56 @@ describe("Rigid Body Plugin - Resource Cleanup Validation", () => {
 
   describe("memory leak detection", () => {
     it("validates no persistent references after cleanup", async () => {
-      await withRigidBodyHarness(
-        ({ world, eventBus, physicsSystem, adapter }) => {
-          // Create validator and establish baseline
-          const validator = new ResourceCleanupValidator();
-          validator.establishBaseline(world, eventBus);
+      await withRigidBodyHarness(({ world, eventBus, physicsSystem, adapter }) => {
+        // Create validator and establish baseline
+        const validator = new ResourceCleanupValidator();
+        validator.establishBaseline(world, eventBus);
 
-          const entities: Entity[] = [];
+        const entities: Entity[] = [];
 
-          // Create entities with various component types
-          for (let i = 0; i < 20; i++) {
-            const entity = validator.createTestEntity(`memory-test-${i}`);
-            entities.push(entity);
+        // Create entities with various component types
+        for (let i = 0; i < 20; i++) {
+          const entity = validator.createTestEntity(`memory-test-${i}`);
+          entities.push(entity);
 
-            // Add additional forces to increase reference complexity
-            const forces = entity.getComponent(
-              ForcesQueue as any,
-            ) as ForcesQueue;
-            forces.addImpulse({
-              x: Math.random() * 10,
-              y: Math.random() * 10,
-              z: Math.random() * 10,
-            });
-          }
+          // Add additional forces to increase reference complexity
+          const forces = entity.getComponent(ForcesQueue as any) as ForcesQueue;
+          forces.addImpulse({
+            x: Math.random() * 10,
+            y: Math.random() * 10,
+            z: Math.random() * 10,
+          });
+        }
 
-          (world.getEntities as jest.Mock).mockReturnValue(entities);
+        (world.getEntities as jest.Mock).mockReturnValue(entities);
 
-          // Run extensive simulation
-          for (let frame = 0; frame < 50; frame++) {
-            (physicsSystem as any).execute([], 16);
-          }
+        // Run extensive simulation
+        for (let frame = 0; frame < 50; frame++) {
+          (physicsSystem as any).execute([], 16);
+        }
 
-          // Remove all entities
-          const allEntityIds = entities.map((e) => e.id);
-          entities.length = 0;
-          (world.getEntities as jest.Mock).mockReturnValue(entities);
+        // Remove all entities
+        const allEntityIds = entities.map((e) => e.id);
+        entities.length = 0;
+        (world.getEntities as jest.Mock).mockReturnValue(entities);
 
-          // Validate all references are cleaned up
-          expect(validator.validateAdapterCleanup(adapter, allEntityIds)).toBe(
-            true,
-          );
+        // Validate all references are cleaned up
+        expect(validator.validateAdapterCleanup(adapter, allEntityIds)).toBe(true);
 
-          // Force garbage collection multiple times
-          for (let i = 0; i < 3; i++) {
-            validator.forceGarbageCollection();
-          }
+        // Force garbage collection multiple times
+        for (let i = 0; i < 3; i++) {
+          validator.forceGarbageCollection();
+        }
 
-          // Check garbage collection results
-          const gcResult = validator.checkGarbageCollection();
-          expect(gcResult.collected + gcResult.remaining).toBeGreaterThan(0);
+        // Check garbage collection results
+        const gcResult = validator.checkGarbageCollection();
+        expect(gcResult.collected + gcResult.remaining).toBeGreaterThan(0);
 
-          // Validate baseline is restored
-          const baselineResult = validator.validateBaseline(world, eventBus);
-          expect(baselineResult.entityCountBaseline).toBe(true);
-          expect(baselineResult.entityCountDelta).toBe(0);
-        },
-      );
+        // Validate baseline is restored
+        const baselineResult = validator.validateBaseline(world, eventBus);
+        expect(baselineResult.entityCountBaseline).toBe(true);
+        expect(baselineResult.entityCountDelta).toBe(0);
+      });
     });
   });
 
@@ -663,10 +609,7 @@ describe("Rigid Body Plugin - Resource Cleanup Validation", () => {
         validator.establishBaseline(world, eventBus);
 
         // Add entities
-        const entities = [
-          validator.createTestEntity("baseline-1"),
-          validator.createTestEntity("baseline-2"),
-        ];
+        const entities = [validator.createTestEntity("baseline-1"), validator.createTestEntity("baseline-2")];
         (world.getEntities as jest.Mock).mockReturnValue(entities);
 
         // Should detect change from baseline

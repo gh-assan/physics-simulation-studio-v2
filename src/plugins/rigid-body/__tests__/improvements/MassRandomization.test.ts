@@ -8,9 +8,7 @@
 describe("Task17: Mass Randomization Determinism", () => {
   it("produces identical mass list for same seed", () => {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const {
-      generateDeterministicMasses,
-    } = require("../../improvements/massRandomizer");
+    const { generateDeterministicMasses } = require("../../improvements/massRandomizer");
     const a1 = generateDeterministicMasses({
       count: 5,
       seed: "seed-A",
@@ -27,9 +25,7 @@ describe("Task17: Mass Randomization Determinism", () => {
   });
 
   it("changes at least first value when seed differs", () => {
-    const {
-      generateDeterministicMasses,
-    } = require("../../improvements/massRandomizer");
+    const { generateDeterministicMasses } = require("../../improvements/massRandomizer");
     const a = generateDeterministicMasses({
       count: 5,
       seed: "seed-A",
@@ -46,9 +42,7 @@ describe("Task17: Mass Randomization Determinism", () => {
   });
 
   it("keeps all masses within inclusive range", () => {
-    const {
-      generateDeterministicMasses,
-    } = require("../../improvements/massRandomizer");
+    const { generateDeterministicMasses } = require("../../improvements/massRandomizer");
     const masses = generateDeterministicMasses({
       count: 20,
       seed: "range-seed",

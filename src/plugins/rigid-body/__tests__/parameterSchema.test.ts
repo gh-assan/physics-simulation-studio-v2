@@ -26,11 +26,7 @@ describe("Rigid Body Parameter Schema", () => {
     // shape kind selector
     expect(rigidBodyParameterSchema.shape).toBeDefined();
     expect(rigidBodyParameterSchema.shape.type).toBe("select");
-    expect(rigidBodyParameterSchema.shape.options).toEqual([
-      "cube",
-      "sphere",
-      "cylinder",
-    ]);
+    expect(rigidBodyParameterSchema.shape.options).toEqual(["cube", "sphere", "cylinder"]);
     expect(rigidBodyParameterSchema.shape.default).toBe("cube");
 
     // cube size triple
@@ -69,9 +65,7 @@ describe("Rigid Body Parameter Schema", () => {
     // initial velocity
     expect(rigidBodyParameterSchema.initialVelocity).toBeDefined();
     expect(rigidBodyParameterSchema.initialVelocity.type).toBe("string");
-    expect(
-      JSON.parse(rigidBodyParameterSchema.initialVelocity.default),
-    ).toEqual({ x: 0, y: 0, z: 0 });
+    expect(JSON.parse(rigidBodyParameterSchema.initialVelocity.default)).toEqual({ x: 0, y: 0, z: 0 });
 
     // spawn count
     expect(rigidBodyParameterSchema.spawnCount).toBeDefined();

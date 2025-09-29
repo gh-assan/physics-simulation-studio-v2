@@ -68,11 +68,7 @@ describe("RenderOrchestrator", () => {
   it("should register and unregister renderers", () => {
     renderOrchestrator.registerRenderer(mockRenderer);
     renderOrchestrator.update(mockPhysicsWorld, 0);
-    expect(mockRenderer.update).toHaveBeenCalledWith(
-      mockPhysicsWorld,
-      mockScene,
-      0,
-    );
+    expect(mockRenderer.update).toHaveBeenCalledWith(mockPhysicsWorld, mockScene, 0);
 
     renderOrchestrator.unregisterRenderer(mockRenderer);
     (mockRenderer.update as jest.Mock).mockClear();
@@ -98,15 +94,7 @@ describe("RenderOrchestrator", () => {
 
     renderOrchestrator.update(mockPhysicsWorld, deltaTime);
 
-    expect(mockRenderer1.update).toHaveBeenCalledWith(
-      mockPhysicsWorld,
-      mockScene,
-      deltaTime,
-    );
-    expect(mockRenderer2.update).toHaveBeenCalledWith(
-      mockPhysicsWorld,
-      mockScene,
-      deltaTime,
-    );
+    expect(mockRenderer1.update).toHaveBeenCalledWith(mockPhysicsWorld, mockScene, deltaTime);
+    expect(mockRenderer2.update).toHaveBeenCalledWith(mockPhysicsWorld, mockScene, deltaTime);
   });
 });

@@ -28,13 +28,7 @@ describe("Architecture: any-cast usage guard", () => {
     const occurrences: string[] = [];
     lines.forEach((line, idx) => {
       if (line.includes(" as any") || line.includes("(THREE as any)")) {
-        occurrences.push(
-          path.basename(filePath) +
-            ":" +
-            (idx + 1).toString().padStart(4, "0") +
-            " " +
-            line.trim(),
-        );
+        occurrences.push(path.basename(filePath) + ":" + (idx + 1).toString().padStart(4, "0") + " " + line.trim());
       }
     });
     return occurrences;
@@ -71,9 +65,7 @@ describe("Architecture: any-cast usage guard", () => {
     if (unexpected.length) {
       const report = unexpected.join("\n");
       throw new Error(
-        "Found disallowed any-cast usage in core files:\n" +
-          report +
-          "\n\nIf a cast is temporarily necessary, add a narrowly-scoped allowlist entry with rationale, then refactor it away.",
+        "Found disallowed any-cast usage in core files:\n" + report + "\n\nIf a cast is temporarily necessary, add a narrowly-scoped allowlist entry with rationale, then refactor it away."
       );
     }
   });

@@ -4,6 +4,7 @@ import { getLogger } from "@core/SharedLogger";
 import { World } from "@core/World";
 import RAPIER from "@dimforge/rapier3d-compat";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
+import { PhysicsCreationParamsBase } from "@interfaces/PhysicsCreationParams";
 import { PhysicsBody } from "./components/PhysicsBody";
 import { Position } from "./components/Position";
 import { Rotation } from "./components/Rotation";
@@ -35,21 +36,7 @@ export class RigidBodyCreationService implements IEntityCreationService {
   supports(kind: string): boolean {
     return ["cube", "sphere", "cylinder"].includes(kind);
   }
-  createPhysicsObject(params: {
-    shape: "cube" | "sphere" | "cylinder";
-    size?: { x: number; y: number; z: number };
-    radius?: number;
-    height?: number;
-    spawnCount?: number;
-    mass: number;
-    friction: number;
-    restitution: number;
-    linearDamping?: number;
-    angularDamping?: number;
-    position: { x: number; y: number; z: number };
-    rotation: { x: number; y: number; z: number; w: number };
-    world: World;
-  }): Entity {
+  createPhysicsObject(params: PhysicsCreationParamsBase): Entity {
     const count =
       params.spawnCount === null || params.spawnCount === undefined
         ? 1

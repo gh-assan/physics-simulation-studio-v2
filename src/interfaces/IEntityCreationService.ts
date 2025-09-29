@@ -1,5 +1,5 @@
 import { Entity } from "@core/Entity";
-import { World } from "@core/World";
+import { PhysicsCreationParamsBase } from "./PhysicsCreationParams";
 
 /**
  * IEntityCreationService
@@ -17,14 +17,5 @@ export interface IEntityCreationService {
    * Create a physics-enabled entity.
    * (We keep params intentionally generic so UI/studio layers don't import component classes.)
    */
-  createPhysicsObject(params: {
-    shape: "cube" | "sphere" | "cylinder";
-    size?: any; // size interpretation is delegated to plugin implementation
-    mass: number;
-    friction: number;
-    restitution: number;
-    position: { x: number; y: number; z: number };
-    rotation: { x: number; y: number; z: number; w: number };
-    world: World;
-  }): Entity;
+  createPhysicsObject(params: PhysicsCreationParamsBase): Entity;
 }

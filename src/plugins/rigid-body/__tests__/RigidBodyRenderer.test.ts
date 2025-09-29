@@ -111,4 +111,41 @@ describe("RigidBodyRenderer", () => {
     rigidBodyRenderer.dispose();
     expect(clearSpy).toHaveBeenCalledTimes(1);
   });
+
+  // Mixed shapes regression (merged from separate file to reduce duplication baseline growth)
+  it("renders cube, sphere, cube geometries in order with one mesh per entity", () => {
+    const cube1 = new Entity();
+    cube1.addComponent(new Position(0, 0, 0));
+    cube1.addComponent(new Rotation(0, 0, 0, 1));
+    // implicit cube (no Shape component)
+
+    const sphere = new Entity();
+    sphere.addComponent(new Position(1, 0, 0));
+    sphere.addComponent(new Rotation(0, 0, 0, 1));
+    sphere.addComponent(new Shape("sphere", { radius: 0.5 }));
+
+    const cube2 = new Entity();
+    cube2.addComponent(new Position(2, 0, 0));
+    cube2.addComponent(new Rotation(0, 0, 0, 1));
+
+    world.getEntities.mockReturnValue([cube1, sphere, cube2]);
+
+    rigidBodyRenderer.update(mockRapierWorld, mockThreeScene, 16);
+
+    expect(graphicsManager.addMesh).toHaveBeenCalledTimes(3);
+    const calls = (graphicsManager.addMesh as jest.Mock).mock.calls;
+    expect(calls[0][0]).toBe(cube1.id);
+    expect(calls[0][3]).toBe("cube");
+    expect(calls[1][0]).toBe(sphere.id);
+    expect(calls[1][3]).toBe("sphere");
+    expect(calls[2][0]).toBe(cube2.id);
+    expect(calls[2][3]).toBe("cube");
+
+    // Second update should not create duplicates
+    rigidBodyRenderer.update(mockRapierWorld, mockThreeScene, 16);
+    expect(graphicsManager.addMesh).toHaveBeenCalledTimes(3);
+    expect(
+      (graphicsManager.updateMesh as jest.Mock).mock.calls.length,
+    ).toBeGreaterThan(0);
+  });
 });

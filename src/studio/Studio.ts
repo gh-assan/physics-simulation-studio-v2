@@ -70,8 +70,13 @@ export class Studio implements IStudio {
     this.eventBus = new ApplicationEventBus();
     this.graphics = graphicsManager;
     this.physics = new PhysicsEngine(this.logger);
-    this.ui = new UIManager();
     this.world = new World();
+    this.ui = new UIManager();
+    try {
+      this.ui.setWorld(this.world);
+    } catch {
+      /* ignore */
+    }
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);
     this.visibilityOrchestrator = new VisibilityOrchestrator(
       this.graphics,
@@ -142,6 +147,24 @@ export class Studio implements IStudio {
       }
     } catch {
       /* ignore service wiring errors */
+    }
+
+    // Generic plugin parameter schema UI (Task23 integration) - only first active plugin for now
+    try {
+      const plugins = this.pluginRegistry.getPlugins();
+      const first = plugins[0];
+      const schema = first?.getParameterSchema?.();
+      if (schema) {
+        this.ui.setupPluginParameters("active", schema, (_state) => {
+          // Future: could emit event for parameter changes
+        });
+        this.logger.info("Studio: Plugin parameter panel initialized.");
+      }
+    } catch (e) {
+      this.logger.warn?.(
+        "Studio: Failed to initialize plugin parameter panel",
+        e,
+      );
     }
 
     // Setup UI (DOM buttons will dispatch custom events rather than using global any-cast hooks)

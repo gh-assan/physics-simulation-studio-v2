@@ -36,6 +36,9 @@ export class Studio implements IStudio {
   public readonly visibilityOrchestrator: VisibilityOrchestrator;
   public readonly logger: ILogger; // Declare the logger
 
+  // Exposed composite entity creation service (Task23 test expectation). Assigned during start() once plugins register.
+  public entityCreation?: CompositeEntityCreationService;
+
   // PluginRegistry will be initialized after physics engine
   private _pluginRegistry: PluginRegistry | null = null;
 
@@ -140,6 +143,7 @@ export class Studio implements IStudio {
       const services = this.pluginRegistry.getEntityCreationServices();
       if (services.length > 0) {
         const composite = new CompositeEntityCreationService(services);
+        this.entityCreation = composite; // Maintain direct reference for internal/tests
         this.ui.setEntityCreationService(composite);
         this.logger.info(
           `Studio: Bound composite entity creation service with ${services.length} providers.`,

@@ -1,5 +1,4 @@
 import { Studio } from "@studio/Studio";
-import * as THREE from "three";
 
 // Task23: UI-driven spawn verification (RED phase)
 // Intention: Selecting sphere in plugin parameter panel then triggering spawn produces

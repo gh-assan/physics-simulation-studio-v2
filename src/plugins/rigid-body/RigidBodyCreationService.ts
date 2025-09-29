@@ -1,7 +1,6 @@
 import { Entity } from "@core/Entity";
 import { PhysicsEngine } from "@core/PhysicsEngine";
 import { getLogger } from "@core/SharedLogger";
-import { World } from "@core/World";
 import RAPIER from "@dimforge/rapier3d-compat";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { PhysicsCreationParamsBase } from "@interfaces/PhysicsCreationParams";

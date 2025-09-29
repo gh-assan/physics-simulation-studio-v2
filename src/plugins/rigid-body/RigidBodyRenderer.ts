@@ -40,7 +40,7 @@ export class RigidBodyRenderer implements IRenderer {
       if (!position || !rotation) continue;
       if ((entity as any).__rbGround) continue;
       // Determine geometry type from Shape (defaults to cube for backward compatibility)
-      const geometryType = resolveGeometryType(shape);
+      const geometryType: "cube" | "sphere" = resolveGeometryType(shape);
       this.graphicsManager.addMesh(
         entity.id,
         { x: position.x, y: position.y, z: position.z },
@@ -122,7 +122,7 @@ export class RigidBodyRenderer implements IRenderer {
       if (!this.created.has(entity.id)) {
         // Guard: ensure addMesh only runs once per id
         const shape = entity.getComponent?.(Shape as any) as Shape | undefined;
-        const geometryType = resolveGeometryType(shape);
+        const geometryType: "cube" | "sphere" = resolveGeometryType(shape);
         this.graphicsManager.addMesh(
           entity.id,
           { x: position.x, y: position.y, z: position.z },

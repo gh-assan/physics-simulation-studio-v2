@@ -10,11 +10,12 @@
     "moduleResolution": "node",
     "baseUrl": ".",
     "paths": {
-      "@core/*": ["src/core/*"],
-      "@plugins/*": ["src/plugins/*"],
-  "@interfaces/*": ["src/interfaces/*"],
-  "@studio/*": ["src/studio/*"],
-  "@infrastructure/*": ["src/infrastructure/*"]
+    "@core/*": ["src/core/*"],
+    "@plugins/*": ["src/plugins/*"],
+    "@interfaces/*": ["src/interfaces/*"],
+    "@studio/*": ["src/studio/*"],
+    "@infrastructure/*": ["src/infrastructure/*"],
+    "@test/*": ["test/*"]
     },
     "outDir": "dist"
   },

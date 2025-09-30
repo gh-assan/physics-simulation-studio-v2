@@ -139,11 +139,12 @@ export class Studio implements IStudio {
     // Wire first available entity creation service into UIManager
     try {
       const services = this.pluginRegistry.getEntityCreationServices();
-      if (services.length > 0) {
+      if (services && services.length > 0) {
+        // Always use composite (it now fans out createFromUIState). Keeps behavior uniform.
         const composite = new CompositeEntityCreationService(services);
-        this.entityCreation = composite; // Maintain direct reference for internal/tests
+        this.entityCreation = composite;
         this.ui.setEntityCreationService(composite);
-        this.logger.info(`Studio: Bound composite entity creation service with ${services.length} providers.`);
+        this.logger.info(`Studio: Bound composite entity creation service (${services.length} provider(s)).`);
       }
     } catch {
       /* ignore service wiring errors */

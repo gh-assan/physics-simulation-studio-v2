@@ -162,42 +162,18 @@ export class UIManager implements IUIManager {
   private spawnFromCurrentState(): void {
     const state = this.pluginParameterState || {};
     if (!this.creationService) return;
-    // Delegation path (preferred): plugin service owns parameter interpretation & branching
-    if (this.worldRef && "createFromUIState" in this.creationService) {
-      const delegateFn = (this.creationService as unknown as { createFromUIState?: (s: Record<string, any>, w: World) => void }).createFromUIState;
-      if (typeof delegateFn === "function") {
+    // Delegation path (now mandatory): plugin service owns parameter interpretation & branching.
+    if (this.worldRef && (this.creationService as unknown as { createFromUIState?: (s: Record<string, any>, w: World) => void }).createFromUIState) {
+      const creationSvc = this.creationService as unknown as { createFromUIState?: (s: Record<string, any>, w: World) => void };
+      if (typeof creationSvc.createFromUIState === "function") {
         try {
-          delegateFn(state, this.worldRef);
-          return; // Delegated path successful
-        } catch {
-          /* fall back to legacy */
+          creationSvc.createFromUIState(state, this.worldRef);
+        } catch (e) {
+          if (typeof console !== "undefined") {
+            console.warn?.("UIManager.spawnFromCurrentState: plugin createFromUIState threw", e);
+          }
         }
       }
-    }
-    // Legacy fallback (will be removed when all plugins implement createFromUIState)
-    if (!this.worldRef) return;
-    try {
-      const shape = state.shape || "cube";
-      const count = Math.min(Math.max(1, state.spawnCount || 1), 500);
-      for (let i = 0; i < count; i++) {
-        const base = {
-          position: { x: 0, y: 3 + i * 1.2, z: 0 },
-          rotation: { x: 0, y: 0, z: 0, w: 1 },
-          mass: state.mass ?? 1,
-          friction: state.friction ?? 0.5,
-          restitution: state.restitution ?? 0.1,
-          world: this.worldRef,
-        };
-        if (shape === "sphere") {
-          this.creationService.createPhysicsObject({ shape, radius: state.radius ?? 0.5, ...base });
-        } else if (shape === "cylinder") {
-          this.creationService.createPhysicsObject({ shape, radius: state.radius ?? 0.5, height: state.height ?? 1, ...base });
-        } else {
-          this.creationService.createPhysicsObject({ shape, ...base });
-        }
-      }
-    } catch {
-      /* ignore legacy fallback errors */
     }
   }
 

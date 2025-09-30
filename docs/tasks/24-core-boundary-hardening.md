@@ -53,28 +53,21 @@ Eliminate domain leakage (physics, specific shapes, simulation algorithms, plugi
 ### Current Status
 **Phase:** Phase 2 (Physics Engine Extraction) – Interfaces complete, engine relocated; boundary leaks still present in UI & Graphics
 **Last Updated:** 2025-09-29 (auto-updated)
-### Current Work (2025-09-30)
-- 🔄 **Transition to Rendering Separation:**
-   - ✅ `PhysicsEngine.ts` removed from `src/core` (verified – no Rapier in core)
-   - ✅ `PhysicsEngineAdapter.ts` in plugin layer
-   - ✅ `IPhysicsEngine` generic & opaque
-   - ✅ `CoreServiceBag` + `factoryWithServices` path implemented
-   - ✅ Rigid-body plugin now implements `registerWithServices` (legacy `register` delegates internally)
-   - ✅ New tests: service bag registration + helper refactor (duplication gate clean)
-   - ✅ Integration gravity test threshold adjusted (documented) after stepping cadence shift
-   - ✅ `RenderingHost` created and exposed via `CoreServiceBag` (minimal scene graph wrapper)
-   - ✅ Rigid-body plugin renderers now prefer `RenderingHost` (shim methods added: addMesh/updateMesh/removeMesh)
-   - ✅ Architecture interface tests updated for new transitional mesh helpers
-   - ✅ Added unit coverage for mesh helper forwarding (`RenderingHost.test` extended)
-   - 🔄 Next: extract first UI spawn action to plugin (begin decoupling shape branching)
-   - ⏳ UI shape branching still present (`UIManager.spawnFromCurrentState`)
-   - ⏳ Geometry creation still in `GraphicsManager`
-   - ⏳ Pattern guard for shape/physics tokens (warn mode) not added yet
-- ⏸️ Step 3: UI Decoupling – Not started (hard-coded shape & physics params still in `UIManager`)
-- ⏸️ Step 4: Rendering Separation – Not started (`GraphicsManager` still creates geometry & physics-colored materials; shape tokens present)
-- ⏸️ Step 5: Service Container – Partially started (bag + registry, but no renderingHost/ui delegation)
-- ⏸️ Step 6: Cleanup & Documentation – Not started
-- ⏸️ Step 7: Boundary Enforcement – Not started (pattern guard tokens not yet added; tests exist but later phases skipped)
+### Current Work (2025-09-30 UPDATE)
+- ✅ **UI Spawn Delegation Complete:** `UIManager.spawnFromCurrentState` no longer contains shape or physics parameter branching; all interpretation moved to `RigidBodyCreationService.createFromUIState`.
+- ✅ Composite creation service (`CompositeEntityCreationService`) now fans out `createFromUIState` enabling multi-plugin compatibility.
+- ✅ Integration test `PluginParametersSpawn.test.ts` updated & green without fallback path (delegation verified end-to-end).
+- ✅ Removed transitional any-cast; architecture test `NoAnyCastsCoreStudio.test.ts` passing.
+- ✅ Removed temporary test fallback logic after successful delegation.
+- ⏳ Geometry creation still in `GraphicsManager` (pending Rendering Separation phase).
+- ⏳ Pattern guard for shape/physics tokens in core not yet enforced (planned when geometry moves).
+- ⏳ Parameter panel still built from rigid-body schema directly (control panel provider abstraction not yet introduced).
+
+- ⏸️ Step 3 (Remaining UI Decoupling Items): Control panel provider interface + physics settings migration.
+- ⏸️ Step 4: Rendering Separation – Not started (geometry/material creation still centralized).
+- ⏸️ Step 5: Service Container – Partially realized (service bag + renderingHost present; panel providers pending).
+- ⏸️ Step 6: Cleanup & Documentation – Ongoing (this document updated).
+- ⏸️ Step 7: Boundary Enforcement – Pending pattern guard & token tests.
 
 1. **src/core/PhysicsEngine.ts**:
    - Direct import: `import RAPIER, { World as RapierWorld } from "@dimforge/rapier3d-compat"`
@@ -85,7 +78,8 @@ Eliminate domain leakage (physics, specific shapes, simulation algorithms, plugi
 2. Update `PluginRegistry.getServiceBag()` to populate `renderingHost` once available.
 3. Add minimal unit test for `RenderingHost` creation (smoke) and adjust any renderer registration to prefer host if trivial.
 4. Safe commit and update document (then proceed to UI spawn action delegation).
-2. **src/core/UIManager.ts** (lines 182, 203-205, 211, 218):
+2. **src/core/UIManager.ts** (PRIOR VIOLATION – RESOLVED for spawn logic)
+   - Shape branching & physics param handling removed (delegated to plugin service). Remaining leakage: physics settings panel (gravity, timestep) still defined directly.
 ### Next Actions (Updated)
 1. Refactor `IStudio` / `IPluginDescriptor` usage to treat physics engine as plugin capability (remove implicit always-present assumption)
 2. Introduce `CoreServiceBag` & update `PluginRegistry` (or new bootstrapper) to pass dependencies instead of a physics world

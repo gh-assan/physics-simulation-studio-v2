@@ -141,4 +141,48 @@ export class RigidBodyCreationService implements IEntityCreationService {
     }
     return first!;
   }
+
+  /**
+   * Task24: UI decoupling – interpret raw parameter panel state and perform shape-specific creation.
+   * Mirrors prior logic from UIManager.spawnFromCurrentState (shape branching, count loop, parameter parsing).
+   */
+  createFromUIState(state: Record<string, any>, world: import("@core/World").World): void {
+    try {
+      const shape = state.shape || "cube";
+      // Parse size JSON if available
+      let size: any = undefined;
+      if (typeof state.size === "string") {
+        try {
+          size = JSON.parse(state.size);
+        } catch {
+          /* ignore size parse */
+        }
+      }
+      // (Potential future) parse initialVelocity; currently ignored here to avoid unused branches
+      const count = Math.min(Math.max(1, state.spawnCount || 1), 500);
+      for (let i = 0; i < count; i++) {
+        const common = {
+          mass: state.mass ?? 1,
+          friction: state.friction ?? 0.5,
+          restitution: state.restitution ?? 0.1,
+          position: { x: 0, y: 3 + i * 1.2, z: 0 },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
+          world,
+          linearDamping: state.linearDamping,
+          angularDamping: state.angularDamping,
+          spawnCount: 1,
+          size,
+        } as any;
+        if (shape === "sphere") {
+          this.createPhysicsObject({ shape, radius: state.radius ?? 0.5, ...common });
+        } else if (shape === "cylinder") {
+          this.createPhysicsObject({ shape, radius: state.radius ?? 0.5, height: state.height ?? 1, ...common });
+        } else {
+          this.createPhysicsObject({ shape, ...common });
+        }
+      }
+    } catch {
+      /* swallow UI-derived spawn errors */
+    }
+  }
 }

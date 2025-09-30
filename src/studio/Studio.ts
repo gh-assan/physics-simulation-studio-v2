@@ -59,6 +59,8 @@ export class Studio implements IStudio {
   // Drag state now handled by InteractionSystem
 
   private performanceStatsIntervalMs: number;
+  // When true, core will skip legacy physics settings panel (plugin-provided group supersedes it)
+  private __externalPhysicsSettings = false;
 
   constructor(
     physicsEngine?: IPhysicsEngine,
@@ -76,7 +78,7 @@ export class Studio implements IStudio {
     try {
       this.ui.setWorld(this.world);
     } catch {
-      /* ignore */
+      /* ignore group inspection */
     }
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);
     this.visibilityOrchestrator = new VisibilityOrchestrator(this.graphics, this.ui);
@@ -139,30 +141,67 @@ export class Studio implements IStudio {
     // Wire first available entity creation service into UIManager
     try {
       const services = this.pluginRegistry.getEntityCreationServices();
-      if (services.length > 0) {
+      if (services && services.length > 0) {
+        // Always use composite (it now fans out createFromUIState). Keeps behavior uniform.
         const composite = new CompositeEntityCreationService(services);
-        this.entityCreation = composite; // Maintain direct reference for internal/tests
+        this.entityCreation = composite;
         this.ui.setEntityCreationService(composite);
-        this.logger.info(`Studio: Bound composite entity creation service with ${services.length} providers.`);
+        this.logger.info(`Studio: Bound composite entity creation service (${services.length} provider(s)).`);
       }
     } catch {
       /* ignore service wiring errors */
     }
 
-    // Generic plugin parameter schema UI (Task23 integration) - only first active plugin for now
+    // Detect control panel providers (incremental UI decoupling). If at least one provider is found we skip
+    // the legacy single schema panel to prevent duplicate parameter + spawn controls.
+    // Internal marker retained for potential future conditional fallback logic. Prefixed with underscore to satisfy
+    // noUnusedVariables rule while documenting intent.
+    let _providerRegistered = false; // intentionally unused (future hook)
+    // Control panel provider (incremental UI decoupling). If plugin exposes getControlPanelProvider(), consume it.
     try {
       const plugins = this.pluginRegistry.getPlugins();
-      const first = plugins[0];
-      const schema = first?.getParameterSchema?.();
-      if (schema) {
-        this.ui.setupPluginParameters("active", schema, (_state) => {
-          // Future: could emit event for parameter changes
-        });
-        this.logger.info("Studio: Plugin parameter panel initialized.");
+      for (const p of plugins) {
+        // Structural detection without any-cast by probing property then binding function
+        const candidate: unknown = (p as unknown as Record<string, unknown>)["getControlPanelProvider"]; // property access only
+        if (typeof candidate === "function") {
+          let provider: unknown;
+          try {
+            provider = (candidate as () => unknown).call(p);
+          } catch {
+            provider = undefined;
+          }
+          const hasGroups = (obj: unknown): obj is { getParameterGroups: () => any[] } => {
+            return !!obj && typeof (obj as { getParameterGroups?: unknown }).getParameterGroups === "function";
+          };
+          if (hasGroups(provider)) {
+            // UIManager expects IControlPanelProvider shape; methods are structurally present.
+            this.ui.setupControlPanels(provider as unknown as import("@interfaces/IControlPanelProvider").IControlPanelProvider);
+            this.logger.info(`Studio: Control panel provider registered from plugin '${p.getName?.()}'`);
+            _providerRegistered = true; // retained for potential future use (e.g., conditional legacy fallback)
+            try {
+              // Structural access without any-cast: provider already passed hasGroups() so getParameterGroups exists
+              const groupsProvider = provider as { getParameterGroups: () => any[] };
+              const groups = groupsProvider.getParameterGroups();
+              // Detect new physicsSettings group id (Task24 migration)
+              if (groups.some((g: any) => g.id === "physicsSettings")) {
+                this.__externalPhysicsSettings = true;
+                try {
+                  this.ui.removeLegacyPhysicsPanel?.();
+                } catch {
+                  /* ignore panel removal errors */
+                }
+              }
+            } catch {
+              /* ignore group inspection */
+            }
+          }
+        }
       }
     } catch (e) {
-      this.logger.warn?.("Studio: Failed to initialize plugin parameter panel", e);
+      this.logger.warn?.("Studio: Control panel provider setup failed", e);
     }
+
+    // Legacy plugin parameter panel removed (Task24 final migration). Provider required going forward.
 
     // Setup UI (DOM buttons will dispatch custom events rather than using global any-cast hooks)
     this.setupUI();
@@ -341,24 +380,21 @@ export class Studio implements IStudio {
       resetScene: () => this.resetScene(),
     });
 
-    // Physics settings UI
-    this.ui.setupPhysicsSettings({
-      getGravity: () => this.physics.getGravity(),
-      setGravity: (g) => {
-        this.physics.setGravity(g);
-        this.eventBus.publish("physics-settings-changed", { gravity: g });
-      },
-      getTimestep: () => this.physics.getTimestep(),
-      setTimestep: (dt) => {
-        this.physics.setTimestep(dt);
-        this.eventBus.publish("physics-settings-changed", { timestep: dt });
-      },
-    });
-
-    // Demo scenes UI
-    this.ui.setupDemoScenes({
-      buildScene: (scene, p) => this.buildScene(scene, p),
-    });
+    // Physics settings UI (skip if plugin now supplies physicsSettings group)
+    if (!this.__externalPhysicsSettings) {
+      this.ui.setupPhysicsSettings({
+        getGravity: () => this.physics.getGravity(),
+        setGravity: (g) => {
+          this.physics.setGravity(g);
+          this.eventBus.publish("physics-settings-changed", { gravity: g });
+        },
+        getTimestep: () => this.physics.getTimestep(),
+        setTimestep: (dt) => {
+          this.physics.setTimestep(dt);
+          this.eventBus.publish("physics-settings-changed", { timestep: dt });
+        },
+      });
+    }
   }
 
   // Enhanced application loop methods

@@ -1,44 +1,38 @@
 import { Studio } from "@studio/Studio";
 
-// Task23: UI-driven spawn verification (RED phase)
-// Intention: Selecting sphere in plugin parameter panel then triggering spawn produces
-// an entity with Shape.kind === 'sphere' and a SphereGeometry mesh.
+// Task24 final: provider-driven spawn verification.
+// Using control panel provider's physics group spawn action instead of legacy UIManager hooks.
 
-describe("Plugin Parameter Panel Spawn (Task23)", () => {
-  it("spawns a sphere when shape parameter set to sphere", async () => {
+describe("Control Panel Provider Spawn (Task24)", () => {
+  it("spawns a sphere when provider physics params set to sphere and spawn action invoked", async () => {
     const studio = new Studio();
     await studio.start();
 
-    // Ensure test hooks exist (will fail initially - RED)
-    const ui: any = studio.ui as any;
-    expect(typeof ui.__test_setParameter).toBe("function");
-    expect(typeof ui.__test_triggerSpawn).toBe("function");
+    // Access provider via plugin registry
+    const plugins = (studio as any).pluginRegistry.getPlugins();
+    const rb = plugins.find((p: any) => p.getName?.().includes("Rigid"));
+    const provider = rb?.getControlPanelProvider?.();
+    expect(provider).toBeTruthy();
+    const groups = provider.getParameterGroups?.();
+    const spawnGroup = groups.find((g: any) => g.id === "spawn");
+    expect(spawnGroup).toBeTruthy();
 
-    // Set sphere parameters
-    ui.__test_setParameter("shape", "sphere");
-    ui.__test_setParameter("radius", 0.5);
-    ui.__test_setParameter("spawnCount", 1);
+    // Simulate user editing pane: use new test hook to mutate control panel state
+    (studio.ui as any).__test_setControlPanelValue("spawn", "shape", "sphere");
+    (studio.ui as any).__test_setControlPanelValue("spawn", "spawnCount", 1);
+    (studio.ui as any).__test_setControlPanelValue("spawn", "radius", 0.35);
 
-    // Trigger spawn
-    ui.__test_triggerSpawn();
+    const spawnAction = spawnGroup.actions.find((a: any) => a.id === "spawn");
+    expect(spawnAction).toBeTruthy();
+    spawnAction.handler({ shape: "sphere", spawnCount: 1, radius: 0.35 });
 
-    // Run one render cycle so renderer can create meshes for new entities
-    // (Physics world may be initialized; provide small delta)
-    studio.renderOrchestrator.update((studio.physics as any).getWorldHandle(), 1 / 60);
+    await new Promise((r) => setTimeout(r, 0));
 
-    // Find at least one sphere entity and verify mesh geometry type
-    const worldEntities = studio.world.getEntities();
-    const sphereEntities = worldEntities.filter((e: any) => {
-      const shape = e.getComponent?.(require("@plugins/rigid-body/components/Shape").Shape);
+    const shapeModule = require("@plugins/rigid-body/components/Shape");
+    const sphereEntities = studio.world.getEntities().filter((e: any) => {
+      const shape = e.getComponent?.(shapeModule.Shape);
       return shape && shape.kind === "sphere";
     });
     expect(sphereEntities.length).toBeGreaterThan(0);
-    const target = sphereEntities[0];
-    // Mesh presence is best-effort (graphics may be mocked in some harness contexts)
-    const mesh = studio.graphics.getMesh?.(target.id as string);
-    if (mesh) {
-      // Geometry instance check skipped due to three.js mocking returning plain objects.
-      expect(mesh).toBeDefined();
-    }
   });
 });

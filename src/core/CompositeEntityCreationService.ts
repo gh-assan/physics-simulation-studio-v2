@@ -36,6 +36,22 @@ export class CompositeEntityCreationService implements IEntityCreationService {
   }
 
   /**
+   * Task24: UI decoupling support – delegate UI state based creation to all underlying services
+   * that implement createFromUIState. Services decide internally if state is relevant.
+   */
+  createFromUIState(state: Record<string, any>, world: import("./World").World): void {
+    for (const svc of this.services) {
+      if ("createFromUIState" in svc && typeof (svc as any).createFromUIState === "function") {
+        try {
+          (svc as { createFromUIState: (s: Record<string, any>, w: import("./World").World) => void }).createFromUIState(state, world);
+        } catch {
+          /* ignore individual service failure */
+        }
+      }
+    }
+  }
+
+  /**
    * Backwards compatibility accessor used by certain integration tests that expect
    * a single service-like object exposing createPhysicsObject directly on the composite.
    * Prefer calling createPhysicsObject() on the composite itself.

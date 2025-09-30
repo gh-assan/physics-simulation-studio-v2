@@ -43,7 +43,6 @@ jest.mock("@core/UIManager", () => ({
     setupApplicationSettings: jest.fn(),
     setupSimulationControls: jest.fn(),
     setupPhysicsSettings: jest.fn(),
-    setupDemoScenes: jest.fn(),
     updatePausedState: jest.fn(),
   })),
 }));

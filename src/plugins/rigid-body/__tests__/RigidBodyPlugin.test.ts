@@ -1,9 +1,5 @@
 import { World as ECSWorld } from "@core/World";
-import { IApplicationEventBus, IStudioEventMap } from "@interfaces/IApplicationEventBus";
-import { IGraphicsManager } from "@interfaces/IGraphicsManager";
-import { ILogger } from "@interfaces/ILogger";
 import { IStudio } from "@interfaces/IStudio";
-import { IUIManager } from "@interfaces/IUIManager";
 import { RigidBodyPlugin } from "@plugins/rigid-body/index";
 import { rigidBodyParameterSchema } from "@plugins/rigid-body/parameterSchema";
 import { ForceApplicationSystem } from "@plugins/rigid-body/systems/ForceApplicationSystem";
@@ -12,6 +8,7 @@ import { MetricsSamplerSystem } from "@plugins/rigid-body/systems/MetricsSampler
 import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 import { RigidBodyDebugSystem } from "@plugins/rigid-body/systems/RigidBodyDebugSystem";
 import { PhysicsEngineAdapter } from "../PhysicsEngineAdapter";
+import { createLogger, createMockPhysicsEngine, createMockWorld, createStudioStub } from "./helpers/testUtils";
 
 describe("RigidBodyPlugin", () => {
   let plugin: RigidBodyPlugin;
@@ -20,34 +17,10 @@ describe("RigidBodyPlugin", () => {
   let mockStudioContext: jest.Mocked<IStudio>;
 
   beforeEach(() => {
-    mockECSWorld = {
-      addSystem: jest.fn(),
-      getEntities: jest.fn().mockReturnValue([]),
-      addEntity: jest.fn(),
-      getSystems: jest.fn().mockReturnValue([]),
-      run: jest.fn(),
-    } as unknown as jest.Mocked<ECSWorld>;
-
-    mockPhysicsEngine = {
-      step: jest.fn(),
-      getWorld: jest.fn(),
-    } as unknown as jest.Mocked<PhysicsEngineAdapter>;
-
-    const eventBusStub: any = {
-      publish: jest.fn(),
-      subscribe: jest.fn(),
-      unsubscribe: jest.fn(),
-      getDiagnostics: jest.fn().mockReturnValue({ subscribers: {} }),
-    };
-
-    mockStudioContext = {
-      eventBus: eventBusStub as jest.Mocked<IApplicationEventBus<IStudioEventMap>>,
-      graphics: {} as jest.Mocked<IGraphicsManager>,
-      physics: mockPhysicsEngine,
-      ui: {} as jest.Mocked<IUIManager>,
-      logger: {} as jest.Mocked<ILogger>,
-      world: mockECSWorld, // Add the ECS world to the context
-    } as jest.Mocked<IStudio>;
+    mockECSWorld = createMockWorld();
+    mockPhysicsEngine = createMockPhysicsEngine();
+    const logger = createLogger();
+    mockStudioContext = createStudioStub(mockECSWorld, mockPhysicsEngine, logger) as jest.Mocked<IStudio>;
 
     plugin = new RigidBodyPlugin(mockPhysicsEngine, mockECSWorld);
   });

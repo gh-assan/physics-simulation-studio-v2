@@ -14,6 +14,8 @@ export class UIManager implements IUIManager {
   private creationService: IEntityCreationService | null = null;
   private parameterFolders: Map<string, any> = new Map();
   private pluginParameterState: Record<string, any> = {};
+  // Control panel provider aggregated state: groupId -> paramId -> value
+  private controlPanelState: Record<string, Record<string, any>> = {};
   // Test hook: expose last parameter folder title for assertions
   public __test_lastParameterFolderTitle: string | null = null;
 
@@ -156,6 +158,74 @@ export class UIManager implements IUIManager {
     folder.addButton({ title: "Spawn" }).on("click", () => {
       this.spawnFromCurrentState();
     });
+  }
+
+  /**
+   * Consume parameter groups from a plugin-provided control panel provider (incremental Task24 UI decoupling).
+   * Does NOT remove existing panels; can coexist during migration.
+   */
+  public setupControlPanels(provider: import("@interfaces/IControlPanelProvider").IControlPanelProvider): void {
+    if (!provider) return;
+    try {
+      const groups = provider.getParameterGroups?.() || [];
+      groups.forEach((g) => {
+        // Create a folder per group
+        const folder = this.pane.addFolder({ title: g.title });
+        // Initialize state bucket
+        if (!this.controlPanelState[g.id]) this.controlPanelState[g.id] = {};
+        g.schema.forEach((def) => {
+          const paramKey = def.id;
+          // seed default
+          if (this.controlPanelState[g.id][paramKey] === undefined) {
+            this.controlPanelState[g.id][paramKey] = def.defaultValue;
+          }
+          const bindingTarget = this.controlPanelState[g.id];
+          const common: any = { label: def.label };
+          if (def.type === "number") {
+            if (typeof def.min === "number") common.min = def.min;
+            if (typeof def.max === "number") common.max = def.max;
+            if (typeof def.step === "number") common.step = def.step;
+            folder.addBinding(bindingTarget, paramKey, common).on("change", (ev: any) => {
+              provider.updateParameter?.(g.id, paramKey, ev.value);
+            });
+          } else if (def.type === "select") {
+            const opts: Record<string, any> = {};
+            (def.options || []).forEach((o) => (opts[String(o.value ?? o.label ?? o)] = o.value ?? o.label ?? o));
+            folder.addBinding(bindingTarget, paramKey, { ...common, options: opts }).on("change", (ev: any) => {
+              provider.updateParameter?.(g.id, paramKey, ev.value);
+            });
+          } else if (def.type === "boolean") {
+            folder.addBinding(bindingTarget, paramKey, common).on("change", (ev: any) => {
+              provider.updateParameter?.(g.id, paramKey, ev.value);
+            });
+          } else {
+            // string fallback
+            folder.addBinding(bindingTarget, paramKey, common).on("change", (ev: any) => {
+              provider.updateParameter?.(g.id, paramKey, ev.value);
+            });
+          }
+        });
+        // Actions
+        (g.actions || []).forEach((a) => {
+          folder.addButton({ title: a.label }).on("click", () => {
+            try {
+              a.handler({ ...this.controlPanelState[g.id] });
+            } catch (e) {
+              if (typeof console !== "undefined") console.warn?.("ControlPanel action handler error", a.id, e);
+            }
+          });
+        });
+      });
+    } catch (e) {
+      if (typeof console !== "undefined") console.warn?.("UIManager.setupControlPanels failed", e);
+    }
+  }
+
+  /** Retrieve deep copy of provider-driven control panel state (for tests). */
+  public __test_getControlPanelState(): Record<string, Record<string, any>> {
+    const copy: Record<string, Record<string, any>> = {};
+    Object.keys(this.controlPanelState).forEach((g) => (copy[g] = { ...this.controlPanelState[g] }));
+    return copy;
   }
 
   /** Internal helper used by UI button & test hook to perform spawn using current parameter state. */

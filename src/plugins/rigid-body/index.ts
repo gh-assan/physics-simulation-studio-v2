@@ -25,6 +25,9 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   private creationService: IEntityCreationService;
   private adapter: PhysicsQueryAdapter | undefined;
   private sceneBuilder: RigidBodySceneBuilder | undefined;
+  // Optional control panel provider (Task24 incremental UI decoupling)
+  private controlPanelProviderInitialized = false;
+  private controlPanelProvider: import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined;
   constructor(
     private physicsEngine: IPhysicsEngine,
     private ecsWorld: ECSWorld
@@ -136,6 +139,82 @@ export class RigidBodyPlugin implements ISimulationPlugin {
 
   getEntityCreationService(): IEntityCreationService | null {
     return this.creationService;
+  }
+
+  // Task24 incremental: expose control panel provider (gravity & timestep + spawn) without removing legacy UI.
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // @ts-ignore - interface extension in progress (getControlPanelProvider not yet on ISimulationPlugin)
+  public getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined {
+    if (this.controlPanelProviderInitialized) return this.controlPanelProvider;
+    this.controlPanelProviderInitialized = true;
+    try {
+      const physicsRef = this.physicsEngine;
+      const provider: import("@interfaces/IControlPanelProvider").IControlPanelProvider = {
+        providerId: "rigid-body-provider",
+        getParameterGroups: () => [
+          {
+            id: "physics",
+            title: "Physics (Plugin)",
+            schema: [
+              { id: "gravityY", label: "Gravity Y", type: "number", defaultValue: physicsRef.getGravity().y, min: -50, max: 50, step: 0.1 },
+              { id: "timestep", label: "Time Step", type: "number", defaultValue: physicsRef.getTimestep(), min: 1 / 240, max: 1 / 30, step: 0.0001 },
+              { id: "spawnCount", label: "Spawn Count", type: "number", defaultValue: 1, min: 1, max: 500, step: 1 },
+              {
+                id: "shape",
+                label: "Shape",
+                type: "select",
+                defaultValue: "cube",
+                options: [
+                  { label: "Cube", value: "cube" },
+                  { label: "Sphere", value: "sphere" },
+                  { label: "Cylinder", value: "cylinder" },
+                ],
+              },
+              { id: "radius", label: "Radius", type: "number", defaultValue: 0.5, min: 0.01, max: 10, step: 0.01 },
+            ],
+            actions: [
+              {
+                id: "spawn",
+                label: "Spawn",
+                handler: (state: Record<string, unknown>) => {
+                  try {
+                    // Delegate to creation service directly (mirrors UIManager path)
+                    (this.creationService as any)?.createFromUIState?.(
+                      {
+                        shape: state.shape || "cube",
+                        spawnCount: state.spawnCount || 1,
+                        radius: state.radius,
+                      },
+                      this.ecsWorld
+                    );
+                  } catch {
+                    /* ignore spawn errors */
+                  }
+                },
+              },
+            ],
+          },
+        ],
+        getCurrentParameters: () => ({ physics: { gravityY: physicsRef.getGravity().y, timestep: physicsRef.getTimestep() } }),
+        updateParameter: (groupId: string, parameterId: string, value: unknown) => {
+          if (groupId !== "physics") return;
+          try {
+            if (parameterId === "gravityY") {
+              const g = physicsRef.getGravity();
+              physicsRef.setGravity({ x: g.x, y: Number(value), z: g.z });
+            } else if (parameterId === "timestep") {
+              physicsRef.setTimestep(Number(value));
+            }
+          } catch {
+            /* ignore param errors */
+          }
+        },
+      } as any;
+      this.controlPanelProvider = provider;
+    } catch {
+      /* swallow provider construction */
+    }
+    return this.controlPanelProvider;
   }
 
   // Task 18: expose scene builder lazily so PluginRegistry can auto-select it.

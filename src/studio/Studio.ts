@@ -165,6 +165,33 @@ export class Studio implements IStudio {
       this.logger.warn?.("Studio: Failed to initialize plugin parameter panel", e);
     }
 
+    // Control panel provider (incremental UI decoupling). If plugin exposes getControlPanelProvider(), consume it.
+    try {
+      const plugins = this.pluginRegistry.getPlugins();
+      for (const p of plugins) {
+        // Structural detection without any-cast by probing property then binding function
+        const candidate: unknown = (p as unknown as Record<string, unknown>)["getControlPanelProvider"]; // property access only
+        if (typeof candidate === "function") {
+          let provider: unknown;
+          try {
+            provider = (candidate as () => unknown).call(p);
+          } catch {
+            provider = undefined;
+          }
+          const hasGroups = (obj: unknown): obj is { getParameterGroups: () => any[] } => {
+            return !!obj && typeof (obj as { getParameterGroups?: unknown }).getParameterGroups === "function";
+          };
+          if (hasGroups(provider)) {
+            // UIManager expects IControlPanelProvider shape; methods are structurally present.
+            this.ui.setupControlPanels(provider as unknown as import("@interfaces/IControlPanelProvider").IControlPanelProvider);
+            this.logger.info(`Studio: Control panel provider registered from plugin '${p.getName?.()}'`);
+          }
+        }
+      }
+    } catch (e) {
+      this.logger.warn?.("Studio: Control panel provider setup failed", e);
+    }
+
     // Setup UI (DOM buttons will dispatch custom events rather than using global any-cast hooks)
     this.setupUI();
     this.logger.info("Studio: UI initialized.");

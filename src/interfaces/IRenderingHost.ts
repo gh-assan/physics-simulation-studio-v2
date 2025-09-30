@@ -62,4 +62,13 @@ export interface IRenderingHost {
    * Render a frame
    */
   render(): void;
+
+  /**
+   * Transitional geometry helpers (bridge for existing plugin renderers expecting GraphicsManager).
+   * These will be removed once geometry creation is fully delegated via factories.
+   */
+  addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: "cube" | "sphere"): void;
+  // biome-ignore format: keep signature single-line for consistency with implementation
+  updateMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void;
+  removeMesh(id: string): void;
 }

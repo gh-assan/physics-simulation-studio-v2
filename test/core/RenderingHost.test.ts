@@ -25,4 +25,35 @@ describe("RenderingHost", () => {
     host.removeObject("a");
     expect(scene.children.length).toBe(0);
   });
+
+  it("forwards mesh helper calls when underlying graphics implements them", () => {
+    const scene: any = {
+      children: [],
+      add(o: any) {
+        this.children.push(o);
+      },
+      remove(o: any) {
+        this.children = this.children.filter((c: any) => c !== o);
+      },
+    };
+    const camera: any = {};
+    const addMesh = jest.fn();
+    const updateMesh = jest.fn();
+    const removeMesh = jest.fn();
+    const graphicsStub = {
+      getScene: () => scene,
+      getCamera: () => camera,
+      ensureInfrastructure: jest.fn(),
+      addMesh,
+      updateMesh,
+      removeMesh,
+    };
+    const host = new RenderingHost(graphicsStub as any);
+    host.addMesh("m1", { x: 1, y: 2, z: 3 }, { x: 0, y: 0, z: 0, w: 1 }, "cube");
+    expect(addMesh).toHaveBeenCalled();
+    host.updateMesh("m1", { x: 4, y: 5, z: 6 }, { x: 0, y: 0, z: 0, w: 1 });
+    expect(updateMesh).toHaveBeenCalled();
+    host.removeMesh("m1");
+    expect(removeMesh).toHaveBeenCalled();
+  });
 });

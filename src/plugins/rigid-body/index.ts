@@ -64,7 +64,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
       eventBus: bag.studio?.eventBus || (bag as any).eventBus,
       logger: bag.logger,
       studio: bag.studio,
-      graphics: (bag.studio as any)?.graphics,
+      graphics: (bag.renderingHost as any) || (bag.studio as any)?.graphics,
       renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
       ui: (bag.studio as any)?.ui,
     });

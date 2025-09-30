@@ -1,3 +1,4 @@
+import { RenderingHost } from "@core/RenderingHost";
 import { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { ISceneBuilder } from "@interfaces/ISceneBuilder";
@@ -27,13 +28,23 @@ export class PluginRegistry {
     if (this.serviceBag) return this.serviceBag;
     const physicsEngine = (this.studio as any).physics; // optional
     // NOTE: eventBus not yet formalized; left undefined.
+    // Lazy create minimal rendering host wrapper (non-invasive: underlying graphics remains primary orchestrator)
+    let renderingHost;
+    try {
+      const graphics = (this.studio as any).graphics;
+      if (graphics?.getScene && graphics?.getCamera) {
+        renderingHost = new RenderingHost(graphics);
+      }
+    } catch (e) {
+      this.studio.logger.warn?.("PluginRegistry: failed to create RenderingHost (non-fatal)", e);
+    }
     this.serviceBag = {
       logger: this.studio.logger,
       world: (this.studio as any).world,
-      renderingHost: undefined, // TODO: provide once RenderingHost introduced
+      renderingHost,
       physicsEngine,
-      runtimeLoops: [], // populated later (future task)
-      controlPanelProviders: [], // populated by plugins exposing provider capability
+      runtimeLoops: [],
+      controlPanelProviders: [],
       studio: this.studio,
     };
     return this.serviceBag;

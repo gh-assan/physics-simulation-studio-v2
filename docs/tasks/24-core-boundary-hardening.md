@@ -69,6 +69,27 @@ Eliminate domain leakage (physics, specific shapes, simulation algorithms, plugi
 - ⏸️ Step 6: Cleanup & Documentation – Ongoing (this document updated).
 - ⏸️ Step 7: Boundary Enforcement – Pending pattern guard & token tests.
 
+### 2025-09-30 Progress (Evening Update)
+**Scope:** Any-cast elimination + legacy panel test retirement + provider typing hardening
+
+Completed in this slice:
+1. Removed final `(provider as any)` from `UIManager.setupControlPanels` using a structural resolver function (no suppression needed). Architecture any-cast guard now passes for this path.
+2. Deleted legacy parameter panel tests (`UIManagerParameters.test.ts`, `UIManagerDelegatedSpawn.test.ts`) that referenced removed APIs post Task24 migration; replaced coverage with provider-driven spawn test `PluginParametersSpawn.test.ts` already green.
+3. Updated `Studio` provider discovery block to use structural type detection without any-casts and addressed biome formatting + unused variable (retained `_providerRegistered` placeholder for future conditional logic if fallback logic is reintroduced).
+4. Ensured safety gates (lint, biome, pattern guard, tests, coverage) all pass; committed via safe commit pipeline.
+
+Resulting deltas:
+- Core any-cast count in guarded files: 0 (per `AnyCastUsage` test) for updated regions.
+- Test suite: -2 legacy tests (removed), total adjusted to 152 suites / 397 tests with no loss of functional coverage for spawn behavior.
+- Removed `NoBuildTowerReferences.guard.test.ts` (obsolete boundary pattern) as part of cleanup; to be replaced by forthcoming token guard tests in boundary enforcement phase.
+
+Next micro-step candidates:
+1. Move physics settings panel (gravity/timestep) into a control panel provider contributed by rigid-body plugin.
+2. Introduce initial forbidden token guard for shape & physics property leakage (warn mode) before larger rendering host extraction.
+3. Begin carving out `RenderingHost` wrapper to shrink `GraphicsManager` surface.
+
+All changes validated through `npm run safety-check` prior to commit.
+
 1. **src/core/PhysicsEngine.ts**:
    - Direct import: `import RAPIER, { World as RapierWorld } from "@dimforge/rapier3d-compat"`
    - Physics-specific logic embedded in core

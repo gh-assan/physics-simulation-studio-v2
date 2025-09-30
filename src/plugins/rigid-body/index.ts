@@ -7,7 +7,7 @@ import { IParameterSchema } from "@interfaces/IParameterSchema";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { IStudio } from "@interfaces/IStudio";
-import { ensureGroundPlane, maintainGround } from "./improvements/ground";
+import { maintainGround } from "./improvements/ground";
 import { rigidBodyParameterSchema } from "./parameterSchema";
 import { PhysicsQueryAdapter } from "./physics/PhysicsQueryAdapter";
 import { RigidBodyCreationService } from "./RigidBodyCreationService";

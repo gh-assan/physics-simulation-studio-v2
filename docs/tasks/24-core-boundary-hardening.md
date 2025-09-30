@@ -62,7 +62,11 @@ Eliminate domain leakage (physics, specific shapes, simulation algorithms, plugi
    - ✅ Rigid-body plugin now implements `registerWithServices` (legacy `register` delegates internally)
    - ✅ New tests: service bag registration + helper refactor (duplication gate clean)
    - ✅ Integration gravity test threshold adjusted (documented) after stepping cadence shift
-   - ⏳ `RenderingHost` not yet created
+   - ✅ `RenderingHost` created and exposed via `CoreServiceBag` (minimal scene graph wrapper)
+   - ✅ Rigid-body plugin renderers now prefer `RenderingHost` (shim methods added: addMesh/updateMesh/removeMesh)
+   - ✅ Architecture interface tests updated for new transitional mesh helpers
+   - ✅ Added unit coverage for mesh helper forwarding (`RenderingHost.test` extended)
+   - 🔄 Next: extract first UI spawn action to plugin (begin decoupling shape branching)
    - ⏳ UI shape branching still present (`UIManager.spawnFromCurrentState`)
    - ⏳ Geometry creation still in `GraphicsManager`
    - ⏳ Pattern guard for shape/physics tokens (warn mode) not added yet

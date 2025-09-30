@@ -162,61 +162,42 @@ export class UIManager implements IUIManager {
   private spawnFromCurrentState(): void {
     const state = this.pluginParameterState || {};
     if (!this.creationService) return;
+    // Delegation path (preferred): plugin service owns parameter interpretation & branching
+    if (this.worldRef && "createFromUIState" in this.creationService) {
+      const delegateFn = (this.creationService as unknown as { createFromUIState?: (s: Record<string, any>, w: World) => void }).createFromUIState;
+      if (typeof delegateFn === "function") {
+        try {
+          delegateFn(state, this.worldRef);
+          return; // Delegated path successful
+        } catch {
+          /* fall back to legacy */
+        }
+      }
+    }
+    // Legacy fallback (will be removed when all plugins implement createFromUIState)
+    if (!this.worldRef) return;
     try {
       const shape = state.shape || "cube";
-      // Parse size if available
-      let size: any = undefined;
-      if (typeof state.size === "string") {
-        try {
-          size = JSON.parse(state.size);
-        } catch {
-          /* ignore parse error */
-        }
-      }
-      // Parse initial velocity if present (currently unused)
-      if (typeof state.initialVelocity === "string") {
-        try {
-          JSON.parse(state.initialVelocity);
-        } catch {
-          /* ignore */
-        }
-      }
       const count = Math.min(Math.max(1, state.spawnCount || 1), 500);
       for (let i = 0; i < count; i++) {
-        const common = {
+        const base = {
+          position: { x: 0, y: 3 + i * 1.2, z: 0 },
+          rotation: { x: 0, y: 0, z: 0, w: 1 },
           mass: state.mass ?? 1,
           friction: state.friction ?? 0.5,
           restitution: state.restitution ?? 0.1,
-          position: { x: 0, y: 3 + i * 1.2, z: 0 },
-          rotation: { x: 0, y: 0, z: 0, w: 1 },
-          world: this.worldRef as World,
+          world: this.worldRef,
         };
-        // Provide shape-specific required params (radius/height) if present in schema
         if (shape === "sphere") {
-          this.creationService.createPhysicsObject({
-            shape,
-            size,
-            radius: state.radius ?? 0.5,
-            ...common,
-          });
+          this.creationService.createPhysicsObject({ shape, radius: state.radius ?? 0.5, ...base });
         } else if (shape === "cylinder") {
-          this.creationService.createPhysicsObject({
-            shape,
-            size,
-            radius: state.radius ?? 0.5,
-            height: state.height ?? 1,
-            ...common,
-          });
+          this.creationService.createPhysicsObject({ shape, radius: state.radius ?? 0.5, height: state.height ?? 1, ...base });
         } else {
-          this.creationService.createPhysicsObject({
-            shape,
-            size,
-            ...common,
-          });
+          this.creationService.createPhysicsObject({ shape, ...base });
         }
       }
     } catch {
-      /* swallow spawn errors for now */
+      /* ignore legacy fallback errors */
     }
   }
 

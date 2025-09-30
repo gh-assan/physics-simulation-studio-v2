@@ -18,4 +18,11 @@ export interface IEntityCreationService {
    * (We keep params intentionally generic so UI/studio layers don't import component classes.)
    */
   createPhysicsObject(params: PhysicsCreationParamsBase): Entity;
+  /**
+   * (Task24 UI Decoupling – optional) Create one or more entities from a raw UI parameter state.
+   * Allows the plugin layer to own shape/kind branching & domain parameter interpretation.
+   * If implemented, the UI layer will delegate spawn button actions to this method instead of
+   * hard-coded branching. Return value intentionally ignored (may create multiple entities).
+   */
+  createFromUIState?(state: Record<string, any>, world: import("@core/World").World): void;
 }

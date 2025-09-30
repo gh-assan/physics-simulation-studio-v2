@@ -10,7 +10,6 @@ export class UIManager implements IUIManager {
   private settingsFolder: any;
   private simulationFolder: any;
   private physicsFolder: any;
-  private demoFolder: any;
   private creationService: IEntityCreationService | null = null;
   private parameterFolders: Map<string, any> = new Map();
   private pluginParameterState: Record<string, any> = {};
@@ -43,7 +42,6 @@ export class UIManager implements IUIManager {
       title: "Simulation Controls",
     });
     this.physicsFolder = this.pane.addFolder({ title: "Physics Settings" });
-    this.demoFolder = this.pane.addFolder({ title: "Demo Scenes" });
   }
 
   public getPane(): Pane {
@@ -233,8 +231,8 @@ export class UIManager implements IUIManager {
     const state = this.pluginParameterState || {};
     if (!this.creationService) return;
     // Delegation path (now mandatory): plugin service owns parameter interpretation & branching.
-    if (this.worldRef && (this.creationService as unknown as { createFromUIState?: (s: Record<string, any>, w: World) => void }).createFromUIState) {
-      const creationSvc = this.creationService as unknown as { createFromUIState?: (s: Record<string, any>, w: World) => void };
+    const creationSvc = this.creationService as { createFromUIState?: (s: Record<string, any>, w: World) => void } | undefined;
+    if (this.worldRef && creationSvc?.createFromUIState) {
       if (typeof creationSvc.createFromUIState === "function") {
         try {
           creationSvc.createFromUIState(state, this.worldRef);
@@ -395,32 +393,6 @@ export class UIManager implements IUIManager {
       .on("change", (ev: any) => {
         api.setTimestep(ev.value);
       });
-  }
-
-  public setupDemoScenes(api: {
-    buildScene(
-      scene: string,
-      params: {
-        rows: number;
-        blocksPerRow: number;
-        spacing: number;
-        jitter?: number;
-      }
-    ): void;
-  }): void {
-    if (!this.demoFolder) return;
-    // Tower parameters now live in plugin parameter panel (Task23 migration).
-    // Provide a single build button that reads from pluginParameterState if present, else fallback defaults.
-    this.demoFolder.addButton({ title: "Build Tower (Plugin Params)" }).on("click", () => {
-      const src = this.pluginParameterState || {};
-      const tower = {
-        rows: src.rows ?? 5,
-        blocksPerRow: src.blocksPerRow ?? 5,
-        spacing: src.spacing ?? 1.2,
-        jitter: src.jitter ?? 0.05,
-      };
-      api.buildScene("tower", tower);
-    });
   }
 
   // External sync point so Studio can reflect pause/resume changes triggered elsewhere

@@ -388,11 +388,6 @@ export class Studio implements IStudio {
         this.eventBus.publish("physics-settings-changed", { timestep: dt });
       },
     });
-
-    // Demo scenes UI
-    this.ui.setupDemoScenes({
-      buildScene: (scene, p) => this.buildScene(scene, p),
-    });
   }
 
   // Enhanced application loop methods

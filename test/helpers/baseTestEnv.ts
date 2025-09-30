@@ -31,7 +31,6 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
         setupApplicationSettings: jest.fn(),
         setupSimulationControls: jest.fn(),
         setupPhysicsSettings: jest.fn(),
-        setupDemoScenes: jest.fn(),
         createPhysicsObject: jest.fn((opts: any) => ({
           id: `ent-${Math.random()}`,
         })),

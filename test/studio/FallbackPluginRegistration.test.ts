@@ -14,7 +14,6 @@ const buildFallbackUI = () => ({
   setupApplicationSettings: jest.fn(),
   setupSimulationControls: jest.fn(),
   setupPhysicsSettings: jest.fn(),
-  setupDemoScenes: jest.fn(),
   createPhysicsObject: jest.fn(function (this: any, params: any) {
     if (!this._svc) throw new Error("no svc");
     return this._svc.createPhysicsObject(params);

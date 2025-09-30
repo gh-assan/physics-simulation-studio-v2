@@ -15,4 +15,8 @@ export interface ISimulationPlugin {
   getParameterSchema(): IParameterSchema | null;
   /** Optional: Provide an entity creation service (Phase 2 decoupling) */
   getEntityCreationService?(): IEntityCreationService | null;
+  /** Optional Task24: service-bag registration (non-Rapier specific) */
+  registerWithServices?(bag: import("./ICoreServiceBag").CoreServiceBag): void;
+  /** Optional Task24: control panel provider exposing grouped parameters & actions */
+  getControlPanelProvider?(): import("./IControlPanelProvider").IControlPanelProvider | undefined;
 }

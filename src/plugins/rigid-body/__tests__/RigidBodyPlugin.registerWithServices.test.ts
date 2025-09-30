@@ -22,7 +22,6 @@ describe("RigidBodyPlugin.registerWithServices", () => {
       studio: studioStub,
     };
     const plugin = new RigidBodyPlugin(mockPhysics, mockWorld);
-    // @ts-ignore accessing new incremental API
     plugin.registerWithServices(bag);
     expect(mockWorld.addSystem).toHaveBeenCalledTimes(5);
   });

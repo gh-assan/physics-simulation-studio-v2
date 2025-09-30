@@ -11,10 +11,11 @@ export class UIManager implements IUIManager {
   private simulationFolder: any;
   private physicsFolder: any;
   private creationService: IEntityCreationService | null = null;
-  private parameterFolders: Map<string, any> = new Map();
-  private pluginParameterState: Record<string, any> = {};
+  // Legacy plugin parameter panel removed (Task24 final migration)
   // Control panel provider aggregated state: groupId -> paramId -> value
   private controlPanelState: Record<string, Record<string, any>> = {};
+  // Track providers already initialized to avoid duplicate folder creation (performance safeguard)
+  private initializedProviderIds: Set<string> = new Set();
   // Test hook: expose last parameter folder title for assertions
   public __test_lastParameterFolderTitle: string | null = null;
 
@@ -113,50 +114,7 @@ export class UIManager implements IUIManager {
    * Uses neutral naming ("Plugin Parameters") to avoid plugin-specific coupling.
    * Subsequent calls with the same key replace the folder.
    */
-  public setupPluginParameters(key: string, schema: import("@interfaces/IParameterSchema").IParameterSchema, onChange?: (state: Record<string, any>) => void): void {
-    if (!schema) return;
-    // Remove existing folder for key if present
-    const existing = this.parameterFolders.get(key);
-    try {
-      existing?.dispose?.();
-    } catch {
-      /* ignore */
-    }
-    const folderTitle = "Plugin Parameters";
-    const folder = this.pane.addFolder({ title: folderTitle });
-    this.__test_lastParameterFolderTitle = folderTitle;
-    this.parameterFolders.set(key, folder);
-
-    // Build initial state from defaults
-    const state: Record<string, any> = {};
-    for (const k of Object.keys(schema)) {
-      state[k] = schema[k].default;
-    }
-    this.pluginParameterState = state;
-
-    // Group folders (optional) — for simplicity keep flat; grouping can be added later
-    Object.entries(schema).forEach(([paramKey, def]) => {
-      const bindingTarget = state;
-      const common: any = { label: def.label };
-      if (def.type === "number") {
-        if (typeof def.min === "number") common.min = def.min;
-        if (typeof def.max === "number") common.max = def.max;
-        if (typeof def.step === "number") common.step = def.step;
-        folder.addBinding(bindingTarget, paramKey, common).on("change", () => onChange?.({ ...state }));
-      } else if (def.type === "select") {
-        const opts: Record<string, string> = {};
-        (def.options || []).forEach((o) => (opts[o] = o));
-        folder.addBinding(bindingTarget, paramKey, { ...common, options: opts }).on("change", () => onChange?.({ ...state }));
-      } else {
-        folder.addBinding(bindingTarget, paramKey, common).on("change", () => onChange?.({ ...state }));
-      }
-    });
-
-    // Spawn button (generic). Only added if an entity creation service exists and required core params present.
-    folder.addButton({ title: "Spawn" }).on("click", () => {
-      this.spawnFromCurrentState();
-    });
-  }
+  // setupPluginParameters removed (Task24 final migration): provider model only
 
   /**
    * Consume parameter groups from a plugin-provided control panel provider (incremental Task24 UI decoupling).
@@ -164,59 +122,64 @@ export class UIManager implements IUIManager {
    */
   public setupControlPanels(provider: import("@interfaces/IControlPanelProvider").IControlPanelProvider): void {
     if (!provider) return;
+    // Avoid any-cast: narrow structurally to objects exposing readonly providerId: string
+    const pid = (function resolveProviderId(p: unknown): string {
+      if (p && typeof p === "object" && "providerId" in p) {
+        const v = (p as { providerId?: unknown }).providerId;
+        if (typeof v === "string" && v.trim().length) return v;
+      }
+      return "__unknown_provider";
+    })(provider);
+    if (this.initializedProviderIds.has(pid)) {
+      // Provider already initialized – skip rebuilding folders to avoid DOM / listener churn.
+      return;
+    }
     try {
       const groups = provider.getParameterGroups?.() || [];
-      groups.forEach((g) => {
-        // Create a folder per group
-        const folder = this.pane.addFolder({ title: g.title });
-        // Initialize state bucket
-        if (!this.controlPanelState[g.id]) this.controlPanelState[g.id] = {};
-        g.schema.forEach((def) => {
-          const paramKey = def.id;
-          // seed default
-          if (this.controlPanelState[g.id][paramKey] === undefined) {
-            this.controlPanelState[g.id][paramKey] = def.defaultValue;
-          }
-          const bindingTarget = this.controlPanelState[g.id];
-          const common: any = { label: def.label };
-          if (def.type === "number") {
-            if (typeof def.min === "number") common.min = def.min;
-            if (typeof def.max === "number") common.max = def.max;
-            if (typeof def.step === "number") common.step = def.step;
-            folder.addBinding(bindingTarget, paramKey, common).on("change", (ev: any) => {
-              provider.updateParameter?.(g.id, paramKey, ev.value);
-            });
-          } else if (def.type === "select") {
-            const opts: Record<string, any> = {};
-            (def.options || []).forEach((o) => (opts[String(o.value ?? o.label ?? o)] = o.value ?? o.label ?? o));
-            folder.addBinding(bindingTarget, paramKey, { ...common, options: opts }).on("change", (ev: any) => {
-              provider.updateParameter?.(g.id, paramKey, ev.value);
-            });
-          } else if (def.type === "boolean") {
-            folder.addBinding(bindingTarget, paramKey, common).on("change", (ev: any) => {
-              provider.updateParameter?.(g.id, paramKey, ev.value);
-            });
-          } else {
-            // string fallback
-            folder.addBinding(bindingTarget, paramKey, common).on("change", (ev: any) => {
-              provider.updateParameter?.(g.id, paramKey, ev.value);
-            });
-          }
-        });
-        // Actions
-        (g.actions || []).forEach((a) => {
-          folder.addButton({ title: a.label }).on("click", () => {
-            try {
-              a.handler({ ...this.controlPanelState[g.id] });
-            } catch (e) {
-              if (typeof console !== "undefined") console.warn?.("ControlPanel action handler error", a.id, e);
-            }
-          });
-        });
-      });
+      groups.forEach((group) => this.addControlPanelGroup(provider, group));
+      this.initializedProviderIds.add(pid);
     } catch (e) {
       if (typeof console !== "undefined") console.warn?.("UIManager.setupControlPanels failed", e);
     }
+  }
+
+  private addControlPanelGroup(provider: import("@interfaces/IControlPanelProvider").IControlPanelProvider, g: any): void {
+    const folder = this.pane.addFolder({ title: g.title });
+    if (!this.controlPanelState[g.id]) this.controlPanelState[g.id] = {};
+    g.schema.forEach((def: any) => this.addControlPanelParameter(provider, g.id, folder, def));
+    (g.actions || []).forEach((a: any) => this.addControlPanelAction(g.id, folder, a));
+  }
+
+  private addControlPanelParameter(provider: import("@interfaces/IControlPanelProvider").IControlPanelProvider, groupId: string, folder: any, def: any): void {
+    const paramKey = def.id;
+    if (this.controlPanelState[groupId][paramKey] === undefined) {
+      this.controlPanelState[groupId][paramKey] = def.defaultValue;
+    }
+    const bindingTarget = this.controlPanelState[groupId];
+    const common: any = { label: def.label };
+    const onChange = (ev: any) => provider.updateParameter?.(groupId, paramKey, ev.value);
+    if (def.type === "number") {
+      if (typeof def.min === "number") common.min = def.min;
+      if (typeof def.max === "number") common.max = def.max;
+      if (typeof def.step === "number") common.step = def.step;
+      folder.addBinding(bindingTarget, paramKey, common).on("change", onChange);
+    } else if (def.type === "select") {
+      const opts: Record<string, any> = {};
+      (def.options || []).forEach((o: any) => (opts[String(o.value ?? o.label ?? o)] = o.value ?? o.label ?? o));
+      folder.addBinding(bindingTarget, paramKey, { ...common, options: opts }).on("change", onChange);
+    } else {
+      folder.addBinding(bindingTarget, paramKey, common).on("change", onChange);
+    }
+  }
+
+  private addControlPanelAction(groupId: string, folder: any, a: any): void {
+    folder.addButton({ title: a.label }).on("click", () => {
+      try {
+        a.handler({ ...this.controlPanelState[groupId] });
+      } catch (e) {
+        if (typeof console !== "undefined") console.warn?.("ControlPanel action handler error", a.id, e);
+      }
+    });
   }
 
   /** Retrieve deep copy of provider-driven control panel state (for tests). */
@@ -227,35 +190,10 @@ export class UIManager implements IUIManager {
   }
 
   /** Internal helper used by UI button & test hook to perform spawn using current parameter state. */
-  private spawnFromCurrentState(): void {
-    const state = this.pluginParameterState || {};
-    if (!this.creationService) return;
-    // Delegation path (now mandatory): plugin service owns parameter interpretation & branching.
-    const creationSvc = this.creationService as { createFromUIState?: (s: Record<string, any>, w: World) => void } | undefined;
-    if (this.worldRef && creationSvc?.createFromUIState) {
-      if (typeof creationSvc.createFromUIState === "function") {
-        try {
-          creationSvc.createFromUIState(state, this.worldRef);
-        } catch (e) {
-          if (typeof console !== "undefined") {
-            console.warn?.("UIManager.spawnFromCurrentState: plugin createFromUIState threw", e);
-          }
-        }
-      }
-    }
-  }
+  // spawnFromCurrentState removed (Task24) – spawning now only via provider actions.
 
   // ---------------- TEST HOOKS (Task23) ----------------
   /** Set a plugin parameter programmatically for testing (mutates live state object). */
-  public __test_setParameter(key: string, value: any): void {
-    if (!this.pluginParameterState) return;
-    (this.pluginParameterState as Record<string, unknown>)[key] = value;
-  }
-  /** Trigger a spawn using the current parameter state (bypasses Tweakpane button). */
-  public __test_triggerSpawn(): void {
-    this.spawnFromCurrentState();
-  }
-
   /** Delegated programmatic API for spawning physics-enabled entities (Phase 2). */
   public createPhysicsObject(
     // re-exporting underlying creation shape for forward compatibility
@@ -266,10 +204,12 @@ export class UIManager implements IUIManager {
     }
     return this.creationService.createPhysicsObject(params);
   }
+  // getPluginParameters removed (legacy panel retired)
 
-  /** Retrieve current plugin parameter state (shallow copy). */
-  public getPluginParameters(): Record<string, any> {
-    return { ...(this.pluginParameterState || {}) };
+  /** Test hook: set a control panel parameter directly (provider-backed). */
+  public __test_setControlPanelValue(groupId: string, paramId: string, value: any): void {
+    if (!this.controlPanelState[groupId]) return;
+    this.controlPanelState[groupId][paramId] = value;
   }
 
   public setupSimulationControls(api: {
@@ -423,7 +363,10 @@ export class UIManager implements IUIManager {
       badge.style.zIndex = "9999";
       document.body.appendChild(badge);
     }
-    badge.textContent = `Simulation: ${status}`;
-    badge.style.background = status === "Running" ? "rgba(0,128,0,0.7)" : "rgba(128,0,0,0.7)";
+    // Only touch DOM if content actually changes (micro-optimization)
+    const desiredText = `Simulation: ${status}`;
+    if (badge.textContent !== desiredText) badge.textContent = desiredText;
+    const desiredBg = status === "Running" ? "rgba(0,128,0,0.7)" : "rgba(128,0,0,0.7)";
+    if (badge.style.background !== desiredBg) badge.style.background = desiredBg;
   }
 }

@@ -152,7 +152,7 @@ export class Studio implements IStudio {
 
     // Detect control panel providers (incremental UI decoupling). If at least one provider is found we skip
     // the legacy single schema panel to prevent duplicate parameter + spawn controls.
-    let providerRegistered = false;
+    let _providerRegistered = false; // underscore to satisfy biome unused variable rule; kept for future conditional logic
     // Control panel provider (incremental UI decoupling). If plugin exposes getControlPanelProvider(), consume it.
     try {
       const plugins = this.pluginRegistry.getPlugins();
@@ -173,7 +173,7 @@ export class Studio implements IStudio {
             // UIManager expects IControlPanelProvider shape; methods are structurally present.
             this.ui.setupControlPanels(provider as unknown as import("@interfaces/IControlPanelProvider").IControlPanelProvider);
             this.logger.info(`Studio: Control panel provider registered from plugin '${p.getName?.()}'`);
-            providerRegistered = true;
+            _providerRegistered = true; // retained for potential future use (e.g., conditional legacy fallback)
           }
         }
       }
@@ -181,22 +181,7 @@ export class Studio implements IStudio {
       this.logger.warn?.("Studio: Control panel provider setup failed", e);
     }
 
-    // Fallback to legacy panel only if no provider contributed panels.
-    if (!providerRegistered) {
-      try {
-        const plugins = this.pluginRegistry.getPlugins();
-        const first = plugins[0];
-        const schema = first?.getParameterSchema?.();
-        if (schema) {
-          this.ui.setupPluginParameters("active", schema, (_state) => {
-            // Future: could emit event for parameter changes
-          });
-          this.logger.info("Studio: Legacy plugin parameter panel initialized (no provider detected).");
-        }
-      } catch (e) {
-        this.logger.warn?.("Studio: Failed to initialize legacy plugin parameter panel", e);
-      }
-    }
+    // Legacy plugin parameter panel removed (Task24 final migration). Provider required going forward.
 
     // Setup UI (DOM buttons will dispatch custom events rather than using global any-cast hooks)
     this.setupUI();

@@ -60,8 +60,6 @@ export class RigidBodyPlugin implements ISimulationPlugin {
    * Consumes engine-agnostic CoreServiceBag and performs identical setup without
    * relying on concrete Rapier world types.
    */
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore -- interface extension incremental (registerWithServices not yet on ISimulationPlugin)
   public registerWithServices(bag: CoreServiceBag): void {
     this.__internalSetup({
       world: bag.world as any,
@@ -144,116 +142,120 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   }
 
   // Task24 incremental: expose control panel provider (gravity & timestep + spawn) without removing legacy UI.
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore - interface extension in progress (getControlPanelProvider not yet on ISimulationPlugin)
   public getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined {
     if (this.controlPanelProviderInitialized) return this.controlPanelProvider;
     this.controlPanelProviderInitialized = true;
     try {
       const physicsRef = this.physicsEngine;
-      const provider: import("@interfaces/IControlPanelProvider").IControlPanelProvider = {
+      this.controlPanelProvider = {
         providerId: "rigid-body-provider",
-        getParameterGroups: () => {
-          const groups: any[] = [
-            {
-              id: "physics",
-              title: "Physics (Plugin)",
-              schema: [
-                { id: "gravityY", label: "Gravity Y", type: "number", defaultValue: physicsRef.getGravity().y, min: -50, max: 50, step: 0.1 },
-                { id: "timestep", label: "Time Step", type: "number", defaultValue: physicsRef.getTimestep(), min: 1 / 240, max: 1 / 30, step: 0.0001 },
-                { id: "spawnCount", label: "Spawn Count", type: "number", defaultValue: 1, min: 1, max: 500, step: 1 },
-                {
-                  id: "shape",
-                  label: "Shape",
-                  type: "select",
-                  defaultValue: "cube",
-                  options: [
-                    { label: "Cube", value: "cube" },
-                    { label: "Sphere", value: "sphere" },
-                    { label: "Cylinder", value: "cylinder" },
-                  ],
-                },
-                { id: "radius", label: "Radius", type: "number", defaultValue: 0.5, min: 0.01, max: 10, step: 0.01 },
-              ],
-              actions: [
-                {
-                  id: "spawn",
-                  label: "Spawn",
-                  handler: (state: Record<string, unknown>) => {
-                    try {
-                      (this.creationService as any)?.createFromUIState?.(
-                        {
-                          shape: state.shape || "cube",
-                          spawnCount: state.spawnCount || 1,
-                          radius: state.radius,
-                        },
-                        this.ecsWorld
-                      );
-                    } catch {
-                      this.logger.warn?.("RigidBodyPlugin: spawn action failed");
-                    }
-                  },
-                },
-              ],
-            },
-          ];
-          // Tower parameters (previously in legacy schema) moved under separate group
-          groups.push({
-            id: "tower",
-            title: "Tower Builder",
-            schema: [
-              { id: "rows", label: "Rows", type: "number", defaultValue: 5, min: 1, max: 50, step: 1 },
-              { id: "blocksPerRow", label: "Blocks / Row", type: "number", defaultValue: 5, min: 1, max: 50, step: 1 },
-              { id: "spacing", label: "Spacing", type: "number", defaultValue: 1.2, min: 0.5, max: 5, step: 0.1 },
-              { id: "jitter", label: "Jitter", type: "number", defaultValue: 0.05, min: 0, max: 1, step: 0.01 },
-            ],
-            actions: [
-              {
-                id: "buildTower",
-                label: "Build Tower",
-                handler: async (state: Record<string, unknown>) => {
-                  try {
-                    const builder = this.getSceneBuilder();
-                    if (builder) {
-                      const result = await builder.buildScene("tower", {
-                        rows: Number(state.rows ?? 0),
-                        blocksPerRow: Number(state.blocksPerRow ?? 0),
-                        spacing: Number(state.spacing ?? 1),
-                        jitter: Number(state.jitter ?? 0),
-                      } as any);
-                      if (!result.success) {
-                        this.logger.warn?.("RigidBodyPlugin: tower build failed", result.error);
-                      }
-                    }
-                  } catch (e) {
-                    this.logger.warn?.("RigidBodyPlugin: tower build threw", e);
-                  }
-                },
-              },
-            ],
-          });
-          return groups;
-        },
+        getParameterGroups: () => [this.buildPhysicsGroup(), this.buildTowerGroup()],
         getCurrentParameters: () => ({ physics: { gravityY: physicsRef.getGravity().y, timestep: physicsRef.getTimestep() } }),
-        updateParameter: (groupId: string, parameterId: string, value: unknown) => {
-          if (groupId !== "physics") return;
-          try {
-            if (parameterId === "gravityY") {
-              const g = physicsRef.getGravity();
-              physicsRef.setGravity({ x: g.x, y: Number(value), z: g.z });
-            } else if (parameterId === "timestep") {
-              physicsRef.setTimestep(Number(value));
-            }
-          } catch {
-            /* ignore param errors */
-          }
-        },
+        updateParameter: (groupId: string, parameterId: string, value: unknown) => this.updatePhysicsParameter(groupId, parameterId, value),
       } as any;
-      this.controlPanelProvider = provider;
     } catch {
       /* swallow provider construction */
     }
     return this.controlPanelProvider;
+  }
+
+  private buildPhysicsGroup(): any {
+    return {
+      id: "physics",
+      title: "Physics (Plugin)",
+      schema: [
+        { id: "gravityY", label: "Gravity Y", type: "number", defaultValue: this.physicsEngine.getGravity().y, min: -50, max: 50, step: 0.1 },
+        { id: "timestep", label: "Time Step", type: "number", defaultValue: this.physicsEngine.getTimestep(), min: 1 / 240, max: 1 / 30, step: 0.0001 },
+        { id: "spawnCount", label: "Spawn Count", type: "number", defaultValue: 1, min: 1, max: 500, step: 1 },
+        {
+          id: "shape",
+          label: "Shape",
+          type: "select",
+          defaultValue: "cube",
+          options: [
+            { label: "Cube", value: "cube" },
+            { label: "Sphere", value: "sphere" },
+            { label: "Cylinder", value: "cylinder" },
+          ],
+        },
+        { id: "radius", label: "Radius", type: "number", defaultValue: 0.5, min: 0.01, max: 10, step: 0.01 },
+      ],
+      actions: [
+        {
+          id: "spawn",
+          label: "Spawn",
+          handler: (state: Record<string, unknown>) => this.handleSpawn(state),
+        },
+      ],
+    };
+  }
+
+  private buildTowerGroup(): any {
+    return {
+      id: "tower",
+      title: "Tower Builder",
+      schema: [
+        { id: "rows", label: "Rows", type: "number", defaultValue: 5, min: 1, max: 50, step: 1 },
+        { id: "blocksPerRow", label: "Blocks / Row", type: "number", defaultValue: 5, min: 1, max: 50, step: 1 },
+        { id: "spacing", label: "Spacing", type: "number", defaultValue: 1.2, min: 0.5, max: 5, step: 0.1 },
+        { id: "jitter", label: "Jitter", type: "number", defaultValue: 0.05, min: 0, max: 1, step: 0.01 },
+      ],
+      actions: [
+        {
+          id: "buildTower",
+          label: "Build Tower",
+          handler: async (state: Record<string, unknown>) => this.handleBuildTower(state),
+        },
+      ],
+    };
+  }
+
+  private handleSpawn(state: Record<string, unknown>): void {
+    try {
+      (this.creationService as any)?.createFromUIState?.(
+        {
+          shape: state.shape || "cube",
+          spawnCount: state.spawnCount || 1,
+          radius: state.radius,
+        },
+        this.ecsWorld
+      );
+    } catch {
+      this.logger.warn?.("RigidBodyPlugin: spawn action failed");
+    }
+  }
+
+  private async handleBuildTower(state: Record<string, unknown>): Promise<void> {
+    try {
+      const builder = this.getSceneBuilder();
+      if (builder) {
+        const result = await builder.buildScene("tower", {
+          rows: Number(state.rows ?? 0),
+          blocksPerRow: Number(state.blocksPerRow ?? 0),
+          spacing: Number(state.spacing ?? 1),
+          jitter: Number(state.jitter ?? 0),
+        } as any);
+        if (!result.success) {
+          this.logger.warn?.("RigidBodyPlugin: tower build failed", result.error);
+        }
+      }
+    } catch (e) {
+      this.logger.warn?.("RigidBodyPlugin: tower build threw", e);
+    }
+  }
+
+  private updatePhysicsParameter(groupId: string, parameterId: string, value: unknown): void {
+    if (groupId !== "physics") return;
+    try {
+      if (parameterId === "gravityY") {
+        const g = this.physicsEngine.getGravity();
+        this.physicsEngine.setGravity({ x: g.x, y: Number(value), z: g.z });
+      } else if (parameterId === "timestep") {
+        this.physicsEngine.setTimestep(Number(value));
+      }
+    } catch {
+      /* ignore param errors */
+    }
   }
 
   // Task 18: expose scene builder lazily so PluginRegistry can auto-select it.

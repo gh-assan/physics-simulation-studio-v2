@@ -59,6 +59,8 @@ export class Studio implements IStudio {
   // Drag state now handled by InteractionSystem
 
   private performanceStatsIntervalMs: number;
+  // When true, core will skip legacy physics settings panel (plugin-provided group supersedes it)
+  private __externalPhysicsSettings = false;
 
   constructor(
     physicsEngine?: IPhysicsEngine,
@@ -76,7 +78,7 @@ export class Studio implements IStudio {
     try {
       this.ui.setWorld(this.world);
     } catch {
-      /* ignore */
+      /* ignore group inspection */
     }
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);
     this.visibilityOrchestrator = new VisibilityOrchestrator(this.graphics, this.ui);
@@ -152,7 +154,9 @@ export class Studio implements IStudio {
 
     // Detect control panel providers (incremental UI decoupling). If at least one provider is found we skip
     // the legacy single schema panel to prevent duplicate parameter + spawn controls.
-    let _providerRegistered = false; // underscore to satisfy biome unused variable rule; kept for future conditional logic
+    // Internal marker retained for potential future conditional fallback logic. Prefixed with underscore to satisfy
+    // noUnusedVariables rule while documenting intent.
+    let _providerRegistered = false; // intentionally unused (future hook)
     // Control panel provider (incremental UI decoupling). If plugin exposes getControlPanelProvider(), consume it.
     try {
       const plugins = this.pluginRegistry.getPlugins();
@@ -174,6 +178,22 @@ export class Studio implements IStudio {
             this.ui.setupControlPanels(provider as unknown as import("@interfaces/IControlPanelProvider").IControlPanelProvider);
             this.logger.info(`Studio: Control panel provider registered from plugin '${p.getName?.()}'`);
             _providerRegistered = true; // retained for potential future use (e.g., conditional legacy fallback)
+            try {
+              // Structural access without any-cast: provider already passed hasGroups() so getParameterGroups exists
+              const groupsProvider = provider as { getParameterGroups: () => any[] };
+              const groups = groupsProvider.getParameterGroups();
+              // Detect new physicsSettings group id (Task24 migration)
+              if (groups.some((g: any) => g.id === "physicsSettings")) {
+                this.__externalPhysicsSettings = true;
+                try {
+                  this.ui.removeLegacyPhysicsPanel?.();
+                } catch {
+                  /* ignore panel removal errors */
+                }
+              }
+            } catch {
+              /* ignore group inspection */
+            }
           }
         }
       }
@@ -360,19 +380,21 @@ export class Studio implements IStudio {
       resetScene: () => this.resetScene(),
     });
 
-    // Physics settings UI
-    this.ui.setupPhysicsSettings({
-      getGravity: () => this.physics.getGravity(),
-      setGravity: (g) => {
-        this.physics.setGravity(g);
-        this.eventBus.publish("physics-settings-changed", { gravity: g });
-      },
-      getTimestep: () => this.physics.getTimestep(),
-      setTimestep: (dt) => {
-        this.physics.setTimestep(dt);
-        this.eventBus.publish("physics-settings-changed", { timestep: dt });
-      },
-    });
+    // Physics settings UI (skip if plugin now supplies physicsSettings group)
+    if (!this.__externalPhysicsSettings) {
+      this.ui.setupPhysicsSettings({
+        getGravity: () => this.physics.getGravity(),
+        setGravity: (g) => {
+          this.physics.setGravity(g);
+          this.eventBus.publish("physics-settings-changed", { gravity: g });
+        },
+        getTimestep: () => this.physics.getTimestep(),
+        setTimestep: (dt) => {
+          this.physics.setTimestep(dt);
+          this.eventBus.publish("physics-settings-changed", { timestep: dt });
+        },
+      });
+    }
   }
 
   // Enhanced application loop methods

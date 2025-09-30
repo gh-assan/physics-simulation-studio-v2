@@ -45,6 +45,22 @@ export class UIManager implements IUIManager {
     this.physicsFolder = this.pane.addFolder({ title: "Physics Settings" });
   }
 
+  /**
+   * Remove the legacy core-managed physics settings folder once a plugin supplies
+   * a replacement physicsSettings control panel group.
+   */
+  public removeLegacyPhysicsPanel(): void {
+    try {
+      if (this.physicsFolder && typeof this.physicsFolder.dispose === "function") {
+        this.physicsFolder.dispose();
+      }
+    } catch {
+      /* ignore disposal errors */
+    }
+    // After disposal we clear reference; explicit undefined avoids any-cast
+    this.physicsFolder = undefined;
+  }
+
   public getPane(): Pane {
     return this.pane;
   }

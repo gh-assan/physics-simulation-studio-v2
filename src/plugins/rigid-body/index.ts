@@ -141,7 +141,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     return this.creationService;
   }
 
-  // Task24 incremental: expose control panel provider (gravity & timestep + spawn) without removing legacy UI.
+  // Task24 incremental: expose control panel provider (gravity & timestep + spawn + tower)
   public getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined {
     if (this.controlPanelProviderInitialized) return this.controlPanelProvider;
     this.controlPanelProviderInitialized = true;
@@ -149,8 +149,15 @@ export class RigidBodyPlugin implements ISimulationPlugin {
       const physicsRef = this.physicsEngine;
       this.controlPanelProvider = {
         providerId: "rigid-body-provider",
-        getParameterGroups: () => [this.buildPhysicsGroup(), this.buildTowerGroup()],
-        getCurrentParameters: () => ({ physics: { gravityY: physicsRef.getGravity().y, timestep: physicsRef.getTimestep() } }),
+        getParameterGroups: () => [this.buildPhysicsSettingsGroup(), this.buildSpawnGroup(), this.buildTowerGroup()],
+        getCurrentParameters: () => ({
+          physicsSettings: {
+            gravityX: physicsRef.getGravity().x,
+            gravityY: physicsRef.getGravity().y,
+            gravityZ: physicsRef.getGravity().z,
+            timestep: physicsRef.getTimestep(),
+          },
+        }),
         updateParameter: (groupId: string, parameterId: string, value: unknown) => this.updatePhysicsParameter(groupId, parameterId, value),
       } as any;
     } catch {
@@ -159,13 +166,26 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     return this.controlPanelProvider;
   }
 
-  private buildPhysicsGroup(): any {
+  // New: separate physics settings only (no spawn)
+  private buildPhysicsSettingsGroup(): any {
     return {
-      id: "physics",
-      title: "Physics (Plugin)",
+      id: "physicsSettings",
+      title: "Physics Settings",
       schema: [
+        { id: "gravityX", label: "Gravity X", type: "number", defaultValue: this.physicsEngine.getGravity().x, min: -50, max: 50, step: 0.1 },
         { id: "gravityY", label: "Gravity Y", type: "number", defaultValue: this.physicsEngine.getGravity().y, min: -50, max: 50, step: 0.1 },
+        { id: "gravityZ", label: "Gravity Z", type: "number", defaultValue: this.physicsEngine.getGravity().z, min: -50, max: 50, step: 0.1 },
         { id: "timestep", label: "Time Step", type: "number", defaultValue: this.physicsEngine.getTimestep(), min: 1 / 240, max: 1 / 30, step: 0.0001 },
+      ],
+      actions: [],
+    };
+  }
+
+  private buildSpawnGroup(): any {
+    return {
+      id: "spawn",
+      title: "Spawn Objects",
+      schema: [
         { id: "spawnCount", label: "Spawn Count", type: "number", defaultValue: 1, min: 1, max: 500, step: 1 },
         {
           id: "shape",
@@ -245,11 +265,15 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   }
 
   private updatePhysicsParameter(groupId: string, parameterId: string, value: unknown): void {
-    if (groupId !== "physics") return;
+    if (groupId !== "physicsSettings") return;
     try {
-      if (parameterId === "gravityY") {
-        const g = this.physicsEngine.getGravity();
+      const g = this.physicsEngine.getGravity();
+      if (parameterId === "gravityX") {
+        this.physicsEngine.setGravity({ x: Number(value), y: g.y, z: g.z });
+      } else if (parameterId === "gravityY") {
         this.physicsEngine.setGravity({ x: g.x, y: Number(value), z: g.z });
+      } else if (parameterId === "gravityZ") {
+        this.physicsEngine.setGravity({ x: g.x, y: g.y, z: Number(value) });
       } else if (parameterId === "timestep") {
         this.physicsEngine.setTimestep(Number(value));
       }

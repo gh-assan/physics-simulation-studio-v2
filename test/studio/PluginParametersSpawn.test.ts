@@ -14,15 +14,15 @@ describe("Control Panel Provider Spawn (Task24)", () => {
     const provider = rb?.getControlPanelProvider?.();
     expect(provider).toBeTruthy();
     const groups = provider.getParameterGroups?.();
-    const physicsGroup = groups.find((g: any) => g.id === "physics");
-    expect(physicsGroup).toBeTruthy();
+    const spawnGroup = groups.find((g: any) => g.id === "spawn");
+    expect(spawnGroup).toBeTruthy();
 
     // Simulate user editing pane: use new test hook to mutate control panel state
-    (studio.ui as any).__test_setControlPanelValue("physics", "shape", "sphere");
-    (studio.ui as any).__test_setControlPanelValue("physics", "spawnCount", 1);
-    (studio.ui as any).__test_setControlPanelValue("physics", "radius", 0.35);
+    (studio.ui as any).__test_setControlPanelValue("spawn", "shape", "sphere");
+    (studio.ui as any).__test_setControlPanelValue("spawn", "spawnCount", 1);
+    (studio.ui as any).__test_setControlPanelValue("spawn", "radius", 0.35);
 
-    const spawnAction = physicsGroup.actions.find((a: any) => a.id === "spawn");
+    const spawnAction = spawnGroup.actions.find((a: any) => a.id === "spawn");
     expect(spawnAction).toBeTruthy();
     spawnAction.handler({ shape: "sphere", spawnCount: 1, radius: 0.35 });
 

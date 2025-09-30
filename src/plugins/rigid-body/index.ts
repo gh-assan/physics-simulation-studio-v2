@@ -1,6 +1,7 @@
 import { System } from "@core/System";
 import { World as ECSWorld } from "@core/World";
-import { World as RapierWorld } from "@dimforge/rapier3d-compat";
+import { World as RapierWorld } from "@dimforge/rapier3d-compat"; // transitional: only used by legacy register signature
+import { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { IParameterSchema } from "@interfaces/IParameterSchema";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
@@ -38,35 +39,76 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   }
 
   register(rapierWorld: RapierWorld, context: IStudio): void {
+    // Legacy path retained temporarily; internally delegate to unified setup
+    this.__internalSetup({
+      world: context.world as any,
+      eventBus: (context as any).eventBus,
+      logger: context.logger,
+      studio: context,
+      graphics: (context as any).graphics,
+      renderOrchestrator: (context as any).renderOrchestrator,
+      ui: (context as any).ui,
+    });
+  }
+
+  /**
+   * New Task24 service-bag based registration path (preferred).
+   * Consumes engine-agnostic CoreServiceBag and performs identical setup without
+   * relying on concrete Rapier world types.
+   */
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // @ts-ignore -- interface extension incremental (registerWithServices not yet on ISimulationPlugin)
+  public registerWithServices(bag: CoreServiceBag): void {
+    this.__internalSetup({
+      world: bag.world as any,
+      eventBus: bag.studio?.eventBus || (bag as any).eventBus,
+      logger: bag.logger,
+      studio: bag.studio,
+      graphics: (bag.studio as any)?.graphics,
+      renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
+      ui: (bag.studio as any)?.ui,
+    });
+  }
+
+  /** Unified internal setup used by both legacy register() and new registerWithServices(). */
+  private __internalSetup(deps: {
+    world: any;
+    eventBus: any;
+    logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void; error?: (...a: any[]) => void };
+    studio: any;
+    graphics: any;
+    renderOrchestrator: any;
+    ui: any;
+  }): void {
     // Lazy create adapter at registration time so PhysicsSystem can both populate and consume it.
     this.adapter = new PhysicsQueryAdapter();
     // Construct systems in explicit order: force application -> physics -> debug -> metrics -> input
     this.systems = [
-      new ForceApplicationSystem(context.world as any, context.eventBus as any),
-      new PhysicsSystem(this.physicsEngine, context.world, this.adapter, context.eventBus as any),
-      new RigidBodyDebugSystem(context.world as any, context.eventBus as any),
-      new MetricsSamplerSystem(context.world as any, context.eventBus as any),
-      new InputSystem(context.world as any, context.eventBus as any),
+      new ForceApplicationSystem(deps.world as any, deps.eventBus as any),
+      new PhysicsSystem(this.physicsEngine, deps.world, this.adapter, deps.eventBus as any),
+      new RigidBodyDebugSystem(deps.world as any, deps.eventBus as any),
+      new MetricsSamplerSystem(deps.world as any, deps.eventBus as any),
+      new InputSystem(deps.world as any, deps.eventBus as any),
     ];
-    for (const system of this.systems) context.world.addSystem(system);
+    for (const system of this.systems) deps.world.addSystem(system);
 
     // Task 17: Ensure ground plane exists (idempotent)
-    maintainGround(context.world as any, this.physicsEngine);
+    maintainGround(deps.world as any, this.physicsEngine);
 
     // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
     try {
-      const rbRenderer = new RigidBodyRenderer(context.graphics as any, context.world as any);
-      (context as any).renderOrchestrator?.registerRenderer(rbRenderer);
-      context.logger.info?.("RigidBodyPlugin: RigidBodyRenderer registered via plugin.");
+      const rbRenderer = new RigidBodyRenderer(deps.graphics as any, deps.world as any);
+      deps.renderOrchestrator?.registerRenderer(rbRenderer);
+      deps.logger.info?.("RigidBodyPlugin: RigidBodyRenderer registered via plugin.");
     } catch {
       /* swallow renderer registration issues (e.g., headless test env) */
     }
 
     // Register velocity vector renderer (moved out of Studio to avoid plugin-layer import in core/studio)
     try {
-      const velocityRenderer = new VelocityVectorRenderer(context.graphics as any, context.world as any);
-      (context as any).renderOrchestrator?.registerRenderer(velocityRenderer);
-      context.logger.info?.("RigidBodyPlugin: VelocityVectorRenderer registered via plugin.");
+      const velocityRenderer = new VelocityVectorRenderer(deps.graphics as any, deps.world as any);
+      deps.renderOrchestrator?.registerRenderer(velocityRenderer);
+      deps.logger.info?.("RigidBodyPlugin: VelocityVectorRenderer registered via plugin.");
     } catch {
       /* swallow velocity renderer issues */
     }
@@ -74,9 +116,9 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     // Bind scene builder context lazily here (ensures UI/world/graphics available)
     try {
       __setRigidBodySceneBuilderContext({
-        ui: (context as any).ui,
-        world: (context as any).world,
-        graphics: (context as any).graphics,
+        ui: deps.ui,
+        world: deps.world,
+        graphics: deps.graphics,
         physicsEngine: this.physicsEngine,
       });
     } catch {

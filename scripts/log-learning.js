@@ -130,7 +130,7 @@ Usage:
   node log-learning.js general "issue" "root-cause" "solution" "prevention"
 
 Examples:
-  node log-learning.js lint-error "npx gts fix" "npm run format"
+    node log-learning.js lint-error "npx biome check --write ." "npm run format"
   node log-learning.js test-error "--testPathPatterns" "--testPathPattern"
             `);
     }

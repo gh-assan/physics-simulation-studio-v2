@@ -17,30 +17,13 @@ if (!fs.existsSync(baselinePath)) {
   process.exit(1);
 }
 if (!fs.existsSync(summaryPath)) {
-  // Fallback to coverage-final.json (istanbul default) and synthesize totals
+  // Allow fallback to coverage-final.json for aggregation but DO NOT auto-run tests
   const fallback = path.join(root, 'coverage', 'coverage-final.json');
   if (!fs.existsSync(fallback)) {
-    // Auto-run coverage if neither file exists (makes guard self-sufficient in safety-check pipeline)
-    console.log('[coverage-guard] No coverage output found. Running jest with --coverage to generate metrics...');
-    const { spawnSync } = require('child_process');
-    const res = spawnSync('npx', ['jest', '--coverage'], { stdio: 'inherit' });
-    if (res.status !== 0) {
-      console.error('[coverage-guard] Jest coverage run failed. Aborting.');
-      process.exit(res.status || 1);
-    }
-    // After generation, attempt to locate summary again
-    if (fs.existsSync(summaryPath)) {
-      const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
-      runComparison(summary);
-      process.exit(0);
-    }
-    if (!fs.existsSync(fallback)) {
-      console.error('[coverage-guard] Still missing coverage artifacts after running coverage.');
-      process.exit(1);
-    }
+    console.error('[coverage-guard] Missing coverage summary. Run tests with coverage first: `npm run test:coverage`');
+    process.exit(1);
   }
   const raw = JSON.parse(fs.readFileSync(fallback, 'utf8'));
-  // Aggregate totals
   const total = { lines: { pct:0, covered:0, total:0 }, statements:{ pct:0, covered:0, total:0 }, functions:{ pct:0, covered:0, total:0 }, branches:{ pct:0, covered:0, total:0 } };
   for (const file of Object.keys(raw)) {
     const f = raw[file];

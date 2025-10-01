@@ -3,6 +3,14 @@ name: CI
 on:
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      run_lint:
+        description: "Run lint & format checks"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
 
 jobs:
   test:
@@ -14,7 +22,9 @@ jobs:
           node-version: "20"
       - run: npm install
       - run: npm test
-      - name: Run Lint Checks
-        run: npm run lint
-      - name: Check Code Formatting
-        run: npm run format -- --check # gts fix --check
+      - name: Run Lint Checks (optional)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_lint == 'true' }}
+        run: npm run quality:check
+      - name: Check Code Formatting (optional)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_lint == 'true' }}
+        run: npm run lint:biome

@@ -38,6 +38,14 @@ If no plugin folders exist, the registry will register zero plugins and emit a s
 
 ## Development
 
+### Linting & Formatting Migration
+The project has fully migrated to **Biome** for TypeScript/JavaScript linting and formatting. The previous ESLint + GTS stack has been removed. Use:
+```bash
+npm run lint         # biome + css lint (non-writing)
+npm run quality:fix  # biome write (auto-fix) + formatting
+```
+Stylelint remains for CSS.
+
 ### Test Logs
 To show logs while running tests:
 ```bash
@@ -51,7 +59,17 @@ Key scripts:
 ```bash
 npm run gen:plugins   # Generate static plugin index
 npm run test          # Run tests
-npm run safety-check  # Lint, build, test, coverage & pattern guard
+npm run safety-check  # Full pipeline (biome check, structural gates, build, single test run w/ coverage, coverage guard)
+npm run quality:fast  # Fast non-blocking biome scan + pattern + unused + duplication gates (no build/tests)
+npm run quality:fix   # Auto-format & fix using biome (and CSS lint fix if configured)
+npm run test:coverage # Single canonical coverage-producing test run
+npm run pre-change    # Lightweight pre-change checklist (use PRE_CHANGE_RUN_TESTS=1 / PRE_CHANGE_RUN_BUILD=1 for extras)
+```
+
+Environment toggles (for `pre-change`):
+```bash
+PRE_CHANGE_RUN_TESTS=1 npm run pre-change   # Include baseline tests
+PRE_CHANGE_RUN_BUILD=1 npm run pre-change   # Include build
 ```
 
 ## Generated Files

@@ -1,5 +1,6 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
+import { EVT_RUNTIME_INPUT_COMMAND } from "@core/runtimeEvents";
 import { World } from "@core/World";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { InputSystem } from "@plugins/rigid-body/systems/InputSystem";
@@ -39,12 +40,12 @@ describe("InputSystem", () => {
     expect(mockRapierBody.applyImpulse).toHaveBeenCalledWith({ x: 0, y: 0, z: -0.1 }, true);
   });
 
-  it("should apply a force when an input-command event is published", () => {
+  it("should apply a force when a runtime-input-command event is published", () => {
     const mockRapierBody = { applyImpulse: jest.fn() };
     const entity = new Entity();
     entity.addComponent(new PhysicsBody(1, 0.5, 0.1, mockRapierBody));
     world.getEntities.mockReturnValue([entity]);
-    eventBus.publish("input-command" as any, { command: "moveForward" });
+    eventBus.publish(EVT_RUNTIME_INPUT_COMMAND, { command: "moveForward" });
     expect(mockRapierBody.applyImpulse).toHaveBeenCalledWith({ x: 0, y: 0, z: -0.1 }, true);
   });
 });

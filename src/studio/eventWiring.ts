@@ -19,13 +19,10 @@ export function setupStudioEventBridges(studio: Studio) {
   };
 
   const publishResumed = () => {
-    bus.publish("application-resumed", {});
     bus.publish(EVT_RUNTIME_RESUMED, {});
   };
 
-  // Collision → flash
-  // Subscribe to both legacy and new collision events during transition
-  bus.subscribe("collision", flashCollision);
+  // Collision → flash (runtime event only)
   bus.subscribe(EVT_RUNTIME_COLLISION, flashCollision);
   logger.info("Studio: Collision flash bridge active.");
 
@@ -37,7 +34,6 @@ export function setupStudioEventBridges(studio: Studio) {
       publishResumed();
     }
   };
-  bus.subscribe("simulation-start", startHandler);
   bus.subscribe(EVT_RUNTIME_START, startHandler);
 
   // DOM custom event bridge (optional)
@@ -49,7 +45,6 @@ export function setupStudioEventBridges(studio: Studio) {
       } else {
         publishResumed();
       }
-      bus.publish("simulation-start", {});
       bus.publish(EVT_RUNTIME_START, {});
     });
   }

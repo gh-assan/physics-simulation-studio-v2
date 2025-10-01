@@ -1,4 +1,5 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { EVT_RUNTIME_PERF_STATS } from "@core/runtimeEvents";
 import { System } from "@core/System";
 import { World } from "@core/World";
 import { PhysicsBody } from "../components/PhysicsBody";
@@ -7,9 +8,9 @@ export interface MetricsSamplerOptions {
   sampleEvery?: number;
 }
 
-// This system piggybacks on externally published 'performance-stats' events
-// by temporarily subscribing after its sampling interval is reached, enriching
-// the next emitted payload in-place (object mutation) to avoid extra events.
+// This system enriches the next emitted runtime performance stats payload after
+// a sampling interval by temporarily marking a pending enrichment and mutating
+// the payload in-place (keeps event surface minimal).
 export class MetricsSamplerSystem extends System {
   private frameCounter = 0;
   private readonly sampleEvery: number;
@@ -39,18 +40,16 @@ export class MetricsSamplerSystem extends System {
     if (this.pendingEnrich) return; // already waiting
     this.pendingEnrich = true;
     if (!this.subscribed) {
-      this.eventBus.subscribe("performance-stats" as any, (payload: any) => {
-        if (!this.pendingEnrich) return; // skip if not scheduled
-        // Count physics bodies
+      this.eventBus.subscribe(EVT_RUNTIME_PERF_STATS as any, (payload: any) => {
+        if (!this.pendingEnrich) return;
         let bodyCount = 0;
         const entities = this.world.getEntities?.() || [];
         for (const e of entities) {
           if (e.getComponent?.(PhysicsBody as any)) bodyCount++;
         }
-        // Add enrichment fields (kept small / flat)
         payload.bodyCount = bodyCount;
-        payload.physicsStepMs = this.lastStepMs; // currently zero unless integrated with timing
-        this.pendingEnrich = false; // reset for next interval
+        payload.physicsStepMs = this.lastStepMs;
+        this.pendingEnrich = false;
       });
       this.subscribed = true;
     }

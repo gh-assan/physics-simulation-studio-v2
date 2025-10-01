@@ -10,6 +10,7 @@
  */
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
+import { EVT_PHYSICS_DEBUG, EVT_RUNTIME_PERF_STATS } from "@core/runtimeEvents";
 import { World } from "@core/World";
 import { DebugFlags } from "@plugins/rigid-body/components/DebugFlags";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
@@ -210,7 +211,7 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
 
     // Verify no debug events were published (no overlay creation)
     const debugEvents: any[] = [];
-    eventBus.subscribe("rigid-body-debug", (event) => {
+    eventBus.subscribe(EVT_PHYSICS_DEBUG as any, (event) => {
       debugEvents.push(event);
     });
 
@@ -236,7 +237,7 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
 
     // Set up performance stats subscription to simulate normal operation
     const performanceEvents: any[] = [];
-    eventBus.subscribe("performance-stats", (event) => {
+    eventBus.subscribe(EVT_RUNTIME_PERF_STATS as any, (event) => {
       performanceEvents.push(event);
     });
 
@@ -249,7 +250,7 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
       (metricsSystem as any).execute([], 16);
 
       // Publish performance stats every frame (as Studio would)
-      eventBus.publish("performance-stats", {
+      eventBus.publish(EVT_RUNTIME_PERF_STATS as any, {
         fps: 60,
         frameTime: 16.6,
         totalFrames: frame + 1,

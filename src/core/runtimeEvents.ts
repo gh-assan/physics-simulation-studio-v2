@@ -3,7 +3,7 @@
  * Migration Strategy:
  * 1. Introduce new generic names.
  * 2. Update publishers/subscribers to use these constants.
- * 3. Remove legacy names from `IStudioEventMap` in a follow-up (transitional period allows parallel definitions).
+ * 3. Legacy names removed (Phase D finalized) – only new runtime & physics events remain.
  */
 
 // Runtime lifecycle
@@ -49,25 +49,4 @@ export type RuntimeEvent =
   | typeof EVT_PHYSICS_FORCE_APPLIED
   | typeof EVT_PHYSICS_DEBUG;
 
-/** Mapping from legacy event names -> new runtime event names (for incremental migration helpers/tests). */
-export const LEGACY_EVENT_MAPPINGS: Record<string, RuntimeEvent> = {
-  "application-paused": EVT_RUNTIME_PAUSED,
-  "application-resumed": EVT_RUNTIME_RESUMED,
-  "simulation-start": EVT_RUNTIME_START,
-  "single-step": EVT_RUNTIME_STEP,
-  "time-scale-changed": EVT_RUNTIME_TIMESCALE,
-  "performance-stats": EVT_RUNTIME_PERF_STATS,
-  "runtime-performance": EVT_RUNTIME_LOOP_PERF,
-  "entity-selected": EVT_RUNTIME_ENTITY_SELECTED,
-  "scene-reset": EVT_RUNTIME_SCENE_RESET,
-  "demo-scene-built": EVT_RUNTIME_SCENE_BUILT,
-  collision: EVT_RUNTIME_COLLISION,
-  "input-command": EVT_RUNTIME_INPUT_COMMAND,
-  "force-applied": EVT_PHYSICS_FORCE_APPLIED,
-  "rigid-body-debug": EVT_PHYSICS_DEBUG,
-};
-
-/** Utility to translate a legacy event name to its new runtime equivalent (returns original if unknown). */
-export function mapLegacyEvent(evt: string): string {
-  return LEGACY_EVENT_MAPPINGS[evt] || evt;
-}
+// Backward compatibility mapping removed intentionally – no translation layer retained.

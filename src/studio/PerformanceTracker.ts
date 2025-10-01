@@ -1,4 +1,5 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { EVT_RUNTIME_PERF_STATS } from "@core/runtimeEvents";
 import { ILogger } from "@interfaces/ILogger";
 
 export interface PerformanceSnapshot {
@@ -18,7 +19,7 @@ export interface PerformanceTrackerOptions {
 /**
  * PerformanceTracker
  * Encapsulates frame timing aggregation, rolling FPS smoothing and optional panel management.
- * Emits `performance-stats` via provided event bus when interval elapses.
+ * Emits `runtime-performance-stats` via provided event bus when interval elapses.
  */
 export class PerformanceTracker {
   private metrics: InternalMetrics = {
@@ -62,7 +63,7 @@ export class PerformanceTracker {
 
   private emit() {
     try {
-      this.bus.publish("performance-stats", this.snapshot());
+      this.bus.publish(EVT_RUNTIME_PERF_STATS, this.snapshot());
     } catch (e) {
       this.logger.warn?.("PerformanceTracker: emit failed", e);
     }
@@ -91,9 +92,9 @@ export class PerformanceTracker {
     const update = (p: PerformanceSnapshot) => {
       el.textContent = `fps:${p.fps.toFixed(1)} frame:${(p.frameTime * 1000).toFixed(2)}ms total:${p.totalFrames}`;
     };
-    this.bus.subscribe("performance-stats", update);
+    this.bus.subscribe(EVT_RUNTIME_PERF_STATS, update);
     const dispose = () => {
-      this.bus.unsubscribe("performance-stats", update);
+      this.bus.unsubscribe(EVT_RUNTIME_PERF_STATS, update);
       el.remove();
       if (this.perfPanel?.dispose === dispose) this.perfPanel = undefined;
     };

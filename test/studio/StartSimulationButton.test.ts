@@ -14,12 +14,12 @@ describe("Start Simulation UI Trigger", () => {
     const startSpy = jest.fn();
     await studio.start();
     studio.pause();
-    (studio.eventBus as any).subscribe("simulation-start", startSpy);
+    (studio.eventBus as any).subscribe("runtime-start", startSpy);
     graphicsMock.start.mockClear();
     (studio as any)._testStartSpy = startSpy;
   });
 
-  it("publishes simulation-start event and resumes when button clicked", () => {
+  it("publishes runtime-start event and resumes when button clicked", () => {
     const startSpy: jest.Mock = (studio as any)._testStartSpy;
     window.dispatchEvent(new Event("studio-start-simulation"));
     expect(startSpy.mock.calls.length).toBeGreaterThanOrEqual(1);

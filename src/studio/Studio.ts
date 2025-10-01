@@ -175,8 +175,6 @@ export class Studio implements IStudio {
     this.isPausedState = true;
     this.graphics.stop();
     this.logger.info("Studio: Application paused");
-    // Transitional: publish both legacy and new runtime event names
-    this.eventBus.publish("application-paused", {});
     this.eventBus.publish(EVT_RUNTIME_PAUSED, {});
     try {
       this.ui.updatePausedState?.(true);
@@ -189,7 +187,6 @@ export class Studio implements IStudio {
     this.isPausedState = false;
     this.graphics.start();
     this.logger.info("Studio: Application resumed");
-    this.eventBus.publish("application-resumed", {});
     this.eventBus.publish(EVT_RUNTIME_RESUMED, {});
     try {
       this.ui.updatePausedState?.(false);
@@ -206,7 +203,6 @@ export class Studio implements IStudio {
   public setTimeScale(scale: number): void {
     if (scale <= 0) scale = 0.0001; // prevent zero divide
     this.timeScale = scale;
-    this.eventBus.publish("time-scale-changed", { scale });
     this.eventBus.publish(EVT_RUNTIME_TIMESCALE, { scale });
   }
 
@@ -220,7 +216,6 @@ export class Studio implements IStudio {
       this.pause();
     }
     this.singleStepRequested = true;
-    this.eventBus.publish("single-step", {});
     this.eventBus.publish(EVT_RUNTIME_STEP, {});
   }
 
@@ -239,7 +234,6 @@ export class Studio implements IStudio {
       this.interactionSystem.selectEntity(id);
     } else {
       this.graphics.highlightSelection(id);
-      this.eventBus.publish("entity-selected", { id });
       this.eventBus.publish(EVT_RUNTIME_ENTITY_SELECTED, { id });
     }
   }
@@ -306,7 +300,6 @@ export class Studio implements IStudio {
     } catch (e) {
       this.logger.error?.("Studio: safe scene reset failed", e);
     }
-    this.eventBus.publish("scene-reset", {});
     this.eventBus.publish(EVT_RUNTIME_SCENE_RESET, {});
   }
 
@@ -357,7 +350,6 @@ export class Studio implements IStudio {
     try {
       const result = await builder.buildScene(scene, params);
       if (result.success && (scene === SceneType.TOWER || scene === "tower")) {
-        this.eventBus.publish("demo-scene-built", { total: result.entityCount });
         this.eventBus.publish(EVT_RUNTIME_SCENE_BUILT, { total: result.entityCount });
       }
       return result;

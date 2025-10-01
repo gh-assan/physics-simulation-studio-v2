@@ -1,16 +1,16 @@
 import { SceneType } from "@interfaces/ISceneBuilder";
 import { Studio } from "@studio/Studio";
 
-// This test ensures that building a tower scene emits the expected 'demo-scene-built' event
+// This test ensures that building a tower scene emits the expected 'runtime-scene-built' event
 // with a non-zero total entity count. It uses the real plugin registry path.
 
 describe("Studio.buildScene event emission", () => {
-  it("emits demo-scene-built when building tower scene", async () => {
+  it("emits runtime-scene-built when building tower scene", async () => {
     const studio = new Studio();
     await studio.start();
     // Skip if plugin registry not available (should not happen in normal runtime)
     const events: any[] = [];
-    studio.eventBus.subscribe("demo-scene-built", (payload) => events.push(payload));
+    studio.eventBus.subscribe("runtime-scene-built", (payload) => events.push(payload));
 
     const result = await studio.buildScene(SceneType.TOWER, {
       rows: 2,

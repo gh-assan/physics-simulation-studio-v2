@@ -12,6 +12,7 @@
  */
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
+import { EVT_PHYSICS_FORCE_APPLIED, EVT_RUNTIME_COLLISION } from "@core/runtimeEvents";
 import { World } from "@core/World";
 import { ForcesQueue } from "@plugins/rigid-body/components/ForcesQueue";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
@@ -194,7 +195,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
 
         // Capture force application event
         let appliedForce: any = null;
-        eventBus.subscribe("force-applied" as any, (event: any) => {
+        eventBus.subscribe(EVT_PHYSICS_FORCE_APPLIED, (event: any) => {
           appliedForce = event;
         });
 
@@ -283,7 +284,7 @@ describe("Rigid Body Plugin - Mass Consistency Validation", () => {
 
       // Capture collision event
       let collisionEvent: any = null;
-      eventBus.subscribe("collision" as any, (event: any) => {
+      eventBus.subscribe(EVT_RUNTIME_COLLISION, (event: any) => {
         collisionEvent = event;
       });
 

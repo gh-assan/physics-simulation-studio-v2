@@ -8,7 +8,7 @@ describe("Custom performanceStatsIntervalMs", () => {
       performanceStatsIntervalMs: 200,
     });
     const received: any[] = [];
-    studio.eventBus.subscribe("performance-stats", (p) => received.push(p));
+    studio.eventBus.subscribe("runtime-performance-stats", (p) => received.push(p));
     await studio.start();
 
     // 1000ms total advanced; with 200ms interval expect at least 4 events

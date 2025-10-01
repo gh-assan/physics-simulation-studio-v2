@@ -69,6 +69,36 @@ function scanFile(filePath) {
   if (/Object\.values\(.*module/i.test(text) || /for\s*\(\s*const\s+key\s+in\s+module/i.test(text)) {
     violations.push({ file: rel, line: 0, rule: 'legacy-dynamic-export-heuristic', snippet: 'module export iteration' });
   }
+
+  // Legacy event literal guard (Phase D): forbid direct usage of legacy event names
+  // outside the centralized runtimeEvents.ts mapping module. Tests are excluded at walker level.
+  // Legacy event literals: now enforce only if they appear in executable code (not comments or doc strings)
+  const LEGACY_EVENTS = [
+    'application-paused',
+    'application-resumed',
+    'time-scale-changed',
+    'single-step',
+    'simulation-start',
+    'entity-selected',
+    'scene-reset',
+    'demo-scene-built',
+    'collision',
+    'performance-stats',
+    'runtime-performance',
+    'force-applied',
+    'rigid-body-debug'
+  ];
+  // Strip comments before scanning to reduce false positives
+  const uncommented = text
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/([^:])\/\/.*$/gm, '$1');
+  for (const evt of LEGACY_EVENTS) {
+    const regex = new RegExp(`(['"])${evt}\\1`, 'g');
+    let match;
+    while ((match = regex.exec(uncommented)) !== null) {
+      violations.push({ file: rel, line: lineNumberAt(text, match.index), rule: 'legacy-event-literal', snippet: evt });
+    }
+  }
 }
 
 function lineNumberAt(text, index) {

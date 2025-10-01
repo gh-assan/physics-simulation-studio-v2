@@ -97,7 +97,6 @@ export class InteractionSystem {
   public selectEntity(id: string): void {
     this.selectedEntityId = id;
     this.graphics.highlightSelection?.(id);
-    this.eventBus.publish("entity-selected", { id });
     this.eventBus.publish(EVT_RUNTIME_ENTITY_SELECTED, { id });
   }
 

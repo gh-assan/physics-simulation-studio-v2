@@ -291,7 +291,7 @@ describe("Rigid Body Plugin - Deterministic Gravity Validation", () => {
 
     // Track collision events
     const collisionEvents: any[] = [];
-    eventBus.subscribe("collision", (event) => {
+    eventBus.subscribe("runtime-collision" as any, (event) => {
       collisionEvents.push({ frame: timestepHarness.getCurrentFrame(), event });
     });
 

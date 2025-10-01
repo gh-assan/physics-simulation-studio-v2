@@ -4,8 +4,8 @@ import { createTestStudio } from "../helpers/studioTestHarness";
 
 /**
  * Scene Interaction spec:
- * - Expect ability to select an entity by id and emit event 'entity-selected' with { id }
- * - Expect ability to reset scene which clears world entities and removes meshes, emitting 'scene-reset'
+ * - Expect ability to select an entity by id and emit event 'runtime-entity-selected' with { id }
+ * - Expect ability to reset scene which clears world entities and removes meshes, emitting 'runtime-scene-reset'
  */
 describe("Scene Interaction", () => {
   let studio: Studio;
@@ -25,7 +25,7 @@ describe("Scene Interaction", () => {
 
   it("selects an entity and emits event", () => {
     const spy = jest.fn();
-    studio.eventBus.subscribe("entity-selected", spy);
+    studio.eventBus.subscribe("runtime-entity-selected", spy);
     // Call public method to select entity
     studio.selectEntity("entity-123");
     expect(spy).toHaveBeenCalledWith({ id: "entity-123" });
@@ -33,7 +33,7 @@ describe("Scene Interaction", () => {
 
   it("resets the scene removing meshes and emitting event", () => {
     const spy = jest.fn();
-    studio.eventBus.subscribe("scene-reset", spy);
+    studio.eventBus.subscribe("runtime-scene-reset", spy);
     studio.resetScene();
     expect(scene.remove).toHaveBeenCalledTimes(2); // removed both meshes
     expect(spy).toHaveBeenCalled();

@@ -10,6 +10,7 @@
  */
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
+import { EVT_RUNTIME_COLLISION } from "@core/runtimeEvents";
 import { World } from "@core/World";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { Position } from "@plugins/rigid-body/components/Position";
@@ -67,7 +68,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
 
     // Set up collision events listener
     const collisionEvents: CollisionEvent[] = [];
-    eventBus.subscribe("collision", (event: CollisionEvent) => {
+    eventBus.subscribe(EVT_RUNTIME_COLLISION as any, (event: CollisionEvent) => {
       collisionEvents.push(event);
     });
 
@@ -132,7 +133,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
 
     // Set up collision events listener
     const collisionEvents: CollisionEvent[] = [];
-    eventBus.subscribe("collision", (event: CollisionEvent) => {
+    eventBus.subscribe(EVT_RUNTIME_COLLISION as any, (event: CollisionEvent) => {
       collisionEvents.push(event);
     });
 
@@ -208,7 +209,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
     const allCollisionEvents: Array<{ frame: number; event: CollisionEvent }> = [];
     let frameCounter = 0;
 
-    eventBus.subscribe("collision", (event: CollisionEvent) => {
+    eventBus.subscribe(EVT_RUNTIME_COLLISION as any, (event: CollisionEvent) => {
       allCollisionEvents.push({ frame: frameCounter, event });
     });
 
@@ -275,7 +276,7 @@ describe("Rigid Body Plugin - Collision Deduplication Validation", () => {
 
     // Set up collision events listener
     const collisionEvents: CollisionEvent[] = [];
-    eventBus.subscribe("collision", (event: CollisionEvent) => {
+    eventBus.subscribe(EVT_RUNTIME_COLLISION as any, (event: CollisionEvent) => {
       collisionEvents.push(event);
     });
 

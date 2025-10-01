@@ -38,6 +38,14 @@ If no plugin folders exist, the registry will register zero plugins and emit a s
 
 ## Development
 
+### Linting & Formatting Migration
+The project has fully migrated to **Biome** for TypeScript/JavaScript linting and formatting. The previous ESLint + GTS stack has been removed. Use:
+```bash
+npm run lint         # biome + css lint (non-writing)
+npm run quality:fix  # biome write (auto-fix) + formatting
+```
+Stylelint remains for CSS.
+
 ### Test Logs
 To show logs while running tests:
 ```bash

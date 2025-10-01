@@ -14,7 +14,7 @@ The Physics Simulation Studio is a frontend-only, browser-based application desi
     *   **UI Controls**: Tweakpane
     *   **Build Tool**: Vite
     *   **Testing**: Jest
-    *   **Linting/Formatting**: ESLint, Stylelint, Google TypeScript Style (`gts`)
+    *   **Linting/Formatting**: Biome (TypeScript/JS + formatting), Stylelint (CSS)
 *   **Architecture**: The project uses a modern, decoupled architecture:
     *   **ECS (Entity-Component-System)**: The core pattern for managing simulation state and logic, favoring composition over inheritance.
     *   **Plugin-Based Extensibility**: New simulation types (e.g., rigid-body, flag, water) are added as self-contained, 
@@ -26,8 +26,8 @@ The project is managed with `npm` and contains a rich set of scripts to automate
 *   **`npm run dev`**: Starts the development server using Vite, which provides hot module replacement for a fast and efficient development workflow.
 *   **`npm run build`**: Compiles the TypeScript code into JavaScript, preparing the project for production.
 *   **`npm test`**: Runs the entire test suite using Jest. This is a critical command for ensuring code quality and correctness.
-*   **`npm run lint`**: Executes `gts lint` to check the code against the Google TypeScript Style guide and also runs CSS linting.
-*   **`npm run format`**: Automatically fixes formatting issues in the code using `gts fix`.
+*   **`npm run lint`**: Runs Biome checks plus CSS linting.
+*   **`npm run format` / `npm run quality:fix`**: Automatically fixes formatting & lint issues using Biome.
 
 ## 3. Development Conventions
 

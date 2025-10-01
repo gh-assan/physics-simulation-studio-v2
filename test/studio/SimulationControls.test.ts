@@ -30,7 +30,7 @@ describe("Simulation Controls", () => {
     studio.setTimeScale?.(2);
     renderCb!(0);
     expect(orchestratorMock.update).toHaveBeenCalled();
-    const passedDt = orchestratorMock.update.mock.calls[0][0];
+    const passedDt = orchestratorMock.update.mock.calls[0][1];
     expect(passedDt).toBeCloseTo(0.032, 3);
   });
 

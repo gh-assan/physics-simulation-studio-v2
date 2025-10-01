@@ -114,8 +114,8 @@ describe("Rigid Body Plugin - Performance Threshold Validation", () => {
     expect(averageStepTime).toBeLessThanOrEqual(PERFORMANCE_THRESHOLDS.maxPhysicsStepMs);
     expect(averageStepTime).toBe(expectedStepTimeMs); // Deterministic with mock timer
 
-    // Verify physics engine was called for each measurement
-    expect(physicsEngine.step).toHaveBeenCalledTimes(testRuns);
+    // PhysicsSystem no longer advances engine; ensure no calls occurred here.
+    expect(physicsEngine.step).not.toHaveBeenCalled();
   });
 
   it("validates physics step performance with high body count", async () => {

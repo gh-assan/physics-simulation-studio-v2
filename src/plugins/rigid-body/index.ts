@@ -29,6 +29,8 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   private controlPanelProviderInitialized = false;
   private controlPanelProvider: import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined;
   private logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void } = {};
+  // Physics runtime loop (Task25) – registered with RuntimeScheduler when service bag provides scheduler access
+  private physicsRuntimeLoopRegistered = false;
   constructor(
     private physicsEngine: IPhysicsEngine,
     private ecsWorld: ECSWorld
@@ -69,6 +71,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
       graphics: (bag.renderingHost as any) || (bag.studio as any)?.graphics,
       renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
       ui: (bag.studio as any)?.ui,
+      scheduler: (bag as any).scheduler || (bag.studio as any)?.getRuntimeScheduler?.(),
     });
   }
 
@@ -81,6 +84,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     graphics: any;
     renderOrchestrator: any;
     ui: any;
+    scheduler?: { register: (loop: any) => void };
   }): void {
     this.logger = deps.logger || {};
     // Lazy create adapter at registration time so PhysicsSystem can both populate and consume it.
@@ -126,6 +130,29 @@ export class RigidBodyPlugin implements ISimulationPlugin {
       });
     } catch {
       /* ignore context binding errors */
+    }
+
+    // Task25: Register physics stepping runtime loop (engine advance separated from ECS sync system)
+    if (deps.scheduler && !this.physicsRuntimeLoopRegistered) {
+      try {
+        const loop = {
+          id: "physics-core",
+          priority: 90, // run before default (100) so ECS systems observe post-step state
+          active: true,
+          tick: (_dtSeconds: number) => {
+            try {
+              this.physicsEngine.step();
+            } catch {
+              /* ignore physics step errors */
+            }
+          },
+        };
+        deps.scheduler.register(loop);
+        this.physicsRuntimeLoopRegistered = true;
+        deps.logger.info?.("RigidBodyPlugin: physics runtime loop registered (Task25)");
+      } catch {
+        /* ignore scheduler registration errors */
+      }
     }
   }
 

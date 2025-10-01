@@ -19,6 +19,7 @@ import { IControlPanelProvider } from "./IControlPanelProvider";
 import { IPhysicsEngine } from "./IPhysicsEngine"; // opaque optional capability
 import { IRenderingHost } from "./IRenderingHost";
 import { IRuntimeLoop } from "./IRuntimeLoop";
+import { IRuntimeScheduler } from "./IRuntimeScheduler";
 
 export interface ICoreServiceBag {
   /** Structured logging */
@@ -33,6 +34,8 @@ export interface ICoreServiceBag {
   physicsEngine?: IPhysicsEngine;
   /** Registered runtime loops (plugins may push new loops) */
   runtimeLoops?: IRuntimeLoop[];
+  /** Runtime scheduler (Task25) allowing plugins to register loop contributions */
+  scheduler?: IRuntimeScheduler;
   /** Control panel providers (aggregated from plugins) */
   controlPanelProviders?: IControlPanelProvider[];
   /** Reference back to Studio for legacy integration needs (to be minimized) */

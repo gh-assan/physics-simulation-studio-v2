@@ -5,6 +5,7 @@ import { createDefaultSceneResetService } from "@core/createSceneResetService";
 import { InteractionSystem } from "@core/InteractionSystem";
 import { PluginRegistry } from "@core/PluginRegistry";
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
+import { RuntimeScheduler } from "@core/RuntimeScheduler"; // Task25 runtime abstraction
 import { getLogger } from "@core/SharedLogger";
 import { UIManager } from "@core/UIManager";
 import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
@@ -29,6 +30,8 @@ export class Studio implements IStudio {
   public readonly ui: UIManager;
   public readonly world: World;
   public readonly renderOrchestrator: RenderOrchestrator;
+  // Runtime scheduler replaces direct physics stepping (Task25)
+  private readonly runtimeScheduler: RuntimeScheduler = new RuntimeScheduler();
   public readonly visibilityOrchestrator: VisibilityOrchestrator;
   public readonly logger: ILogger; // Declare the logger
 
@@ -89,6 +92,11 @@ export class Studio implements IStudio {
     this.safeSceneReset = sceneResetService; // assign injected implementation
   }
   private safeSceneReset: ISceneResetService;
+
+  // Task25: expose runtime scheduler for plugins (service bag style access)
+  public getRuntimeScheduler(): RuntimeScheduler {
+    return this.runtimeScheduler;
+  }
 
   public get pluginRegistry(): PluginRegistry {
     if (!this._pluginRegistry) {
@@ -249,29 +257,22 @@ export class Studio implements IStudio {
         });
       }
 
-      if (this.physics.isInitialized()) {
-        // Execute ECS systems once per frame supplying delta in milliseconds (World.run drives PhysicsSystem which internally steps physics & syncs transforms)
-        try {
-          const dtMs = this.currentDeltaTime * 1000;
-          // World.run (renamed from update concept) advances all registered systems including PhysicsSystem
-          const systems = this.world.getSystems?.() || [];
-          // Type predicate to detect PhysicsSystem (avoid any-cast usage)
-          const isPhysicsSystem = (obj: unknown): obj is { constructor: { name?: string } } => {
-            if (!obj || typeof obj !== "object") return false;
-            const ctorName = (obj as { constructor?: { name?: string } }).constructor?.name;
-            return ctorName === "PhysicsSystem";
-          };
-          const hasPhysicsSystem = systems.some(isPhysicsSystem);
-          // If no PhysicsSystem present (e.g., due to a mocked PluginRegistry in certain tests), fall back to direct engine stepping
-          if (!hasPhysicsSystem) {
-            this.physics.step();
-          }
-          this.world.run(dtMs);
-        } catch {
-          /* swallow system execution errors to keep frame rendering */
-        }
-        // Render orchestrated visuals using current Rapier world state (PhysicsSystem already populated adapter)
-        this.renderOrchestrator.update(this.physics.getWorldHandle(), this.currentDeltaTime); // TODO: Fix RenderOrchestrator boundary violation
+      // Task25 NOTE: physics stepping now expected to be performed by a runtime loop contributed
+      // by the physics plugin (PhysicsSystem or adapter). Studio only advances scheduler + ECS world.
+      try {
+        // Advance plugin-provided runtime loops (engine agnostic)
+        this.runtimeScheduler.tick(this.currentDeltaTime);
+        // Execute ECS systems once per frame supplying delta in milliseconds (World.run drives systems)
+        const dtMs = this.currentDeltaTime * 1000;
+        this.world.run?.(dtMs);
+      } catch {
+        /* swallow loop/system execution errors to keep frame rendering */
+      }
+      // TODO Task25: Remove physics world argument once RenderOrchestrator boundary updated (ALLOW_DOMAIN_REF: transitional)
+      try {
+        this.renderOrchestrator.update(this.physics.getWorldHandle(), this.currentDeltaTime);
+      } catch {
+        /* ignore render errors */
       }
 
       // Advance visual effects (collision flashes etc.)

@@ -231,7 +231,10 @@ describe("Rigid Body Plugin - Schema Negative Tests", () => {
         (physicsSystem as any).execute([], 16);
       }).not.toThrow();
 
-      expect(physicsEngine.step).toHaveBeenCalled();
+      // Physics advance is now performed by the runtime loop (Task25); PhysicsSystem no longer calls step().
+      // Assert that adapter snapshot propagated to entity components instead of asserting a step invocation.
+      const pos = entity.getComponent(Position as any) as any;
+      expect(pos && typeof pos.y === "number" ? pos.y : undefined).toBe(10);
     });
 
     it("validates physics body creation with edge case values", async () => {

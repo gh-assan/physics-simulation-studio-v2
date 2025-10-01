@@ -12,4 +12,11 @@ describe("Studio Basic", () => {
     expect(physics.init).toHaveBeenCalled();
     expect(physics.getGravity).toHaveBeenCalled();
   });
+
+  it("maintains runtime-agnostic interface (Task 25)", () => {
+    const studio = new Studio();
+    // Studio should be constructible without physics engine (runtime-agnostic)
+    expect(studio.physics).toBeUndefined();
+    expect(studio).toBeInstanceOf(Studio);
+  });
 });

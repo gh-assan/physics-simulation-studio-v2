@@ -2,7 +2,7 @@ import { Logger } from "../core/Logger";
 import { Studio } from "./Studio";
 
 const logger = new Logger();
-logger.info("🚀 Starting Physics Simulation Studio...");
+logger.info("🚀 Starting Simulation Studio...");
 
 const studio = new Studio();
 

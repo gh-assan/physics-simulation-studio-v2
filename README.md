@@ -33,6 +33,15 @@ Plugins are now registered exclusively via a build-time generated static index. 
 ### Factories
 The generated descriptor file provides a factory that receives `{ physicsEngine, world, studio }` and constructs the plugin. Factories must not perform side effects outside instantiation.
 
+### Runtime Abstraction
+Studio is runtime-agnostic and supports any simulation type. To add a non-physics runtime:
+
+1. Create plugin with runtime loop: `bag.scheduler?.register({ id: 'my-runtime', tick(dt) {...} })`
+2. Add control panels: `getControlPanelProvider() { return {...} }`
+3. Run `npm run gen:plugins`
+
+See [Runtime Abstraction docs](docs/architecture/plugin-loading.md#runtime-abstraction-task-25) for details.
+
 ### Empty Set Behavior
 If no plugin folders exist, the registry will register zero plugins and emit a single WARN (guarded in future enhancement). Tests enforce the absence of legacy dynamic discovery code.
 

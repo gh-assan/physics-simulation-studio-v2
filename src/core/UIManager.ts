@@ -159,21 +159,71 @@ export class UIManager implements IUIManager {
     }
   }
 
-  private addControlPanelGroup(provider: import("@interfaces/IControlPanelProvider").IControlPanelProvider, g: any): void {
+  /**
+   * Aggregate multiple control panel providers deterministically.
+   * Ordering:
+   * 1. Providers sorted by providerId (case-insensitive)
+   * 2. Groups within provider sorted by group id
+   * 3. Parameters within group sorted by parameter id before binding
+   * Also removes legacy physics panel if any provider supplies a physicsSettings group.
+   */
+  public setupControlPanelsAggregated(providers: import("@interfaces/IControlPanelProvider").IControlPanelProvider[]): void {
+    if (!Array.isArray(providers) || providers.length === 0) return;
+    interface GroupDef {
+      id: string;
+      title: string;
+      schema: Array<{ id: string; label: string; type?: string; defaultValue?: any; min?: number; max?: number; step?: number; options?: any[] }>;
+      actions?: Array<{ id: string; label: string; handler: (state: Record<string, any>) => void }>;
+    }
+    interface ProviderLike {
+      providerId?: string;
+      getParameterGroups?: () => GroupDef[];
+    }
+    const isProvider = (p: unknown): p is ProviderLike => !!p && typeof p === "object" && "getParameterGroups" in p;
+    const getPid = (p: ProviderLike) => (p.providerId && p.providerId.trim().length ? p.providerId : "__unknown_provider");
+    const toLower = (s: string | undefined) => (s ? s.toLowerCase() : "");
+
+    const safeProviders: ProviderLike[] = providers.filter(isProvider).sort((a, b) => toLower(a.providerId).localeCompare(toLower(b.providerId)));
+
+    // Early physicsSettings detection
+    if (safeProviders.some((p) => (p.getParameterGroups?.() || []).some((g) => g.id === "physicsSettings"))) {
+      this.removeLegacyPhysicsPanel();
+    }
+
+    for (const provider of safeProviders) {
+      const groups = provider.getParameterGroups?.() || [];
+      groups.sort((g1, g2) => g1.id.localeCompare(g2.id));
+      for (const group of groups) {
+        if (Array.isArray(group.schema)) {
+          group.schema.sort((p1, p2) => p1.id.localeCompare(p2.id));
+        }
+        // Reuse existing method which expects the wider provider type
+        this.addControlPanelGroup(provider, group);
+      }
+      this.initializedProviderIds.add(getPid(provider));
+    }
+  }
+
+  private addControlPanelGroup(provider: { updateParameter?: (groupId: string, paramId: string, value: any) => void } | { providerId?: string; getParameterGroups?: () => any }, g: any): void {
     const folder = this.pane.addFolder({ title: g.title });
     if (!this.controlPanelState[g.id]) this.controlPanelState[g.id] = {};
     g.schema.forEach((def: any) => this.addControlPanelParameter(provider, g.id, folder, def));
     (g.actions || []).forEach((a: any) => this.addControlPanelAction(g.id, folder, a));
   }
 
-  private addControlPanelParameter(provider: import("@interfaces/IControlPanelProvider").IControlPanelProvider, groupId: string, folder: any, def: any): void {
+  private addControlPanelParameter(provider: { updateParameter?: (groupId: string, paramId: string, value: any) => void } | { providerId?: string }, groupId: string, folder: any, def: any): void {
     const paramKey = def.id;
     if (this.controlPanelState[groupId][paramKey] === undefined) {
       this.controlPanelState[groupId][paramKey] = def.defaultValue;
     }
     const bindingTarget = this.controlPanelState[groupId];
     const common: any = { label: def.label };
-    const onChange = (ev: any) => provider.updateParameter?.(groupId, paramKey, ev.value);
+    const hasUpdateParameter = (p: any): p is { updateParameter: (groupId: string, paramId: string, value: any) => void } => p && typeof p.updateParameter === "function";
+    const onChange = (ev: any) => {
+      if (hasUpdateParameter(provider)) {
+        provider.updateParameter(groupId, paramKey, ev.value);
+      }
+    };
     if (def.type === "number") {
       if (typeof def.min === "number") common.min = def.min;
       if (typeof def.max === "number") common.max = def.max;

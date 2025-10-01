@@ -37,7 +37,7 @@ describe("Task17: Mass Color Gradient Flag", () => {
     const gm = new MockGraphicsManager();
     const renderer = new RigidBodyRenderer(gm as any, world);
     masses.forEach((m) => world.addEntity(makeEntity(m)));
-    renderer.update({} as any, {} as any, 16);
+    renderer.update({} as any, 16);
     const testRenderer = renderer as TestableRigidBodyRenderer;
     const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "");
     const unique = new Set(colors.filter(Boolean));
@@ -50,7 +50,7 @@ describe("Task17: Mass Color Gradient Flag", () => {
     const gm = new MockGraphicsManager();
     const renderer = new RigidBodyRenderer(gm as any, world);
     masses.forEach((m) => world.addEntity(makeEntity(m)));
-    renderer.update({} as any, {} as any, 16);
+    renderer.update({} as any, 16);
     const testRenderer = renderer as TestableRigidBodyRenderer;
     const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "");
     const unique = new Set(colors.filter(Boolean));

@@ -22,16 +22,16 @@ export function advancePhysicsFrames(studio: Studio, frames: number, dt = 1 / 60
  * Separated from advancePhysicsFrames to reduce complexity & allow targeted stepping.
  */
 export function runRenderCycle(studio: Studio, dt = 1 / 60): void {
-  // Update orchestrator with underlying physics world (mocked implementation)
-  studio.renderOrchestrator.update((studio.physics as any).getWorldHandle(), dt);
-  // If test harness stored lightweight renderers (no direct plugin refs here), invoke them
+  // New decoupled render path: orchestrator no longer accepts physics world.
+  studio.renderOrchestrator.update(dt);
+  // Back-compat test hook still attempts to call underlying renderer list if exposed
   const ro: any = studio.renderOrchestrator as any;
   const renderers: any[] | undefined = ro.__renderers;
   if (!Array.isArray(renderers) || renderers.length === 0) return;
   const scene = (studio.graphics as any).getScene?.();
   for (const r of renderers) {
     try {
-      r.update(studio.world, scene, dt);
+      r.update(scene, dt);
     } catch {
       /* swallow renderer errors to keep helper deterministic */
     }

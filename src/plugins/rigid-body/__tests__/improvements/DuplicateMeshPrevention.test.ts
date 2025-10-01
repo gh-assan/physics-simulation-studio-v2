@@ -35,8 +35,8 @@ describe("Task17: Duplicate Mesh Prevention", () => {
     world.addEntity(e);
 
     // Simulate two frames
-    renderer.update({} as any, {} as any, 16);
-    renderer.update({} as any, {} as any, 16);
+    renderer.update({} as any, 16);
+    renderer.update({} as any, 16);
 
     expect(gm.addCalls.filter((id) => id === e.id).length).toBe(1);
     expect(gm.updateCalls.filter((id) => id === e.id).length).toBeGreaterThanOrEqual(1);

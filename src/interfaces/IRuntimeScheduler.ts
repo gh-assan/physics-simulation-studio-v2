@@ -19,8 +19,10 @@ export interface IRuntimeScheduler {
   initAll(): Promise<void>;
   /** Shutdown all loops (calling loop.shutdown if present) reverse priority. */
   shutdownAll(): Promise<void>;
+  /** Inject event bus for performance metric publishing. */
+  setEventBus(bus: { publish: (evt: string, payload: any) => void }): void;
   /** Snapshot diagnostics for tests / UI. */
   getDiagnostics(): {
-    loops: Array<{ id: string; priority: number; active: boolean }>;
+    loops: Array<{ id: string; priority: number; active: boolean; last?: number; max?: number; avg?: number }>;
   };
 }

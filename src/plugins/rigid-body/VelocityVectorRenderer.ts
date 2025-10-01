@@ -1,5 +1,4 @@
 import { World as ECSWorld } from "@core/World";
-import { World as RapierWorld } from "@dimforge/rapier3d-compat";
 import { IGraphicsManager } from "@interfaces/IGraphicsManager";
 import { IRenderer } from "@interfaces/IRenderer";
 import * as THREE from "three";
@@ -21,7 +20,7 @@ export class VelocityVectorRenderer implements IRenderer {
     private world: ECSWorld
   ) {}
 
-  update(_physicsWorld: RapierWorld, scene: THREE.Scene, _delta: number): void {
+  update(scene: THREE.Scene, _delta: number): void {
     const entities = this.world.getEntities();
     const stillPresent = new Set<string>();
     for (const e of entities) {

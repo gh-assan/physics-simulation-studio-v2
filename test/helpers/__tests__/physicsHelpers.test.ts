@@ -15,8 +15,8 @@ describe("physicsHelpers", () => {
       advancePhysicsFrames(studio, 2, 1 / 30);
       // Capture first call args to ensure dt passed through
       const firstCall = (renderOrchestrator.update as jest.Mock).mock.calls[0];
-      // arg[1] should be dt
-      expect(firstCall[1]).toBeCloseTo(1 / 30, 6);
+      // arg[0] should be dt after signature change
+      expect(firstCall[0]).toBeCloseTo(1 / 30, 6);
     });
   });
 

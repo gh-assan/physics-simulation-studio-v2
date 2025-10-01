@@ -1,7 +1,6 @@
 import { Entity } from "@core/Entity";
 import { GraphicsManager } from "@core/GraphicsManager";
 import { World as ECSWorld } from "@core/World";
-import { World as RapierWorld } from "@dimforge/rapier3d-compat";
 import { Position } from "@plugins/rigid-body/components/Position";
 import { Rotation } from "@plugins/rigid-body/components/Rotation";
 import { RigidBodyRenderer } from "@plugins/rigid-body/RigidBodyRenderer";
@@ -17,7 +16,6 @@ describe("RigidBodyRenderer physics-graphics sync", () => {
   let graphicsManager: GraphicsManager;
   let world: jest.Mocked<ECSWorld>;
   let renderer: RigidBodyRenderer;
-  let mockRapierWorld: jest.Mocked<RapierWorld>;
   let threeScene: THREE.Scene;
   let entity: Entity;
 
@@ -29,7 +27,6 @@ describe("RigidBodyRenderer physics-graphics sync", () => {
     graphicsManager.updateMesh = jest.fn(graphicsManager.updateMesh.bind(graphicsManager)) as any;
 
     world = new ECSWorld() as jest.Mocked<ECSWorld>;
-    mockRapierWorld = {} as any;
     threeScene = new THREE.Scene();
 
     entity = new Entity();
@@ -42,7 +39,7 @@ describe("RigidBodyRenderer physics-graphics sync", () => {
 
   it("adds mesh once then updates transform without adding again", () => {
     // Frame 1
-    renderer.update(mockRapierWorld, threeScene, 16);
+    renderer.update(threeScene, 16);
     expect(graphicsManager.addMesh).toHaveBeenCalledTimes(1);
     // Implementation now may perform an immediate update; allow 0 or 1 update calls on first frame.
     const firstFrameUpdateCalls = (graphicsManager.updateMesh as unknown as jest.Mock).mock.calls.length;
@@ -60,7 +57,7 @@ describe("RigidBodyRenderer physics-graphics sync", () => {
     rot.w = 0.9;
 
     // Frame 2
-    renderer.update(mockRapierWorld, threeScene, 16);
+    renderer.update(threeScene, 16);
     // Should not add a new mesh (still exactly one add)
     expect(graphicsManager.addMesh).toHaveBeenCalledTimes(1);
     // Should have at least one cumulative update call now

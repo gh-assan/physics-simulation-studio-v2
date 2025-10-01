@@ -2,7 +2,7 @@
 
 Date: 2025-09-29  
 Branch: impl-task-25-2  
-Status: In Progress (Midway – Phases 0–2 partial, preparing render boundary refactor)
+Status: In Progress (Phase 0 complete; Phase 2 loop delegation partial; commencing Physics decoupling & render boundary refactor)
 
 ## Objective
 Transform `Studio` from a physics-centric application shell into a **runtime-agnostic host layer** that can coordinate *any* simulation/runtime set (rigid body, cellular automata, fluid, AI swarm, graph evolution) **without internal code changes**. All domain specifics (physics stepping, gravity controls, shape spawning, plugin parameter schema sourcing) must be pushed downward into plugins and runtime adapters.

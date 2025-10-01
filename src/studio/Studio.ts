@@ -19,6 +19,7 @@ import { ISceneResetService } from "@interfaces/ISceneResetService";
 import { IStudio } from "@interfaces/IStudio"; // Import IStudio
 import { GENERATED_PLUGINS } from "@plugins/__generated__/plugin-descriptors";
 import { setupStudioEventBridges } from "./eventWiring";
+import { attachFrameLoop } from "./frameLoop";
 import { PerformanceTracker } from "./PerformanceTracker";
 
 export interface StudioOptions {
@@ -226,63 +227,10 @@ export class Studio implements IStudio {
     });
     await this.runtimeScheduler.initAll();
 
-    // Start the main update/render loop with enhanced timing
-    this.lastFrameTime = performance.now();
-    // Register auxiliary visualization renderers (only generic or cross-plugin visuals here)
-    // VelocityVectorRenderer now registered within its owning plugin (RigidBodyPlugin) to avoid upward dependency.
-    // Set up visual effects boundary & delegate before render callbacks
+    // Setup visual effects & attach frame loop via helper
     this.visualEffectsSystem = new VisualEffectsSystem(this.graphics);
     this.graphics.attachVisualEffects(this.visualEffectsSystem);
-
-    this.graphics.addRenderCallback((_ignored) => {
-      const currentTime = performance.now();
-      let rawDelta = (currentTime - this.lastFrameTime) / 1000;
-      if (rawDelta <= 0) rawDelta = 0.000001; // guard
-      this.lastFrameTime = currentTime;
-
-      // Apply pause / single-step logic
-      if (this.isPausedState && !this.singleStepRequested) {
-        return; // fully paused
-      }
-
-      // Determine effective delta with time scaling
-      const scaled = rawDelta * this.timeScale;
-      this.currentDeltaTime = scaled;
-
-      // Reset single-step if it was requested
-      const wasSingleStep = this.singleStepRequested;
-      this.singleStepRequested = false;
-
-      // Performance tracking (updates + emits throttled event internally)
-      this.perf.update(rawDelta, currentTime);
-
-      // Task25 NOTE: physics stepping now expected to be performed by a runtime loop contributed
-      // by the physics plugin (PhysicsSystem or adapter). Studio only advances scheduler + ECS world.
-      try {
-        // Advance plugin-provided runtime loops (engine agnostic)
-        this.runtimeScheduler.tick(this.currentDeltaTime);
-        // Execute ECS systems once per frame supplying delta in milliseconds (World.run drives systems)
-        const dtMs = this.currentDeltaTime * 1000;
-        this.world.run?.(dtMs);
-      } catch {
-        /* swallow loop/system execution errors to keep frame rendering */
-      }
-      // Render orchestrator is now decoupled from physics world; only deltaTime is passed.
-      try {
-        this.renderOrchestrator.update(this.currentDeltaTime);
-      } catch {
-        /* ignore render errors */
-      }
-
-      // Advance visual effects (collision flashes etc.)
-      this.visualEffectsSystem?.update();
-
-      if (wasSingleStep && this.isPausedState) {
-        // remain paused after single step
-        return;
-      }
-    });
-    this.graphics.start();
+    attachFrameLoop(this);
 
     setupStudioEventBridges(this);
     this.logger.info("Studio: Event bridges installed. Application started.");

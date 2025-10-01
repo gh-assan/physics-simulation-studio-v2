@@ -33,4 +33,5 @@ export interface IStudioEventMap {
     count: number;
   };
   "physics-debug": { overlays: number };
+  "debug-overlay-toggle": { enabled: boolean };
 }

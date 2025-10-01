@@ -14,6 +14,9 @@ export interface IParameterGroupDescriptor {
 
   /** Action handlers for this parameter group */
   actions: IParameterAction[];
+
+  /** Whether the group should be collapsed by default */
+  collapsed?: boolean;
 }
 
 /**

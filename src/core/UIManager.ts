@@ -205,7 +205,11 @@ export class UIManager implements IUIManager {
   }
 
   private addControlPanelGroup(provider: { updateParameter?: (groupId: string, paramId: string, value: any) => void } | { providerId?: string; getParameterGroups?: () => any }, g: any): void {
-    const folder = this.pane.addFolder({ title: g.title });
+    const folderOptions: any = { title: g.title };
+    if (g.collapsed !== undefined) {
+      folderOptions.expanded = !g.collapsed;
+    }
+    const folder = this.pane.addFolder(folderOptions);
     if (!this.controlPanelState[g.id]) this.controlPanelState[g.id] = {};
     g.schema.forEach((def: any) => this.addControlPanelParameter(provider, g.id, folder, def));
     (g.actions || []).forEach((a: any) => this.addControlPanelAction(g.id, folder, a));

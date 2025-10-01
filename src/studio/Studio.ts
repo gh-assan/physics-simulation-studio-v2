@@ -21,6 +21,7 @@ import { GENERATED_PLUGINS } from "@plugins/__generated__/plugin-descriptors";
 import { setupStudioEventBridges } from "./eventWiring";
 import { attachFrameLoop } from "./frameLoop";
 import { PerformanceTracker } from "./PerformanceTracker";
+import { setupStudioUI } from "./uiSetup";
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -208,8 +209,8 @@ export class Studio implements IStudio {
 
     // Legacy plugin parameter panel removed (Task24 final migration). Provider required going forward.
 
-    // Setup UI (DOM buttons will dispatch custom events rather than using global any-cast hooks)
-    this.setupUI();
+    // Setup UI (extracted helper)
+    setupStudioUI(this);
     this.logger.info("Studio: UI initialized.");
 
     // Allow scheduler to publish runtime performance metrics via event bus
@@ -259,47 +260,7 @@ export class Studio implements IStudio {
     }
   }
 
-  private setupUI(): void {
-    // Setup plugin selection dropdown (only if plugin registry is available)
-    if (this._pluginRegistry) {
-      const plugins = this._pluginRegistry.getPlugins();
-      this.ui.setupPluginSelection(plugins, (pluginName: string) => {
-        this.logger.info(`Studio: Plugin changed to ${pluginName}`);
-        // TODO: Implement plugin switching logic
-        this.eventBus.publish("plugin-changed", { pluginName });
-      });
-    }
-
-    // Setup application settings
-    const defaultSettings = {
-      theme: "dark",
-      backgroundColor: "#2c2c2c",
-    };
-
-    this.ui.setupApplicationSettings(defaultSettings, (settings: any) => {
-      this.logger.info("Studio: Application settings changed", settings);
-      // Apply background color to renderer
-      if (settings.backgroundColor) {
-        this.graphics.setBackgroundColor(settings.backgroundColor);
-      }
-      this.eventBus.publish("settings-changed", settings);
-    });
-
-    // Simulation controls UI
-    this.ui.setupSimulationControls({
-      getTimeScale: () => this.getTimeScale(),
-      setTimeScale: (s: number) => this.setTimeScale(s),
-      isPaused: () => this.isPaused(),
-      pause: () => this.pause(),
-      resume: () => this.resume(),
-      stepOnce: () => this.stepOnce(),
-      resetScene: () => this.resetScene(),
-    });
-
-    // Legacy physics settings panel removed (Task25). All configuration must come from control panel providers.
-    // Compatibility NOTE: If no provider supplies physicsSettings group, no gravity/timestep UI will appear.
-    // A future fallback provider could be injected externally if desired.
-  }
+  // setupUI moved to uiSetup.ts helper (setupStudioUI)
 
   // Enhanced application loop methods
   public getDeltaTime(): number {

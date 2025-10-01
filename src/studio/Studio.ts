@@ -3,6 +3,7 @@ import { CompositeEntityCreationService } from "@core/CompositeEntityCreationSer
 import { createDefaultGraphicsManager } from "@core/createGraphicsManager";
 import { createDefaultSceneResetService } from "@core/createSceneResetService";
 import { InteractionSystem } from "@core/InteractionSystem";
+import { NullPhysicsEngine } from "@core/NullPhysicsEngine"; // Task25: inert default
 import { PluginRegistry } from "@core/PluginRegistry";
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
 import { RuntimeScheduler } from "@core/RuntimeScheduler"; // Task25 runtime abstraction
@@ -366,33 +367,8 @@ export class Studio implements IStudio {
   private _physicsLazy = false;
 
   private createDefaultPhysicsEngine(): IPhysicsEngine {
-    // Minimal placeholder implementation; provides stable shape until real adapter loaded.
-    const fallbackWorld = {
-      // Provide stub APIs used by RigidBodyCreationService to avoid runtime errors.
-      createRigidBody: () => ({
-        translation: () => ({ x: 0, y: 0, z: 0 }),
-        setTranslation: () => {},
-        setLinvel: () => {},
-        setGravityScale: () => {},
-        wakeUp: () => {},
-      }),
-      createCollider: () => ({}),
-      gravity: { x: 0, y: -9.81, z: 0 },
-    };
-    const placeholder: IPhysicsEngine = {
-      init: async () => {},
-      isInitialized: () => false,
-      getWorldHandle: () => fallbackWorld,
-      step: () => {},
-      setTimestep: () => {},
-      getTimestep: () => 1 / 60,
-      getGravity: () => ({ x: fallbackWorld.gravity.x, y: fallbackWorld.gravity.y, z: fallbackWorld.gravity.z }),
-      setGravity: (g: { x: number; y: number; z: number }) => {
-        fallbackWorld.gravity.x = g.x;
-        fallbackWorld.gravity.y = g.y;
-        fallbackWorld.gravity.z = g.z;
-      },
-    };
-    return placeholder;
+    // Delegate to dedicated inert implementation (Null Object pattern) to avoid
+    // leaking concrete physics concerns while preserving interface stability.
+    return new NullPhysicsEngine();
   }
 }

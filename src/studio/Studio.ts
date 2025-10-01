@@ -93,6 +93,11 @@ export class Studio implements IStudio {
   }
   private safeSceneReset: ISceneResetService;
 
+  // Task25: expose runtime scheduler for plugins (service bag style access)
+  public getRuntimeScheduler(): RuntimeScheduler {
+    return this.runtimeScheduler;
+  }
+
   public get pluginRegistry(): PluginRegistry {
     if (!this._pluginRegistry) {
       throw new Error("PluginRegistry not initialized. Call start() first.");

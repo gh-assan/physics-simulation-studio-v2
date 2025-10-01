@@ -46,6 +46,7 @@ export class PluginRegistry {
       runtimeLoops: [],
       controlPanelProviders: [],
       studio: this.studio,
+      scheduler: (this.studio as any).getRuntimeScheduler?.(),
     };
     return this.serviceBag;
   }

@@ -293,11 +293,9 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
     });
     adapter.setActiveBodies(activeBodies);
 
-    // Mock physics engine to not allocate during steady state
-    physicsEngine.step = jest.fn(() => {
-      // Simulate physics step without allocation
-      // In real Rapier, this would be where allocation discipline matters most
-    });
+    // Physics stepping now handled by runtime loop; keep a spy to ensure NOT called by PhysicsSystem
+    const originalStep = physicsEngine.step;
+    physicsEngine.step = jest.fn(originalStep as any);
 
     // Run warmup frames
     for (let frame = 0; frame < 5; frame++) {
@@ -320,7 +318,7 @@ describe("Rigid Body Plugin - Allocation Discipline Validation", () => {
     const allocationGrowth = allocationCounter.getGrowthDelta();
     expect(allocationGrowth).toBeLessThanOrEqual(2); // Strict limit for physics loop
 
-    // Verify physics engine was called correctly after warmup
-    expect(physicsEngine.step).toHaveBeenCalledTimes(stepCount);
+    // PhysicsSystem should not invoke physicsEngine.step anymore; runtime loop handles it.
+    expect(physicsEngine.step).toHaveBeenCalledTimes(0);
   });
 });

@@ -27,7 +27,7 @@ export class PhysicsSystem extends System {
     // Auto-idempotent ground presence / collider assurance each frame (cheap guard):
     // If initialization succeeded but ground somehow missing (e.g., cleared manually) recreate it.
     maintainGround(this.world as any, this.physicsEngine as any);
-    this.physicsEngine.step();
+    // Task25: Physics advance moved to runtime loop (RigidBodyPlugin physics-core); this system now only syncs state.
 
     // Precompute dt & gravity early so we can use during snapshot construction
     const dtSeconds = (deltaTime || 0) / 1000;

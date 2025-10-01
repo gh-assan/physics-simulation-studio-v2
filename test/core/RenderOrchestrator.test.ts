@@ -1,5 +1,5 @@
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
-import { World } from "@dimforge/rapier3d-compat";
+import { World } from "@dimforge/rapier3d-compat"; // legacy (to be removed) but no longer used in update path
 import { IGraphicsManager } from "@interfaces/IGraphicsManager";
 import { IRenderer } from "@interfaces/IRenderer";
 import * as THREE from "three";
@@ -14,7 +14,7 @@ jest.mock("@dimforge/rapier3d-compat", () => ({
 describe("RenderOrchestrator", () => {
   let mockGraphicsManager: IGraphicsManager;
   let renderOrchestrator: RenderOrchestrator;
-  let mockPhysicsWorld: World;
+  // Removed physics world dependency from orchestrator; retained type import only for backward compatibility comment.
   let mockScene: THREE.Scene;
   let mockRenderer: IRenderer;
 
@@ -24,7 +24,7 @@ describe("RenderOrchestrator", () => {
       getObjectByName: jest.fn(),
       remove: jest.fn(),
     } as unknown as THREE.Scene;
-    mockPhysicsWorld = { step: jest.fn() } as unknown as World;
+    // No physics world needed after refactor
 
     mockGraphicsManager = {
       getScene: jest.fn().mockReturnValue(mockScene),
@@ -67,12 +67,12 @@ describe("RenderOrchestrator", () => {
 
   it("should register and unregister renderers", () => {
     renderOrchestrator.registerRenderer(mockRenderer);
-    renderOrchestrator.update(mockPhysicsWorld, 0);
-    expect(mockRenderer.update).toHaveBeenCalledWith(mockPhysicsWorld, mockScene, 0);
+    renderOrchestrator.update(0);
+    expect(mockRenderer.update).toHaveBeenCalledWith(mockScene, 0);
 
     renderOrchestrator.unregisterRenderer(mockRenderer);
     (mockRenderer.update as jest.Mock).mockClear();
-    renderOrchestrator.update(mockPhysicsWorld, 0);
+    renderOrchestrator.update(0);
     expect(mockRenderer.update).not.toHaveBeenCalled();
   });
 
@@ -92,9 +92,9 @@ describe("RenderOrchestrator", () => {
     renderOrchestrator.registerRenderer(mockRenderer1);
     renderOrchestrator.registerRenderer(mockRenderer2);
 
-    renderOrchestrator.update(mockPhysicsWorld, deltaTime);
+    renderOrchestrator.update(deltaTime);
 
-    expect(mockRenderer1.update).toHaveBeenCalledWith(mockPhysicsWorld, mockScene, deltaTime);
-    expect(mockRenderer2.update).toHaveBeenCalledWith(mockPhysicsWorld, mockScene, deltaTime);
+    expect(mockRenderer1.update).toHaveBeenCalledWith(mockScene, deltaTime);
+    expect(mockRenderer2.update).toHaveBeenCalledWith(mockScene, deltaTime);
   });
 });

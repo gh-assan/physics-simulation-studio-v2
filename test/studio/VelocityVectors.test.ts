@@ -52,7 +52,11 @@ describe("Velocity Vector Visualization", () => {
         vel.linearZ = 0;
       }
 
-      // Trigger renderer update to create line
+      // Inject ECS world reference into scene for mini velocity renderer (decoupled interface)
+      const sceneRef: any = (studio as any).graphics.getScene();
+      sceneRef.__ecsWorldRef = studio.world;
+
+      // Trigger renderer update to create line (two frames to allow creation + update)
       advancePhysicsFrames(studio, 1);
       advancePhysicsFrames(studio, 1);
 

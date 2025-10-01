@@ -1,6 +1,5 @@
 import { GraphicsManager } from "@core/GraphicsManager";
 import { World as ECSWorld } from "@core/World"; // Renamed to avoid conflict with Rapier's World
-import { World as RapierWorld } from "@dimforge/rapier3d-compat";
 import { IRenderer } from "@interfaces/IRenderer";
 import * as THREE from "three";
 import { PhysicsBody } from "./components/PhysicsBody";
@@ -24,7 +23,7 @@ export class RigidBodyRenderer implements IRenderer {
     // constructor intentionally empty; dependencies injected for rendering operations
   }
 
-  update(rapierWorld: RapierWorld, scene: THREE.Scene, deltaTime: number): void {
+  update(scene: THREE.Scene, deltaTime: number): void {
     const entities = this.world.getEntities();
 
     // Fallback: ensure any entities missing meshes are created (addresses studio tests that

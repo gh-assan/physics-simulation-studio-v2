@@ -26,8 +26,9 @@ export function createMiniVelocityVectorRenderer(opts: MiniVelocityRendererOptio
   const { Position, Rotation, Velocity } = opts.components;
 
   return {
-    update(world: any, scene: any) {
-      const entities: any[] = world.getEntities?.() || [];
+    update(scene: any, _dt: number) {
+      const world = (scene as any).__ecsWorldRef || (global as any).__ecsTestWorld;
+      const entities: any[] = world?.getEntities?.() || [];
       for (const e of entities) {
         const pos: any = e.getComponent?.(Position);
         const rot: any = e.getComponent?.(Rotation); // kept for future orientation logic

@@ -283,9 +283,9 @@ export class Studio implements IStudio {
       } catch {
         /* swallow loop/system execution errors to keep frame rendering */
       }
-      // TODO Task25: Remove physics world argument once RenderOrchestrator boundary updated (ALLOW_DOMAIN_REF: transitional)
+      // Render orchestrator is now decoupled from physics world; only deltaTime is passed.
       try {
-        this.renderOrchestrator.update(this.physics.getWorldHandle(), this.currentDeltaTime);
+        this.renderOrchestrator.update(this.currentDeltaTime);
       } catch {
         /* ignore render errors */
       }

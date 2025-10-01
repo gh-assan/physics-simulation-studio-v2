@@ -6,7 +6,7 @@ describe("studioLifecycle helpers", () => {
   test("withStartedStudio provides a started studio and returns callback result", async () => {
     const result = await withStartedStudio(async (studio, ctx) => {
       // physics mocked as initialized in test harness
-      expect(studio.physics.isInitialized()).toBe(true);
+      expect(studio.physics?.isInitialized()).toBe(true);
       // render orchestrator mock exposed
       expect(ctx.renderOrchestrator.update).toBeDefined();
       return 42;

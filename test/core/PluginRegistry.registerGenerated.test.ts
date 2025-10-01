@@ -9,39 +9,38 @@ import { Studio } from "@studio/Studio";
 // This test will fail until registerGenerated is implemented.
 
 describe("PluginRegistry.registerGenerated", () => {
-  it("registers provided descriptors and exposes plugins & services", () => {
+  it("registers provided descriptors and exposes plugins & services", async () => {
     const studio = new Studio();
-    // Initialize physics engine before accessing world (was previously uninitialized, causing error)
-    return studio.physics.init().then(() => {
-      const registry = new PluginRegistry(studio, studio.physics.getWorldHandle());
+    // Start studio to trigger physics engine auto-load
+    await studio.start();
+    const registry = new PluginRegistry(studio, studio.physics!.getWorldHandle());
 
-      const fakePlugin = {
-        getName: () => "Fake Plugin",
-        register: () => {
-          /* no-op */
-        },
-        getSystems: () => [],
-        getParameterSchema: () => null,
-        getEntityCreationService: () => null,
-      };
+    const fakePlugin = {
+      getName: () => "Fake Plugin",
+      register: () => {
+        /* no-op */
+      },
+      getSystems: () => [],
+      getParameterSchema: () => null,
+      getEntityCreationService: () => null,
+    };
 
-      const descriptors: IPluginDescriptor[] = [
-        {
-          id: "fake",
-          displayName: "Fake",
-          exportName: "FakePlugin",
-          // No need for empty destructured parameter; factory receives context but we ignore it here.
-          factory: () => fakePlugin as any,
-        },
-      ];
+    const descriptors: IPluginDescriptor[] = [
+      {
+        id: "fake",
+        displayName: "Fake",
+        exportName: "FakePlugin",
+        // No need for empty destructured parameter; factory receives context but we ignore it here.
+        factory: () => fakePlugin as any,
+      },
+    ];
 
-      registry.registerGenerated(descriptors);
+    registry.registerGenerated(descriptors);
 
-      const plugins = registry.getPlugins();
-      expect(plugins.length).toBe(1);
-      expect(plugins[0].getName()).toBe("Fake Plugin");
-      const services = registry.getEntityCreationServices();
-      expect(Array.isArray(services)).toBe(true);
-    });
+    const plugins = registry.getPlugins();
+    expect(plugins.length).toBe(1);
+    expect(plugins[0].getName()).toBe("Fake Plugin");
+    const services = registry.getEntityCreationServices();
+    expect(Array.isArray(services)).toBe(true);
   });
 });

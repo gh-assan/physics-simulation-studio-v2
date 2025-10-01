@@ -21,7 +21,7 @@ describe("Ground collision alignment", () => {
     for (let i = 0; i < 120; i++) {
       // simulate ~2 seconds at 60Hz (world.run already in render loop, but we manually step physics if needed)
       try {
-        studio["physics"].step?.();
+        studio["physics"]?.step?.();
       } catch {
         /* ignore */
       }

@@ -10,7 +10,7 @@ export function advancePhysicsFrames(studio: Studio, frames: number, dt = 1 / 60
   if (!Number.isInteger(frames) || frames <= 0) {
     throw new Error("frames must be a positive integer");
   }
-  if (!studio.physics.isInitialized()) return;
+  if (!studio.physics?.isInitialized()) return;
   for (let i = 0; i < frames; i++) {
     runRenderCycle(studio, dt);
   }

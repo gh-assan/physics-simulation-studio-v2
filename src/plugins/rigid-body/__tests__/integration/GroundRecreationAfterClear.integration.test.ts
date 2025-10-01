@@ -40,7 +40,7 @@ describe("Ground recreation after world clear", () => {
     // Step a few frames so PhysicsSystem execute runs and re-adds ground
     for (let i = 0; i < 8 && countGround(studio.world) === 0; i++) {
       try {
-        studio["physics"].step();
+        studio["physics"]?.step();
       } catch {
         /* ignore */
       }

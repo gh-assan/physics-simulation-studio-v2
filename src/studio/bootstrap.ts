@@ -18,26 +18,31 @@ export async function bootstrapCore(studio: Studio) {
 
   const logger = studio.logger;
 
-  // Lazy physics adapter load if placeholder was used
-  if ((studio as any)._physicsLazy) {
+  // Auto-load physics adapter if no physics engine was provided
+  if (!studio.physics) {
     try {
       const mod = await import("@plugins/rigid-body/PhysicsEngineAdapter");
       if (mod?.PhysicsEngineAdapter) {
-        logger.info("Studio: Lazy loading PhysicsEngineAdapter (bootstrap)");
+        logger.info("Studio: Auto-loading PhysicsEngineAdapter (bootstrap)");
         const adapter: IPhysicsEngine = new mod.PhysicsEngineAdapter(logger);
         (studio as any).physics = adapter;
-        (studio as any)._physicsLazy = false;
       }
     } catch (e) {
-      logger.warn?.("Studio: Lazy load PhysicsEngineAdapter failed (bootstrap)", e);
+      logger.warn?.("Studio: Auto-load PhysicsEngineAdapter failed (bootstrap)", e);
     }
   }
 
   try {
-    await studio.physics.init();
-    logger.info("Studio: Physics engine initialized (bootstrap).");
-    (studio as any)._pluginRegistry = new PluginRegistry(studio, studio.physics.getWorldHandle());
-    logger.info("Studio: Plugin registry initialized (bootstrap).");
+    if (studio.physics) {
+      await studio.physics.init();
+      logger.info("Studio: Physics engine initialized (bootstrap).");
+      (studio as any)._pluginRegistry = new PluginRegistry(studio, studio.physics.getWorldHandle());
+      logger.info("Studio: Plugin registry initialized (bootstrap).");
+    } else {
+      logger.warn("Studio: No physics engine available - creating minimal plugin registry (bootstrap).");
+      // Create plugin registry without physics world for non-physics runtimes
+      (studio as any)._pluginRegistry = new PluginRegistry(studio, null);
+    }
   } catch (error) {
     logger.error("Studio: Failed to initialize physics/plugin registry (bootstrap)", error);
   }

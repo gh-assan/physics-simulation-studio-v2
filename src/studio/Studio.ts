@@ -215,6 +215,21 @@ export class Studio implements IStudio {
     this.setupUI();
     this.logger.info("Studio: UI initialized.");
 
+    // Allow scheduler to publish runtime performance metrics via event bus
+    // Provide event bus to scheduler (adapter for generic publish signature)
+    const knownPublish = this.eventBus.publish.bind(this.eventBus) as <_K extends keyof any>(e: any, p: any) => void;
+    this.runtimeScheduler.setEventBus({
+      publish: (evt: string, payload: any) => {
+        // Rely on underlying bus validation; swallow if invalid key
+        try {
+          knownPublish(evt, payload);
+        } catch {
+          /* ignore invalid */
+        }
+      },
+    });
+    await this.runtimeScheduler.initAll();
+
     // Start the main update/render loop with enhanced timing
     this.lastFrameTime = performance.now();
     // Register auxiliary visualization renderers (only generic or cross-plugin visuals here)
@@ -381,21 +396,9 @@ export class Studio implements IStudio {
       resetScene: () => this.resetScene(),
     });
 
-    // Physics settings UI (skip if plugin now supplies physicsSettings group)
-    if (!this.__externalPhysicsSettings) {
-      this.ui.setupPhysicsSettings({
-        getGravity: () => this.physics.getGravity(),
-        setGravity: (g) => {
-          this.physics.setGravity(g);
-          this.eventBus.publish("physics-settings-changed", { gravity: g });
-        },
-        getTimestep: () => this.physics.getTimestep(),
-        setTimestep: (dt) => {
-          this.physics.setTimestep(dt);
-          this.eventBus.publish("physics-settings-changed", { timestep: dt });
-        },
-      });
-    }
+    // Legacy physics settings panel removed (Task25). All configuration must come from control panel providers.
+    // Compatibility NOTE: If no provider supplies physicsSettings group, no gravity/timestep UI will appear.
+    // A future fallback provider could be injected externally if desired.
   }
 
   // Enhanced application loop methods
@@ -568,6 +571,32 @@ export class Studio implements IStudio {
       this.logger.error?.("Studio: safe scene reset failed", e);
     }
     this.eventBus.publish("scene-reset", {});
+  }
+
+  /**
+   * Register an external renderer after Studio initialization (Task25 – runtime abstraction helper).
+   * This delegates to the internal RenderOrchestrator while maintaining a stable public API.
+   */
+  public registerExternalRenderer(renderer: { render: (dt?: number) => void }): void {
+    try {
+      // Adapt minimal renderer to orchestrator contract (expects update/clear/dispose methods).
+      const adapted: any = {
+        render: renderer.render,
+        update: (_dt?: number) => {
+          /* no-op update */
+        },
+        clear: () => {
+          /* no-op clear */
+        },
+        dispose: () => {
+          /* no-op dispose */
+        },
+      };
+      this.renderOrchestrator.registerRenderer(adapted);
+      this.logger.info?.("Studio: External renderer registered.");
+    } catch (e) {
+      this.logger.warn?.("Studio: Failed to register external renderer", e);
+    }
   }
 
   // Task 18: New generic scene build API delegating to plugin-provided scene builder abstraction.

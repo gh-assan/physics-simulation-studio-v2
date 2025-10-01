@@ -25,6 +25,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   private creationService: IEntityCreationService;
   private adapter: PhysicsQueryAdapter | undefined;
   private sceneBuilder: RigidBodySceneBuilder | undefined;
+  private eventBusRef: { publish?: (e: string, p: any) => void } | undefined; // stored for config change events
   // Optional control panel provider (Task24 incremental UI decoupling)
   private controlPanelProviderInitialized = false;
   private controlPanelProvider: import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined;
@@ -87,6 +88,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     scheduler?: { register: (loop: any) => void };
   }): void {
     this.logger = deps.logger || {};
+    this.eventBusRef = deps.eventBus;
     // Lazy create adapter at registration time so PhysicsSystem can both populate and consume it.
     this.adapter = new PhysicsQueryAdapter();
     // Construct systems in explicit order: force application -> physics -> debug -> metrics -> input
@@ -303,6 +305,14 @@ export class RigidBodyPlugin implements ISimulationPlugin {
         this.physicsEngine.setGravity({ x: g.x, y: g.y, z: Number(value) });
       } else if (parameterId === "timestep") {
         this.physicsEngine.setTimestep(Number(value));
+      }
+      // Publish generic runtime config change (Task25 event rename)
+      try {
+        const payload: any = { groupId, parameterId, value };
+        this.eventBusRef?.publish?.("runtime-config-changed", payload);
+        this.eventBusRef?.publish?.("physics-settings-changed", { [parameterId]: value }); // transitional legacy event
+      } catch {
+        /* ignore publish errors */
       }
     } catch {
       /* ignore param errors */

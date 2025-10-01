@@ -1,8 +1,8 @@
 # Task 25 – Studio Layer Boundary Hardening & Runtime Abstraction
 
 Date: 2025-09-29  
-Branch: impl-task-24 (will branch off to impl-task-25 once implementation begins)  
-Status: Draft (Generated)
+Branch: impl-task-25-2  
+Status: In Progress (Midway – Phases 0–2 partial, preparing render boundary refactor)
 
 ## Objective
 Transform `Studio` from a physics-centric application shell into a **runtime-agnostic host layer** that can coordinate *any* simulation/runtime set (rigid body, cellular automata, fluid, AI swarm, graph evolution) **without internal code changes**. All domain specifics (physics stepping, gravity controls, shape spawning, plugin parameter schema sourcing) must be pushed downward into plugins and runtime adapters.
@@ -68,10 +68,10 @@ SHOULD:
 4. Provide diagnostics snapshot: active runtimes, panels, frame timing.
 5. Decouple plugin descriptor loading from immediate instantiation (lazy create on demand).
 
-NICE TO HAVE:
-- Hot plugin reload scaffold (dev mode only).
-- Plugin capability introspection panel.
-- Telemetry hook for runtime durations.
+Removed (Out of Scope for Task 25 per updated direction):
+- Hot plugin reload scaffold
+- Plugin capability introspection panel
+- Extended telemetry hooks / CLI perf budget guard
 
 ## Remediation Plan (Phased)
 ### Phase 0 (Scaffolding / Non-breaking)
@@ -96,12 +96,7 @@ NICE TO HAVE:
 - Collect all panels from providers; rebuild UI sections dynamically.
 - Remove `setupPhysicsSettings` invocation from Studio.
 
-### Phase 5 (Guards + Tests Enforcement)
-- Turn on strict guard: pattern scanning & jest test ensuring no banned tokens.
-- Add snapshot test of `Studio` public shape.
-- Add integration test starting Studio with a mock runtime (no physics) validating loop operation and panel registration.
-
-### Phase 6 (Cleanup & Deprecations)
+### Phase 5 (Cleanup & Deprecations)
 - Remove transitional fields / deprecated event names.
 - Update documentation (`docs/architecture/plugin-loading.md`, new section "Runtime Abstraction").
 
@@ -113,24 +108,26 @@ NICE TO HAVE:
 | UI regressions (panels appear late) | Confusing startup | Show skeleton panel until providers registered |
 | Complexity overhead | Learning curve | Add concise README section summarizing runtime APIs |
 
-## Acceptance Criteria
-1. Studio starts with zero physics plugin loaded (mock runtime) and render loop runs (emits `performance-stats`).
-2. Adding physics plugin dynamically provides gravity/timestep panel without modifying Studio code.
-3. `grep -i "physics" src/studio` returns zero matches excluding comments with `ALLOW_DOMAIN_REF:` tag.
-4. Render orchestrator called without physics world argument (verified by test spy).
-5. A test plugin providing a custom runtime + panel appears concurrently with physics panel when both loaded.
-6. All existing integration tests updated to use new event names or compatibility shim (temporary adapter allowed for one phase).
+## Acceptance Criteria (Revised – Test Artifacts De-scoped)
+1. Studio can start without constructing a concrete physics engine internally (placeholder removed) and still render frames (loop + performance events fire).
+2. Physics plugin (when present) contributes gravity & timestep controls purely via its control panel provider (no legacy `setupPhysicsSettings` path in `Studio`).
+3. Render orchestrator invocation no longer passes a physics world reference (engine-agnostic signature).
+4. RuntimeScheduler drives all simulation loop activity; `Studio` contains zero direct calls to `physics.step()`.
+5. Multiple control panel providers (at least 2 distinct plugin sources) aggregate simultaneously without collision (verified manually via provider enumeration logic).
+6. Event names emitted by `Studio` for configuration and pause/resume are generic (`runtime-config-changed`, `runtime-paused`, `runtime-resumed`, or documented equivalents) – no physics-specific event strings remain.
+7. Documentation updated to describe adding a new runtime plugin without referencing physics-specific constructs.
 
-## Implementation Task Breakdown (Actionable)
-1. Add new interfaces (`IRuntimeLoop`, `IRuntimeScheduler`, `IControlPanelProvider`, `ControlPanelDescriptor`).
-2. Implement `RuntimeScheduler` (array + priority sort + tick pass).
-3. Refactor Studio constructor to remove direct `PhysicsEngine` instantiation (leave optional placeholder until plugin extraction merged from Task 24).
-4. Introduce `bootstrapPlugins(coreBag)` function (moves plugin registration logic out of Studio class). Return registrants (runtimes, panels, creation services, renderers).
-5. Update loop: remove direct `physics.step()` fallback.
-6. Add guard test & pattern configuration for banned tokens in `src/studio`.
-7. Update docs.
+## Implementation Task Breakdown (Actionable – Updated Scope)
+1. Interfaces & Scheduler (DONE): `IRuntimeLoopV2`, `IRuntimeScheduler`, `RuntimeScheduler` (with profiling + diagnostics API).
+2. Loop Delegation (DONE PARTIAL): Frame loop calls `runtimeScheduler.tick(dt)`; physics stepping removed from main loop (now plugin runtime loop) – world still passed to render orchestrator (pending removal).
+3. Physics Decoupling (PENDING): Remove fallback placeholder engine creation from `Studio`; shift responsibility entirely to rigid-body plugin (adapter) or external bootstrap.
+4. Render Boundary Refactor (PENDING): Change `RenderOrchestrator.update(world, dt)` to `update(dt)`, eliminate world leakage; adjust plugin renderers to query state via ECS or adapters.
+5. Control Panel Aggregation (PENDING): Support multiple providers; remove legacy `setupPhysicsSettings` path entirely.
+6. Event Renaming (PENDING): Replace `physics-settings-changed` with `runtime-config-changed` + pause/resume generic events; optionally maintain a short-lived compatibility publish (documented, not required here).
+7. Plugin Bootstrap Simplification (PENDING): Introduce `bootstrapPlugins(coreBag)` performing plugin instantiation & provider/runtime loop registrations before entering the render loop; call `runtimeScheduler.initAll()`.
+8. Cleanup & Docs (PENDING): Remove transitional comments, update `plugin-loading.md` with runtime abstraction section, update task blueprint.
 
-## Follow-Up Tasks
+## Follow-Up Tasks (Still Valid Post-Scope Change)
 - Task 26: Runtime capability discovery & dynamic enable/disable at runtime.
 - Task 27: Hot reload pipeline for plugin replacements.
 
@@ -142,7 +139,7 @@ NICE TO HAVE:
 Generated by AI Assistant – pending human review.
 
 ---
-### Implementation Notes (2025-10-01)
+### Implementation Notes (2025-10-01) – Updated Audit
 Phase 0 groundwork landed:
 1. Introduced `RuntimeScheduler` (`src/core/RuntimeScheduler.ts`) with new `IRuntimeLoopV2` contract (priority + tick only) and `IRuntimeScheduler` interface.
 2. Refactored `Studio` to delegate frame stepping to scheduler (physics stepping fallback will be fully removed in later phase once physics runtime loop adapter is added).
@@ -150,11 +147,15 @@ Phase 0 groundwork landed:
 4. Added integration test `test/integration/MockRuntimePlugin.integration.test.ts` verifying discovery and control panel provider registration.
 5. Added `npm run test:one <pattern>` convenience script for targeted runs using `--testPathPattern` to avoid Jest reporter argument ambiguity.
 
-Next In Progress / Pending:
-- Migrate RenderOrchestrator call to drop physics world argument (align with Task 24 changes once merged).
-- Introduce physics runtime loop adapter plugin to eliminate direct physics references in `Studio`.
-- Add architecture guard test for banned domain tokens (physics/gravity/timestep/Rapier) with `ALLOW_DOMAIN_REF:` comment whitelist.
-- Aggregate multiple control panel providers and remove legacy `setupPhysicsSettings` path.
+Current Gaps / Pending Work:
+1. Physics placeholder & `IPhysicsEngine` import persist in `Studio` (violates target boundary; must relocate engine creation logic downward).
+2. Render orchestrator still invoked with `this.physics.getWorldHandle()` (awaiting signature refactor).
+3. Legacy physics settings UI branch (`ui.setupPhysicsSettings`) still present when provider absent; must be deleted after provider aggregation implemented.
+4. Event names remain physics-specific (`physics-settings-changed`).
+5. Control panel aggregation logic handles only first provider (iterative registration without merging logic to display multiple groups distinctly is present but not yet validated for multiple plugins).
+6. Startup does not call `runtimeScheduler.initAll()`; runtime loop `init()` hooks (if added later) will not run.
+7. No explicit API for runtime activation toggling or external renderer registration.
+8. Documentation still references physics-specific assumptions in parts of the startup narrative.
 
 How to Add a New Simulation Runtime (Procedure):
 1. Create plugin folder under `src/plugins/<your-runtime>` with an entry `index.ts` exporting `<PascalCaseName>Plugin` implementing `ISimulationPlugin`.
@@ -174,9 +175,14 @@ Identified early signs of frame slow-down. Mitigation roadmap:
 5. Collision Effect Batching: Batch visual effect triggers per frame instead of per-event to reduce DOM / material updates.
 6. Memory Pressure Watch (Future): Lightweight heap snapshot sampling gate (development only) to detect leaking entity meshes.
 
-Near-Term Actions (Task 25 scope):
-- Add basic per-loop profiling (mean, last, max, rolling 60-frame average) with diagnostics snapshot integrated into `RuntimeScheduler.getDiagnostics()`.
-- Expose `studio.eventBus` event `runtime-performance` every ~500ms with aggregate FPS + top 3 slow loops.
+Performance Status:
+- Per-loop profiling already included in `RuntimeScheduler` (average, last, max, periodic publish via `runtime-performance`).
+- Additional optimization hooks (lazy panel mount, ECS system profiling expansion, collision batching) remain optional and deferred outside this task scope.
 
-Follow-Up (Future Task):
-- Add CLI threshold guard failing CI if average loop > target budget (e.g., >4ms).
+Revised Immediate Priorities:
+1. Remove physics placeholder & shift engine acquisition to plugin (simplifies world leakage removal).
+2. Apply render orchestrator signature change and update call site.
+3. Introduce provider aggregation + delete legacy physics settings path.
+4. Rename configuration events to generic runtime naming.
+5. Add bootstrap function for ordered plugin/runtime init + scheduler `initAll()` call.
+6. Documentation update summarizing new runtime abstraction contract.

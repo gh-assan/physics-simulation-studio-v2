@@ -270,7 +270,7 @@ export class Studio implements IStudio {
       }
       // TODO Task25: Remove physics world argument once RenderOrchestrator boundary updated (ALLOW_DOMAIN_REF: transitional)
       try {
-        this.renderOrchestrator.update(this.physics.getWorldHandle(), this.currentDeltaTime);
+        this.renderOrchestrator.update(this.currentDeltaTime);
       } catch {
         /* ignore render errors */
       }

@@ -17,11 +17,11 @@ export class RenderOrchestrator {
     this.renderers = this.renderers.filter((r) => r !== renderer);
   }
 
-  public update(physicsWorld: unknown, deltaTime: number): void {
+  public update(deltaTime: number): void {
     const scene = this.graphicsManager.getScene();
     this.renderers.forEach((renderer) => {
-      // Allow renderer to accept unknown world without casting; interface update ensures compatibility.
-      renderer.update(physicsWorld as unknown, scene, deltaTime);
+      // Renderer no longer receives physics world (Task25 decoupling). Pass undefined to maintain call arity.
+      renderer.update(undefined as unknown, scene, deltaTime);
     });
     this.graphicsManager.updateCollisionFlashes?.();
   }

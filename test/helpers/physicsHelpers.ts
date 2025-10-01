@@ -23,7 +23,7 @@ export function advancePhysicsFrames(studio: Studio, frames: number, dt = 1 / 60
  */
 export function runRenderCycle(studio: Studio, dt = 1 / 60): void {
   // Update orchestrator with underlying physics world (mocked implementation)
-  studio.renderOrchestrator.update((studio.physics as any).getWorldHandle(), dt);
+  studio.renderOrchestrator.update(dt);
   // If test harness stored lightweight renderers (no direct plugin refs here), invoke them
   const ro: any = studio.renderOrchestrator as any;
   const renderers: any[] | undefined = ro.__renderers;

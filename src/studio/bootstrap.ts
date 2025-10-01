@@ -66,37 +66,33 @@ export async function bootstrapCore(studio: Studio) {
     /* ignore */
   }
 
-  // Control panel provider detection
+  // Control panel provider aggregation (Phase C)
   try {
     const plugins = (studio as any)._pluginRegistry?.getPlugins?.() || [];
+    const providers: any[] = [];
     for (const p of plugins) {
-      const candidate: unknown = (p as any)["getControlPanelProvider"]; // property only
-      if (typeof candidate === "function") {
-        let provider: unknown;
+      const getter: unknown = (p as any)["getControlPanelProvider"];
+      if (typeof getter === "function") {
         try {
-          provider = (candidate as () => unknown).call(p);
-        } catch {
-          provider = undefined;
-        }
-        const hasGroups = (obj: unknown): obj is { getParameterGroups: () => any[] } => {
-          return !!obj && typeof (obj as any).getParameterGroups === "function";
-        };
-        if (hasGroups(provider)) {
-          studio.ui.setupControlPanels(provider as any);
-          logger.info(`Studio: Control panel provider registered from plugin '${p.getName?.()}' (bootstrap)`);
-          try {
-            const groups = provider.getParameterGroups();
-            if (groups.some((g: any) => g.id === "physicsSettings")) {
-              (studio as any).__externalPhysicsSettings = true;
-              studio.ui.removeLegacyPhysicsPanel?.();
-            }
-          } catch {
-            /* ignore */
+          const provider = (getter as () => unknown).call(p);
+          if (provider && typeof (provider as any).getParameterGroups === "function") {
+            providers.push(provider);
+            logger.info(`Studio: Discovered control panel provider from plugin '${p.getName?.()}' (bootstrap)`);
           }
+        } catch (e) {
+          logger.warn?.("Studio: Control panel provider retrieval failed", e);
         }
       }
     }
+    if (providers.length) {
+      studio.ui.setupControlPanelsAggregated(providers as any);
+      logger.info(`Studio: Aggregated ${providers.length} control panel provider(s) (bootstrap)`);
+      // mark external physics settings if any provider included group
+      if (providers.some((p) => (p as any).getParameterGroups?.()?.some((g: any) => g.id === "physicsSettings"))) {
+        (studio as any).__externalPhysicsSettings = true;
+      }
+    }
   } catch (e) {
-    logger.warn?.("Studio: Control panel provider setup failed (bootstrap)", e);
+    logger.warn?.("Studio: Control panel provider aggregation failed (bootstrap)", e);
   }
 }

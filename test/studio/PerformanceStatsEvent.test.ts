@@ -2,11 +2,11 @@ import { Studio } from "@studio/Studio";
 
 jest.useFakeTimers();
 
-describe("Studio performance-stats event", () => {
-  it("emits throttled performance-stats events (~500ms)", () => {
+describe("Studio runtime-performance-stats event", () => {
+  it("emits throttled runtime-performance-stats events (~500ms)", () => {
     const studio = new Studio();
     const received: any[] = [];
-    studio.eventBus.subscribe("performance-stats", (p) => received.push(p));
+    studio.eventBus.subscribe("runtime-performance-stats", (p) => received.push(p));
 
     return studio.start().then(() => {
       // Advance time: simulate several frames at 16ms increments

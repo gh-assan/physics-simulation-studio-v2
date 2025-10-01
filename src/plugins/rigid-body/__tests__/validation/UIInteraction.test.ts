@@ -12,6 +12,7 @@
 
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
+import { EVT_RUNTIME_ENTITY_SELECTED } from "@core/runtimeEvents";
 import { World } from "@core/World";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { Position } from "@plugins/rigid-body/components/Position";
@@ -85,7 +86,7 @@ describe("Rigid Body Plugin - UI Interaction Validation", () => {
 
     // Step 2: Simulate UI selection using existing event
     const selectionEvents: any[] = [];
-    eventBus.subscribe("entity-selected", (event) => {
+    eventBus.subscribe(EVT_RUNTIME_ENTITY_SELECTED as any, (event) => {
       selectionEvents.push(event);
     });
 
@@ -158,7 +159,7 @@ describe("Rigid Body Plugin - UI Interaction Validation", () => {
 
     // Select entity - this validates the selection mechanism
     const selectionEvents: any[] = [];
-    eventBus.subscribe("entity-selected", (event) => {
+    eventBus.subscribe(EVT_RUNTIME_ENTITY_SELECTED as any, (event) => {
       selectionEvents.push(event);
     });
 

@@ -3,12 +3,12 @@ import { getLogger } from "@core/SharedLogger";
 import { PerformanceTracker } from "@studio/PerformanceTracker";
 
 describe("PerformanceTracker", () => {
-  it("emits performance-stats events on configured interval", () => {
+  it("emits runtime-performance-stats events on configured interval", () => {
     const bus = new ApplicationEventBus();
     const logger = getLogger();
     const perf = new PerformanceTracker(bus, logger, { intervalMs: 150 });
     const received: any[] = [];
-    bus.subscribe("performance-stats", (p) => received.push(p));
+    bus.subscribe("runtime-performance-stats", (p) => received.push(p));
 
     // Simulate 10 frames spaced 50ms apart (0..450ms)
     for (let i = 0; i < 10; i++) {

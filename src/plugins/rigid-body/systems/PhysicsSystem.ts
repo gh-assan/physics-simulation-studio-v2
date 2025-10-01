@@ -119,11 +119,12 @@ export class PhysicsSystem extends System {
       if (collisions.length && this.eventBus) {
         const uniqueCollisions = this.deduplicateCollisions(collisions);
         for (const c of uniqueCollisions) {
-          (this.eventBus as any).publish("collision", {
+          const payload = {
             a: c.aEntityId,
             b: c.bEntityId,
             impulse: c.impulse,
-          });
+          };
+          (this.eventBus as any).publish("runtime-collision", payload);
         }
       }
     }

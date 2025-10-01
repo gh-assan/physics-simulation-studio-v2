@@ -2,7 +2,7 @@ import { setupInteractionStudio } from "../helpers/interactionTestUtils";
 
 /**
  * Mouse Picking Spec (initial slice):
- * - When user clicks at screen coords corresponding to a mesh, studio publishes 'entity-selected' and highlights that entity.
+ * - When user clicks at screen coords corresponding to a mesh, studio publishes 'runtime-entity-selected' and highlights that entity.
  * - If click hits nothing, selection cleared and highlight removed.
  * - We simulate by stubbing GraphicsManager.getScene() to return a scene with meshes that have userData.entityId.
  */
@@ -25,7 +25,7 @@ describe("Mouse Picking", () => {
       if (raycastResults.length > 0) {
         const first = raycastResults[0];
         studio.selectEntity(first.userData.entityId);
-        studio.eventBus.publish("entity-selected", {
+        studio.eventBus.publish("runtime-entity-selected", {
           id: first.userData.entityId,
         });
         (studio as any).graphics?.highlightSelection(first.userData.entityId);
@@ -40,7 +40,7 @@ describe("Mouse Picking", () => {
 
   it("selects mesh on click via raycast", () => {
     const selectSpy = jest.fn();
-    studio.eventBus.subscribe("entity-selected", selectSpy);
+    studio.eventBus.subscribe("runtime-entity-selected", selectSpy);
 
     // Simulate raycast hit
     raycastResults = [hitMesh];
@@ -63,7 +63,7 @@ describe("Mouse Picking", () => {
 
   it("clears selection on empty click", () => {
     const selectSpy = jest.fn();
-    studio.eventBus.subscribe("entity-selected", selectSpy);
+    studio.eventBus.subscribe("runtime-entity-selected", selectSpy);
 
     // Provide an existing selection first
     studio.selectEntity("ent-1");

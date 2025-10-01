@@ -1,4 +1,5 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { EVT_PHYSICS_DEBUG } from "@core/runtimeEvents";
 import { System } from "@core/System";
 import { World } from "@core/World";
 import { DebugFlags } from "../components/DebugFlags";
@@ -17,7 +18,7 @@ export class RigidBodyDebugSystem extends System {
   ) {
     super();
     // Self-subscribe so diagnostics snapshot lists this event even if no external listeners.
-    this.eventBus.subscribe("rigid-body-debug" as any, () => {});
+    this.eventBus.subscribe(EVT_PHYSICS_DEBUG as any, () => {});
   }
 
   // Task 15 migration: instance-owned execute() enabling unified system loop contract
@@ -47,9 +48,8 @@ export class RigidBodyDebugSystem extends System {
     }
     this.previousActive = true;
     this.lastOverlayCount = overlayCount;
-    this.eventBus.publish("rigid-body-debug" as any, {
-      overlays: overlayCount,
-    });
+    const payload = { overlays: overlayCount };
+    this.eventBus.publish(EVT_PHYSICS_DEBUG, payload as any);
   };
 
   private handleDeactivation() {

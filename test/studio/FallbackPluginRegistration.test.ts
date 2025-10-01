@@ -30,14 +30,14 @@ createBaseTestEnvironment({
  * ---------------------------------
  * When Studio starts with no manifest loader injected, it should attempt a fallback
  * registration of the RigidBodyPlugin so that an IEntityCreationService becomes available.
- * This test asserts that buildScene('tower') executes without throwing and emits demo-scene-built.
+ * This test asserts that buildScene('tower') executes without throwing and emits runtime-scene-built.
  */
 
 describe("Studio fallback plugin registration", () => {
   it('provides entity creation service allowing buildScene("tower")', async () => {
     const studio = new Studio();
     const events: any[] = [];
-    studio.eventBus.subscribe("demo-scene-built", (p: any) => events.push(p));
+    studio.eventBus.subscribe("runtime-scene-built", (p: any) => events.push(p));
     await studio.start(); // triggers fallback registration
     const result = await (studio as any).buildScene("tower", {
       rows: 2,

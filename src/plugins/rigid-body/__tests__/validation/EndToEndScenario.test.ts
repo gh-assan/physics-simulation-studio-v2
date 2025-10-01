@@ -1,7 +1,15 @@
 /**
  * End-to-End Scenario Validation Test
  *
- * Validates the complete rigid body plugin scenario:
+ * Validate      eventBus.subscribe(EVT_RUNTIME_COLLISION, (event: any) => {
+        collisionEvents.push(event);
+      });
+      eventBus.subscribe(EVT_RUNTIME_PERF_STATS, (event: any) => {
+        metricsEvents.push(event);
+      });
+      eventBus.subscribe(EVT_PHYSICS_DEBUG, (event: any) => {
+        debugEvents.push(event);
+      });plete rigid body plugin scenario:
  * 1. Gravity + collision detection
  * 2. Metrics collection and enrichment
  * 3. Debug toggle functionality
@@ -10,6 +18,7 @@
  * This ensures all major plugin features work together correctly.
  */
 import { Entity } from "@core/Entity";
+import { EVT_PHYSICS_DEBUG, EVT_RUNTIME_COLLISION, EVT_RUNTIME_PERF_STATS, EVT_RUNTIME_SCENE_RESET } from "@core/runtimeEvents";
 import { DebugFlags } from "@plugins/rigid-body/components/DebugFlags";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { Position } from "@plugins/rigid-body/components/Position";
@@ -54,13 +63,13 @@ describe("Rigid Body Plugin - End-to-End Scenario Validation", () => {
       const performanceEvents: any[] = [];
       const debugEvents: any[] = [];
 
-      eventBus.subscribe("collision", (event: any) => {
+      eventBus.subscribe(EVT_RUNTIME_COLLISION, (event: any) => {
         collisionEvents.push(event);
       });
-      eventBus.subscribe("performance-stats", (event: any) => {
+      eventBus.subscribe(EVT_RUNTIME_PERF_STATS, (event: any) => {
         performanceEvents.push(event);
       });
-      eventBus.subscribe("rigid-body-debug", (event: any) => {
+      eventBus.subscribe(EVT_PHYSICS_DEBUG, (event: any) => {
         debugEvents.push(event);
       });
 
@@ -107,7 +116,7 @@ describe("Rigid Body Plugin - End-to-End Scenario Validation", () => {
         (metricsSystem as any).execute([], 16);
 
         // Simulate performance stats publication
-        eventBus.publish("performance-stats", {
+        eventBus.publish(EVT_RUNTIME_PERF_STATS, {
           fps: 60,
           frameTime: 16.6,
           totalFrames: frameCount,
@@ -188,12 +197,12 @@ describe("Rigid Body Plugin - End-to-End Scenario Validation", () => {
 
       // Listen for scene reset events
       const resetEvents: any[] = [];
-      eventBus.subscribe("scene-reset", (event: any) => {
+      eventBus.subscribe(EVT_RUNTIME_SCENE_RESET, (event: any) => {
         resetEvents.push(event);
       });
 
       // Simulate scene reset
-      eventBus.publish("scene-reset", {});
+      eventBus.publish(EVT_RUNTIME_SCENE_RESET, {});
 
       // Verify reset was detected
       expect(resetEvents).toHaveLength(1);

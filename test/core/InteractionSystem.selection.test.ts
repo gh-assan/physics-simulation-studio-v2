@@ -8,7 +8,7 @@ import { ApplicationEventBus } from "@core/ApplicationEventBus";
  * Contract (initial slice):
  * - new InteractionSystem({ graphics, eventBus, raycastImpl })
  * - handlePointerDown(evtLike) performs raycast selection like current Studio.handlePointerDown
- * - Publishes 'entity-selected' when a mesh with userData.entityId is hit
+ * - Publishes 'runtime-entity-selected' when a mesh with userData.entityId is hit
  * - Clears selection (entity-selected not re-fired) and exposes getSelectedEntityId() returning null on empty space click
  * - Uses injected raycastImpl (dependency inversion) instead of constructing THREE.Raycaster inside Studio
  *
@@ -49,7 +49,7 @@ describe("InteractionSystem Selection (TDD - expected FAIL initially)", () => {
     });
 
     const selectedSpy = jest.fn();
-    eventBus.subscribe("entity-selected", selectedSpy);
+    eventBus.subscribe("runtime-entity-selected", selectedSpy);
 
     // Simulate pointer down over the mesh
     system.handlePointerDown({

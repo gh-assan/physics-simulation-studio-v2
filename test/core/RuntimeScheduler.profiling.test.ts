@@ -20,6 +20,6 @@ describe("RuntimeScheduler profiling", () => {
     const fast = diag.loops.find((l) => l.id === "fast");
     expect(slow && slow.avg && slow.avg > 0).toBeTruthy();
     expect(fast && fast.avg && fast.avg >= 0).toBeTruthy();
-    expect(events.some((e) => e.evt === "runtime-performance")).toBeTruthy();
+    expect(events.some((e) => e.evt === "runtime-loop-performance")).toBeTruthy();
   });
 });

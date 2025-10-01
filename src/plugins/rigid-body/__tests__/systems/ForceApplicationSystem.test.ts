@@ -1,5 +1,6 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
+import { EVT_PHYSICS_FORCE_APPLIED } from "@core/runtimeEvents";
 import { World } from "@core/World";
 import { ForcesQueue } from "@plugins/rigid-body/components/ForcesQueue";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
@@ -44,7 +45,7 @@ describe("ForceApplicationSystem", () => {
     e.addComponent(fq);
     (world.getEntities as jest.Mock).mockReturnValue([e]);
     const spy = jest.fn();
-    eventBus.subscribe("force-applied" as any, spy as any);
+    eventBus.subscribe(EVT_PHYSICS_FORCE_APPLIED, spy as any);
     system.execute([], 16);
     // Velocity should reflect sum
     expect((pb as any).vx).toBe(1);

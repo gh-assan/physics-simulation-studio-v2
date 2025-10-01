@@ -1,7 +1,7 @@
 /**
  * E2E Diagnostic Test (Task 16): Simulation Start Regression
  * ---------------------------------------------------------------------------
- * Goal: Capture the current bug where triggering the "simulation-start" pathway
+ * Goal: Capture the current bug where triggering the "runtime-start" pathway
  * (via DOM custom event dispatched by UI Start Simulation button) does NOT actually
  * result in physics stepping / ECS system execution producing transform changes.
  *
@@ -25,8 +25,8 @@
  *   c) PhysicsSystem not registered / executed.
  *
  * Additional diagnostics captured here:
- *   - Whether the event bus emitted 'simulation-start'
- *   - Whether 'application-resumed' fired
+ *   - Whether the event bus emitted 'runtime-start'
+ *   - Whether 'runtime-resumed' fired
  *   - Whether frames advanced despite paused state (indicates GraphicsManager running but loop early-returning)
  *
  * NOTE: This is a high-friction diagnostic test and may be replaced once the root
@@ -72,9 +72,9 @@ describe("E2E: Simulation Start Regression (Task16)", () => {
     studio = new Studio();
     await studio.start();
     // Tap into event bus for diagnostics
-    (studio.eventBus as any).subscribe("simulation-start", () => events.push("simulation-start"));
-    (studio.eventBus as any).subscribe("application-resumed", () => events.push("application-resumed"));
-    (studio.eventBus as any).subscribe("application-paused", () => events.push("application-paused"));
+    (studio.eventBus as any).subscribe("runtime-start", () => events.push("runtime-start"));
+    (studio.eventBus as any).subscribe("runtime-resumed", () => events.push("runtime-resumed"));
+    (studio.eventBus as any).subscribe("runtime-paused", () => events.push("runtime-paused"));
     studio.pause(); // Ensure known paused baseline
   });
 
@@ -122,8 +122,8 @@ describe("E2E: Simulation Start Regression (Task16)", () => {
     }
 
     // Event expectations: with direct resume() first we expect application-resumed before simulation-start now
-    const simIndex = events.indexOf("simulation-start");
-    const resumeIndex = events.indexOf("application-resumed");
+    const simIndex = events.indexOf("runtime-start");
+    const resumeIndex = events.indexOf("runtime-resumed");
     if (simIndex !== -1 && resumeIndex !== -1) {
       expect(resumeIndex).toBeLessThan(simIndex);
     }

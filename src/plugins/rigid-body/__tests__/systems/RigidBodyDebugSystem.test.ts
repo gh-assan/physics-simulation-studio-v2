@@ -1,5 +1,6 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
+import { EVT_PHYSICS_DEBUG } from "@core/runtimeEvents";
 import { World } from "@core/World";
 import { DebugFlags } from "@plugins/rigid-body/components/DebugFlags";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
@@ -49,7 +50,7 @@ describe("RigidBodyDebugSystem (gating & overlays)", () => {
     (system as any).execute([], 16);
     expect((system as any).lastOverlayCount).toBeGreaterThan(0);
     // Should emit a debug snapshot event (to be added) summarizing overlays
-    const debugEvents = (eventBus.getDiagnosticsSnapshot?.() || []).filter((d) => d.event === "rigid-body-debug");
+    const debugEvents = (eventBus.getDiagnosticsSnapshot?.() || []).filter((d) => d.event === EVT_PHYSICS_DEBUG);
     // Failing expectation until event is implemented
     expect(debugEvents.length).toBeGreaterThan(0);
   });

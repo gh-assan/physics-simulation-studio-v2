@@ -1,3 +1,4 @@
+import { EVT_RUNTIME_LOOP_PERF } from "@core/runtimeEvents";
 import { IRuntimeLoopV2 } from "@interfaces/IRuntimeLoopV2";
 import { IRuntimeScheduler } from "@interfaces/IRuntimeScheduler";
 
@@ -59,7 +60,7 @@ export class RuntimeScheduler implements IRuntimeScheduler {
     if (this.eventBus && now - this.lastPublish >= this.publishIntervalMs) {
       this.lastPublish = now;
       const loops = [...this.metrics.entries()].map(([id, m]) => ({ id, last: m.last, max: m.max, avg: m.avg }));
-      this.eventBus.publish("runtime-performance", { loops });
+      this.eventBus.publish(EVT_RUNTIME_LOOP_PERF, { loops } as any);
     }
   }
 

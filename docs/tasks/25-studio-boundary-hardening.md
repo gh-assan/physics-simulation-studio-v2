@@ -2,7 +2,9 @@
 
 Date: 2025-09-29  
 Branch: impl-task-25-2  
-Status: In Progress (Phase 0 complete; Phase 2 loop delegation partial; commencing Physics decoupling & render boundary refactor)
+Status: In Progress (Midway – Phases 0–2 partial, preparing render boundary refactor)
+
+> Status Refresh (2025-10-01): Branch currently at `impl-task-25-3`. Core scheduler scaffolding landed; physics still partially embedded via placeholder; render/world decouple not yet completed. This update adds a clear forward plan (Phases A–G) and explicit status matrix.
 
 ## Objective
 Transform `Studio` from a physics-centric application shell into a **runtime-agnostic host layer** that can coordinate *any* simulation/runtime set (rigid body, cellular automata, fluid, AI swarm, graph evolution) **without internal code changes**. All domain specifics (physics stepping, gravity controls, shape spawning, plugin parameter schema sourcing) must be pushed downward into plugins and runtime adapters.
@@ -126,6 +128,129 @@ Removed (Out of Scope for Task 25 per updated direction):
 6. Event Renaming (PENDING): Replace `physics-settings-changed` with `runtime-config-changed` + pause/resume generic events; optionally maintain a short-lived compatibility publish (documented, not required here).
 7. Plugin Bootstrap Simplification (PENDING): Introduce `bootstrapPlugins(coreBag)` performing plugin instantiation & provider/runtime loop registrations before entering the render loop; call `runtimeScheduler.initAll()`.
 8. Cleanup & Docs (PENDING): Remove transitional comments, update `plugin-loading.md` with runtime abstraction section, update task blueprint.
+
+---
+## Status Matrix (2025-10-01)
+| Area / Constraint | Target | Current State | Status |
+|-------------------|--------|---------------|--------|
+| Physics Engine Construction | None inside `Studio` | Placeholder factory still present (`createDefaultPhysicsEngine`) | ❌ Pending |
+| Main Loop Isolation | Only `runtimeScheduler.tick(dt)` | Delegation achieved; no direct `physics.step()` in loop | ✅ Done |
+| Render World Leakage | No world passed to render orchestrator | Still passing physics world in `Studio` (pending signature change) | ❌ Pending |
+| Gravity/Timestep UI | Exclusively via plugin providers | RigidBody provider exists; legacy `setupPhysicsSettings` fallback still present | ⚠ Partial |
+| Control Panel Aggregation | Merge N providers | Only first provider effectively used; aggregation logic incomplete/unvalidated | ❌ Pending |
+| Generic Event Names | `runtime-*` events only | Tests & code still emit `physics-settings-changed` | ❌ Pending |
+| Startup Sequence | `bootstrapPlugins` -> register -> `initAll()` -> loop | Direct start path; no `initAll()` invocation yet | ❌ Pending |
+| Boundary Guard Script | Enforces forbidden tokens | Script file exists but empty | ❌ Pending |
+| Docs (Architecture) | Runtime abstraction documented | Refer to physics-specific terms in places | ❌ Pending |
+| Diagnostics Snapshot | Runtimes & metrics accessible | Basic metrics via scheduler implemented | ✅ Done |
+
+Legend: ✅ Done · ⚠ Partial / Transitional · ❌ Not Started
+
+---
+## Remaining Phases (Forward Plan A–G)
+
+These phases supersede earlier numbering for clarity at mid-task.
+
+### Phase A – Physics Placeholder Removal & Engine Acquisition
+Objectives:
+* Delete `createDefaultPhysicsEngine` and any automatic instantiation in `Studio`.
+* Allow `Studio` to start with `physics` undefined until a plugin supplies an engine (lazy assignment through plugin registration or capability accessor).
+* Update tests that rely on placeholder world (introduce a mock physics plugin or inject mock engine explicitly).
+Deliverables:
+* Code: `Studio.ts` patch removing placeholder factory; adapter acquisition pattern.
+* Tests: Adjust `PhysicsSettings.test.ts` to instantiate with a provided mock engine or plugin.
+
+### Phase B – Render Boundary Purge
+Objectives:
+* Change `RenderOrchestrator.update(world, dt)` to `update(dt)`; internal renderers query ECS or service lookups, not raw Rapier world.
+* Remove world argument at all call sites (Studio + helpers).
+* Confirm existing test helper `runRenderCycle` already anticipates new signature (partially done) and reconcile any leftover world usage.
+Deliverables:
+* Code: `RenderOrchestrator` signature & refactors, update `Studio` call, adjust any plugin renderers expecting world.
+* Tests: Update integration tests referencing former signature.
+
+### Phase C – Control Panel Aggregation & Legacy UI Removal
+Objectives:
+* Introduce aggregator in `Studio` (or UIHost) to collect all `IControlPanelProvider` outputs and render them deterministically (stable sort by provider id then panel id).
+* Remove `UIManager.setupPhysicsSettings` invocation and folder if provider present; eliminate fallback entirely after tests migrated.
+* Add test verifying two mock providers both appear.
+Deliverables:
+* Code: Aggregation utility + removal of legacy path.
+* Tests: `MultipleControlPanels.integration.test.ts` verifying enumeration.
+
+### Phase D – Event Renaming & Compatibility Layer
+Objectives:
+* Replace all emissions/listeners of `physics-settings-changed` with `runtime-config-changed`.
+* Provide (temporary) compatibility re-emit for one release window (optional; can be skipped if not required by acceptance criteria).
+* Rename pause/resume events to `runtime-paused` / `runtime-resumed` if not already generic.
+Deliverables:
+* Code: Event bus publish changes + constant definitions (avoid string literals scattered).
+* Tests: Update existing specs; add test ensuring old event not emitted (or only emitted when compatibility flag set).
+
+### Phase E – Plugin Bootstrap & Runtime Init Hooks
+Objectives:
+* Implement `bootstrapPlugins(coreBag)` that: loads descriptors, instantiates plugins, registers control panel providers + runtime loops before starting frame loop.
+* Add `runtimeScheduler.initAll()` to run any async `init()` on registered loops prior to first `tick`.
+* Expose diagnostics: list registered loops & their active state at startup.
+Deliverables:
+* Code: New bootstrap function/module + scheduler enhancement (`initAll()` + optional ordered init by priority).
+* Tests: Integration test verifying `init()` called before first tick (mock loop increments a counter in init and asserts available when first tick occurs).
+
+### Phase F – Boundary Guard Enforcement
+Objectives:
+* Implement `scripts/studio-boundary-guard.js` scanning `src/studio/**` for forbidden tokens (`physics|gravity|timestep|Rapier|collider|rigid|shape`) excluding lines with `ALLOW_DOMAIN_REF:`.
+* Integrate into pre-change or CI safety script (`npm run safety-check`). Fail build on violations.
+Deliverables:
+* Code: Guard script implementation + wiring in `package.json` scripts if not present.
+* Tests: (Optional) Light unit test or run guard during existing safety tests.
+
+### Phase G – Documentation & Task Closure
+Objectives:
+* Update `docs/architecture/plugin-loading.md` adding "Runtime Abstraction" section walking through adding a new non-physics runtime.
+* Trim transitional sections & remove outdated placeholder references in this task file.
+* Add short recipe to `README.md` linking to runtime abstraction docs.
+Deliverables:
+* Docs: Updated architecture doc + final status block appended here marking each acceptance criterion ✅.
+
+---
+## Risk Adjustments (New / Updated)
+| Risk | Impact | Added Mitigation |
+|------|--------|------------------|
+| Removing placeholder breaks tests | Failing CI mid-refactor | Stage Phase A with parallel test patch in same commit |
+| Render signature change cascades widely | Large patch harder to review | Isolate Phase B in single commit touching only orchestrator & direct dependents |
+| Event rename churn | Flaky event-driven tests | Provide temp alias / update helpers centrally |
+| Guard false positives | Developer friction | Allow whitelist pragma + unit test for guard logic |
+
+---
+## Updated Acceptance Criteria Mapping
+| # | Criterion | Phase | Current | Target Completion |
+|---|-----------|-------|---------|-------------------|
+| 1 | No internal physics construction | A | Placeholder exists | Phase A commit |
+| 2 | Loop via scheduler only | (Pre) | Achieved | Already ✅ |
+| 3 | Render orchestrator world-agnostic | B | World still passed | Phase B commit |
+| 4 | Controls via providers only | C | Legacy fallback present | Phase C commit |
+| 5 | Multiple providers aggregate | C | Not validated | Phase C commit |
+| 6 | Generic runtime event names | D | Physics-specific names | Phase D commit |
+| 7 | Doc updated (runtime plugin how-to) | G | Partial / outdated | Phase G commit |
+
+---
+## Immediate Next Step
+Begin Phase A: remove physics placeholder & adapt tests (ensure rigid-body plugin supplies engine). All subsequent phases depend on a clean engine boundary.
+
+---
+## Closure Checklist (To be filled on completion)
+| Item | Status | Notes |
+|------|--------|-------|
+| Placeholder removed |  |  |
+| Render signature updated |  |  |
+| Control panel aggregation test green |  |  |
+| Events renamed and tests updated |  |  |
+| bootstrapPlugins + initAll implemented |  |  |
+| Guard script active & passing |  |  |
+| Architecture docs updated |  |  |
+| Task file final status committed |  |  |
+
+---
 
 ## Follow-Up Tasks (Still Valid Post-Scope Change)
 - Task 26: Runtime capability discovery & dynamic enable/disable at runtime.

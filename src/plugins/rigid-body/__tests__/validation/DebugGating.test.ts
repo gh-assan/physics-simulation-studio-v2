@@ -12,6 +12,7 @@
  */
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
+import { EVT_PHYSICS_DEBUG } from "@core/runtimeEvents";
 import { World } from "@core/World";
 import { DebugFlags } from "@plugins/rigid-body/components/DebugFlags";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
@@ -192,7 +193,7 @@ describe("Rigid Body Plugin - Debug Gating Validation", () => {
 
     // Track debug events published
     const debugEvents: any[] = [];
-    eventBus.subscribe("rigid-body-debug" as any, (event) => {
+    eventBus.subscribe(EVT_PHYSICS_DEBUG, (event) => {
       debugEvents.push(event);
     });
 

@@ -1,4 +1,5 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { EVT_RUNTIME_INPUT_COMMAND } from "@core/runtimeEvents";
 import { System } from "@core/System";
 import { World } from "@core/World";
 import { PhysicsBody } from "../components/PhysicsBody";
@@ -9,8 +10,8 @@ export class InputSystem extends System {
     private eventBus: ApplicationEventBus
   ) {
     super();
-    // Subscribe to generic input-command events so UI can publish without direct coupling.
-    this.eventBus.subscribe("input-command" as any, (evt: { command: string }) => {
+    // Subscribe to generic runtime-input-command events so UI can publish without direct coupling.
+    this.eventBus.subscribe(EVT_RUNTIME_INPUT_COMMAND, (evt: { command: string }) => {
       if (evt && typeof evt.command === "string") {
         this.handleInput(evt.command);
       }

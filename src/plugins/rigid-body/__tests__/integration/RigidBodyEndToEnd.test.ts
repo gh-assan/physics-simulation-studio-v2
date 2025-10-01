@@ -1,5 +1,6 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { Entity } from "@core/Entity";
+import { EVT_PHYSICS_FORCE_APPLIED, EVT_RUNTIME_PERF_STATS } from "@core/runtimeEvents";
 import { World } from "@core/World";
 import { ForcesQueue } from "@plugins/rigid-body/components/ForcesQueue";
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
@@ -66,9 +67,9 @@ describe("RigidBody Integration: force -> physics -> collision -> metrics", () =
     const forceEvents: any[] = [];
     const collisionEvents: any[] = [];
     const perfEvents: any[] = [];
-    eventBus.subscribe("force-applied" as any, (e) => forceEvents.push(e));
-    eventBus.subscribe("collision" as any, (e) => collisionEvents.push(e));
-    eventBus.subscribe("performance-stats" as any, (e) => perfEvents.push(e));
+    eventBus.subscribe(EVT_PHYSICS_FORCE_APPLIED, (e) => forceEvents.push(e));
+    eventBus.subscribe("runtime-collision" as any, (e) => collisionEvents.push(e));
+    eventBus.subscribe(EVT_RUNTIME_PERF_STATS, (e) => perfEvents.push(e));
 
     // Frame loop simulation
     for (let frame = 0; frame < 5; frame++) {
@@ -106,7 +107,7 @@ describe("RigidBody Integration: force -> physics -> collision -> metrics", () =
       (physicsSystem as any).execute([], 16);
       (metricsSystem as any).execute([], 16);
       // Simulate Studio's performance-stats publication each frame
-      eventBus.publish("performance-stats" as any, {
+      eventBus.publish(EVT_RUNTIME_PERF_STATS, {
         fps: 60,
         frameTime: 16.6,
         totalFrames: frame + 1,

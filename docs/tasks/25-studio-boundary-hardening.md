@@ -163,3 +163,20 @@ How to Add a New Simulation Runtime (Interim Procedure):
 4. Add tests under `src/plugins/<your-runtime>/__tests__` or `test/integration` exercising loop execution and UI provider exposure.
 
 This note will be trimmed once full Task 25 acceptance criteria are satisfied.
+
+### Performance Improvement Plan (Initial Pass)
+Identified early signs of frame slow-down. Mitigation roadmap:
+1. Runtime Loop Profiling: Instrument `RuntimeScheduler` to record per-loop wall time (hi-res `performance.now()`) and publish `runtime-loop-metrics` every N frames.
+2. ECS System Scheduling Audit: Add optional flag to capture cumulative system durations inside `World.run` (deferred until scheduler integration for physics loop is complete).
+3. Renderer Decoupling: After removing world argument from `RenderOrchestrator.update`, allow renderer to skip costly sync when no scene graph mutations occurred.
+4. Control Panel Lazy Mount: Defer heavy UI panel construction until first user interaction or visibility threshold.
+5. Collision Effect Batching: Batch visual effect triggers per frame instead of per-event to reduce DOM / material updates.
+6. Memory Pressure Watch (Future): Lightweight heap snapshot sampling gate (development only) to detect leaking entity meshes.
+
+Near-Term Actions (Task 25 scope):
+- Add basic per-loop profiling (mean, last, max, rolling 60-frame average) with diagnostics snapshot integrated into `RuntimeScheduler.getDiagnostics()`.
+- Expose `studio.eventBus` event `runtime-performance` every ~500ms with aggregate FPS + top 3 slow loops.
+
+Follow-Up (Future Task):
+- Add CLI threshold guard failing CI if average loop > target budget (e.g., >4ms).
+

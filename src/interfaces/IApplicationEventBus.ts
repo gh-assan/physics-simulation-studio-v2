@@ -25,6 +25,8 @@ export interface IStudioEventMap {
   "drag-updated": { entityId: string; screenX: number; screenY: number };
   "drag-ended": { entityId: string };
   "performance-stats": { fps: number; frameTime: number; totalFrames: number };
+  // Runtime scheduler performance snapshot (Task 25 profiling)
+  "runtime-performance": { loops: Array<{ id: string; last: number; max: number; avg: number }> };
   // Rigid-body plugin: published when queued forces are applied to a body
   "force-applied": {
     entityId: string;

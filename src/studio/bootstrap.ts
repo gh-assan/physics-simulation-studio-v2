@@ -2,6 +2,7 @@ import { CompositeEntityCreationService } from "@core/CompositeEntityCreationSer
 import { PluginRegistry } from "@core/PluginRegistry";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { GENERATED_PLUGINS } from "@plugins/__generated__/plugin-descriptors";
+import { DeveloperStatsProvider } from "./providers/DeveloperStatsProvider";
 import { Studio } from "./Studio";
 
 /**
@@ -75,6 +76,12 @@ export async function bootstrapCore(studio: Studio) {
   try {
     const plugins = (studio as any)._pluginRegistry?.getPlugins?.() || [];
     const providers: any[] = [];
+
+    // Add built-in developer stats provider
+    const devStatsProvider = new DeveloperStatsProvider(studio);
+    providers.push(devStatsProvider);
+    logger.info("Studio: Added built-in developer stats provider (bootstrap)");
+
     for (const p of plugins) {
       const getter: unknown = (p as any)["getControlPanelProvider"];
       if (typeof getter === "function") {

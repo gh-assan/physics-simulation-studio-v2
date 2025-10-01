@@ -7,6 +7,7 @@ import { NullPhysicsEngine } from "@core/NullPhysicsEngine"; // Task25: inert de
 import { PluginRegistry } from "@core/PluginRegistry";
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
 import { RuntimeScheduler } from "@core/RuntimeScheduler"; // Task25 runtime abstraction
+import { EVT_RUNTIME_ENTITY_SELECTED, EVT_RUNTIME_PAUSED, EVT_RUNTIME_RESUMED, EVT_RUNTIME_SCENE_BUILT, EVT_RUNTIME_SCENE_RESET, EVT_RUNTIME_STEP, EVT_RUNTIME_TIMESCALE } from "@core/runtimeEvents";
 import { getLogger } from "@core/SharedLogger";
 import { UIManager } from "@core/UIManager";
 import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
@@ -18,7 +19,6 @@ import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { SceneBuildParams, SceneBuildResult, SceneType } from "@interfaces/ISceneBuilder";
 import { ISceneResetService } from "@interfaces/ISceneResetService";
 import { IStudio } from "@interfaces/IStudio"; // Import IStudio
-import { GENERATED_PLUGINS } from "@plugins/__generated__/plugin-descriptors";
 import { bootstrapCore } from "./bootstrap";
 import { setupStudioEventBridges } from "./eventWiring";
 import { attachFrameLoop } from "./frameLoop";
@@ -175,7 +175,9 @@ export class Studio implements IStudio {
     this.isPausedState = true;
     this.graphics.stop();
     this.logger.info("Studio: Application paused");
+    // Transitional: publish both legacy and new runtime event names
     this.eventBus.publish("application-paused", {});
+    this.eventBus.publish(EVT_RUNTIME_PAUSED, {});
     try {
       this.ui.updatePausedState?.(true);
     } catch {
@@ -188,6 +190,7 @@ export class Studio implements IStudio {
     this.graphics.start();
     this.logger.info("Studio: Application resumed");
     this.eventBus.publish("application-resumed", {});
+    this.eventBus.publish(EVT_RUNTIME_RESUMED, {});
     try {
       this.ui.updatePausedState?.(false);
     } catch {
@@ -204,6 +207,7 @@ export class Studio implements IStudio {
     if (scale <= 0) scale = 0.0001; // prevent zero divide
     this.timeScale = scale;
     this.eventBus.publish("time-scale-changed", { scale });
+    this.eventBus.publish(EVT_RUNTIME_TIMESCALE, { scale });
   }
 
   public getTimeScale(): number {
@@ -217,6 +221,7 @@ export class Studio implements IStudio {
     }
     this.singleStepRequested = true;
     this.eventBus.publish("single-step", {});
+    this.eventBus.publish(EVT_RUNTIME_STEP, {});
   }
 
   public getPerformanceMetrics() {
@@ -235,6 +240,7 @@ export class Studio implements IStudio {
     } else {
       this.graphics.highlightSelection(id);
       this.eventBus.publish("entity-selected", { id });
+      this.eventBus.publish(EVT_RUNTIME_ENTITY_SELECTED, { id });
     }
   }
 
@@ -301,6 +307,7 @@ export class Studio implements IStudio {
       this.logger.error?.("Studio: safe scene reset failed", e);
     }
     this.eventBus.publish("scene-reset", {});
+    this.eventBus.publish(EVT_RUNTIME_SCENE_RESET, {});
   }
 
   /**
@@ -350,9 +357,8 @@ export class Studio implements IStudio {
     try {
       const result = await builder.buildScene(scene, params);
       if (result.success && (scene === SceneType.TOWER || scene === "tower")) {
-        this.eventBus.publish("demo-scene-built", {
-          total: result.entityCount,
-        });
+        this.eventBus.publish("demo-scene-built", { total: result.entityCount });
+        this.eventBus.publish(EVT_RUNTIME_SCENE_BUILT, { total: result.entityCount });
       }
       return result;
     } catch (e) {

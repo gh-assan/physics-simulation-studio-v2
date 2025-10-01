@@ -1,3 +1,4 @@
+import { EVT_RUNTIME_COLLISION, EVT_RUNTIME_RESUMED, EVT_RUNTIME_START } from "@core/runtimeEvents";
 import { Studio } from "./Studio";
 
 /**
@@ -10,23 +11,34 @@ export function setupStudioEventBridges(studio: Studio) {
   const graphics = studio.graphics;
   const logger = studio.logger;
 
-  // Collision → flash
-  bus.subscribe("collision", (payload) => {
+  const flashCollision = (payload: any) => {
     const ids: string[] = [];
-    if (payload.a) ids.push(payload.a);
-    if (payload.b) ids.push(payload.b);
+    if (payload?.a) ids.push(payload.a);
+    if (payload?.b) ids.push(payload.b);
     graphics.flashCollision(ids);
-  });
+  };
+
+  const publishResumed = () => {
+    bus.publish("application-resumed", {});
+    bus.publish(EVT_RUNTIME_RESUMED, {});
+  };
+
+  // Collision → flash
+  // Subscribe to both legacy and new collision events during transition
+  bus.subscribe("collision", flashCollision);
+  bus.subscribe(EVT_RUNTIME_COLLISION, flashCollision);
   logger.info("Studio: Collision flash bridge active.");
 
   // Simulation start trigger
-  bus.subscribe("simulation-start", () => {
+  const startHandler = () => {
     if (studio.isPaused()) {
       studio.resume();
     } else {
-      bus.publish("application-resumed", {});
+      publishResumed();
     }
-  });
+  };
+  bus.subscribe("simulation-start", startHandler);
+  bus.subscribe(EVT_RUNTIME_START, startHandler);
 
   // DOM custom event bridge (optional)
   if (typeof window !== "undefined") {
@@ -35,9 +47,10 @@ export function setupStudioEventBridges(studio: Studio) {
       if (studio.isPaused()) {
         studio.resume();
       } else {
-        bus.publish("application-resumed", {});
+        publishResumed();
       }
       bus.publish("simulation-start", {});
+      bus.publish(EVT_RUNTIME_START, {});
     });
   }
 }

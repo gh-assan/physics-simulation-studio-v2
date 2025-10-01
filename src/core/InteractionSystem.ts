@@ -1,3 +1,4 @@
+import { EVT_RUNTIME_ENTITY_SELECTED } from "@core/runtimeEvents";
 import { IStudioEventMap } from "../interfaces/IApplicationEventBus";
 import { ApplicationEventBus } from "./ApplicationEventBus";
 
@@ -97,6 +98,7 @@ export class InteractionSystem {
     this.selectedEntityId = id;
     this.graphics.highlightSelection?.(id);
     this.eventBus.publish("entity-selected", { id });
+    this.eventBus.publish(EVT_RUNTIME_ENTITY_SELECTED, { id });
   }
 
   public clearSelection(): void {

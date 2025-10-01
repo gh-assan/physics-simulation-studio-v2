@@ -37,4 +37,25 @@ export interface IStudioEventMap {
   "rigid-body-debug": { overlays: number };
   // Input system: generic command issued from UI (keyboard/gamepad/UI button)
   "input-command": { command: string };
+
+  // ---------------- New Generic Runtime Event Names (Phase D) ----------------
+  "runtime-paused": {};
+  "runtime-resumed": {};
+  "runtime-start": {};
+  "runtime-timescale": { scale: number };
+  "runtime-step": {};
+  "runtime-entity-selected": { id: string | null };
+  "runtime-scene-reset": {};
+  "runtime-scene-built": { total: number };
+  "runtime-collision": { a?: string; b?: string };
+  "runtime-performance-stats": { fps: number; frameTime: number; totalFrames: number };
+  "runtime-loop-performance": { loops: Array<{ id: string; last: number; max: number; avg: number }> };
+  "runtime-input-command": { command: string };
+  // Physics domain namespaced events
+  "physics-force-applied": {
+    entityId: string;
+    applied: { x: number; y: number; z: number };
+    count: number;
+  };
+  "physics-debug": { overlays: number };
 }

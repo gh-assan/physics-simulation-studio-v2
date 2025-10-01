@@ -19,16 +19,17 @@ describe("RigidBodyPlugin physicsSettings provider integration", () => {
     const settingsGroup = groups.find((g: any) => g.id === "physicsSettings");
     expect(settingsGroup).toBeTruthy();
 
-    const initialGravity = studio.physics.getGravity();
-    const initialTimestep = studio.physics.getTimestep();
+    expect(studio.physics).toBeTruthy(); // Physics should be auto-loaded after start
+    const initialGravity = studio.physics!.getGravity();
+    const initialTimestep = studio.physics!.getTimestep();
 
     provider.updateParameter?.("physicsSettings", "gravityX", initialGravity.x + 1);
     provider.updateParameter?.("physicsSettings", "gravityY", initialGravity.y - 1);
     provider.updateParameter?.("physicsSettings", "gravityZ", initialGravity.z + 2);
     provider.updateParameter?.("physicsSettings", "timestep", initialTimestep * 0.5);
 
-    const updatedGravity = studio.physics.getGravity();
-    const updatedTimestep = studio.physics.getTimestep();
+    const updatedGravity = studio.physics!.getGravity();
+    const updatedTimestep = studio.physics!.getTimestep();
 
     expect(updatedGravity.x).toBeCloseTo(initialGravity.x + 1, 5);
     expect(updatedGravity.y).toBeCloseTo(initialGravity.y - 1, 5);

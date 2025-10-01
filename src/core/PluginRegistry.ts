@@ -8,13 +8,13 @@ import { IStudio } from "@interfaces/IStudio";
 export class PluginRegistry {
   private plugins: ISimulationPlugin[] = [];
   private studio: IStudio;
-  private physicsWorld: unknown; // retained during transition – will be removed once plugins fully migrated
+  private physicsWorld: unknown | null; // retained during transition – will be removed once plugins fully migrated
   private creationServices: IEntityCreationService[] = [];
   private ready = false;
   private sceneBuilder: ISceneBuilder | undefined;
   private serviceBag: CoreServiceBag | null = null;
 
-  constructor(studio: IStudio, physicsWorld: unknown) {
+  constructor(studio: IStudio, physicsWorld: unknown | null) {
     this.studio = studio;
     this.physicsWorld = physicsWorld;
   }

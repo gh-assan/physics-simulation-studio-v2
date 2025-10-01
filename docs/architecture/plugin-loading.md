@@ -103,4 +103,47 @@ The plugin system allows simulation extensions (plugins) to register new compone
 
   Rationale: Enables early UI/control panel bootstrap, scheduler wiring, and test harness stability before physics adapter readiness, reducing churn during multi-runtime abstraction work.
 
+  ## Runtime Abstraction (Task 25)
+
+  Studio is now runtime-agnostic and can coordinate any simulation type (physics, cellular automata, fluid, AI swarm) without internal code changes.
+
+  ### Creating a New Runtime Plugin
+
+  1. **Create plugin structure**:
+     ```
+     src/plugins/my-runtime/
+       ├── index.ts          # Main plugin class
+       ├── systems/          # ECS systems
+       └── components/       # ECS components
+     ```
+
+  2. **Implement runtime loop**:
+     ```ts
+     // In registerWithServices(bag)
+     bag.scheduler?.register({
+       id: 'my-runtime',
+       priority: 50,
+       tick(dt) { /* runtime logic */ }
+     });
+     ```
+
+  3. **Add control panels** (optional):
+     ```ts
+     getControlPanelProvider() {
+       return {
+         id: 'my-runtime',
+         getParameterGroups: () => [/* UI panels */]
+       };
+     }
+     ```
+
+  4. **Register plugin**: Run `npm run gen:plugins` to update descriptors.
+
+  ### Key Interfaces
+  - `IRuntimeLoopV2`: Runtime execution loop with priority-based scheduling
+  - `IControlPanelProvider`: UI panel contribution
+  - `CoreServiceBag`: Plugin services (logger, eventBus, world, scheduler)
+
+  Studio bootstrap sequence: plugin discovery → runtime registration → `initAll()` → render loop.
+
   ````

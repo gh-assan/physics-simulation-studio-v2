@@ -3,7 +3,7 @@ import { CompositeEntityCreationService } from "@core/CompositeEntityCreationSer
 import { createDefaultGraphicsManager } from "@core/createGraphicsManager";
 import { createDefaultSceneResetService } from "@core/createSceneResetService";
 import { InteractionSystem } from "@core/InteractionSystem";
-import { NullPhysicsEngine } from "@core/NullPhysicsEngine"; // Task25: inert default
+
 import { PluginRegistry } from "@core/PluginRegistry";
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
 import { RuntimeScheduler } from "@core/RuntimeScheduler"; // Task25 runtime abstraction
@@ -32,7 +32,7 @@ export interface StudioOptions {
 export class Studio implements IStudio {
   public readonly eventBus: ApplicationEventBus;
   public readonly graphics: IGraphicsManager;
-  public physics: IPhysicsEngine; // removed readonly to allow lazy substitution
+  public physics?: IPhysicsEngine; // Optional - supplied by plugins
   public readonly ui: UIManager;
   public readonly world: World;
   public readonly renderOrchestrator: RenderOrchestrator;
@@ -73,8 +73,7 @@ export class Studio implements IStudio {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
     this.graphics = graphicsManager;
-    this.physics = physicsEngine ?? this.createDefaultPhysicsEngine();
-    this._physicsLazy = !physicsEngine; // mark if we supplied placeholder
+    this.physics = physicsEngine; // Optional - will be supplied by plugins if needed
     this.world = new World();
     this.ui = new UIManager();
     try {
@@ -360,13 +359,4 @@ export class Studio implements IStudio {
   }
 
   // Performance metrics logic moved to PerformanceTracker
-  /** Create default physics engine - temporary bridge during core boundary hardening */
-
-  private _physicsLazy = false;
-
-  private createDefaultPhysicsEngine(): IPhysicsEngine {
-    // Delegate to dedicated inert implementation (Null Object pattern) to avoid
-    // leaking concrete physics concerns while preserving interface stability.
-    return new NullPhysicsEngine();
-  }
 }

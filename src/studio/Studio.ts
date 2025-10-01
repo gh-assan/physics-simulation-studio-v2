@@ -18,6 +18,8 @@ import { SceneBuildParams, SceneBuildResult, SceneType } from "@interfaces/IScen
 import { ISceneResetService } from "@interfaces/ISceneResetService";
 import { IStudio } from "@interfaces/IStudio"; // Import IStudio
 import { GENERATED_PLUGINS } from "@plugins/__generated__/plugin-descriptors";
+import { setupStudioEventBridges } from "./eventWiring";
+import { PerformanceTracker } from "./PerformanceTracker";
 
 export interface StudioOptions {
   performanceStatsIntervalMs?: number;
@@ -47,21 +49,14 @@ export class Studio implements IStudio {
   private currentDeltaTime: number = 1 / 60; // Default to 60 FPS initially
   private timeScale = 1;
   private singleStepRequested = false;
-  private performanceMetrics = {
-    fps: 60,
-    frameTime: 1 / 60,
-    totalFrames: 0,
-    fpsHistory: [] as number[],
-  };
-  private lastPerfEventTime = 0;
-  private perfPanel?: { dispose: () => void };
+  private perf: PerformanceTracker; // encapsulates performance metrics & panel
   private interactionSystem: InteractionSystem | null = null;
   private visualEffectsSystem?: VisualEffectsSystem;
   // Demo scene state
   private demoSceneBuilt = false;
   // Drag state now handled by InteractionSystem
 
-  private performanceStatsIntervalMs: number;
+  private performanceStatsIntervalMs: number; // retained for backward compatibility; delegated to PerformanceTracker
   // When true, core will skip legacy physics settings panel (plugin-provided group supersedes it)
   private __externalPhysicsSettings = false;
 
@@ -88,6 +83,7 @@ export class Studio implements IStudio {
     // PluginRegistry will be initialized in start() after physics is ready
 
     this.performanceStatsIntervalMs = Math.max(100, options.performanceStatsIntervalMs ?? 500);
+    this.perf = new PerformanceTracker(this.eventBus, this.logger, { intervalMs: this.performanceStatsIntervalMs });
     this.logger.info("Studio: Core systems initialized.");
     this.safeSceneReset = sceneResetService; // assign injected implementation
   }
@@ -257,20 +253,8 @@ export class Studio implements IStudio {
       const wasSingleStep = this.singleStepRequested;
       this.singleStepRequested = false;
 
-      // Update metrics based on unscaled raw delta (real frame time)
-      this.updatePerformanceMetrics(rawDelta);
-
-      // Throttled performance metric event (every ~500ms) regardless of pause state if frames advance
-      const nowMs = currentTime;
-      if (nowMs - this.lastPerfEventTime >= this.performanceStatsIntervalMs) {
-        this.lastPerfEventTime = nowMs;
-        const snapshot = this.getPerformanceMetrics();
-        this.eventBus.publish("performance-stats", {
-          fps: snapshot.fps,
-          frameTime: snapshot.frameTime,
-          totalFrames: snapshot.totalFrames,
-        });
-      }
+      // Performance tracking (updates + emits throttled event internally)
+      this.perf.update(rawDelta, currentTime);
 
       // Task25 NOTE: physics stepping now expected to be performed by a runtime loop contributed
       // by the physics plugin (PhysicsSystem or adapter). Studio only advances scheduler + ECS world.
@@ -300,40 +284,8 @@ export class Studio implements IStudio {
     });
     this.graphics.start();
 
-    // Subscribe to synthetic collision events for visual flash (typed payload)
-    this.eventBus.subscribe("collision", (payload) => {
-      const ids: string[] = [];
-      if (payload.a) ids.push(payload.a);
-      if (payload.b) ids.push(payload.b);
-      this.graphics.flashCollision(ids);
-    });
-    this.logger.info("Studio: Graphics manager started.");
-
-    // Simulation start trigger (explicit UI start button)
-    this.eventBus.subscribe("simulation-start", () => {
-      if (this.isPausedState) {
-        // Ensure running state; resume() itself publishes application-resumed
-        this.resume();
-      } else {
-        // Idempotent semantics: still announce resumed so listeners relying on it fire
-        this.eventBus.publish("application-resumed", {});
-      }
-    });
-
-    // Bridge DOM custom event -> event bus (plain HTML button). Single definitive listener (no duplication).
-    if (typeof window !== "undefined") {
-      window.addEventListener("studio-start-simulation", () => {
-        this.logger.info("Studio: Received studio-start-simulation DOM event");
-        if (this.isPausedState) {
-          this.resume(); // emits application-resumed
-        } else {
-          this.eventBus.publish("application-resumed", {}); // idempotent notification
-        }
-        this.eventBus.publish("simulation-start", {}); // semantic start event
-      });
-    }
-
-    this.logger.info("Studio: Application started.");
+    setupStudioEventBridges(this);
+    this.logger.info("Studio: Event bridges installed. Application started.");
 
     // Development-only debug handle to inspect studio & call methods manually (no any-casts)
     try {
@@ -454,48 +406,13 @@ export class Studio implements IStudio {
     this.eventBus.publish("single-step", {});
   }
 
-  public getPerformanceMetrics(): typeof this.performanceMetrics {
-    return { ...this.performanceMetrics };
+  public getPerformanceMetrics() {
+    return this.perf.snapshot();
   }
 
   // Enable a lightweight performance stats panel appended to body or provided container
-  public enablePerformanceStatsPanel(container?: HTMLElement): {
-    dispose: () => void;
-  } {
-    if (this.perfPanel) return this.perfPanel; // idempotent
-    const target = container || (typeof document !== "undefined" ? document.body : null);
-    if (!target) {
-      this.logger.warn?.("Studio: Cannot enable performance panel (no DOM available)");
-      return {
-        dispose: () => {
-          /* noop */
-        },
-      };
-    }
-    const el = document.createElement("div");
-    el.style.position = "fixed";
-    el.style.right = "8px";
-    el.style.bottom = "8px";
-    el.style.padding = "6px 8px";
-    el.style.background = "rgba(0,0,0,0.6)";
-    el.style.color = "#0f0";
-    el.style.font = "12px monospace";
-    el.style.border = "1px solid #0f0";
-    el.style.borderRadius = "4px";
-    el.dataset["perfPanel"] = "true";
-    el.textContent = "perf: -- fps";
-    target.appendChild(el);
-    const update = (p: { fps: number; frameTime: number; totalFrames: number }) => {
-      el.textContent = `fps:${p.fps.toFixed(1)} frame:${(p.frameTime * 1000).toFixed(2)}ms total:${p.totalFrames}`;
-    };
-    this.eventBus.subscribe("performance-stats", update);
-    const dispose = () => {
-      this.eventBus.unsubscribe("performance-stats", update);
-      el.remove();
-      if (this.perfPanel?.dispose === dispose) this.perfPanel = undefined;
-    };
-    this.perfPanel = { dispose };
-    return this.perfPanel;
+  public enablePerformanceStatsPanel(container?: HTMLElement) {
+    return this.perf.enablePanel(container);
   }
 
   // Scene interaction methods
@@ -631,28 +548,8 @@ export class Studio implements IStudio {
     }
   }
 
-  private updatePerformanceMetrics(deltaTime: number): void {
-    this.performanceMetrics.totalFrames++;
-    this.performanceMetrics.frameTime = deltaTime;
-
-    // Calculate FPS
-    const fps = deltaTime > 0 ? 1 / deltaTime : 0;
-    this.performanceMetrics.fps = fps;
-
-    // Keep a rolling average of FPS over the last 60 frames
-    this.performanceMetrics.fpsHistory.push(fps);
-    if (this.performanceMetrics.fpsHistory.length > 60) {
-      this.performanceMetrics.fpsHistory.shift();
-    }
-
-    // Update average FPS
-    if (this.performanceMetrics.fpsHistory.length > 0) {
-      const avgFps = this.performanceMetrics.fpsHistory.reduce((a, b) => a + b, 0) / this.performanceMetrics.fpsHistory.length;
-      this.performanceMetrics.fps = avgFps;
-    }
-
-    /** Create default physics engine - temporary bridge during core boundary hardening */
-  }
+  // Performance metrics logic moved to PerformanceTracker
+  /** Create default physics engine - temporary bridge during core boundary hardening */
 
   private _physicsLazy = false;
 

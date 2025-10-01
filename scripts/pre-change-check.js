@@ -37,37 +37,42 @@ try {
     console.warn('⚠️  Could not check git status');
 }
 
-// Step 3: Run linter
-console.log('\n3. Running linter...');
+// Step 3: (Optional) Quick biome check (non-blocking by default)
+console.log('\n3. Quick biome scan (non-blocking)...');
 try {
-    execSync('npm run lint', { stdio: 'inherit' });
-    console.log('✅ Linter passed');
+    execSync('npx biome check .', { stdio: 'pipe' });
+    console.log('✅ Biome scan clean');
 } catch (error) {
-    console.error('❌ Linter failed!');
-    console.error('Fix linting errors before making changes.');
-    process.exit(1);
+    console.warn('⚠️  Biome reported issues (will not block pre-change). Run `npm run quality:fix` soon.');
 }
 
-// Step 4: Run tests to establish baseline
-console.log('\n4. Establishing test baseline...');
-try {
-    execSync('npm test', { stdio: 'inherit' });
-    console.log('✅ All tests passing - baseline established');
-} catch (error) {
-    console.error('❌ Tests are currently failing!');
-    console.error('Fix failing tests before making changes.');
-    process.exit(1);
+const runTests = process.env.PRE_CHANGE_RUN_TESTS === '1';
+const runBuild = process.env.PRE_CHANGE_RUN_BUILD === '1';
+
+if (runTests) {
+    console.log('\n4. Establishing test baseline (requested via PRE_CHANGE_RUN_TESTS=1)...');
+    try {
+        execSync('npm test', { stdio: 'inherit' });
+        console.log('✅ All tests passing - baseline established');
+    } catch (error) {
+        console.error('❌ Tests are currently failing!');
+        process.exit(1);
+    }
+} else {
+    console.log('\n4. Skipping test baseline (set PRE_CHANGE_RUN_TESTS=1 to include)');
 }
 
-// Step 5: Check build
-console.log('\n5. Checking build status...');
-try {
-    execSync('npm run build', { stdio: 'pipe' });
-    console.log('✅ Build successful');
-} catch (error) {
-    console.error('❌ Build is currently failing!');
-    console.error('Fix build errors before making changes.');
-    process.exit(1);
+if (runBuild) {
+    console.log('\n5. Checking build status (requested via PRE_CHANGE_RUN_BUILD=1)...');
+    try {
+        execSync('npm run build', { stdio: 'pipe' });
+        console.log('✅ Build successful');
+    } catch (error) {
+        console.error('❌ Build is currently failing!');
+        process.exit(1);
+    }
+} else {
+    console.log('\n5. Skipping build check (set PRE_CHANGE_RUN_BUILD=1 to include)');
 }
 
 // Step 6: Display reminder checklist

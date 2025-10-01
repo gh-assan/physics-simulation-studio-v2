@@ -18,6 +18,7 @@ import { SceneBuildParams, SceneBuildResult, SceneType } from "@interfaces/IScen
 import { ISceneResetService } from "@interfaces/ISceneResetService";
 import { IStudio } from "@interfaces/IStudio"; // Import IStudio
 import { GENERATED_PLUGINS } from "@plugins/__generated__/plugin-descriptors";
+import { bootstrapCore } from "./bootstrap";
 import { setupStudioEventBridges } from "./eventWiring";
 import { attachFrameLoop } from "./frameLoop";
 import { PerformanceTracker } from "./PerformanceTracker";
@@ -106,106 +107,8 @@ export class Studio implements IStudio {
   async start(): Promise<void> {
     this.logger.info("Studio: Application starting...");
 
-    // If physics is the lightweight placeholder we created, attempt lazy dynamic load of real adapter
-    if (this._physicsLazy) {
-      try {
-        const mod = await import("@plugins/rigid-body/PhysicsEngineAdapter");
-        if (mod?.PhysicsEngineAdapter) {
-          this.logger.info("Studio: Lazy loading PhysicsEngineAdapter");
-          const adapter: IPhysicsEngine = new mod.PhysicsEngineAdapter(this.logger);
-          this.physics = adapter; // internal reassignment acceptable during bootstrap
-          this._physicsLazy = false;
-        }
-      } catch (e) {
-        this.logger.warn?.("Studio: Failed to lazy load PhysicsEngineAdapter, continuing with placeholder", e);
-      }
-    }
-
-    try {
-      await this.physics.init();
-      this.logger.info("Studio: Physics engine initialized.");
-      this._pluginRegistry = new PluginRegistry(this, this.physics.getWorldHandle());
-      this.logger.info("Studio: Plugin registry initialized.");
-    } catch (error) {
-      this.logger.error("Studio: Failed to initialize physics engine:", error);
-    }
-
-    // Static plugin registration path (Task 14) - unconditional, tests should use real PluginRegistry now.
-    try {
-      // Narrow structural typing: allow optional presence without any-cast
-      const maybeRegistry: { registerGenerated?: (plugins: any[]) => void } = this.pluginRegistry;
-      if (typeof maybeRegistry.registerGenerated === "function") {
-        maybeRegistry.registerGenerated(GENERATED_PLUGINS);
-        this.logger.info(`Studio: Registered ${GENERATED_PLUGINS.length} static plugins.`);
-      } else {
-        this.logger.info("Studio: Plugin registry missing registerGenerated – skipping static registration.");
-      }
-    } catch (e) {
-      this.logger.error("Studio: Static plugin registration failed", e);
-    }
-
-    // Wire first available entity creation service into UIManager
-    try {
-      const services = this.pluginRegistry.getEntityCreationServices();
-      if (services && services.length > 0) {
-        // Always use composite (it now fans out createFromUIState). Keeps behavior uniform.
-        const composite = new CompositeEntityCreationService(services);
-        this.entityCreation = composite;
-        this.ui.setEntityCreationService(composite);
-        this.logger.info(`Studio: Bound composite entity creation service (${services.length} provider(s)).`);
-      }
-    } catch {
-      /* ignore service wiring errors */
-    }
-
-    // Detect control panel providers (incremental UI decoupling). If at least one provider is found we skip
-    // the legacy single schema panel to prevent duplicate parameter + spawn controls.
-    // Internal marker retained for potential future conditional fallback logic. Prefixed with underscore to satisfy
-    // noUnusedVariables rule while documenting intent.
-    let _providerRegistered = false; // intentionally unused (future hook)
-    // Control panel provider (incremental UI decoupling). If plugin exposes getControlPanelProvider(), consume it.
-    try {
-      const plugins = this.pluginRegistry.getPlugins();
-      for (const p of plugins) {
-        // Structural detection without any-cast by probing property then binding function
-        const candidate: unknown = (p as unknown as Record<string, unknown>)["getControlPanelProvider"]; // property access only
-        if (typeof candidate === "function") {
-          let provider: unknown;
-          try {
-            provider = (candidate as () => unknown).call(p);
-          } catch {
-            provider = undefined;
-          }
-          const hasGroups = (obj: unknown): obj is { getParameterGroups: () => any[] } => {
-            return !!obj && typeof (obj as { getParameterGroups?: unknown }).getParameterGroups === "function";
-          };
-          if (hasGroups(provider)) {
-            // UIManager expects IControlPanelProvider shape; methods are structurally present.
-            this.ui.setupControlPanels(provider as unknown as import("@interfaces/IControlPanelProvider").IControlPanelProvider);
-            this.logger.info(`Studio: Control panel provider registered from plugin '${p.getName?.()}'`);
-            _providerRegistered = true; // retained for potential future use (e.g., conditional legacy fallback)
-            try {
-              // Structural access without any-cast: provider already passed hasGroups() so getParameterGroups exists
-              const groupsProvider = provider as { getParameterGroups: () => any[] };
-              const groups = groupsProvider.getParameterGroups();
-              // Detect new physicsSettings group id (Task24 migration)
-              if (groups.some((g: any) => g.id === "physicsSettings")) {
-                this.__externalPhysicsSettings = true;
-                try {
-                  this.ui.removeLegacyPhysicsPanel?.();
-                } catch {
-                  /* ignore panel removal errors */
-                }
-              }
-            } catch {
-              /* ignore group inspection */
-            }
-          }
-        }
-      }
-    } catch (e) {
-      this.logger.warn?.("Studio: Control panel provider setup failed", e);
-    }
+    // Bootstrap core systems (physics, plugins, control panels, entity creation)
+    await bootstrapCore(this);
 
     // Legacy plugin parameter panel removed (Task24 final migration). Provider required going forward.
 

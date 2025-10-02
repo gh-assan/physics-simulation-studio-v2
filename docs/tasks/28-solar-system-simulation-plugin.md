@@ -692,3 +692,12 @@ These are NOT in scope here; create separate numbered tasks if/when prioritized:
 5. Task 33 – Educational Guided Tours / Narrative Scripting
 
 Document any deviations from this spec directly in this file under a new heading: "Deviation Log" with date + rationale.
+
+## Deviation / Decision Log
+
+| Date (UTC) | Area | Decision / Deviation | Rationale | Impact |
+|------------|------|----------------------|-----------|--------|
+| 2025-10-03 | Runtime Loop Priority | Set loop priority to 85 (vs undecided 80/95) | Ensures gravitational update occurs before rendering while leaving headroom for higher-priority core physics (>=90). | Stable ordering without core edits |
+| 2025-10-03 | Integrator Choice | Adopt Velocity Verlet as default integrator for Phase 1 | Symplectic nature yields better long-term energy behavior than explicit Euler; RK4 deferred to later phase for comparison feature. | Improved stability & accuracy early |
+| 2025-10-03 | Component Timing | Created `CelestialBodyComponent` & `OrbitComponent` earlier than Phase 1 completion | Enabled incremental TDD (file presence tests) and future ECS integration without changing existing core. | Facilitates progressive build-out |
+| 2025-10-03 | Engine Extraction | Moved inline two-body physics into `SolarSystemEngine` class | Improves testability, isolates physics for future N-body extension. | Cleaner separation of concerns |

@@ -703,3 +703,54 @@ Document any deviations from this spec directly in this file under a new heading
 | 2025-10-03 | Engine Extraction | Moved inline two-body physics into `SolarSystemEngine` class | Improves testability, isolates physics for future N-body extension. | Cleaner separation of concerns |
 | 2025-10-03 | Orbit Metrics Instrumentation | Added perihelion/aphelion tracking & eccentricity metrics earlier than planned | Needed to support eccentric orbit stress test & validate stability before Phase 2 | Enables richer accuracy tests |
 | 2025-10-03 | Eccentric Test Helper | Introduced `__configureEccentricTestOrbit(e)` test-only API | Facilitates deterministic eccentric initialization without core ECS yet | Accelerates TDD feedback |
+| 2025-10-03 | Test Consolidation | Merged multiple similar orbital fidelity tests into `TwoBodyOrbit.fidelity.test.ts` | Reduced duplication gate pressure & maintenance overhead | Lower duplication %, simpler evolution |
+| 2025-10-03 | Shared Test Harness | Added `orbitTestSupport.ts` utilities | Centralizes simulation stepping & constants | Faster new test authoring, consistency |
+| 2025-10-03 | Multi-Body Extension | Introduced Sun–Earth–Mars period tracking + per-body period map | Needed to validate scalability beyond two-body | Foundation for true N-body features |
+| 2025-10-03 | Per-Body Metrics Generalization | Replaced single-body metrics with map keyed by body name | Allow eccentric metrics collection for each orbiting body | Scales metrics without further refactor |
+| 2025-10-03 | Duplication Refactor (Plugin Helpers) | Extracted shared eccentric configuration helper | Removed near-identical code flagged by duplication gate | Clean file; gate passes |
+| 2025-10-03 | Physical Constants Centralization | Moved masses, AU, G & speed calc into top-level constants/functions in plugin | Eliminated repeated literals causing self-clones | Easier future parameterization |
+| 2025-10-03 | Mutual Gravity Toggle | Added optional `mutualGravity` path with O(N^2) Velocity Verlet | Prepares engine for full N-body while retaining lightweight central-mass mode | Flexible performance vs accuracy trade-off |
+| 2025-10-03 | Mutual Gravity Duplication Fix | Abstracted pairwise accel loops into `accumulatePairwiseAccelerations` | Resolved duplication gate failure after N-body addition | Maintains quality gates |
+| 2025-10-03 | Momentum Conservation Test | Added `MutualGravity.basic.test.ts` COM & momentum assertions | Validates correctness of symmetric force integration | Confidence in new N-body path |
+
+## Progress Summary (Phase 1 Incremental Realtime Update)
+
+Current Focus: Late Phase 1 enhancements + early Phase 2 groundwork (multi-body + metrics + optional mutual gravity) completed under TDD with all gates passing.
+
+Implemented So Far:
+- Runtime loop (`solar-system-physics`, priority 85) with time scaling.
+- Extracted `SolarSystemEngine` using Velocity Verlet and sub-stepping.
+- Two-body orbital fidelity tests tightened progressively (period & energy conservation) consolidated into a single suite.
+- Eccentric orbit stress and metrics (perihelion, aphelion, eccentricity, aphelion/perihelion ratio, precession accumulation, energy drift fraction).
+- Per-body orbit period tracking + accessors (`getLastMeasuredPeriodFor`).
+- Multi-body initialization helper (Sun, Earth, Mars) + period & eccentric metrics tests (Mars).
+- Generalized metrics storage to map for arbitrary bodies.
+- Refactored helper duplication; centralized physical constants & body creation.
+- Added optional mutual gravity (true N-body) toggle with symmetric pairwise Velocity Verlet path and conservation test.
+- Duplication, pattern guard, coverage, lint gates all passing post-refactors.
+
+Key Metrics Observed (Development Runs):
+- Earth orbital period within tighter than initial target thresholds (successive tests down to <0.02% drift earlier than required).
+- Energy drift remains negligible over simulated year spans under two-body path.
+- Momentum conservation test under mutual gravity passes with very low residual COM displacement.
+
+Pending / Deferred (Future Phases):
+- Adaptive timestep & performance optimizations (Barnes–Hut / spatial partition) – Phase 2+.
+- Full solar system dataset & moons integration.
+- Control panel expansion (integrator toggle, mutual gravity toggle UI, body management).
+- Visualization (orbits, trails, scaled rendering) – Phase 3.
+- Scenario management & educational overlays – Phase 4+.
+
+Quality Gate Status:
+- All new tests passing (including N-body conservation test).
+- Duplication % increase avoided via consolidation and helper abstraction.
+- No core/studio directory modifications.
+- Documentation (this file) updated with decision log and progress summary.
+
+Next Immediate Opportunities:
+1. Expose mutual gravity & integrator selection through control panel (small UI change + test).
+2. Add adaptive timestep prototype (guarded by flag) to benchmark performance impact.
+3. Introduce additional planet bodies incrementally with acceptance tests for each orbital period.
+
+Rollback Strategy Snapshot: Revert to commit prior to mutual gravity toggle (engine still central-mass stable) if unforeseen performance regressions discovered.
+

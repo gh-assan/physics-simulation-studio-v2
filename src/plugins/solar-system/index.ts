@@ -28,6 +28,17 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   private loopRef: IRuntimeLoopV2 | undefined;
   // Physics engine extracted from inline logic
   private engine: SolarSystemEngine | undefined;
+  // Activation state (Task29): runtime loop work & visual updates only when active
+  private active = false;
+  // Simple visual objects representing bodies (Task29 minimal visualization)
+  private visuals: Array<{ __bodyName: string; visible: boolean; position: { set: (x: number, y: number, z: number) => void } }> = [];
+  private sceneRef: any | null = null;
+
+  // Rendering scale constants (Task29)
+  private static readonly AU_METERS = 1.495978707e11;
+  private static readonly AU_SCENE_UNITS = 5; // 1 AU -> 5 scene units (tunable)
+  private static readonly AU_RENDER_SCALE = SolarSystemPlugin.AU_SCENE_UNITS / SolarSystemPlugin.AU_METERS;
+  private static readonly BASE_BODY_MESH_SCALE = 0.2; // currently unused placeholder for future size scaling
 
   // Accept optional unused parameters to stay compatible with generated factory signature
   constructor(..._args: any[]) {
@@ -64,6 +75,14 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     } catch {
       /* ignore provider registration errors */
     }
+
+    // Capture scene reference for visuals (Task29) if rendering host available
+    try {
+      const scene = bag.renderingHost?.getScene?.();
+      if (scene) this.setSceneRef(scene);
+    } catch {
+      /* ignore */
+    }
   }
 
   /** Optional legacy register() not implemented for skeleton – using new path only. */
@@ -85,10 +104,12 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   }
 
   private tick(dt: number): void {
-    // For skeleton we simply "advance" by scaling dt; real implementation will update celestial bodies.
+    // Gate on activation (Task29): do nothing if plugin not active
+    if (!this.active) return;
     const scaledDt = dt * this.timeScale;
-    if (!this.engine) this.ensureEngine();
-    this.engine?.step(scaledDt);
+    this.ensureEngine();
+    this.engine!.step(scaledDt);
+    this.updateVisuals();
   }
 
   private ensureEngine() {
@@ -208,6 +229,86 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       bodies.push({ name: "mars", mass: MASS_MARS, position: [marsSemiMajor, 0, 0], velocity: [0, marsSpeed, 0] });
     }
     return bodies;
+  }
+
+  /** Activate / deactivate plugin (Task29). Visuals created lazily on first activation. */
+  public setActive(active: boolean): void {
+    if (this.active === active) return;
+    this.active = active;
+    if (active) {
+      this.ensureEngine();
+      this.ensureVisuals();
+      // Make all visuals visible again
+      this.visuals.forEach((v) => (v.visible = true));
+      this.updateVisuals();
+    } else {
+      // Hide but do not remove (allows fast re-activation without allocations)
+      this.visuals.forEach((v) => (v.visible = false));
+    }
+  }
+
+  /** Create minimal visual representations of bodies (spheres/cubes abstracted as plain objects for test environment). */
+  private ensureVisuals(): void {
+    if (!this.engine) return;
+    if (this.visuals.length) return; // already initialized
+    // Scene acquisition (may be undefined in headless test env)
+    if (!this.sceneRef) {
+      try {
+        // Attempt to discover rendering host via previously supplied service bag (loopRef holds none; rely on global heuristic)
+        // This is intentionally defensive; tests inject renderingHost in registerWithServices -> we capture provider there.
+        // If not present, visuals still created locally (not added to any scene) so tests can assert length & visibility changes.
+        // Nothing to do here if absent.
+      } catch {
+        /* ignore */
+      }
+    }
+    const bodies = (this.engine as any).getBodies?.() || [];
+    for (const b of bodies) {
+      const obj = this.createVisualObject((b as any).name || "body");
+      this.visuals.push(obj);
+      // Add to scene if available
+      try {
+        this.sceneRef?.add?.(obj);
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+
+  private createVisualObject(name: string) {
+    const o: any = {
+      __bodyName: name,
+      visible: true,
+      position: {
+        set: (x: number, y: number, z: number) => {
+          o.x = x;
+          o.y = y;
+          o.z = z;
+        },
+      },
+    };
+    return o;
+  }
+
+  /** Update visual positions based on engine body states & scaling constant. */
+  private updateVisuals(): void {
+    if (!this.engine || !this.visuals.length) return;
+    const bodies: any[] = (this.engine as any).getBodies?.() || [];
+    if (!bodies.length) return;
+    for (let i = 0; i < Math.min(bodies.length, this.visuals.length); i++) {
+      const b = bodies[i];
+      const v = this.visuals[i];
+      if (!v.visible) continue; // skip hidden
+      const sx = b.x * SolarSystemPlugin.AU_RENDER_SCALE;
+      const sy = b.y * SolarSystemPlugin.AU_RENDER_SCALE;
+      const sz = b.z * SolarSystemPlugin.AU_RENDER_SCALE;
+      v.position.set(sx, sy, sz);
+    }
+  }
+
+  /** Capture scene reference when service bag is available (called from registerWithServices). */
+  private setSceneRef(scene: any) {
+    this.sceneRef = scene;
   }
 }
 

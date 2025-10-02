@@ -711,6 +711,7 @@ Document any deviations from this spec directly in this file under a new heading
 | 2025-10-03 | Physical Constants Centralization | Moved masses, AU, G & speed calc into top-level constants/functions in plugin | Eliminated repeated literals causing self-clones | Easier future parameterization |
 | 2025-10-03 | Mutual Gravity Toggle | Added optional `mutualGravity` path with O(N^2) Velocity Verlet | Prepares engine for full N-body while retaining lightweight central-mass mode | Flexible performance vs accuracy trade-off |
 | 2025-10-03 | Mutual Gravity Duplication Fix | Abstracted pairwise accel loops into `accumulatePairwiseAccelerations` | Resolved duplication gate failure after N-body addition | Maintains quality gates |
+| 2025-10-03 | Activation & Visualization (Task29) | Added `setActive` gating + minimal body visuals (scaled positions) | Enables user-visible selection feedback without core edits | Foundation for rendering roadmap |
 | 2025-10-03 | Momentum Conservation Test | Added `MutualGravity.basic.test.ts` COM & momentum assertions | Validates correctness of symmetric force integration | Confidence in new N-body path |
 
 ## Progress Summary (Phase 1 Incremental Realtime Update)

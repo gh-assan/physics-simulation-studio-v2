@@ -263,31 +263,63 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       }
     }
     const bodies = (this.engine as any).getBodies?.() || [];
+    // Determine if attached scene is a real THREE.Scene (strict) vs test/mock scene.
+    let isRealThreeScene = false;
+    if (this.sceneRef) {
+      try {
+        const THREE_GLOBAL: any = (globalThis as any).THREE;
+        if (THREE_GLOBAL?.Scene && this.sceneRef instanceof THREE_GLOBAL.Scene) {
+          isRealThreeScene = true;
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+
     for (const b of bodies) {
       const obj = this.createVisualObject((b as any).name || "body");
       this.visuals.push(obj);
-      // Add to scene if available
-      try {
-        this.sceneRef?.add?.(obj);
-      } catch {
-        /* ignore */
+      if (!this.sceneRef || typeof this.sceneRef.add !== "function") continue;
+      // In real THREE scene: only add true Object3D (duck-typed by presence of add/remove on the object itself)
+      // In mock/test scene: allow adding plain objects so tests can observe visuals.
+      const looksLikeObject3D = obj && typeof obj.add === "function" && typeof obj.remove === "function";
+      if (!isRealThreeScene || looksLikeObject3D) {
+        try {
+          this.sceneRef.add(obj);
+        } catch {
+          // Swallow to keep headless/test environments resilient.
+        }
       }
     }
   }
 
   private createVisualObject(name: string) {
-    const o: any = {
-      __bodyName: name,
-      visible: true,
-      position: {
+    // Create a THREE.Group if available, otherwise a lightweight mock object.
+    let obj: any = null;
+    try {
+      const THREE_GLOBAL: any = (globalThis as any).THREE;
+      if (THREE_GLOBAL?.Group) {
+        obj = new THREE_GLOBAL.Group();
+        obj.name = `ss-${name}`;
+      }
+    } catch {
+      /* ignore */
+    }
+    if (!obj) {
+      obj = { name: `ss-${name}`, visible: true };
+    }
+    obj.__bodyName = name;
+    // Standardize position.set contract for updateVisuals without duplicating logic.
+    if (!obj.position || typeof obj.position.set !== "function") {
+      obj.position = {
         set: (x: number, y: number, z: number) => {
-          o.x = x;
-          o.y = y;
-          o.z = z;
+          obj.x = x;
+          obj.y = y;
+          obj.z = z;
         },
-      },
-    };
-    return o;
+      };
+    }
+    return obj;
   }
 
   /** Update visual positions based on engine body states & scaling constant. */

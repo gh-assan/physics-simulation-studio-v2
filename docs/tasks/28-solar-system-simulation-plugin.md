@@ -754,4 +754,3 @@ Next Immediate Opportunities:
 3. Introduce additional planet bodies incrementally with acceptance tests for each orbital period.
 
 Rollback Strategy Snapshot: Revert to commit prior to mutual gravity toggle (engine still central-mass stable) if unforeseen performance regressions discovered.
-

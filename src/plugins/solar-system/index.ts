@@ -1,6 +1,7 @@
 import { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import { IRuntimeLoopV2 } from "@interfaces/IRuntimeLoopV2";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
+import { SolarSystemEngine } from "@plugins/solar-system/physics/engine/SolarSystemEngine";
 
 /**
  * SolarSystemPlugin (Phase 1 skeleton)
@@ -14,6 +15,8 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   private timeScale = 1; // adjustable via control panel provider
   private loopRegistered = false;
   private loopRef: IRuntimeLoopV2 | undefined;
+  // Physics engine extracted from inline logic
+  private engine: SolarSystemEngine | undefined;
 
   // Accept optional unused parameters to stay compatible with generated factory signature
   constructor(..._args: any[]) {
@@ -72,8 +75,34 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   private tick(dt: number): void {
     // For skeleton we simply "advance" by scaling dt; real implementation will update celestial bodies.
-    const _scaledDt = dt * this.timeScale;
-    // no-op physics step placeholder
+    const scaledDt = dt * this.timeScale;
+    if (!this.engine) this.ensureEngine();
+    this.engine?.step(scaledDt);
+  }
+
+  private ensureEngine() {
+    if (this.engine) return;
+    // Initialize canonical Sun-Earth test setup
+    const AU = 1.495978707e11;
+    const massSun = 1.989e30;
+    const massEarth = 5.972e24;
+    const orbitalSpeed = Math.sqrt((6.6743e-11 * massSun) / AU);
+    this.engine = new SolarSystemEngine({
+      bodies: [
+        { name: "sun", mass: massSun, position: [0, 0, 0], velocity: [0, 0, 0] },
+        { name: "earth", mass: massEarth, position: [AU, 0, 0], velocity: [0, orbitalSpeed, 0] },
+      ],
+    });
+  }
+
+  // Test helper pass-throughs
+  public getTotalEnergy(): number {
+    this.ensureEngine();
+    return this.engine!.getTotalEnergy();
+  }
+  public getLastMeasuredPeriod(): number | undefined {
+    this.ensureEngine();
+    return this.engine!.getLastMeasuredPeriod();
   }
 
   private buildControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider {

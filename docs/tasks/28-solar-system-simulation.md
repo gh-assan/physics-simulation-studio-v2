@@ -120,4 +120,3 @@ Remove the skipped legacy placeholder test file entirely after one successful co
 
 ### Maintenance (2025-10-03 Later)
 - Removed deprecated `SolarSystemEngine.legacy-initialization.test.ts` (previously skipped) after duplication baseline stabilized.
-

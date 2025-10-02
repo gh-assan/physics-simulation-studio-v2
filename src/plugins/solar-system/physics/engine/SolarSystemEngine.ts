@@ -16,6 +16,7 @@ export interface SolarSystemBodyInit {
 export interface SolarSystemEngineOptions {
   bodies: SolarSystemBodyInit[];
   gravitationalConstant?: number; // allows test injection / future config
+  mutualGravity?: boolean; // when true, compute full pairwise N-body gravity instead of central-mass approximation
 }
 
 import { VelocityVerletIntegrator } from "@plugins/solar-system/physics/integrators/VelocityVerletIntegrator";
@@ -49,9 +50,11 @@ export class SolarSystemEngine {
   > = new Map();
   private lastEnergySample: number | undefined;
   private energyDriftFraction: number | undefined;
+  private mutualGravity: boolean;
 
   constructor(opts: SolarSystemEngineOptions) {
     this.G = opts.gravitationalConstant ?? 6.6743e-11;
+    this.mutualGravity = !!opts.mutualGravity;
     this.bodies = opts.bodies.map((b) => ({
       name: b.name,
       mass: b.mass,
@@ -77,12 +80,70 @@ export class SolarSystemEngine {
     const subDt = Math.min(this.maxSubDt, dt);
     for (let t = 0; t < dt; t += subDt) {
       const stepDt = Math.min(subDt, dt - t);
-      this.integrator.step(this.bodies, stepDt);
+      if (this.mutualGravity) {
+        this.stepMutualGravity(stepDt);
+      } else {
+        this.integrator.step(this.bodies, stepDt);
+      }
       this.simTime += stepDt;
       this.detectPeriod();
       this.trackOrbitExtrema();
     }
     this.computeOrbitMetrics();
+  }
+
+  /** O(N^2) mutual gravitation Velocity Verlet style integration. */
+  private stepMutualGravity(dt: number) {
+    const n = this.bodies.length;
+    const ax: number[] = new Array(n).fill(0);
+    const ay: number[] = new Array(n).fill(0);
+    const az: number[] = new Array(n).fill(0);
+    this.accumulatePairwiseAccelerations(ax, ay, az);
+    // Update positions
+    for (let i = 0; i < n; i++) {
+      const b = this.bodies[i];
+      b.x += b.vx * dt + 0.5 * ax[i] * dt * dt;
+      b.y += b.vy * dt + 0.5 * ay[i] * dt * dt;
+      b.z += b.vz * dt + 0.5 * az[i] * dt * dt;
+    }
+    // Recompute accelerations at t + dt
+    const ax2: number[] = new Array(n).fill(0);
+    const ay2: number[] = new Array(n).fill(0);
+    const az2: number[] = new Array(n).fill(0);
+    this.accumulatePairwiseAccelerations(ax2, ay2, az2);
+    // Update velocities with average acceleration
+    for (let i = 0; i < n; i++) {
+      const b = this.bodies[i];
+      b.vx += 0.5 * (ax[i] + ax2[i]) * dt;
+      b.vy += 0.5 * (ay[i] + ay2[i]) * dt;
+      b.vz += 0.5 * (az[i] + az2[i]) * dt;
+    }
+  }
+
+  /** Accumulate pairwise accelerations into provided arrays (symmetric update). */
+  private accumulatePairwiseAccelerations(ax: number[], ay: number[], az: number[]) {
+    const n = this.bodies.length;
+    for (let i = 0; i < n; i++) {
+      const bi = this.bodies[i];
+      for (let j = i + 1; j < n; j++) {
+        const bj = this.bodies[j];
+        const rx = bj.x - bi.x;
+        const ry = bj.y - bi.y;
+        const rz = bj.z - bi.z;
+        const r2 = rx * rx + ry * ry + rz * rz + 1e-9;
+        const r = Math.sqrt(r2);
+        const invR3 = 1 / (r2 * r);
+        const f = this.G * invR3;
+        const factorI = f * bj.mass;
+        const factorJ = f * bi.mass;
+        ax[i] += factorI * rx;
+        ay[i] += factorI * ry;
+        az[i] += factorI * rz;
+        ax[j] -= factorJ * rx;
+        ay[j] -= factorJ * ry;
+        az[j] -= factorJ * rz;
+      }
+    }
   }
 
   private detectPeriod(): void {

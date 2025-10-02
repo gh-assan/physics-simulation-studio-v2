@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "jest --passWithNoTests --reporters=summary",
-    "test:one": "jest --passWithNoTests --reporters=summary --testPathPattern",
+    "test:one": "jest --passWithNoTests --runTestsByPath",
+    "test:file": "jest --passWithNoTests --reporters=summary --runTestsByPath",
     "build": "tsc",
     "start": "http-server .",
     "dev": "vite",

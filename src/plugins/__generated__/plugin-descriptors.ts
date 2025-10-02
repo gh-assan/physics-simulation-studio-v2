@@ -4,6 +4,7 @@
 */
 import { IPluginDescriptor } from "@interfaces/IPluginDescriptor";
 import { RigidBodyPlugin } from "@plugins/rigid-body";
+import { SolarSystemPlugin } from "@plugins/solar-system";
 
 export const GENERATED_PLUGINS: IPluginDescriptor[] = [
   {
@@ -12,5 +13,12 @@ export const GENERATED_PLUGINS: IPluginDescriptor[] = [
     exportName: "RigidBodyPlugin",
     factory: ({ physicsEngine, world }) =>
       new RigidBodyPlugin(physicsEngine, world) as any,
+  },
+  {
+    id: "solar-system",
+    displayName: "Solar System Simulation",
+    exportName: "SolarSystemPlugin",
+    factory: ({ physicsEngine, world }) =>
+      new SolarSystemPlugin(physicsEngine, world) as any,
   },
 ];

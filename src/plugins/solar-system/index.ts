@@ -104,6 +104,37 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     this.ensureEngine();
     return this.engine!.getLastMeasuredPeriod();
   }
+  public getLatestOrbitMetrics(): any {
+    this.ensureEngine();
+    return (this.engine as any).getLatestOrbitMetrics?.();
+  }
+
+  /** Test-only helper: approximate an eccentric orbit by adjusting position to perihelion and increasing velocity for target e. */
+  public __configureEccentricTestOrbit(e: number) {
+    this.ensureEngine();
+    if (!this.engine) return;
+    const bodies: any = (this.engine as any).getBodies?.();
+    if (!bodies || bodies.length < 2) return;
+    // We treat current orbit radius as semi-major axis a (since initialization used circular a≈r).
+    const sun = bodies[0];
+    const earth = bodies[1];
+    const rx = earth.x - sun.x;
+    const ry = earth.y - sun.y;
+    const r0 = Math.sqrt(rx * rx + ry * ry) || 1;
+    const a = r0; // assume initial circular radius ≈ semi-major axis
+    const rp = a * (1 - e);
+    const G = 6.6743e-11;
+    const mu = G * sun.mass;
+    // Place planet at perihelion along +X axis
+    earth.x = rp;
+    earth.y = 0;
+    earth.z = 0;
+    // Compute perihelion speed: v_p = sqrt( mu * (1+e)/(a*(1-e)) )
+    const vp = Math.sqrt((mu * (1 + e)) / (a * (1 - e)));
+    earth.vx = 0;
+    earth.vy = vp;
+    earth.vz = 0;
+  }
 
   private buildControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider {
     return {

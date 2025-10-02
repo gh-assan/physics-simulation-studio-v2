@@ -33,6 +33,21 @@ export class SolarSystemEngine {
   private initialEnergy: number | undefined;
   private readonly maxSubDt = 900; // 15 minute substep for improved stability
   private integrator: VelocityVerletIntegrator;
+  // Orbit metrics tracking (Phase 1 enhancement for eccentric stress tests)
+  private perihelionDistance: number | undefined;
+  private aphelionDistance: number | undefined;
+  private lastPerihelionAngle: number | undefined;
+  private cumulativePericenterPrecession = 0;
+  private lastEnergySample: number | undefined;
+
+  private lastComputedMetrics:
+    | {
+        eccentricity: number;
+        aphelionPerihelionRatio: number;
+        pericenterPrecessionAbs: number;
+        energyDriftFraction: number;
+      }
+    | undefined;
 
   constructor(opts: SolarSystemEngineOptions) {
     this.G = opts.gravitationalConstant ?? 6.6743e-11;
@@ -64,7 +79,9 @@ export class SolarSystemEngine {
       this.integrator.step(this.bodies, stepDt);
       this.simTime += stepDt;
       this.detectPeriod();
+      this.trackOrbitExtrema();
     }
+    this.computeOrbitMetrics();
   }
 
   private detectPeriod(): void {
@@ -115,6 +132,55 @@ export class SolarSystemEngine {
   }
   public getBodies(): ReadonlyArray<BodyState> {
     return this.bodies;
+  }
+
+  /** Track perihelion / aphelion distances & precession approximation for body[1] relative to body[0]. */
+  private trackOrbitExtrema(): void {
+    if (this.bodies.length < 2) return;
+    const sun = this.bodies[0];
+    const b = this.bodies[1];
+    const rx = b.x - sun.x;
+    const ry = b.y - sun.y;
+    const rz = b.z - sun.z;
+    const r = Math.sqrt(rx * rx + ry * ry + rz * rz) || 0;
+    if (this.perihelionDistance === undefined || r < this.perihelionDistance) {
+      // Potential new perihelion: track angle for precession comparison
+      const angle = Math.atan2(ry, rx);
+      if (this.lastPerihelionAngle !== undefined) {
+        let delta = angle - this.lastPerihelionAngle;
+        if (delta > Math.PI) delta -= 2 * Math.PI;
+        else if (delta < -Math.PI) delta += 2 * Math.PI;
+        this.cumulativePericenterPrecession += Math.abs(delta);
+      }
+      this.lastPerihelionAngle = angle;
+      this.perihelionDistance = r;
+    }
+    if (this.aphelionDistance === undefined || r > this.aphelionDistance) {
+      this.aphelionDistance = r;
+    }
+  }
+
+  private computeOrbitMetrics(): void {
+    if (this.bodies.length < 2 || this.perihelionDistance === undefined || this.aphelionDistance === undefined) return;
+    const p = this.perihelionDistance;
+    const a = this.aphelionDistance;
+    if (a <= 0 || p <= 0) return;
+    const ratio = a / p;
+    // Derive eccentricity from aphelion/perihelion: r_a = a(1+e), r_p = a(1-e) => ratio = (1+e)/(1-e)
+    const eccentricity = (ratio - 1) / (ratio + 1);
+    const currentEnergy = this.getTotalEnergy();
+    if (this.lastEnergySample === undefined) this.lastEnergySample = currentEnergy;
+    const energyDriftFraction = Math.abs(currentEnergy - (this.initialEnergy ?? currentEnergy)) / Math.abs(this.initialEnergy || 1);
+    this.lastComputedMetrics = {
+      eccentricity,
+      aphelionPerihelionRatio: ratio,
+      pericenterPrecessionAbs: this.cumulativePericenterPrecession,
+      energyDriftFraction,
+    };
+  }
+
+  public getLatestOrbitMetrics() {
+    return this.lastComputedMetrics;
   }
 }
 

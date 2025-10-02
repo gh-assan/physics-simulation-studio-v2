@@ -1,0 +1,6 @@
+{
+  "id": "solar-system",
+  "main": "./src/plugins/solar-system/index.ts",
+  "exportName": "SolarSystemPlugin",
+  "displayName": "Solar System Simulation"
+}

@@ -30,24 +30,25 @@ export class SolarSystemEngine {
   private previousAngle: number | undefined;
   private accumulatedAngle = 0; // cumulative unwrapped angle travel for primary orbiting body
   private periodBaseTime = 0; // time reference when accumulation reset
+  // Multi-body period tracking: store per-body accumulated angle + base time + last period
+  private bodyOrbitTracking: Map<string, { prevAngle?: number; accAngle: number; baseTime: number; lastPeriod?: number }> = new Map();
   private initialEnergy: number | undefined;
   private readonly maxSubDt = 900; // 15 minute substep for improved stability
   private integrator: VelocityVerletIntegrator;
-  // Orbit metrics tracking (Phase 1 enhancement for eccentric stress tests)
-  private perihelionDistance: number | undefined;
-  private aphelionDistance: number | undefined;
-  private lastPerihelionAngle: number | undefined;
-  private cumulativePericenterPrecession = 0;
+  // Orbit metrics per body (excluding central index 0)
+  private bodyOrbitMetrics: Map<
+    string,
+    {
+      perihelion?: number;
+      aphelion?: number;
+      lastPerihelionAngle?: number;
+      cumulativePericenterPrecession: number;
+      eccentricity?: number;
+      aphelionPerihelionRatio?: number;
+    }
+  > = new Map();
   private lastEnergySample: number | undefined;
-
-  private lastComputedMetrics:
-    | {
-        eccentricity: number;
-        aphelionPerihelionRatio: number;
-        pericenterPrecessionAbs: number;
-        energyDriftFraction: number;
-      }
-    | undefined;
+  private energyDriftFraction: number | undefined;
 
   constructor(opts: SolarSystemEngineOptions) {
     this.G = opts.gravitationalConstant ?? 6.6743e-11;
@@ -87,21 +88,31 @@ export class SolarSystemEngine {
   private detectPeriod(): void {
     if (this.bodies.length <= 1) return;
     const sun = this.bodies[0];
-    const b = this.bodies[1];
-    const angle = Math.atan2(b.y - sun.y, b.x - sun.x);
-    if (this.previousAngle !== undefined) {
-      let delta = angle - this.previousAngle;
-      if (delta > Math.PI) delta -= 2 * Math.PI;
-      else if (delta < -Math.PI) delta += 2 * Math.PI;
-      this.accumulatedAngle += Math.abs(delta);
-      if (this.accumulatedAngle >= 2 * Math.PI) {
-        const period = this.simTime - this.periodBaseTime;
-        this.lastMeasuredPeriod = period;
-        this.periodBaseTime = this.simTime;
-        this.accumulatedAngle = 0;
+    for (let i = 1; i < this.bodies.length; i++) {
+      const body = this.bodies[i];
+      const key: string = (body as any).name || `body-${i}`;
+      let record = this.bodyOrbitTracking.get(key);
+      if (!record) {
+        record = { accAngle: 0, baseTime: this.simTime };
+        this.bodyOrbitTracking.set(key, record);
       }
+      const angle = Math.atan2(body.y - sun.y, body.x - sun.x);
+      if (record.prevAngle !== undefined) {
+        let delta = angle - record.prevAngle;
+        if (delta > Math.PI) delta -= 2 * Math.PI;
+        else if (delta < -Math.PI) delta += 2 * Math.PI;
+        record.accAngle += Math.abs(delta);
+        if (record.accAngle >= 2 * Math.PI) {
+          const period = this.simTime - record.baseTime;
+          record.lastPeriod = period;
+          record.baseTime = this.simTime;
+          record.accAngle = 0;
+          // Preserve legacy single-body field for body[1] to keep existing API stable
+          if (i === 1) this.lastMeasuredPeriod = period;
+        }
+      }
+      record.prevAngle = angle;
     }
-    this.previousAngle = angle;
   }
 
   /** Total energy (kinetic + pairwise potential for interactions with central body only). */
@@ -127,6 +138,9 @@ export class SolarSystemEngine {
   public getLastMeasuredPeriod(): number | undefined {
     return this.lastMeasuredPeriod;
   }
+  public getLastMeasuredPeriodFor(name: string): number | undefined {
+    return this.bodyOrbitTracking.get(name)?.lastPeriod;
+  }
   public getSimulationTime(): number {
     return this.simTime;
   }
@@ -134,53 +148,70 @@ export class SolarSystemEngine {
     return this.bodies;
   }
 
-  /** Track perihelion / aphelion distances & precession approximation for body[1] relative to body[0]. */
+  /** Track perihelion/aphelion for each orbiting body relative to central. */
   private trackOrbitExtrema(): void {
     if (this.bodies.length < 2) return;
     const sun = this.bodies[0];
-    const b = this.bodies[1];
-    const rx = b.x - sun.x;
-    const ry = b.y - sun.y;
-    const rz = b.z - sun.z;
-    const r = Math.sqrt(rx * rx + ry * ry + rz * rz) || 0;
-    if (this.perihelionDistance === undefined || r < this.perihelionDistance) {
-      // Potential new perihelion: track angle for precession comparison
-      const angle = Math.atan2(ry, rx);
-      if (this.lastPerihelionAngle !== undefined) {
-        let delta = angle - this.lastPerihelionAngle;
-        if (delta > Math.PI) delta -= 2 * Math.PI;
-        else if (delta < -Math.PI) delta += 2 * Math.PI;
-        this.cumulativePericenterPrecession += Math.abs(delta);
+    for (let i = 1; i < this.bodies.length; i++) {
+      const b = this.bodies[i];
+      const key = (b as any).name || `body-${i}`;
+      let m = this.bodyOrbitMetrics.get(key);
+      if (!m) {
+        m = { cumulativePericenterPrecession: 0 };
+        this.bodyOrbitMetrics.set(key, m);
       }
-      this.lastPerihelionAngle = angle;
-      this.perihelionDistance = r;
-    }
-    if (this.aphelionDistance === undefined || r > this.aphelionDistance) {
-      this.aphelionDistance = r;
+      const rx = b.x - sun.x;
+      const ry = b.y - sun.y;
+      const rz = b.z - sun.z;
+      const r = Math.sqrt(rx * rx + ry * ry + rz * rz) || 0;
+      if (m.perihelion === undefined || r < m.perihelion) {
+        const angle = Math.atan2(ry, rx);
+        if (m.lastPerihelionAngle !== undefined) {
+          let delta = angle - m.lastPerihelionAngle;
+          if (delta > Math.PI) delta -= 2 * Math.PI;
+          else if (delta < -Math.PI) delta += 2 * Math.PI;
+          m.cumulativePericenterPrecession += Math.abs(delta);
+        }
+        m.lastPerihelionAngle = angle;
+        m.perihelion = r;
+      }
+      if (m.aphelion === undefined || r > m.aphelion) {
+        m.aphelion = r;
+      }
     }
   }
 
   private computeOrbitMetrics(): void {
-    if (this.bodies.length < 2 || this.perihelionDistance === undefined || this.aphelionDistance === undefined) return;
-    const p = this.perihelionDistance;
-    const a = this.aphelionDistance;
-    if (a <= 0 || p <= 0) return;
-    const ratio = a / p;
-    // Derive eccentricity from aphelion/perihelion: r_a = a(1+e), r_p = a(1-e) => ratio = (1+e)/(1-e)
-    const eccentricity = (ratio - 1) / (ratio + 1);
+    if (this.bodies.length < 2) return;
+    for (const [_key, m] of this.bodyOrbitMetrics.entries()) {
+      if (m.perihelion === undefined || m.aphelion === undefined) continue;
+      const p = m.perihelion;
+      const a = m.aphelion;
+      if (a <= 0 || p <= 0) continue;
+      const ratio = a / p;
+      m.aphelionPerihelionRatio = ratio;
+      m.eccentricity = (ratio - 1) / (ratio + 1);
+    }
     const currentEnergy = this.getTotalEnergy();
     if (this.lastEnergySample === undefined) this.lastEnergySample = currentEnergy;
-    const energyDriftFraction = Math.abs(currentEnergy - (this.initialEnergy ?? currentEnergy)) / Math.abs(this.initialEnergy || 1);
-    this.lastComputedMetrics = {
-      eccentricity,
-      aphelionPerihelionRatio: ratio,
-      pericenterPrecessionAbs: this.cumulativePericenterPrecession,
-      energyDriftFraction,
-    };
+    this.energyDriftFraction = Math.abs(currentEnergy - (this.initialEnergy ?? currentEnergy)) / Math.abs(this.initialEnergy || 1);
   }
 
+  public getLatestOrbitMetricsFor(name: string) {
+    const base = this.bodyOrbitMetrics.get(name);
+    if (!base) return undefined;
+    return {
+      eccentricity: base.eccentricity,
+      aphelionPerihelionRatio: base.aphelionPerihelionRatio,
+      pericenterPrecessionAbs: base.cumulativePericenterPrecession,
+      energyDriftFraction: this.energyDriftFraction,
+    };
+  }
+  // Backwards compatibility: return metrics for the first orbiting body if available
   public getLatestOrbitMetrics() {
-    return this.lastComputedMetrics;
+    if (this.bodies.length < 2) return undefined;
+    const first = (this.bodies[1] as any).name || "body-1";
+    return this.getLatestOrbitMetricsFor(first);
   }
 }
 

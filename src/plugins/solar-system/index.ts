@@ -3,6 +3,17 @@ import { IRuntimeLoopV2 } from "@interfaces/IRuntimeLoopV2";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { SolarSystemEngine } from "@plugins/solar-system/physics/engine/SolarSystemEngine";
 
+// Shared physical constants (eliminate repeated literals creating duplication fragments)
+const G = 6.6743e-11; // gravitational constant
+const MASS_SUN = 1.989e30;
+const MASS_EARTH = 5.972e24;
+const MASS_MARS = 6.4171e23;
+const AU = 1.495978707e11; // Astronomical Unit (m)
+
+function circularOrbitSpeed(semiMajorAxis: number): number {
+  return Math.sqrt((G * MASS_SUN) / semiMajorAxis);
+}
+
 /**
  * SolarSystemPlugin (Phase 1 skeleton)
  * ------------------------------------
@@ -82,17 +93,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   private ensureEngine() {
     if (this.engine) return;
-    // Initialize canonical Sun-Earth test setup
-    const AU = 1.495978707e11;
-    const massSun = 1.989e30;
-    const massEarth = 5.972e24;
-    const orbitalSpeed = Math.sqrt((6.6743e-11 * massSun) / AU);
-    this.engine = new SolarSystemEngine({
-      bodies: [
-        { name: "sun", mass: massSun, position: [0, 0, 0], velocity: [0, 0, 0] },
-        { name: "earth", mass: massEarth, position: [AU, 0, 0], velocity: [0, orbitalSpeed, 0] },
-      ],
-    });
+    this.engine = new SolarSystemEngine({ bodies: this.createBodies(false) });
   }
 
   // Test helper pass-throughs
@@ -104,6 +105,10 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     this.ensureEngine();
     return this.engine!.getLastMeasuredPeriod();
   }
+  public getLastMeasuredPeriodFor(name: string): number | undefined {
+    this.ensureEngine();
+    return (this.engine as any).getLastMeasuredPeriodFor?.(name);
+  }
   public getLatestOrbitMetrics(): any {
     this.ensureEngine();
     return (this.engine as any).getLatestOrbitMetrics?.();
@@ -111,29 +116,52 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   /** Test-only helper: approximate an eccentric orbit by adjusting position to perihelion and increasing velocity for target e. */
   public __configureEccentricTestOrbit(e: number) {
+    this.__configureEccentricForBodyInternal(1, e);
+  }
+
+  /** Test-only helper: configure eccentricity for a named orbiting body (must already exist). */
+  public __configureEccentricForBody(name: string, e: number) {
     this.ensureEngine();
     if (!this.engine) return;
     const bodies: any = (this.engine as any).getBodies?.();
-    if (!bodies || bodies.length < 2) return;
-    // We treat current orbit radius as semi-major axis a (since initialization used circular a≈r).
+    if (!bodies) return;
+    const index = bodies.findIndex((b: any) => b.name === name);
+    if (index <= 0) return; // ignore sun or not found
+    this.__configureEccentricForBodyInternal(index, e);
+  }
+
+  /** Shared internal eccentric configuration by body index (excluding sun). */
+  private __configureEccentricForBodyInternal(bodyIndex: number, e: number) {
+    this.ensureEngine();
+    if (!this.engine) return;
+    const bodies: any = (this.engine as any).getBodies?.();
+    if (!bodies || bodyIndex <= 0 || bodyIndex >= bodies.length) return;
     const sun = bodies[0];
-    const earth = bodies[1];
-    const rx = earth.x - sun.x;
-    const ry = earth.y - sun.y;
+    const target = bodies[bodyIndex];
+    const rx = target.x - sun.x;
+    const ry = target.y - sun.y;
     const r0 = Math.sqrt(rx * rx + ry * ry) || 1;
-    const a = r0; // assume initial circular radius ≈ semi-major axis
+    const a = r0;
     const rp = a * (1 - e);
     const G = 6.6743e-11;
     const mu = G * sun.mass;
-    // Place planet at perihelion along +X axis
-    earth.x = rp;
-    earth.y = 0;
-    earth.z = 0;
-    // Compute perihelion speed: v_p = sqrt( mu * (1+e)/(a*(1-e)) )
+    target.x = rp;
+    target.y = 0;
+    target.z = 0;
     const vp = Math.sqrt((mu * (1 + e)) / (a * (1 - e)));
-    earth.vx = 0;
-    earth.vy = vp;
-    earth.vz = 0;
+    target.vx = 0;
+    target.vy = vp;
+    target.vz = 0;
+  }
+
+  /** Test-only helper: initialize a simple multi-body system (Sun, Earth, Mars) with circular approximations. */
+  public __initMultiBodySystem() {
+    this.engine = new SolarSystemEngine({ bodies: this.createBodies(true) });
+  }
+
+  public getLatestOrbitMetricsFor(name: string) {
+    this.ensureEngine();
+    return (this.engine as any).getLatestOrbitMetricsFor?.(name);
   }
 
   private buildControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider {
@@ -165,6 +193,21 @@ export class SolarSystemPlugin implements ISimulationPlugin {
         }
       },
     } as any;
+  }
+
+  /** Build canonical body arrays (with or without Mars) to eliminate repeated inline object literals. */
+  private createBodies(includeMars: boolean) {
+    const earthSpeed = circularOrbitSpeed(AU);
+    const marsSemiMajor = 1.523679 * AU;
+    const marsSpeed = circularOrbitSpeed(marsSemiMajor);
+    const bodies: any[] = [
+      { name: "sun", mass: MASS_SUN, position: [0, 0, 0], velocity: [0, 0, 0] },
+      { name: "earth", mass: MASS_EARTH, position: [AU, 0, 0], velocity: [0, earthSpeed, 0] },
+    ];
+    if (includeMars) {
+      bodies.push({ name: "mars", mass: MASS_MARS, position: [marsSemiMajor, 0, 0], velocity: [0, marsSpeed, 0] });
+    }
+    return bodies;
   }
 }
 

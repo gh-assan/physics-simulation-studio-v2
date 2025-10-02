@@ -118,5 +118,6 @@ Early integrator/engine parallel evolution triggered the clone detector. Shared 
 ### Next Immediate Step
 Remove the skipped legacy placeholder test file entirely after one successful commit cycle to avoid lingering noise in reports.
 
----
+### Maintenance (2025-10-03 Later)
+- Removed deprecated `SolarSystemEngine.legacy-initialization.test.ts` (previously skipped) after duplication baseline stabilized.
 

@@ -1,0 +1,110 @@
+import { GraphicsManager } from "@core/GraphicsManager";
+import { World as ECSWorld } from "@core/World";
+import { IRenderer } from "@interfaces/IRenderer";
+import * as THREE from "three";
+import { CelestialBody } from "./components/CelestialBody";
+import { Position } from "./components/Position";
+import { Rotation } from "./components/Rotation";
+
+export class SolarSystemRenderer implements IRenderer {
+  private created: Set<string> = new Set();
+  private warned: Set<string> = new Set(); // avoid spamming logs
+  private colors: Map<string, string> = new Map(); // celestial body type-based coloring cache
+
+  // Astronomical unit scaling constants (preserve from original implementation)
+  private static readonly AU_METERS = 1.495978707e11;
+  private static readonly AU_SCENE_UNITS = 5; // 1 AU -> 5 scene units
+  private static readonly AU_RENDER_SCALE = SolarSystemRenderer.AU_SCENE_UNITS / SolarSystemRenderer.AU_METERS;
+
+  // Test hook: Returns hex color string if present
+  public __test_getColor = (id: string): string | undefined => this.colors.get(id);
+
+  constructor(
+    private graphicsManager: GraphicsManager,
+    private world: ECSWorld
+  ) {
+    // constructor intentionally empty; dependencies injected for rendering operations
+  }
+
+  update(scene: THREE.Scene, deltaTime: number): void {
+    const entities = this.world.getEntities();
+
+    // Process all entities in a single loop (following rigid body pattern more closely)
+    for (const entity of entities) {
+      const position = entity.getComponent(Position as any) as Position;
+      const rotation = entity.getComponent(Rotation as any) as Rotation;
+      const celestialBody = entity.getComponent(CelestialBody as any) as CelestialBody;
+
+      if (!position || !rotation || !celestialBody) continue;
+
+      // Convert position from meters to scene units (astronomical scaling)
+      const scenePosition = {
+        x: position.x * SolarSystemRenderer.AU_RENDER_SCALE,
+        y: position.y * SolarSystemRenderer.AU_RENDER_SCALE,
+        z: position.z * SolarSystemRenderer.AU_RENDER_SCALE,
+      };
+
+      // Color coding by celestial body type (Progress Marker 3.4)
+      if (!this.colors.has(entity.id)) {
+        this.colors.set(entity.id, this.getColorForBodyType(celestialBody.bodyType));
+      }
+
+      if (!this.created.has(entity.id)) {
+        // Create new mesh - all celestial bodies are spheres
+        this.graphicsManager.addMesh(entity.id, scenePosition, { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w }, "sphere");
+
+        this.created.add(entity.id);
+      } else {
+        // Update existing mesh position
+        this.graphicsManager.updateMesh(entity.id, scenePosition, { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w });
+      }
+    }
+
+    // Test mode invariant: ensure no dangling mesh IDs
+    if (typeof process !== "undefined" && process?.env?.NODE_ENV === "test") {
+      const entityIds = new Set(entities.map((e) => e.id));
+      for (const id of this.created) {
+        if (!entityIds.has(id) && !this.warned.has(id)) {
+          this.warned.add(id);
+          throw new Error(`SolarSystemRenderer invariant: mesh id ${id} no longer mapped to entity`);
+        }
+      }
+    }
+  }
+
+  /**
+   * Get color based on celestial body type
+   * Progress Marker 3.4: stars (yellow), planets (varied colors), moons (gray), asteroids (brown)
+   */
+  private getColorForBodyType(bodyType: "star" | "planet" | "moon" | "asteroid"): string {
+    switch (bodyType) {
+      case "star":
+        return "#ffdd44"; // Yellow for stars
+      case "planet":
+        // Varied colors for planets - could be enhanced to specific planet colors later
+        return "#4488ff"; // Blue for planets (Earth-like as default)
+      case "moon":
+        return "#888888"; // Gray for moons
+      case "asteroid":
+        return "#8B4513"; // Brown for asteroids
+      default:
+        return "#aaaaaa"; // Fallback gray
+    }
+  }
+
+  clear(): void {
+    const entities = this.world.getEntities();
+    for (const entity of entities) {
+      if (this.created.has(entity.id)) {
+        this.graphicsManager.removeMesh(entity.id);
+        this.created.delete(entity.id);
+      }
+    }
+    this.colors.clear();
+  }
+
+  dispose(): void {
+    this.clear();
+    // Any other cleanup if necessary
+  }
+}

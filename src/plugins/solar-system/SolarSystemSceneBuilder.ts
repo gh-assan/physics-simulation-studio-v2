@@ -1,16 +1,11 @@
+import { World as ECSWorld } from "@core/World";
 import { ISceneBuilder, SceneBuildParams, SceneBuildResult, SceneType } from "@interfaces/ISceneBuilder";
+import { SolarSystemEntityCreationService } from "./services/SolarSystemEntityCreationService";
 
-// Narrow interface for scene building context
+// ECS-based interface for scene building context
 interface SolarSystemSceneBuilderContext {
-  plugin?: {
-    setActive: (active: boolean) => void;
-    ensureEngine: () => void;
-    ensureVisuals: () => void;
-    updateVisuals: () => void;
-  };
-  renderingHost?: {
-    getScene?: () => any;
-  };
+  world?: ECSWorld;
+  entityCreationService?: SolarSystemEntityCreationService;
 }
 
 // Global context (will be set by plugin during registration)
@@ -30,7 +25,7 @@ export class SolarSystemSceneBuilder implements ISceneBuilder {
       return { success: false, entityCount: 0, message: "Unsupported scene" };
     }
 
-    if (!_context?.plugin) {
+    if (!_context?.world || !_context?.entityCreationService) {
       return {
         success: false,
         entityCount: 0,
@@ -39,22 +34,16 @@ export class SolarSystemSceneBuilder implements ISceneBuilder {
     }
 
     try {
-      // Activate the solar system plugin to initialize the physics engine and visuals
-      _context.plugin.setActive(true);
+      // Create a basic solar system using the ECS entity creation service
+      const entities = _context.entityCreationService.createBasicSolarSystem();
 
-      // Initialize engine and visuals
-      _context.plugin.ensureEngine();
-      _context.plugin.ensureVisuals();
-      _context.plugin.updateVisuals();
-
-      // For solar system, the "entity count" is the number of celestial bodies
-      // Default solar system has Sun, Earth, and potentially Mars
-      const entityCount = 2; // Sun + Earth (Mars is optional based on configuration)
+      // Add entities to the world
+      entities.forEach((entity) => _context!.world!.addEntity(entity));
 
       return {
         success: true,
-        entityCount,
-        message: "Solar system simulation initialized with celestial bodies",
+        entityCount: entities.length,
+        message: `Solar system created with ${entities.length} celestial bodies`,
       };
     } catch (error) {
       return {

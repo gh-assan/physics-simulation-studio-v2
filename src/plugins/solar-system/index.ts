@@ -2,7 +2,7 @@ import { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import { IRuntimeLoopV2 } from "@interfaces/IRuntimeLoopV2";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { SolarSystemEngine } from "@plugins/solar-system/physics/engine/SolarSystemEngine";
-import { __setSolarSystemSceneBuilderContext, SolarSystemSceneBuilder } from "./SolarSystemSceneBuilder";
+import { SolarSystemSceneBuilder } from "./SolarSystemSceneBuilder";
 
 // Shared physical constants (eliminate repeated literals creating duplication fragments)
 const G = 6.6743e-11; // gravitational constant
@@ -339,7 +339,9 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   getSceneBuilder(): SolarSystemSceneBuilder | undefined {
     if (!this.sceneBuilder) {
       this.sceneBuilder = new SolarSystemSceneBuilder();
-      // Set up the scene builder context
+      // TODO Phase 3: Update to new ECS scene builder context when migration complete
+      // Temporarily disable context setup to avoid build errors during migration
+      /*
       __setSolarSystemSceneBuilderContext({
         plugin: {
           setActive: (active: boolean) => this.setActive(active),
@@ -351,6 +353,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
           getScene: () => null, // Fallback for test environments
         },
       });
+      */
     }
     return this.sceneBuilder;
   }

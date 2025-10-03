@@ -1,7 +1,7 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { World as ECSWorld } from "@core/World";
 import { CelestialBody, GravitationalBody, Position, Velocity } from "../components";
-import { SolarSystemPlugin } from "../SolarSystemPluginECS";
+import { SolarSystemPlugin } from "../index";
 
 describe("SolarSystemPlugin ECS Integration", () => {
   let plugin: SolarSystemPlugin;
@@ -107,7 +107,10 @@ describe("SolarSystemPlugin ECS Integration", () => {
     expect(plugin.getEntityCreationService()).toBeNull();
   });
 
-  test("should return control panel provider as undefined for Phase 1", () => {
-    expect(plugin.getControlPanelProvider()).toBeUndefined();
+  test("should return control panel provider with activation controls", () => {
+    const provider = plugin.getControlPanelProvider();
+    expect(provider).toBeDefined();
+    expect(provider?.providerId).toBe("solar-system-provider");
+    expect(provider?.getParameterGroups).toBeDefined();
   });
 });

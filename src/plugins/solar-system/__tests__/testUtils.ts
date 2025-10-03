@@ -1,28 +1,14 @@
 import { CoreServiceBag } from "@interfaces/ICoreServiceBag";
-import { IRuntimeScheduler } from "@interfaces/IRuntimeScheduler";
 
-export function createMockScheduler(): jest.Mocked<IRuntimeScheduler> {
-  return {
-    register: jest.fn(),
-    unregister: jest.fn(),
-    tick: jest.fn(),
-    initAll: jest.fn().mockResolvedValue(undefined),
-    shutdownAll: jest.fn().mockResolvedValue(undefined),
-    setEventBus: jest.fn(),
-    getDiagnostics: jest.fn().mockReturnValue({ loops: [] }),
-  } as any;
-}
-
-export function createServiceBag(): { bag: CoreServiceBag; scheduler: jest.Mocked<IRuntimeScheduler> } {
-  const scheduler = createMockScheduler();
+export function createServiceBag(): { bag: CoreServiceBag } {
   const bag: CoreServiceBag = {
     world: { addSystem: jest.fn(), addComponent: jest.fn() } as any,
     logger: { info: jest.fn(), warn: jest.fn(), error: jest.fn() },
     studio: {} as any,
-    scheduler,
+    scheduler: {} as any, // Keep for interface compatibility but not used
     controlPanelProviders: [],
   };
-  return { bag, scheduler };
+  return { bag };
 }
 
 export function loadPluginCtor(): any {

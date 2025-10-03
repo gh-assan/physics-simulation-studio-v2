@@ -1,11 +1,11 @@
 import { Entity } from "@core/Entity";
 import { World } from "@core/World";
+import { SolarSystemPlugin } from "@plugins/solar-system";
 import { CelestialBody } from "@plugins/solar-system/components/CelestialBody";
 import { GravitationalBody } from "@plugins/solar-system/components/GravitationalBody";
 import { Position } from "@plugins/solar-system/components/Position";
 import { Velocity } from "@plugins/solar-system/components/Velocity";
 import { SolarSystemPhysicsAdapter } from "@plugins/solar-system/physics/SolarSystemPhysicsAdapter";
-import { SolarSystemPlugin } from "@plugins/solar-system/SolarSystemPluginECS";
 import { SolarSystemCreationService } from "@plugins/solar-system/services/SolarSystemCreationService";
 
 describe("Solar System Phase 2 Integration Tests", () => {
@@ -211,7 +211,7 @@ describe("Solar System Phase 2 Integration Tests", () => {
     });
   });
 
-  describe("2.4 - Runtime loop integrated with ECS systems", () => {
+  describe("2.4 - ECS systems integration", () => {
     it("plugin systems are properly registered", () => {
       const systems = plugin.getSystems();
 
@@ -266,6 +266,9 @@ describe("Solar System Phase 2 Integration Tests", () => {
 
   describe("2.5 - Time scaling preserved and working", () => {
     it("physics system respects delta time parameter", () => {
+      // Temporarily set a smaller time scale for faster testing
+      plugin.setTimeScale(10); // Much smaller than default 86400
+
       const entities = creationService.getInternalService().createBasicSolarSystem();
       for (const entity of entities) {
         world.addEntity(entity);
@@ -274,16 +277,21 @@ describe("Solar System Phase 2 Integration Tests", () => {
       const systems = plugin.getSystems();
       const physicsSystem = systems.find((s) => s.constructor.name === "SolarSystemPhysicsSystem");
 
-      // Step with different time scales
-      physicsSystem!.execute([], 1000); // 1 second
+      // Step with smaller time increments
+      physicsSystem!.execute([], 100); // 0.1 second
       const metrics1 = plugin.getPhysicsMetrics();
 
-      physicsSystem!.execute([], 2000); // 2 seconds more
+      physicsSystem!.execute([], 200); // 0.2 seconds more
       const metrics2 = plugin.getPhysicsMetrics();
 
       // Simulation time should have advanced
       expect(metrics2!.simulationTime).toBeGreaterThan(metrics1!.simulationTime);
-      expect(metrics2!.simulationTime - metrics1!.simulationTime).toBeCloseTo(2, 0);
+      // Time difference should account for time scaling (0.2 seconds * timeScale)
+      const expectedTimeDiff = 0.2 * plugin.getTimeScale();
+      expect(metrics2!.simulationTime - metrics1!.simulationTime).toBeCloseTo(expectedTimeDiff, 0);
+
+      // Restore default time scale
+      plugin.setTimeScale(86400);
     });
 
     it("adapter handles zero and negative time steps gracefully", () => {

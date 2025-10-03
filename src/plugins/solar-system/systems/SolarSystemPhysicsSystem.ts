@@ -26,7 +26,8 @@ export class SolarSystemPhysicsSystem extends System {
   constructor(
     private world: World,
     private adapter: SolarSystemPhysicsAdapter,
-    private eventBus?: ApplicationEventBus
+    private eventBus?: ApplicationEventBus,
+    private getTimeScale?: () => number
   ) {
     super();
   }
@@ -35,7 +36,12 @@ export class SolarSystemPhysicsSystem extends System {
    * System execution - called each frame
    */
   execute = (_entities: any[], deltaTime: number): void => {
-    const dtSeconds = (deltaTime || 0) / 1000;
+    let dtSeconds = (deltaTime || 0) / 1000;
+
+    // Apply time scaling if available
+    if (this.getTimeScale) {
+      dtSeconds *= this.getTimeScale();
+    }
 
     // Initialize adapter if needed or if entity count changed
     this.ensureAdapterInitialized();

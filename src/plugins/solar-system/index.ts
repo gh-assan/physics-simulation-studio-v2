@@ -1,196 +1,167 @@
+import { System } from "@core/System";
+import { World as ECSWorld } from "@core/World";
+import { World as RapierWorld } from "@dimforge/rapier3d-compat";
 import { CoreServiceBag } from "@interfaces/ICoreServiceBag";
-import { IRuntimeLoopV2 } from "@interfaces/IRuntimeLoopV2";
+import { IEntityCreationService } from "@interfaces/IEntityCreationService";
+import { IParameterSchema } from "@interfaces/IParameterSchema";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
-import { SolarSystemEngine } from "@plugins/solar-system/physics/engine/SolarSystemEngine";
-import { SolarSystemSceneBuilder } from "./SolarSystemSceneBuilder";
+import { IStudio } from "@interfaces/IStudio";
 
-// Shared physical constants (eliminate repeated literals creating duplication fragments)
-const G = 6.6743e-11; // gravitational constant
-const MASS_SUN = 1.989e30;
-const MASS_EARTH = 5.972e24;
-const MASS_MARS = 6.4171e23;
-const AU = 1.495978707e11; // Astronomical Unit (m)
-
-function circularOrbitSpeed(semiMajorAxis: number): number {
-  return Math.sqrt((G * MASS_SUN) / semiMajorAxis);
-}
+// Import ECS systems and physics adapter
+import { SolarSystemPhysicsAdapter } from "./physics/SolarSystemPhysicsAdapter";
+import { SolarSystemRenderer } from "./SolarSystemRenderer";
+import { __setSolarSystemSceneBuilderContext } from "./SolarSystemSceneBuilder";
+import { SolarSystemCreationService } from "./services/SolarSystemCreationService";
+import { CelestialDebugSystem, SolarSystemMetricsSystem, SolarSystemPhysicsSystem } from "./systems";
 
 /**
- * SolarSystemPlugin (Phase 1 skeleton)
- * ------------------------------------
- * Minimal implementation to pass initial TDD test:
- * - Registers runtime loop with id `solar-system-physics` priority 85.
- * - Exposes a simple control panel provider with a single time scale parameter.
- * - No core/world modifications beyond allowed service bag usage.
+ * SolarSystemPlugin (ECS-based)
+ *
+ * This plugin implements n-body gravitational simulation using the ECS architecture.
+ * It bridges the preserved SolarSystemEngine with new ECS components and systems.
+ *
+ * Architecture:
+ * - SolarSystemPhysicsAdapter: Bridges SolarSystemEngine with ECS components
+ * - SolarSystemPhysicsSystem: Main physics stepping and synchronization
+ * - CelestialDebugSystem: Debug visualization and monitoring
+ * - SolarSystemMetricsSystem: Performance and physics metrics collection
  */
 export class SolarSystemPlugin implements ISimulationPlugin {
-  private timeScale = 1; // adjustable via control panel provider
-  private loopRegistered = false;
-  private loopRef: IRuntimeLoopV2 | undefined;
-  // Physics engine extracted from inline logic
-  private engine: SolarSystemEngine | undefined;
-  // Activation state (Task29): runtime loop work & visual updates only when active
-  private active = false;
-  // Track visual object IDs that have been created via rendering host
-  private visuals: Array<{ id: string; __bodyName: string; visible: boolean }> = [];
-  private renderingHost: any | null = null; // IRenderingHost from service bag
-  // Scene builder for plugin integration (Task29)
-  private sceneBuilder: SolarSystemSceneBuilder | undefined;
+  private systems: System[] = [];
+  private creationService: IEntityCreationService | null = null;
+  private eventBusRef: { publish?: (e: string, p: any) => void } | undefined;
+  private logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void } = {};
 
-  // Rendering scale constants (Task29)
-  private static readonly AU_METERS = 1.495978707e11;
-  private static readonly AU_SCENE_UNITS = 5; // 1 AU -> 5 scene units (tunable)
-  private static readonly AU_RENDER_SCALE = SolarSystemPlugin.AU_SCENE_UNITS / SolarSystemPlugin.AU_METERS;
-  private static readonly BASE_BODY_MESH_SCALE = 0.2; // currently unused placeholder for future size scaling
+  // World reference for entity creation
+  private worldRef: ECSWorld | null = null;
 
-  // Accept optional unused parameters to stay compatible with generated factory signature
-  constructor(..._args: any[]) {
-    // no-op: future phases may consume world reference if needed
+  private timeScale = 86400; // Default to 1 day per second for visible orbital motion
+
+  // ECS-specific components
+  private physicsAdapter: SolarSystemPhysicsAdapter;
+  private entityCreationService: SolarSystemCreationService;
+  private physicsSystem: SolarSystemPhysicsSystem | null = null;
+  private debugSystem: CelestialDebugSystem | null = null;
+  private metricsSystem: SolarSystemMetricsSystem | null = null;
+
+  constructor(physicsEngine?: any, world?: any) {
+    // Initialize physics adapter (parameters ignored - using ECS approach)
+    this.physicsAdapter = new SolarSystemPhysicsAdapter();
+    this.entityCreationService = new SolarSystemCreationService();
   }
 
   getName(): string {
     return "Solar System Plugin";
   }
 
-  /** Service-bag based registration (preferred path). */
+  /** Legacy register method (required by interface) */
+  register(rapierWorld: RapierWorld, context: IStudio): void {
+    // Delegate to unified setup
+    this.__internalSetup({
+      world: context.world as any,
+      eventBus: (context as any).eventBus,
+      logger: context.logger,
+      studio: context,
+      graphics: (context as any).graphics,
+      renderOrchestrator: (context as any).renderOrchestrator,
+      controlPanelProviders: [],
+    });
+  }
+
+  /** Service-bag based registration (preferred path) */
   registerWithServices(bag: CoreServiceBag): void {
-    // Capture rendering host for visual object management
-    this.renderingHost = bag.renderingHost || null;
+    this.__internalSetup({
+      world: bag.world,
+      eventBus: bag.eventBus,
+      logger: bag.logger,
+      studio: null,
+      graphics: (bag.renderingHost as any) || (bag.studio as any)?.graphics,
+      renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
+      controlPanelProviders: bag.controlPanelProviders,
+    });
+  }
 
-    // Register runtime loop once
-    if (bag.scheduler && !this.loopRegistered) {
-      this.loopRef = {
-        id: "solar-system-physics",
-        priority: 85, // Chosen: run after physics-core (90) would be higher; we pick 85 to run before rendering yet allow other high-priority loops.
-        active: true,
-        tick: (dt: number) => this.tick(dt),
-      };
-      try {
-        bag.scheduler.register(this.loopRef);
-        this.loopRegistered = true;
-        bag.logger.info?.("SolarSystemPlugin: runtime loop registered (skeleton)");
-      } catch (e) {
-        bag.logger.warn?.("SolarSystemPlugin: failed to register loop", e);
+  /** Unified internal setup used by both registration paths */
+  private __internalSetup(deps: {
+    world: ECSWorld;
+    eventBus: any;
+    logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void };
+    studio: IStudio | null;
+    graphics?: any;
+    renderOrchestrator?: any;
+    controlPanelProviders?: any[];
+  }): void {
+    this.logger = deps.logger || {};
+    this.eventBusRef = deps.eventBus;
+    this.worldRef = deps.world;
+
+    try {
+      // Create ECS systems in proper order
+      this.physicsSystem = new SolarSystemPhysicsSystem(deps.world, this.physicsAdapter, deps.eventBus, () => this.timeScale);
+
+      this.debugSystem = new CelestialDebugSystem(deps.world, deps.eventBus);
+
+      this.metricsSystem = new SolarSystemMetricsSystem(deps.world, deps.eventBus, this.physicsAdapter);
+
+      // Add systems to collection and register with ECS world
+      this.systems = [this.physicsSystem, this.debugSystem, this.metricsSystem];
+
+      for (const system of this.systems) {
+        deps.world.addSystem(system);
       }
-    }
 
-    // Register control panel provider
-    try {
-      const provider = this.buildControlPanelProvider();
-      bag.controlPanelProviders?.push(provider);
-    } catch {
-      /* ignore provider registration errors */
-    }
+      // Register renderer with render orchestrator (Progress Marker 3.1)
+      try {
+        const renderer = new SolarSystemRenderer(deps.graphics as any, deps.world as any);
+        deps.renderOrchestrator?.registerRenderer(renderer);
+        this.logger.info?.("SolarSystemPlugin: SolarSystemRenderer registered via plugin");
+      } catch {
+        /* swallow renderer registration issues (e.g., headless test env) */
+      }
 
-    // Initialize scene builder context for integration with PluginRegistry
-    try {
-      this.getSceneBuilder(); // This will set up the context
-    } catch {
-      /* ignore scene builder setup errors */
+      // Set up scene builder context (Progress Marker 3.5)
+      try {
+        __setSolarSystemSceneBuilderContext({
+          world: deps.world,
+          entityCreationService: (this.entityCreationService as any).internalService,
+        });
+        this.logger.info?.("SolarSystemPlugin: Scene builder context configured");
+      } catch {
+        /* ignore context binding errors */
+      }
+
+      // Set the entity creation service as the plugin's creation service
+      this.creationService = this.entityCreationService as any;
+
+      // Register control panel provider
+      if (deps.controlPanelProviders) {
+        const provider = this.getControlPanelProvider();
+        if (provider) {
+          deps.controlPanelProviders.push(provider);
+        }
+      }
+
+      this.logger.info?.("SolarSystemPlugin: ECS systems registered successfully");
+    } catch (error) {
+      this.logger.warn?.("SolarSystemPlugin: Failed to initialize systems", error);
+      throw error;
     }
   }
 
-  /** Optional legacy register() not implemented for skeleton – using new path only. */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  register(_world: any, _context: any): void {
-    /* Intentionally left blank (service bag path preferred) */
+  getSystems(): System[] {
+    return this.systems;
   }
 
-  getSystems(): any[] {
-    return [];
-  }
-  getParameterSchema(): any {
+  getParameterSchema(): IParameterSchema | null {
+    // TODO Phase 4: Implement parameter schema for solar system controls
     return null;
   }
 
-  /** Expose internal time scale for tests. */
-  public getTimeScale(): number {
-    return this.timeScale;
+  getEntityCreationService(): IEntityCreationService | null {
+    return this.creationService;
   }
 
-  private tick(dt: number): void {
-    // Gate on activation (Task29): do nothing if plugin not active
-    if (!this.active) return;
-    const scaledDt = dt * this.timeScale;
-    this.ensureEngine();
-    this.engine!.step(scaledDt);
-    this.updateVisuals();
-  }
-
-  private ensureEngine() {
-    if (this.engine) return;
-    this.engine = new SolarSystemEngine({ bodies: this.createBodies(false) });
-  }
-
-  // Test helper pass-throughs
-  public getTotalEnergy(): number {
-    this.ensureEngine();
-    return this.engine!.getTotalEnergy();
-  }
-  public getLastMeasuredPeriod(): number | undefined {
-    this.ensureEngine();
-    return this.engine!.getLastMeasuredPeriod();
-  }
-  public getLastMeasuredPeriodFor(name: string): number | undefined {
-    this.ensureEngine();
-    return (this.engine as any).getLastMeasuredPeriodFor?.(name);
-  }
-  public getLatestOrbitMetrics(): any {
-    this.ensureEngine();
-    return (this.engine as any).getLatestOrbitMetrics?.();
-  }
-
-  /** Test-only helper: approximate an eccentric orbit by adjusting position to perihelion and increasing velocity for target e. */
-  public __configureEccentricTestOrbit(e: number) {
-    this.__configureEccentricForBodyInternal(1, e);
-  }
-
-  /** Test-only helper: configure eccentricity for a named orbiting body (must already exist). */
-  public __configureEccentricForBody(name: string, e: number) {
-    this.ensureEngine();
-    if (!this.engine) return;
-    const bodies: any = (this.engine as any).getBodies?.();
-    if (!bodies) return;
-    const index = bodies.findIndex((b: any) => b.name === name);
-    if (index <= 0) return; // ignore sun or not found
-    this.__configureEccentricForBodyInternal(index, e);
-  }
-
-  /** Shared internal eccentric configuration by body index (excluding sun). */
-  private __configureEccentricForBodyInternal(bodyIndex: number, e: number) {
-    this.ensureEngine();
-    if (!this.engine) return;
-    const bodies: any = (this.engine as any).getBodies?.();
-    if (!bodies || bodyIndex <= 0 || bodyIndex >= bodies.length) return;
-    const sun = bodies[0];
-    const target = bodies[bodyIndex];
-    const rx = target.x - sun.x;
-    const ry = target.y - sun.y;
-    const r0 = Math.sqrt(rx * rx + ry * ry) || 1;
-    const a = r0;
-    const rp = a * (1 - e);
-    const G = 6.6743e-11;
-    const mu = G * sun.mass;
-    target.x = rp;
-    target.y = 0;
-    target.z = 0;
-    const vp = Math.sqrt((mu * (1 + e)) / (a * (1 - e)));
-    target.vx = 0;
-    target.vy = vp;
-    target.vz = 0;
-  }
-
-  /** Test-only helper: initialize a simple multi-body system (Sun, Earth, Mars) with circular approximations. */
-  public __initMultiBodySystem() {
-    this.engine = new SolarSystemEngine({ bodies: this.createBodies(true) });
-  }
-
-  public getLatestOrbitMetricsFor(name: string) {
-    this.ensureEngine();
-    return (this.engine as any).getLatestOrbitMetricsFor?.(name);
-  }
-
-  private buildControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider {
+  getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined {
     return {
       providerId: "solar-system-provider",
       getParameterGroups: () => [
@@ -210,152 +181,100 @@ export class SolarSystemPlugin implements ISimulationPlugin {
           ],
           actions: [],
         },
+        {
+          id: "activation",
+          title: "Solar System Simulation",
+          schema: [],
+          actions: [
+            {
+              id: "createSolarSystem",
+              label: "Create Solar System",
+              handler: () => this.createSolarSystem(),
+            },
+          ],
+        },
       ],
       getCurrentParameters: () => ({ time: { timeScale: this.timeScale } }),
       updateParameter: (groupId: string, parameterId: string, value: unknown) => {
         if (groupId === "time" && parameterId === "timeScale") {
           const v = Number(value);
-          if (!Number.isNaN(v) && v > 0) this.timeScale = v;
+          if (!Number.isNaN(v) && v > 0) {
+            this.timeScale = v;
+          }
         }
       },
     } as any;
   }
 
-  /** Build canonical body arrays (with or without Mars) to eliminate repeated inline object literals. */
-  private createBodies(includeMars: boolean) {
-    const earthSpeed = circularOrbitSpeed(AU);
-    const marsSemiMajor = 1.523679 * AU;
-    const marsSpeed = circularOrbitSpeed(marsSemiMajor);
-    const bodies: any[] = [
-      { name: "sun", mass: MASS_SUN, position: [0, 0, 0], velocity: [0, 0, 0] },
-      { name: "earth", mass: MASS_EARTH, position: [AU, 0, 0], velocity: [0, earthSpeed, 0] },
-    ];
-    if (includeMars) {
-      bodies.push({ name: "mars", mass: MASS_MARS, position: [marsSemiMajor, 0, 0], velocity: [0, marsSpeed, 0] });
-    }
-    return bodies;
+  /**
+   * Get current physics metrics (useful for debugging and monitoring)
+   */
+  public getPhysicsMetrics() {
+    return this.physicsSystem?.getPhysicsMetrics() ?? null;
   }
 
-  /** Activate / deactivate plugin (Task29). Visuals created lazily on first activation. */
+  /**
+   * Get debug information for celestial bodies
+   */
+  public getDebugInfo() {
+    return this.debugSystem?.getDebugInfo() ?? null;
+  }
+
+  /**
+   * Get orbital stability metrics
+   */
+  public getOrbitalMetrics() {
+    return this.metricsSystem?.getOrbitalStabilityMetrics() ?? null;
+  }
+
+  /**
+   * Check if plugin is properly initialized
+   */
+  public isInitialized(): boolean {
+    return this.physicsSystem?.isInitialized() === true && this.systems.length > 0;
+  }
+
+  /**
+   * Manual system reinitialization (useful for tests)
+   */
+  public reinitializeSystems(): void {
+    this.physicsSystem?.reinitializeAdapter();
+  }
+
+  // Legacy compatibility methods for tests
   public setActive(active: boolean): void {
-    if (this.active === active) return;
-    this.active = active;
-    if (active) {
-      this.ensureEngine();
-      this.ensureVisuals();
-      // Make all visuals visible again
-      this.visuals.forEach((v) => (v.visible = true));
-      this.updateVisuals();
-    } else {
-      // Remove visuals from rendering host when deactivated
-      if (this.renderingHost?.removeMesh) {
-        this.visuals.forEach((v) => {
-          try {
-            this.renderingHost.removeMesh(v.id);
-          } catch (error) {
-            console.warn?.(`SolarSystemPlugin: Failed to remove visual ${v.id}:`, error);
-          }
-          v.visible = false;
-        });
-      } else {
-        // Fallback: just mark as invisible for test environments
-        this.visuals.forEach((v) => (v.visible = false));
-      }
-    }
+    this.logger.info?.(`SolarSystemPlugin: setActive(${active}) called`);
   }
 
-  /** Create visual representations of celestial bodies using the rendering host pattern (like rigid body plugin). */
-  private ensureVisuals(): void {
-    if (!this.engine) return;
-    if (this.visuals.length) return; // already initialized
-
-    const bodies = (this.engine as any).getBodies?.() || [];
-
-    for (const b of bodies) {
-      const bodyName = (b as any).name || "body";
-      const visualId = `ss-${bodyName}`;
-
-      // Create visual object via rendering host (like rigid body plugin does)
-      if (this.renderingHost?.addMesh) {
-        try {
-          // Use sphere geometry for celestial bodies (more appropriate than cubes)
-          this.renderingHost.addMesh(
-            visualId,
-            { x: 0, y: 0, z: 0 }, // Initial position, will be updated in updateVisuals
-            { x: 0, y: 0, z: 0, w: 1 }, // Identity rotation
-            "sphere" // Celestial bodies are spheres
-          );
-        } catch (error) {
-          console.warn?.(`SolarSystemPlugin: Failed to create visual for ${bodyName}:`, error);
-        }
-      }
-
-      // Track the visual object
-      this.visuals.push({
-        id: visualId,
-        __bodyName: bodyName,
-        visible: true,
-      });
-    }
+  public getLastMeasuredPeriod(): number | undefined {
+    const period = this.physicsSystem?.getPhysicsMetrics()?.lastMeasuredPeriod;
+    return period ?? undefined;
   }
 
-  /** Update visual positions based on engine body states using rendering host pattern. */
-  private updateVisuals(): void {
-    if (!this.engine || !this.visuals.length) return;
-    const bodies: any[] = (this.engine as any).getBodies?.() || [];
-    if (!bodies.length) return;
-
-    for (let i = 0; i < Math.min(bodies.length, this.visuals.length); i++) {
-      const b = bodies[i];
-      const v = this.visuals[i];
-      if (!v.visible) continue; // skip hidden
-
-      // Convert from AU to scene units
-      const sx = b.x * SolarSystemPlugin.AU_RENDER_SCALE;
-      const sy = b.y * SolarSystemPlugin.AU_RENDER_SCALE;
-      const sz = b.z * SolarSystemPlugin.AU_RENDER_SCALE;
-
-      // Update position via rendering host
-      if (this.renderingHost?.updateMesh) {
-        try {
-          this.renderingHost.updateMesh(
-            v.id,
-            { x: sx, y: sy, z: sz },
-            { x: 0, y: 0, z: 0, w: 1 } // Identity rotation
-          );
-        } catch (error) {
-          console.warn?.(`SolarSystemPlugin: Failed to update visual position for ${v.__bodyName}:`, error);
-        }
-      }
-    }
+  public getTimeScale(): number {
+    return this.timeScale;
   }
 
-  /** Get control panel provider for UI parameter management. */
-  public getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider {
-    return this.buildControlPanelProvider();
+  public setTimeScale(scale: number): void {
+    this.timeScale = scale;
   }
 
-  /** Get scene builder for solar system scenes (Task29 scene integration). */
-  getSceneBuilder(): SolarSystemSceneBuilder | undefined {
-    if (!this.sceneBuilder) {
-      this.sceneBuilder = new SolarSystemSceneBuilder();
-      // TODO Phase 3: Update to new ECS scene builder context when migration complete
-      // Temporarily disable context setup to avoid build errors during migration
-      /*
-      __setSolarSystemSceneBuilderContext({
-        plugin: {
-          setActive: (active: boolean) => this.setActive(active),
-          ensureEngine: () => this.ensureEngine(),
-          ensureVisuals: () => this.ensureVisuals(),
-          updateVisuals: () => this.updateVisuals(),
-        },
-        renderingHost: this.renderingHost || {
-          getScene: () => null, // Fallback for test environments
-        },
-      });
-      */
+  public getTotalEnergy(): number {
+    return this.physicsSystem?.getPhysicsMetrics()?.totalEnergy ?? 0;
+  }
+
+  private createSolarSystem(): void {
+    if (!this.entityCreationService || !this.worldRef) {
+      this.logger.warn?.("SolarSystemPlugin: Service or world not available");
+      return;
     }
-    return this.sceneBuilder;
+
+    try {
+      this.entityCreationService.createFromUIState({ kind: "solar-system" }, this.worldRef);
+      this.logger.info?.("SolarSystemPlugin: Solar system created successfully");
+    } catch (error) {
+      this.logger.warn?.("SolarSystemPlugin: Failed to create solar system", error);
+    }
   }
 }
 

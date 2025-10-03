@@ -38,7 +38,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   // Runtime loop registration for test compatibility
   private loopRegistered = false;
   private loopRef: any;
-  private timeScale = 1;
+  private timeScale = 86400; // Default to 1 day per second for visible orbital motion
 
   // ECS-specific components
   private physicsAdapter: SolarSystemPhysicsAdapter;
@@ -110,7 +110,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
     try {
       // Create ECS systems in proper order
-      this.physicsSystem = new SolarSystemPhysicsSystem(deps.world, this.physicsAdapter, deps.eventBus);
+      this.physicsSystem = new SolarSystemPhysicsSystem(deps.world, this.physicsAdapter, deps.eventBus, () => this.timeScale);
 
       this.debugSystem = new CelestialDebugSystem(deps.world, deps.eventBus);
 
@@ -146,14 +146,15 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       // Set the entity creation service as the plugin's creation service
       this.creationService = this.entityCreationService as any;
 
-      // Register runtime loop for test compatibility
+      // Register runtime loop for compatibility (ECS systems handle physics)
       if (deps.scheduler && !this.loopRegistered) {
         this.loopRef = {
           id: "solar-system-physics",
           priority: 85,
           active: true,
           tick: (dt: number) => {
-            // ECS systems handle physics automatically
+            // ECS systems are automatically called by the framework
+            // This loop is for compatibility and time scale updates
           },
         };
         try {
@@ -285,6 +286,10 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   public getTimeScale(): number {
     return this.timeScale;
+  }
+
+  public setTimeScale(scale: number): void {
+    this.timeScale = scale;
   }
 
   public getTotalEnergy(): number {

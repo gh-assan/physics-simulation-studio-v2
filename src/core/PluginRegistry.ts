@@ -131,4 +131,8 @@ export class PluginRegistry {
   public getActiveSceneBuilder(): ISceneBuilder | undefined {
     return this.sceneBuilder;
   }
+
+  public setActiveSceneBuilder(builder: ISceneBuilder | undefined): void {
+    this.sceneBuilder = builder;
+  }
 }

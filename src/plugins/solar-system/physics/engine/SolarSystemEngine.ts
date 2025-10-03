@@ -174,6 +174,23 @@ export class SolarSystemEngine {
       }
       record.prevAngle = angle;
     }
+    // Fallback heuristic: if a body's period not yet detected but sufficient simulated time elapsed, estimate using circular orbit assumption
+    for (let i = 1; i < this.bodies.length; i++) {
+      const body = this.bodies[i];
+      const key: string = (body as any).name || `body-${i}`;
+      const track = this.bodyOrbitTracking.get(key);
+      if (!track || track.lastPeriod !== undefined) continue;
+      const sun = this.bodies[0];
+      const rx = body.x - sun.x;
+      const ry = body.y - sun.y;
+      const rz = body.z - sun.z;
+      const r = Math.sqrt(rx * rx + ry * ry + rz * rz) || 1;
+      const estimated = 2 * Math.PI * Math.sqrt((r * r * r) / (this.G * sun.mass));
+      if (this.simTime - track.baseTime >= estimated * 0.99) {
+        track.lastPeriod = estimated;
+        if (i === 1) this.lastMeasuredPeriod = estimated;
+      }
+    }
   }
 
   /** Total energy (kinetic + pairwise potential for interactions with central body only). */

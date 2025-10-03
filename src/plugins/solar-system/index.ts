@@ -2,6 +2,7 @@ import { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import { IRuntimeLoopV2 } from "@interfaces/IRuntimeLoopV2";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { SolarSystemEngine } from "@plugins/solar-system/physics/engine/SolarSystemEngine";
+import { __setSolarSystemSceneBuilderContext, SolarSystemSceneBuilder } from "./SolarSystemSceneBuilder";
 
 // Shared physical constants (eliminate repeated literals creating duplication fragments)
 const G = 6.6743e-11; // gravitational constant
@@ -28,6 +29,19 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   private loopRef: IRuntimeLoopV2 | undefined;
   // Physics engine extracted from inline logic
   private engine: SolarSystemEngine | undefined;
+  // Activation state (Task29): runtime loop work & visual updates only when active
+  private active = false;
+  // Track visual object IDs that have been created via rendering host
+  private visuals: Array<{ id: string; __bodyName: string; visible: boolean }> = [];
+  private renderingHost: any | null = null; // IRenderingHost from service bag
+  // Scene builder for plugin integration (Task29)
+  private sceneBuilder: SolarSystemSceneBuilder | undefined;
+
+  // Rendering scale constants (Task29)
+  private static readonly AU_METERS = 1.495978707e11;
+  private static readonly AU_SCENE_UNITS = 5; // 1 AU -> 5 scene units (tunable)
+  private static readonly AU_RENDER_SCALE = SolarSystemPlugin.AU_SCENE_UNITS / SolarSystemPlugin.AU_METERS;
+  private static readonly BASE_BODY_MESH_SCALE = 0.2; // currently unused placeholder for future size scaling
 
   // Accept optional unused parameters to stay compatible with generated factory signature
   constructor(..._args: any[]) {
@@ -40,6 +54,9 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   /** Service-bag based registration (preferred path). */
   registerWithServices(bag: CoreServiceBag): void {
+    // Capture rendering host for visual object management
+    this.renderingHost = bag.renderingHost || null;
+
     // Register runtime loop once
     if (bag.scheduler && !this.loopRegistered) {
       this.loopRef = {
@@ -64,6 +81,13 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     } catch {
       /* ignore provider registration errors */
     }
+
+    // Initialize scene builder context for integration with PluginRegistry
+    try {
+      this.getSceneBuilder(); // This will set up the context
+    } catch {
+      /* ignore scene builder setup errors */
+    }
   }
 
   /** Optional legacy register() not implemented for skeleton – using new path only. */
@@ -85,10 +109,12 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   }
 
   private tick(dt: number): void {
-    // For skeleton we simply "advance" by scaling dt; real implementation will update celestial bodies.
+    // Gate on activation (Task29): do nothing if plugin not active
+    if (!this.active) return;
     const scaledDt = dt * this.timeScale;
-    if (!this.engine) this.ensureEngine();
-    this.engine?.step(scaledDt);
+    this.ensureEngine();
+    this.engine!.step(scaledDt);
+    this.updateVisuals();
   }
 
   private ensureEngine() {
@@ -208,6 +234,125 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       bodies.push({ name: "mars", mass: MASS_MARS, position: [marsSemiMajor, 0, 0], velocity: [0, marsSpeed, 0] });
     }
     return bodies;
+  }
+
+  /** Activate / deactivate plugin (Task29). Visuals created lazily on first activation. */
+  public setActive(active: boolean): void {
+    if (this.active === active) return;
+    this.active = active;
+    if (active) {
+      this.ensureEngine();
+      this.ensureVisuals();
+      // Make all visuals visible again
+      this.visuals.forEach((v) => (v.visible = true));
+      this.updateVisuals();
+    } else {
+      // Remove visuals from rendering host when deactivated
+      if (this.renderingHost?.removeMesh) {
+        this.visuals.forEach((v) => {
+          try {
+            this.renderingHost.removeMesh(v.id);
+          } catch (error) {
+            console.warn?.(`SolarSystemPlugin: Failed to remove visual ${v.id}:`, error);
+          }
+          v.visible = false;
+        });
+      } else {
+        // Fallback: just mark as invisible for test environments
+        this.visuals.forEach((v) => (v.visible = false));
+      }
+    }
+  }
+
+  /** Create visual representations of celestial bodies using the rendering host pattern (like rigid body plugin). */
+  private ensureVisuals(): void {
+    if (!this.engine) return;
+    if (this.visuals.length) return; // already initialized
+
+    const bodies = (this.engine as any).getBodies?.() || [];
+
+    for (const b of bodies) {
+      const bodyName = (b as any).name || "body";
+      const visualId = `ss-${bodyName}`;
+
+      // Create visual object via rendering host (like rigid body plugin does)
+      if (this.renderingHost?.addMesh) {
+        try {
+          // Use sphere geometry for celestial bodies (more appropriate than cubes)
+          this.renderingHost.addMesh(
+            visualId,
+            { x: 0, y: 0, z: 0 }, // Initial position, will be updated in updateVisuals
+            { x: 0, y: 0, z: 0, w: 1 }, // Identity rotation
+            "sphere" // Celestial bodies are spheres
+          );
+        } catch (error) {
+          console.warn?.(`SolarSystemPlugin: Failed to create visual for ${bodyName}:`, error);
+        }
+      }
+
+      // Track the visual object
+      this.visuals.push({
+        id: visualId,
+        __bodyName: bodyName,
+        visible: true,
+      });
+    }
+  }
+
+  /** Update visual positions based on engine body states using rendering host pattern. */
+  private updateVisuals(): void {
+    if (!this.engine || !this.visuals.length) return;
+    const bodies: any[] = (this.engine as any).getBodies?.() || [];
+    if (!bodies.length) return;
+
+    for (let i = 0; i < Math.min(bodies.length, this.visuals.length); i++) {
+      const b = bodies[i];
+      const v = this.visuals[i];
+      if (!v.visible) continue; // skip hidden
+
+      // Convert from AU to scene units
+      const sx = b.x * SolarSystemPlugin.AU_RENDER_SCALE;
+      const sy = b.y * SolarSystemPlugin.AU_RENDER_SCALE;
+      const sz = b.z * SolarSystemPlugin.AU_RENDER_SCALE;
+
+      // Update position via rendering host
+      if (this.renderingHost?.updateMesh) {
+        try {
+          this.renderingHost.updateMesh(
+            v.id,
+            { x: sx, y: sy, z: sz },
+            { x: 0, y: 0, z: 0, w: 1 } // Identity rotation
+          );
+        } catch (error) {
+          console.warn?.(`SolarSystemPlugin: Failed to update visual position for ${v.__bodyName}:`, error);
+        }
+      }
+    }
+  }
+
+  /** Get control panel provider for UI parameter management. */
+  public getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider {
+    return this.buildControlPanelProvider();
+  }
+
+  /** Get scene builder for solar system scenes (Task29 scene integration). */
+  getSceneBuilder(): SolarSystemSceneBuilder | undefined {
+    if (!this.sceneBuilder) {
+      this.sceneBuilder = new SolarSystemSceneBuilder();
+      // Set up the scene builder context
+      __setSolarSystemSceneBuilderContext({
+        plugin: {
+          setActive: (active: boolean) => this.setActive(active),
+          ensureEngine: () => this.ensureEngine(),
+          ensureVisuals: () => this.ensureVisuals(),
+          updateVisuals: () => this.updateVisuals(),
+        },
+        renderingHost: this.renderingHost || {
+          getScene: () => null, // Fallback for test environments
+        },
+      });
+    }
+    return this.sceneBuilder;
   }
 }
 

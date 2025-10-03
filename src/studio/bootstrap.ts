@@ -97,8 +97,9 @@ export async function bootstrapCore(studio: Studio) {
       }
     }
     if (providers.length) {
-      studio.ui.setupControlPanelsAggregated(providers as any);
-      logger.info(`Studio: Aggregated ${providers.length} control panel provider(s) (bootstrap)`);
+      // Control panels are now handled dynamically by PluginActivationBridge
+      // No longer setting up all providers at once to avoid showing all panels simultaneously
+      logger.info(`Studio: Found ${providers.length} control panel provider(s) (bootstrap)`);
       // mark external physics settings if any provider included group
       if (providers.some((p) => (p as any).getParameterGroups?.()?.some((g: any) => g.id === "physicsSettings"))) {
         (studio as any).__externalPhysicsSettings = true;

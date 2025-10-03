@@ -15,6 +15,10 @@ export function createOrbitTestHarness(): OrbitTestHarness {
   const { bag, scheduler } = createServiceBag();
   const plugin = new Plugin();
   plugin.registerWithServices?.(bag);
+  // Task29 follow-up: ensure plugin is active so simulation ticks advance in orbital tests
+  if (typeof plugin.setActive === "function") {
+    plugin.setActive(true);
+  }
   const loop = scheduler.register.mock.calls[0][0];
   return { plugin, loop };
 }

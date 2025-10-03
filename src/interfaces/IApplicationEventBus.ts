@@ -10,6 +10,7 @@ export interface IApplicationEventBus<EvtMap extends Record<string, any>> {
 // Central event map for Studio application; extend as new events are formalized.
 export interface IStudioEventMap {
   "plugin-changed": { pluginName: string };
+  "plugin-activated": { previousPlugin?: string; activePlugin: string; sceneBuilderAvailable: boolean };
   "settings-changed": { [k: string]: any };
   "physics-settings-changed": { gravity?: any; timestep?: any };
   "drag-started": { entityId: string };

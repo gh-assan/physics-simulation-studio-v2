@@ -1,4 +1,3 @@
-import { GENERATED_PLUGINS } from "@plugins/__generated__/plugin-descriptors";
 import { Studio } from "@studio/Studio";
 
 // Lightweight test verifying that publishing plugin-changed triggers setActive transitions.

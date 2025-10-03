@@ -50,6 +50,7 @@ export function setupStudioEventBridges(studio: Studio) {
   }
 
   // Plugin activation bridge: listen for UI plugin-changed events and call setActive on plugins that support it.
+  // Enhanced to handle scene building, visualization activation, and control panel updates.
   // Decoupled from PluginRegistry internals; relies on accessible registry via private field.
   try {
     let currentActive: any | null = null;
@@ -67,13 +68,18 @@ export function setupStudioEventBridges(studio: Studio) {
           // Idempotent selection
           return;
         }
+
+        // Deactivate previous plugin
         if (currentActive?.setActive) {
           try {
             currentActive.setActive(false);
+            logger.info?.(`PluginActivationBridge: deactivated '${currentActive.getName?.() || "unknown"}'`);
           } catch (e) {
             logger.warn?.("PluginActivationBridge: failed to deactivate previous plugin", e);
           }
         }
+
+        // Activate new plugin
         if (target?.setActive) {
           try {
             target.setActive(true);
@@ -82,6 +88,29 @@ export function setupStudioEventBridges(studio: Studio) {
             logger.warn?.("PluginActivationBridge: failed to activate target plugin", e);
           }
         }
+
+        // Update scene builder registry for new active plugin
+        try {
+          const sceneBuilder = target?.getSceneBuilder?.();
+          if (sceneBuilder && registry.setActiveSceneBuilder) {
+            registry.setActiveSceneBuilder(sceneBuilder);
+            logger.info?.(`PluginActivationBridge: updated active scene builder for '${pluginName}'`);
+          }
+        } catch (e) {
+          logger.warn?.("PluginActivationBridge: failed to update scene builder", e);
+        }
+
+        // Publish plugin activation event for other systems to respond
+        try {
+          bus.publish("plugin-activated", {
+            previousPlugin: currentActive?.getName?.(),
+            activePlugin: pluginName,
+            sceneBuilderAvailable: !!target?.getSceneBuilder?.(),
+          });
+        } catch (e) {
+          logger.warn?.("PluginActivationBridge: failed to publish activation event", e);
+        }
+
         currentActive = target;
       } catch (e) {
         logger.warn?.("PluginActivationBridge: error handling plugin-changed", e);

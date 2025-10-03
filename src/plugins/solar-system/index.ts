@@ -2,6 +2,7 @@ import { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import { IRuntimeLoopV2 } from "@interfaces/IRuntimeLoopV2";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { SolarSystemEngine } from "@plugins/solar-system/physics/engine/SolarSystemEngine";
+import { __setSolarSystemSceneBuilderContext, SolarSystemSceneBuilder } from "./SolarSystemSceneBuilder";
 
 // Shared physical constants (eliminate repeated literals creating duplication fragments)
 const G = 6.6743e-11; // gravitational constant
@@ -33,6 +34,8 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   // Simple visual objects representing bodies (Task29 minimal visualization)
   private visuals: Array<{ __bodyName: string; visible: boolean; position: { set: (x: number, y: number, z: number) => void } }> = [];
   private sceneRef: any | null = null;
+  // Scene builder for plugin integration (Task29)
+  private sceneBuilder: SolarSystemSceneBuilder | undefined;
 
   // Rendering scale constants (Task29)
   private static readonly AU_METERS = 1.495978707e11;
@@ -82,6 +85,13 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       if (scene) this.setSceneRef(scene);
     } catch {
       /* ignore */
+    }
+
+    // Initialize scene builder context for integration with PluginRegistry
+    try {
+      this.getSceneBuilder(); // This will set up the context
+    } catch {
+      /* ignore scene builder setup errors */
     }
   }
 
@@ -341,6 +351,26 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   /** Capture scene reference when service bag is available (called from registerWithServices). */
   private setSceneRef(scene: any) {
     this.sceneRef = scene;
+  }
+
+  /** Get scene builder for solar system scenes (Task29 scene integration). */
+  getSceneBuilder(): SolarSystemSceneBuilder | undefined {
+    if (!this.sceneBuilder) {
+      this.sceneBuilder = new SolarSystemSceneBuilder();
+      // Set up the scene builder context
+      __setSolarSystemSceneBuilderContext({
+        plugin: {
+          setActive: (active: boolean) => this.setActive(active),
+          ensureEngine: () => this.ensureEngine(),
+          ensureVisuals: () => this.ensureVisuals(),
+          updateVisuals: () => this.updateVisuals(),
+        },
+        renderingHost: {
+          getScene: () => this.sceneRef,
+        },
+      });
+    }
+    return this.sceneBuilder;
   }
 }
 

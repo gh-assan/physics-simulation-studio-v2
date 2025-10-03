@@ -9,6 +9,7 @@ import { IStudio } from "@interfaces/IStudio";
 
 // Import ECS systems and physics adapter
 import { SolarSystemPhysicsAdapter } from "./physics/SolarSystemPhysicsAdapter";
+import { SolarSystemCreationService } from "./services/SolarSystemCreationService";
 import { CelestialDebugSystem, SolarSystemMetricsSystem, SolarSystemPhysicsSystem } from "./systems";
 
 /**
@@ -31,6 +32,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   // ECS-specific components
   private physicsAdapter: SolarSystemPhysicsAdapter;
+  private entityCreationService: SolarSystemCreationService;
   private physicsSystem: SolarSystemPhysicsSystem | null = null;
   private debugSystem: CelestialDebugSystem | null = null;
   private metricsSystem: SolarSystemMetricsSystem | null = null;
@@ -41,6 +43,9 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       gravitationalConstant: 6.6743e-11, // m^3 kg^-1 s^-2
       mutualGravity: true, // Enable full N-body simulation
     });
+
+    // Initialize entity creation service
+    this.entityCreationService = new SolarSystemCreationService();
   }
 
   getName(): string {
@@ -88,8 +93,8 @@ export class SolarSystemPlugin implements ISimulationPlugin {
         deps.world.addSystem(system);
       }
 
-      // TODO Phase 2: Create entity creation service
-      // this.creationService = new SolarSystemCreationService(this.physicsAdapter);
+      // Set the entity creation service as the plugin's creation service
+      this.creationService = this.entityCreationService as any;
 
       this.logger.info?.("SolarSystemPlugin: ECS systems registered successfully");
     } catch (error) {

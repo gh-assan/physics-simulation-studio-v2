@@ -24,10 +24,12 @@ export class CelestialDebugSystem extends System {
     private eventBus: ApplicationEventBus
   ) {
     super();
-    // Self-subscribe to debug events
-    this.eventBus.subscribe(EVT_PHYSICS_DEBUG as any, () => {
-      // TODO Phase 4: Handle debug toggle events
-    });
+    // Self-subscribe to debug events (if eventBus supports it)
+    if (this.eventBus && typeof this.eventBus.subscribe === "function") {
+      this.eventBus.subscribe(EVT_PHYSICS_DEBUG as any, () => {
+        // TODO Phase 4: Handle debug toggle events
+      });
+    }
   }
 
   /**

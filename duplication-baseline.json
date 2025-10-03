@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-10-03T21:13:21.200Z",
+    "detectionDate": "2025-10-03T21:57:10.905Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -19,18 +19,6 @@
           "src/plugins/solar-system/physics/engine/SolarSystemEngine.ts": {
             "lines": 296,
             "tokens": 3921,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/plugins/solar-system/__tests__/helpers/solarSystemPluginTestUtils.ts": {
-            "lines": 35,
-            "tokens": 310,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -632,11 +620,11 @@
             "lines": 216,
             "tokens": 1636,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 58,
-            "percentage": 2.31,
-            "percentageTokens": 3.55,
+            "clones": 2,
+            "duplicatedLines": 10,
+            "duplicatedTokens": 116,
+            "percentage": 4.63,
+            "percentageTokens": 7.09,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -760,30 +748,6 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/plugins/solar-system/__tests__/orbitTestSupport.ts": {
-            "lines": 36,
-            "tokens": 306,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/plugins/solar-system/__tests__/TwoBodyOrbit.fidelity.test.ts": {
-            "lines": 35,
-            "tokens": 369,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
           "src/plugins/solar-system/__tests__/SolarSystemSceneBuilder.test.ts": {
             "lines": 74,
             "tokens": 720,
@@ -809,14 +773,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/SolarSystemPluginECS.test.ts": {
-            "lines": 113,
-            "tokens": 1042,
+            "lines": 116,
+            "tokens": 1081,
             "sources": 1,
             "clones": 6,
             "duplicatedLines": 54,
             "duplicatedTokens": 432,
-            "percentage": 47.79,
-            "percentageTokens": 41.46,
+            "percentage": 46.55,
+            "percentageTokens": 39.96,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -844,18 +808,6 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/plugins/solar-system/__tests__/SolarSystemPlugin.renderinghost.test.ts": {
-            "lines": 51,
-            "tokens": 459,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
           "src/plugins/solar-system/__tests__/SolarSystemPlugin.parameters.test.ts": {
             "lines": 31,
             "tokens": 368,
@@ -868,9 +820,9 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/plugins/solar-system/__tests__/SolarSystemPlugin.activation.test.ts": {
-            "lines": 14,
-            "tokens": 48,
+          "src/plugins/solar-system/__tests__/SolarSystemPlugin.integration.test.ts": {
+            "lines": 118,
+            "tokens": 885,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -880,9 +832,9 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/plugins/solar-system/__tests__/SolarSystemPlugin.activation-timescale.test.ts": {
-            "lines": 43,
-            "tokens": 545,
+          "src/plugins/solar-system/__tests__/SolarSystemPlugin.activation.test.ts": {
+            "lines": 14,
+            "tokens": 48,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -929,14 +881,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/SolarSystemCreationService.test.ts": {
-            "lines": 263,
-            "tokens": 2987,
+            "lines": 272,
+            "tokens": 3056,
             "sources": 1,
-            "clones": 24,
-            "duplicatedLines": 157,
-            "duplicatedTokens": 1933,
-            "percentage": 59.7,
-            "percentageTokens": 64.71,
+            "clones": 23,
+            "duplicatedLines": 151,
+            "duplicatedTokens": 1851,
+            "percentage": 55.51,
+            "percentageTokens": 60.57,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -945,52 +897,16 @@
             "tokens": 3838,
             "sources": 1,
             "clones": 22,
-            "duplicatedLines": 137,
-            "duplicatedTokens": 1523,
-            "percentage": 37.43,
-            "percentageTokens": 39.68,
+            "duplicatedLines": 136,
+            "duplicatedTokens": 1499,
+            "percentage": 37.16,
+            "percentageTokens": 39.06,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/MutualGravity.basic.test.ts": {
             "lines": 43,
             "tokens": 718,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/plugins/solar-system/__tests__/MultiBody.periods.test.ts": {
-            "lines": 43,
-            "tokens": 359,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/plugins/solar-system/__tests__/MultiBody.eccentric.metrics.test.ts": {
-            "lines": 37,
-            "tokens": 351,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/plugins/solar-system/__tests__/EccentricOrbit.stress.test.ts": {
-            "lines": 35,
-            "tokens": 324,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1385,14 +1301,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/index.ts": {
-            "lines": 362,
-            "tokens": 3288,
+            "lines": 309,
+            "tokens": 2485,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 1,
+            "duplicatedLines": 8,
+            "duplicatedTokens": 83,
+            "percentage": 2.59,
+            "percentageTokens": 3.34,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1417,18 +1333,6 @@
             "duplicatedTokens": 310,
             "percentage": 27.27,
             "percentageTokens": 27.85,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/plugins/solar-system/SolarSystemPluginECS.ts": {
-            "lines": 194,
-            "tokens": 1533,
-            "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 8,
-            "duplicatedTokens": 82,
-            "percentage": 4.12,
-            "percentageTokens": 5.35,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1462,9 +1366,9 @@
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 8,
-            "duplicatedTokens": 82,
+            "duplicatedTokens": 83,
             "percentage": 2.45,
-            "percentageTokens": 2.26,
+            "percentageTokens": 2.29,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2190,14 +2094,14 @@
           }
         },
         "total": {
-          "lines": 18184,
-          "tokens": 178050,
-          "sources": 182,
+          "lines": 17752,
+          "tokens": 173684,
+          "sources": 174,
           "clones": 172,
-          "duplicatedLines": 1331,
-          "duplicatedTokens": 14099,
-          "percentage": 7.32,
-          "percentageTokens": 7.92,
+          "duplicatedLines": 1330,
+          "duplicatedTokens": 14076,
+          "percentage": 7.49,
+          "percentageTokens": 8.1,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2284,14 +2188,14 @@
       }
     },
     "total": {
-      "lines": 18651,
-      "tokens": 182896,
-      "sources": 186,
+      "lines": 18219,
+      "tokens": 178530,
+      "sources": 178,
       "clones": 172,
-      "duplicatedLines": 1331,
-      "duplicatedTokens": 14099,
-      "percentage": 7.14,
-      "percentageTokens": 7.71,
+      "duplicatedLines": 1330,
+      "duplicatedTokens": 14076,
+      "percentage": 7.3,
+      "percentageTokens": 7.88,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -7159,32 +7063,32 @@
     },
     {
       "format": "typescript",
-      "lines": 7,
-      "fragment": "import { Entity } from \"@core/Entity\";\nimport { World } from \"@core/World\";\nimport { CelestialBody } from \"@plugins/solar-system/components/CelestialBody\";\nimport { GravitationalBody } from \"@plugins/solar-system/components/GravitationalBody\";\nimport { Position } from \"@plugins/solar-system/components/Position\";\nimport { Velocity } from \"@plugins/solar-system/components/Velocity\";\nimport { SolarSystemPhysicsAdapter",
+      "lines": 6,
+      "fragment": ";\nimport { CelestialBody } from \"@plugins/solar-system/components/CelestialBody\";\nimport { GravitationalBody } from \"@plugins/solar-system/components/GravitationalBody\";\nimport { Position } from \"@plugins/solar-system/components/Position\";\nimport { Velocity } from \"@plugins/solar-system/components/Velocity\";\nimport { SolarSystemPhysicsAdapter",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 1,
-        "end": 7,
+        "start": 3,
+        "end": 8,
         "startLoc": {
-          "line": 1,
-          "column": 1,
-          "position": 0
+          "line": 3,
+          "column": 24,
+          "position": 37
         },
         "endLoc": {
-          "line": 7,
+          "line": 8,
           "column": 26,
-          "position": 82
+          "position": 95
         }
       },
       "secondFile": {
-        "name": "src/plugins/solar-system/__tests__/SolarSystemCreationService.test.ts",
+        "name": "src/plugins/solar-system/physics/SolarSystemPhysicsAdapter.ts",
         "start": 1,
         "end": 6,
         "startLoc": {
           "line": 1,
-          "column": 1,
-          "position": 0
+          "column": 15,
+          "position": 11
         },
         "endLoc": {
           "line": 6,
@@ -8060,7 +7964,7 @@
     {
       "format": "typescript",
       "lines": 9,
-      "fragment": "\n    this.__internalSetup({\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      graphics: (context as any).graphics,\n      renderOrchestrator: (context as any).renderOrchestrator,\n      ",
+      "fragment": "\n    this.__internalSetup({\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      graphics: (context as any).graphics,\n      renderOrchestrator: (context as any).renderOrchestrator,\n      ui",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/index.ts",
@@ -8073,23 +7977,23 @@
         },
         "endLoc": {
           "line": 57,
-          "column": 7,
-          "position": 660
+          "column": 3,
+          "position": 661
         }
       },
       "secondFile": {
-        "name": "src/plugins/solar-system/SolarSystemPluginECS.ts",
-        "start": 60,
-        "end": 68,
+        "name": "src/plugins/solar-system/index.ts",
+        "start": 69,
+        "end": 77,
         "startLoc": {
-          "line": 60,
+          "line": 69,
           "column": 29,
-          "position": 523
+          "position": 580
         },
         "endLoc": {
-          "line": 68,
-          "column": 5,
-          "position": 605
+          "line": 77,
+          "column": 10,
+          "position": 663
         }
       }
     },

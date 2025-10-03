@@ -1,11 +1,11 @@
 import { Entity } from "@core/Entity";
 import { World } from "@core/World";
+import { SolarSystemPlugin } from "@plugins/solar-system";
 import { CelestialBody } from "@plugins/solar-system/components/CelestialBody";
 import { GravitationalBody } from "@plugins/solar-system/components/GravitationalBody";
 import { Position } from "@plugins/solar-system/components/Position";
 import { Velocity } from "@plugins/solar-system/components/Velocity";
 import { SolarSystemPhysicsAdapter } from "@plugins/solar-system/physics/SolarSystemPhysicsAdapter";
-import { SolarSystemPlugin } from "@plugins/solar-system/SolarSystemPluginECS";
 import { SolarSystemCreationService } from "@plugins/solar-system/services/SolarSystemCreationService";
 
 describe("Solar System Phase 2 Integration Tests", () => {

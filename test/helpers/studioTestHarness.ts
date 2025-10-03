@@ -43,6 +43,7 @@ jest.mock("@core/UIManager", () => ({
     setupApplicationSettings: jest.fn(),
     setupSimulationControls: jest.fn(),
     setupPhysicsSettings: jest.fn(),
+    setupControlPanelsAggregated: jest.fn(), // Missing method that was causing the bootstrap error
     updatePausedState: jest.fn(),
   })),
 }));

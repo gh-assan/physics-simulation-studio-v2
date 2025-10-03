@@ -31,9 +31,9 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   private engine: SolarSystemEngine | undefined;
   // Activation state (Task29): runtime loop work & visual updates only when active
   private active = false;
-  // Simple visual objects representing bodies (Task29 minimal visualization)
-  private visuals: Array<{ __bodyName: string; visible: boolean; position: { set: (x: number, y: number, z: number) => void } }> = [];
-  private sceneRef: any | null = null;
+  // Track visual object IDs that have been created via rendering host
+  private visuals: Array<{ id: string; __bodyName: string; visible: boolean }> = [];
+  private renderingHost: any | null = null; // IRenderingHost from service bag
   // Scene builder for plugin integration (Task29)
   private sceneBuilder: SolarSystemSceneBuilder | undefined;
 
@@ -54,6 +54,9 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   /** Service-bag based registration (preferred path). */
   registerWithServices(bag: CoreServiceBag): void {
+    // Capture rendering host for visual object management
+    this.renderingHost = bag.renderingHost || null;
+
     // Register runtime loop once
     if (bag.scheduler && !this.loopRegistered) {
       this.loopRef = {
@@ -77,14 +80,6 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       bag.controlPanelProviders?.push(provider);
     } catch {
       /* ignore provider registration errors */
-    }
-
-    // Capture scene reference for visuals (Task29) if rendering host available
-    try {
-      const scene = bag.renderingHost?.getScene?.();
-      if (scene) this.setSceneRef(scene);
-    } catch {
-      /* ignore */
     }
 
     // Initialize scene builder context for integration with PluginRegistry
@@ -252,105 +247,87 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       this.visuals.forEach((v) => (v.visible = true));
       this.updateVisuals();
     } else {
-      // Hide but do not remove (allows fast re-activation without allocations)
-      this.visuals.forEach((v) => (v.visible = false));
+      // Remove visuals from rendering host when deactivated
+      if (this.renderingHost?.removeMesh) {
+        this.visuals.forEach((v) => {
+          try {
+            this.renderingHost.removeMesh(v.id);
+          } catch (error) {
+            console.warn?.(`SolarSystemPlugin: Failed to remove visual ${v.id}:`, error);
+          }
+          v.visible = false;
+        });
+      } else {
+        // Fallback: just mark as invisible for test environments
+        this.visuals.forEach((v) => (v.visible = false));
+      }
     }
   }
 
-  /** Create minimal visual representations of bodies (spheres/cubes abstracted as plain objects for test environment). */
+  /** Create visual representations of celestial bodies using the rendering host pattern (like rigid body plugin). */
   private ensureVisuals(): void {
     if (!this.engine) return;
     if (this.visuals.length) return; // already initialized
-    // Scene acquisition (may be undefined in headless test env)
-    if (!this.sceneRef) {
-      try {
-        // Attempt to discover rendering host via previously supplied service bag (loopRef holds none; rely on global heuristic)
-        // This is intentionally defensive; tests inject renderingHost in registerWithServices -> we capture provider there.
-        // If not present, visuals still created locally (not added to any scene) so tests can assert length & visibility changes.
-        // Nothing to do here if absent.
-      } catch {
-        /* ignore */
-      }
-    }
+
     const bodies = (this.engine as any).getBodies?.() || [];
-    // Determine if attached scene is a real THREE.Scene (strict) vs test/mock scene.
-    let isRealThreeScene = false;
-    if (this.sceneRef) {
-      try {
-        const THREE_GLOBAL: any = (globalThis as any).THREE;
-        if (THREE_GLOBAL?.Scene && this.sceneRef instanceof THREE_GLOBAL.Scene) {
-          isRealThreeScene = true;
-        }
-      } catch {
-        /* ignore */
-      }
-    }
 
     for (const b of bodies) {
-      const obj = this.createVisualObject((b as any).name || "body");
-      this.visuals.push(obj);
-      if (!this.sceneRef || typeof this.sceneRef.add !== "function") continue;
-      // In real THREE scene: only add true Object3D (duck-typed by presence of add/remove on the object itself)
-      // In mock/test scene: allow adding plain objects so tests can observe visuals.
-      const looksLikeObject3D = obj && typeof obj.add === "function" && typeof obj.remove === "function";
-      if (!isRealThreeScene || looksLikeObject3D) {
+      const bodyName = (b as any).name || "body";
+      const visualId = `ss-${bodyName}`;
+
+      // Create visual object via rendering host (like rigid body plugin does)
+      if (this.renderingHost?.addMesh) {
         try {
-          this.sceneRef.add(obj);
-        } catch {
-          // Swallow to keep headless/test environments resilient.
+          // Use sphere geometry for celestial bodies (more appropriate than cubes)
+          this.renderingHost.addMesh(
+            visualId,
+            { x: 0, y: 0, z: 0 }, // Initial position, will be updated in updateVisuals
+            { x: 0, y: 0, z: 0, w: 1 }, // Identity rotation
+            "sphere" // Celestial bodies are spheres
+          );
+        } catch (error) {
+          console.warn?.(`SolarSystemPlugin: Failed to create visual for ${bodyName}:`, error);
         }
       }
+
+      // Track the visual object
+      this.visuals.push({
+        id: visualId,
+        __bodyName: bodyName,
+        visible: true,
+      });
     }
   }
 
-  private createVisualObject(name: string) {
-    // Create a THREE.Group if available, otherwise a lightweight mock object.
-    let obj: any = null;
-    try {
-      const THREE_GLOBAL: any = (globalThis as any).THREE;
-      if (THREE_GLOBAL?.Group) {
-        obj = new THREE_GLOBAL.Group();
-        obj.name = `ss-${name}`;
-      }
-    } catch {
-      /* ignore */
-    }
-    if (!obj) {
-      obj = { name: `ss-${name}`, visible: true };
-    }
-    obj.__bodyName = name;
-    // Standardize position.set contract for updateVisuals without duplicating logic.
-    if (!obj.position || typeof obj.position.set !== "function") {
-      obj.position = {
-        set: (x: number, y: number, z: number) => {
-          obj.x = x;
-          obj.y = y;
-          obj.z = z;
-        },
-      };
-    }
-    return obj;
-  }
-
-  /** Update visual positions based on engine body states & scaling constant. */
+  /** Update visual positions based on engine body states using rendering host pattern. */
   private updateVisuals(): void {
     if (!this.engine || !this.visuals.length) return;
     const bodies: any[] = (this.engine as any).getBodies?.() || [];
     if (!bodies.length) return;
+
     for (let i = 0; i < Math.min(bodies.length, this.visuals.length); i++) {
       const b = bodies[i];
       const v = this.visuals[i];
       if (!v.visible) continue; // skip hidden
+
+      // Convert from AU to scene units
       const sx = b.x * SolarSystemPlugin.AU_RENDER_SCALE;
       const sy = b.y * SolarSystemPlugin.AU_RENDER_SCALE;
       const sz = b.z * SolarSystemPlugin.AU_RENDER_SCALE;
-      v.position.set(sx, sy, sz);
-    }
-  }
 
-  /** Capture scene reference when service bag is available (called from registerWithServices). */
-  private setSceneRef(scene: any) {
-    this.sceneRef = scene;
+      // Update position via rendering host
+      if (this.renderingHost?.updateMesh) {
+        try {
+          this.renderingHost.updateMesh(
+            v.id,
+            { x: sx, y: sy, z: sz },
+            { x: 0, y: 0, z: 0, w: 1 } // Identity rotation
+          );
+        } catch (error) {
+          console.warn?.(`SolarSystemPlugin: Failed to update visual position for ${v.__bodyName}:`, error);
+        }
+      }
+    }
   }
 
   /** Get scene builder for solar system scenes (Task29 scene integration). */
@@ -365,8 +342,8 @@ export class SolarSystemPlugin implements ISimulationPlugin {
           ensureVisuals: () => this.ensureVisuals(),
           updateVisuals: () => this.updateVisuals(),
         },
-        renderingHost: {
-          getScene: () => this.sceneRef,
+        renderingHost: this.renderingHost || {
+          getScene: () => null, // Fallback for test environments
         },
       });
     }

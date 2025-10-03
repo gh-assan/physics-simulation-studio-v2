@@ -6,9 +6,10 @@ import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { IParameterSchema } from "@interfaces/IParameterSchema";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { IStudio } from "@interfaces/IStudio";
-
+import { solarSystemParameterSchema } from "./parameterSchema";
 // Import ECS systems and physics adapter
 import { SolarSystemPhysicsAdapter } from "./physics/SolarSystemPhysicsAdapter";
+import { createSolarSystemControlPanelProvider } from "./SolarSystemControlPanelProvider";
 import { SolarSystemRenderer } from "./SolarSystemRenderer";
 import { __setSolarSystemSceneBuilderContext } from "./SolarSystemSceneBuilder";
 import { SolarSystemCreationService } from "./services/SolarSystemCreationService";
@@ -153,8 +154,8 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   }
 
   getParameterSchema(): IParameterSchema | null {
-    // TODO Phase 4: Implement parameter schema for solar system controls
-    return null;
+    // Provide schema for basic parameters, while actions live in the control panel provider
+    return solarSystemParameterSchema as IParameterSchema;
   }
 
   getEntityCreationService(): IEntityCreationService | null {
@@ -162,69 +163,12 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   }
 
   getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined {
-    const provider: any = {
-      providerId: "solar-system-provider",
-      getParameterGroups: () => [this.buildTimeGroup(), this.buildPhysicsSettingsGroup(), this.buildActivationGroup(), this.buildScenariosGroup()],
-      getCurrentParameters: () => ({
-        time: { timeScale: this.timeScale },
-        physicsSettings: { mutualGravity: true }, // default true; will be expanded later
-      }),
-      updateParameter: (groupId: string, parameterId: string, value: unknown) => this.updateParameter(groupId, parameterId, value),
-    };
-    return provider;
-  }
-
-  private buildTimeGroup(): any {
-    return {
-      id: "time",
-      title: "Time Controls",
-      schema: [{ id: "timeScale", label: "Time Scale", type: "number", defaultValue: this.timeScale, min: 0.001, max: 1_000_000, step: 1 }],
-      actions: [],
-    };
-  }
-
-  private buildPhysicsSettingsGroup(): any {
-    return {
-      id: "physicsSettings",
-      title: "Physics Settings",
-      schema: [{ id: "mutualGravity", label: "Mutual Gravity (N-body)", type: "boolean", defaultValue: true }],
-      actions: [],
-    };
-  }
-
-  private buildActivationGroup(): any {
-    return {
-      id: "activation",
-      title: "Solar System Simulation",
-      schema: [],
-      actions: [{ id: "createSolarSystem", label: "Create Solar System", handler: () => this.createSolarSystem() }],
-    };
-  }
-
-  private buildScenariosGroup(): any {
-    return {
-      id: "scenarios",
-      title: "Scenarios",
-      schema: [
-        {
-          id: "preset",
-          label: "Preset",
-          type: "select",
-          defaultValue: "inner-planets",
-          options: [
-            { label: "Inner Planets", value: "inner-planets" },
-            { label: "Full (Basic)", value: "full-basic" },
-          ],
-        },
-      ],
-      actions: [
-        {
-          id: "applyScenario",
-          label: "Apply Scenario",
-          handler: (state: Record<string, unknown>) => this.applyScenario(String((state as any)?.preset || "inner-planets")),
-        },
-      ],
-    };
+    return createSolarSystemControlPanelProvider(
+      () => this.getTimeScale(),
+      (groupId, parameterId, value) => this.updateParameter(groupId, parameterId, value),
+      () => this.createSolarSystem(),
+      (preset) => this.applyScenario(preset)
+    );
   }
 
   private updateParameter(groupId: string, parameterId: string, value: unknown): void {

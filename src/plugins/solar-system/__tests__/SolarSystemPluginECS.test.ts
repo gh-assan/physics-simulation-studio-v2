@@ -99,8 +99,13 @@ describe("SolarSystemPlugin ECS Integration", () => {
     expect(debugInfo?.bodies[0].bodyType).toBe("star");
   });
 
-  test("should return parameter schema as null for Phase 1", () => {
-    expect(plugin.getParameterSchema()).toBeNull();
+  test("should return parameter schema with grouped parameters", () => {
+    const schema = plugin.getParameterSchema();
+    expect(schema).toBeTruthy();
+    expect(Object.keys(schema || {})).toEqual(expect.arrayContaining(["timeScale", "mutualGravity", "scenarioPreset"]));
+    expect(schema?.timeScale?.type).toBe("number");
+    expect(schema?.mutualGravity?.type).toBe("boolean");
+    expect(schema?.scenarioPreset?.type).toBe("select");
   });
 
   test("should return entity creation service as null for Phase 1", () => {

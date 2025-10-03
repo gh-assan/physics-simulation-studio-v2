@@ -162,48 +162,92 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   }
 
   getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined {
-    return {
+    const provider: any = {
       providerId: "solar-system-provider",
-      getParameterGroups: () => [
+      getParameterGroups: () => [this.buildTimeGroup(), this.buildPhysicsSettingsGroup(), this.buildActivationGroup(), this.buildScenariosGroup()],
+      getCurrentParameters: () => ({
+        time: { timeScale: this.timeScale },
+        physicsSettings: { mutualGravity: true }, // default true; will be expanded later
+      }),
+      updateParameter: (groupId: string, parameterId: string, value: unknown) => this.updateParameter(groupId, parameterId, value),
+    };
+    return provider;
+  }
+
+  private buildTimeGroup(): any {
+    return {
+      id: "time",
+      title: "Time Controls",
+      schema: [{ id: "timeScale", label: "Time Scale", type: "number", defaultValue: this.timeScale, min: 0.001, max: 1_000_000, step: 1 }],
+      actions: [],
+    };
+  }
+
+  private buildPhysicsSettingsGroup(): any {
+    return {
+      id: "physicsSettings",
+      title: "Physics Settings",
+      schema: [{ id: "mutualGravity", label: "Mutual Gravity (N-body)", type: "boolean", defaultValue: true }],
+      actions: [],
+    };
+  }
+
+  private buildActivationGroup(): any {
+    return {
+      id: "activation",
+      title: "Solar System Simulation",
+      schema: [],
+      actions: [{ id: "createSolarSystem", label: "Create Solar System", handler: () => this.createSolarSystem() }],
+    };
+  }
+
+  private buildScenariosGroup(): any {
+    return {
+      id: "scenarios",
+      title: "Scenarios",
+      schema: [
         {
-          id: "time",
-          title: "Time Controls",
-          schema: [
-            {
-              id: "timeScale",
-              label: "Time Scale",
-              type: "number",
-              defaultValue: this.timeScale,
-              min: 0.001,
-              max: 1_000_000,
-              step: 1,
-            },
-          ],
-          actions: [],
-        },
-        {
-          id: "activation",
-          title: "Solar System Simulation",
-          schema: [],
-          actions: [
-            {
-              id: "createSolarSystem",
-              label: "Create Solar System",
-              handler: () => this.createSolarSystem(),
-            },
+          id: "preset",
+          label: "Preset",
+          type: "select",
+          defaultValue: "inner-planets",
+          options: [
+            { label: "Inner Planets", value: "inner-planets" },
+            { label: "Full (Basic)", value: "full-basic" },
           ],
         },
       ],
-      getCurrentParameters: () => ({ time: { timeScale: this.timeScale } }),
-      updateParameter: (groupId: string, parameterId: string, value: unknown) => {
-        if (groupId === "time" && parameterId === "timeScale") {
-          const v = Number(value);
-          if (!Number.isNaN(v) && v > 0) {
-            this.timeScale = v;
-          }
-        }
-      },
-    } as any;
+      actions: [
+        {
+          id: "applyScenario",
+          label: "Apply Scenario",
+          handler: (state: Record<string, unknown>) => this.applyScenario(String((state as any)?.preset || "inner-planets")),
+        },
+      ],
+    };
+  }
+
+  private updateParameter(groupId: string, parameterId: string, value: unknown): void {
+    if (groupId === "time" && parameterId === "timeScale") {
+      const v = Number(value);
+      if (!Number.isNaN(v) && v > 0) this.timeScale = v;
+      try {
+        const payload: any = { groupId, parameterId, value };
+        this.eventBusRef?.publish?.("runtime-config-changed", payload);
+      } catch {}
+      return;
+    }
+    if (groupId === "physicsSettings" && parameterId === "mutualGravity") {
+      const enabled = Boolean(value);
+      // Reconfigure physics adapter via system to reflect new mutualGravity mode
+      this.physicsSystem?.setMutualGravity?.(enabled);
+      try {
+        const payload: any = { groupId, parameterId, value };
+        this.eventBusRef?.publish?.("runtime-config-changed", payload);
+        this.eventBusRef?.publish?.("physics-settings-changed", { [parameterId]: value });
+      } catch {}
+      return;
+    }
   }
 
   /**
@@ -274,6 +318,19 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       this.logger.info?.("SolarSystemPlugin: Solar system created successfully");
     } catch (error) {
       this.logger.warn?.("SolarSystemPlugin: Failed to create solar system", error);
+    }
+  }
+
+  private applyScenario(preset: string): void {
+    if (!this.entityCreationService || !this.worldRef) return;
+    try {
+      // For now reuse basic solar system; later extend with richer datasets per preset
+      const entities = (this.entityCreationService as any).internalService.createBasicSolarSystem();
+      for (const e of entities) this.worldRef.addEntity(e);
+      this.physicsSystem?.reinitializeAdapter();
+      this.logger.info?.(`SolarSystemPlugin: Scenario applied (${preset})`);
+    } catch (e) {
+      this.logger.warn?.("SolarSystemPlugin: applyScenario failed", e);
     }
   }
 }

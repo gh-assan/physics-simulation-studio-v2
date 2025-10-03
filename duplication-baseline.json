@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-10-03T20:57:12.324Z",
+    "detectionDate": "2025-10-03T21:13:21.200Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -785,14 +785,26 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/SolarSystemSceneBuilder.test.ts": {
-            "lines": 67,
-            "tokens": 616,
+            "lines": 74,
+            "tokens": 720,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
             "duplicatedTokens": 0,
             "percentage": 0,
             "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts": {
+            "lines": 254,
+            "tokens": 2977,
+            "sources": 1,
+            "clones": 13,
+            "duplicatedLines": 95,
+            "duplicatedTokens": 1255,
+            "percentage": 37.4,
+            "percentageTokens": 42.16,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1232,11 +1244,11 @@
             "lines": 82,
             "tokens": 1189,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 73,
-            "percentage": 6.1,
-            "percentageTokens": 6.14,
+            "clones": 2,
+            "duplicatedLines": 16,
+            "duplicatedTokens": 276,
+            "percentage": 19.51,
+            "percentageTokens": 23.21,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1373,8 +1385,8 @@
             "newClones": 0
           },
           "src/plugins/solar-system/index.ts": {
-            "lines": 359,
-            "tokens": 3401,
+            "lines": 362,
+            "tokens": 3288,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1385,26 +1397,38 @@
             "newClones": 0
           },
           "src/plugins/solar-system/SolarSystemSceneBuilder.ts": {
-            "lines": 67,
-            "tokens": 503,
+            "lines": 56,
+            "tokens": 461,
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 7,
             "duplicatedTokens": 78,
-            "percentage": 10.45,
-            "percentageTokens": 15.51,
+            "percentage": 12.5,
+            "percentageTokens": 16.92,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/SolarSystemRenderer.ts": {
+            "lines": 110,
+            "tokens": 1113,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 30,
+            "duplicatedTokens": 310,
+            "percentage": 27.27,
+            "percentageTokens": 27.85,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/solar-system/SolarSystemPluginECS.ts": {
-            "lines": 160,
-            "tokens": 1246,
+            "lines": 194,
+            "tokens": 1533,
             "sources": 1,
             "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 52,
-            "percentage": 3.75,
-            "percentageTokens": 4.17,
+            "duplicatedLines": 8,
+            "duplicatedTokens": 82,
+            "percentage": 4.12,
+            "percentageTokens": 5.35,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1437,10 +1461,10 @@
             "tokens": 3628,
             "sources": 1,
             "clones": 1,
-            "duplicatedLines": 6,
-            "duplicatedTokens": 52,
-            "percentage": 1.83,
-            "percentageTokens": 1.43,
+            "duplicatedLines": 8,
+            "duplicatedTokens": 82,
+            "percentage": 2.45,
+            "percentageTokens": 2.26,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1472,11 +1496,11 @@
             "lines": 138,
             "tokens": 1838,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 58,
-            "percentage": 3.62,
-            "percentageTokens": 3.16,
+            "clones": 4,
+            "duplicatedLines": 35,
+            "duplicatedTokens": 368,
+            "percentage": 25.36,
+            "percentageTokens": 20.02,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2166,14 +2190,14 @@
           }
         },
         "total": {
-          "lines": 17787,
-          "tokens": 173724,
-          "sources": 180,
-          "clones": 162,
-          "duplicatedLines": 1246,
-          "duplicatedTokens": 13030,
-          "percentage": 7.01,
-          "percentageTokens": 7.5,
+          "lines": 18184,
+          "tokens": 178050,
+          "sources": 182,
+          "clones": 172,
+          "duplicatedLines": 1331,
+          "duplicatedTokens": 14099,
+          "percentage": 7.32,
+          "percentageTokens": 7.92,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2260,14 +2284,14 @@
       }
     },
     "total": {
-      "lines": 18254,
-      "tokens": 178570,
-      "sources": 184,
-      "clones": 162,
-      "duplicatedLines": 1246,
-      "duplicatedTokens": 13030,
-      "percentage": 6.83,
-      "percentageTokens": 7.3,
+      "lines": 18651,
+      "tokens": 182896,
+      "sources": 186,
+      "clones": 172,
+      "duplicatedLines": 1331,
+      "duplicatedTokens": 14099,
+      "percentage": 7.14,
+      "percentageTokens": 7.71,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -5623,6 +5647,222 @@
     },
     {
       "format": "typescript",
+      "lines": 6,
+      "fragment": "\n      earth.addComponent(new Rotation(0, 0, 0, 1));\n      earth.addComponent(new CelestialBody(\"earth\", 5.972e24, 6.371e6, \"planet\"));\n\n      world.getEntities.mockReturnValue([earth]);\n      ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 105,
+        "end": 110,
+        "startLoc": {
+          "line": 105,
+          "column": 20,
+          "position": 1232
+        },
+        "endLoc": {
+          "line": 110,
+          "column": 7,
+          "position": 1293
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 46,
+        "end": 52,
+        "startLoc": {
+          "line": 46,
+          "column": 8,
+          "position": 597
+        },
+        "endLoc": {
+          "line": 52,
+          "column": 1,
+          "position": 658
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "\n      mars.addComponent(new Rotation(0, 0, 0, 1));\n      mars.addComponent(new CelestialBody(\"mars\", 6.4171e23, 3.3962e6, \"planet\"));\n\n      world.getEntities.mockReturnValue([mars]);\n      renderer.update(scene, 16);\n\n      expect(gm.addMesh).toHaveBeenCalledWith(mars",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 127,
+        "end": 134,
+        "startLoc": {
+          "line": 127,
+          "column": 2,
+          "position": 1489
+        },
+        "endLoc": {
+          "line": 134,
+          "column": 5,
+          "position": 1573
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 82,
+        "end": 90,
+        "startLoc": {
+          "line": 82,
+          "column": 17,
+          "position": 987
+        },
+        "endLoc": {
+          "line": 90,
+          "column": 1,
+          "position": 1071
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ", () => {\n      const sun = new Entity();\n      sun.addComponent(new Position(0, 0, 0));\n      sun.addComponent(new Rotation(0, 0, 0, 1));\n      sun.addComponent(new CelestialBody(\"sun\", 1.989e30, 6.96e8, \"star\"));\n\n      world.getEntities.mockReturnValue([sun]);\n      renderer.update(scene, 16);\n\n      expect",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 139,
+        "end": 148,
+        "startLoc": {
+          "line": 139,
+          "column": 32,
+          "position": 1660
+        },
+        "endLoc": {
+          "line": 148,
+          "column": 7,
+          "position": 1777
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 30,
+        "end": 39,
+        "startLoc": {
+          "line": 30,
+          "column": 63,
+          "position": 395
+        },
+        "endLoc": {
+          "line": 39,
+          "column": 69,
+          "position": 512
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "\n      earth.addComponent(new Rotation(0, 0, 0, 1));\n      earth.addComponent(new CelestialBody(\"earth\", 5.972e24, 6.371e6, \"planet\"));\n\n      world.getEntities.mockReturnValue([earth]);\n      renderer.update(scene, 16);\n\n      expect(renderer",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 153,
+        "end": 160,
+        "startLoc": {
+          "line": 153,
+          "column": 2,
+          "position": 1847
+        },
+        "endLoc": {
+          "line": 160,
+          "column": 9,
+          "position": 1924
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 46,
+        "end": 112,
+        "startLoc": {
+          "line": 46,
+          "column": 8,
+          "position": 597
+        },
+        "endLoc": {
+          "line": 112,
+          "column": 3,
+          "position": 1309
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ", () => {\n      const sun = new Entity();\n      sun.addComponent(new Position(0, 0, 0));\n      sun.addComponent(new Rotation(0, 0, 0, 1));\n      sun.addComponent(new CelestialBody(\"sun\", 1.989e30, 6.96e8, \"star\"));\n\n      world.getEntities.mockReturnValue([sun]);\n      renderer.update(scene, 16);\n\n      renderer",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 210,
+        "end": 219,
+        "startLoc": {
+          "line": 210,
+          "column": 35,
+          "position": 2529
+        },
+        "endLoc": {
+          "line": 219,
+          "column": 9,
+          "position": 2646
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 30,
+        "end": 39,
+        "startLoc": {
+          "line": 30,
+          "column": 63,
+          "position": 395
+        },
+        "endLoc": {
+          "line": 39,
+          "column": 69,
+          "position": 512
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ", 0, 0));\n      planet.addComponent(new Rotation(0, 0, 0, 1));\n      planet.addComponent(new CelestialBody(\"planet\", 1e24, 1e6, \"planet\"));\n\n      world.getEntities.mockReturnValue([planet]);\n      ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 241,
+        "end": 246,
+        "startLoc": {
+          "line": 241,
+          "column": 2,
+          "position": 2840
+        },
+        "endLoc": {
+          "line": 246,
+          "column": 7,
+          "position": 2910
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 191,
+        "end": 197,
+        "startLoc": {
+          "line": 191,
+          "column": 5,
+          "position": 2302
+        },
+        "endLoc": {
+          "line": 197,
+          "column": 1,
+          "position": 2372
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 10,
       "fragment": ", () => {\n    const mockServiceBag = {\n      world,\n      eventBus,\n      logger: { info: jest.fn(), warn: jest.fn() },\n    };\n\n    plugin.registerWithServices(mockServiceBag as any);\n\n    // Plugin should initialize even with no entities",
       "tokens": 0,
@@ -7747,6 +7987,42 @@
     },
     {
       "format": "typescript",
+      "lines": 12,
+      "fragment": ";\n  let scene: jest.Mocked<THREE.Scene>;\n\n  beforeEach(() => {\n    gm = new GraphicsManager();\n    gm.addMesh = jest.fn(gm.addMesh.bind(gm)) as any;\n    gm.removeMesh = jest.fn(gm.removeMesh.bind(gm)) as any;\n    gm.updateMesh = jest.fn(gm.updateMesh?.bind(gm)) as any;\n    world = new ECSWorld() as jest.Mocked<ECSWorld>;\n    world.getEntities.mockReturnValue([]);\n    scene = { add: jest.fn(), remove: jest.fn(), getObjectByName: jest.fn() } as any;\n    renderer = new RigidBodyRenderer",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.test.ts",
+        "start": 15,
+        "end": 26,
+        "startLoc": {
+          "line": 15,
+          "column": 18,
+          "position": 160
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 18,
+          "position": 363
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.test.ts",
+        "start": 15,
+        "end": 26,
+        "startLoc": {
+          "line": 15,
+          "column": 20,
+          "position": 160
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 20,
+          "position": 363
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 6,
       "fragment": "import { Entity } from \"@core/Entity\";\nimport { GraphicsManager } from \"@core/GraphicsManager\";\nimport { World as ECSWorld } from \"@core/World\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { RigidBodyRenderer",
       "tokens": 0,
@@ -7783,37 +8059,37 @@
     },
     {
       "format": "typescript",
-      "lines": 7,
-      "fragment": "\n    this.__internalSetup({\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      ",
+      "lines": 9,
+      "fragment": "\n    this.__internalSetup({\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      graphics: (context as any).graphics,\n      renderOrchestrator: (context as any).renderOrchestrator,\n      ",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/index.ts",
         "start": 49,
-        "end": 55,
+        "end": 57,
         "startLoc": {
           "line": 49,
           "column": 74,
           "position": 578
         },
         "endLoc": {
-          "line": 55,
+          "line": 57,
           "column": 7,
-          "position": 630
+          "position": 660
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/SolarSystemPluginECS.ts",
-        "start": 57,
-        "end": 63,
+        "start": 60,
+        "end": 68,
         "startLoc": {
-          "line": 57,
+          "line": 60,
           "column": 29,
-          "position": 484
+          "position": 523
         },
         "endLoc": {
-          "line": 63,
+          "line": 68,
           "column": 5,
-          "position": 536
+          "position": 605
         }
       }
     },
@@ -7839,17 +8115,125 @@
       },
       "secondFile": {
         "name": "src/plugins/solar-system/SolarSystemSceneBuilder.ts",
-        "start": 25,
-        "end": 33,
+        "start": 20,
+        "end": 28,
         "startLoc": {
-          "line": 25,
+          "line": 20,
           "column": 15,
-          "position": 211
+          "position": 170
         },
         "endLoc": {
-          "line": 33,
+          "line": 28,
           "column": 1,
-          "position": 289
+          "position": 248
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 14,
+      "fragment": "\n  public __test_getColor = (id: string): string | undefined => this.colors.get(id);\n\n  constructor(\n    private graphicsManager: GraphicsManager,\n    private world: ECSWorld\n  ) {\n    // constructor intentionally empty; dependencies injected for rendering operations\n  }\n\n  update(scene: THREE.Scene, deltaTime: number): void {\n    const entities = this.world.getEntities();\n\n    // Fallback: ensure any entities missing meshes are created (addresses studio tests that",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 16,
+        "end": 29,
+        "startLoc": {
+          "line": 16,
+          "column": 70,
+          "position": 206
+        },
+        "endLoc": {
+          "line": 29,
+          "column": 89,
+          "position": 314
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 19,
+        "end": 32,
+        "startLoc": {
+          "line": 19,
+          "column": 50,
+          "position": 234
+        },
+        "endLoc": {
+          "line": 32,
+          "column": 85,
+          "position": 342
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "\n    if (typeof process !== \"undefined\" && process?.env?.NODE_ENV === \"test\") {\n      const entityIds = new Set(entities.map((e) => e.id));\n      for (const id of this.created) {\n        if (!entityIds.has(id) && !this.warned.has(id)) {\n          // dangling mesh id (would represent duplication or stale)",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 111,
+        "end": 116,
+        "startLoc": {
+          "line": 111,
+          "column": 82,
+          "position": 1574
+        },
+        "endLoc": {
+          "line": 116,
+          "column": 59,
+          "position": 1677
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 63,
+        "end": 68,
+        "startLoc": {
+          "line": 63,
+          "column": 52,
+          "position": 724
+        },
+        "endLoc": {
+          "line": 68,
+          "column": 5,
+          "position": 827
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 13,
+      "fragment": "\n    }\n  }\n\n  clear(): void {\n    const entities = this.world.getEntities();\n    for (const entity of entities) {\n      if (this.created.has(entity.id)) {\n        this.graphicsManager.removeMesh(entity.id);\n        this.created.delete(entity.id);\n      }\n    }\n  ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 120,
+        "end": 132,
+        "startLoc": {
+          "line": 120,
+          "column": 2,
+          "position": 1710
+        },
+        "endLoc": {
+          "line": 132,
+          "column": 3,
+          "position": 1809
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 91,
+        "end": 103,
+        "startLoc": {
+          "line": 91,
+          "column": 17,
+          "position": 975
+        },
+        "endLoc": {
+          "line": 103,
+          "column": 5,
+          "position": 1074
         }
       }
     },

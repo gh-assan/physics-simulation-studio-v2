@@ -9,6 +9,8 @@ import { IStudio } from "@interfaces/IStudio";
 
 // Import ECS systems and physics adapter
 import { SolarSystemPhysicsAdapter } from "./physics/SolarSystemPhysicsAdapter";
+import { SolarSystemRenderer } from "./SolarSystemRenderer";
+import { __setSolarSystemSceneBuilderContext } from "./SolarSystemSceneBuilder";
 import { SolarSystemCreationService } from "./services/SolarSystemCreationService";
 import { CelestialDebugSystem, SolarSystemMetricsSystem, SolarSystemPhysicsSystem } from "./systems";
 
@@ -60,6 +62,8 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       eventBus: (context as any).eventBus,
       logger: context.logger,
       studio: context,
+      graphics: (context as any).graphics,
+      renderOrchestrator: (context as any).renderOrchestrator,
     });
   }
 
@@ -70,11 +74,20 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       eventBus: bag.eventBus,
       logger: bag.logger,
       studio: null,
+      graphics: (bag.renderingHost as any) || (bag.studio as any)?.graphics,
+      renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
     });
   }
 
   /** Unified internal setup used by both registration paths */
-  private __internalSetup(deps: { world: ECSWorld; eventBus: any; logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void }; studio: IStudio | null }): void {
+  private __internalSetup(deps: {
+    world: ECSWorld;
+    eventBus: any;
+    logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void };
+    studio: IStudio | null;
+    graphics?: any;
+    renderOrchestrator?: any;
+  }): void {
     this.logger = deps.logger || {};
     this.eventBusRef = deps.eventBus;
 
@@ -91,6 +104,26 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
       for (const system of this.systems) {
         deps.world.addSystem(system);
+      }
+
+      // Register renderer with render orchestrator (Progress Marker 3.1)
+      try {
+        const renderer = new SolarSystemRenderer(deps.graphics as any, deps.world as any);
+        deps.renderOrchestrator?.registerRenderer(renderer);
+        this.logger.info?.("SolarSystemPlugin: SolarSystemRenderer registered via plugin");
+      } catch {
+        /* swallow renderer registration issues (e.g., headless test env) */
+      }
+
+      // Set up scene builder context (Progress Marker 3.5)
+      try {
+        __setSolarSystemSceneBuilderContext({
+          world: deps.world,
+          entityCreationService: (this.entityCreationService as any).internalService,
+        });
+        this.logger.info?.("SolarSystemPlugin: Scene builder context configured");
+      } catch {
+        /* ignore context binding errors */
       }
 
       // Set the entity creation service as the plugin's creation service

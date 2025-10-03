@@ -238,6 +238,9 @@ describe("SolarSystemCreationService", () => {
     });
 
     it("handles errors gracefully", () => {
+      // Mock console.warn to suppress expected error logs during test
+      const consoleSpy = jest.spyOn(console, "warn").mockImplementation(() => {});
+
       const state = {
         shape: "planet",
         mass: -1, // Invalid mass that should cause error
@@ -248,6 +251,12 @@ describe("SolarSystemCreationService", () => {
 
       // Should not add entity on error
       expect(mockWorld.addEntity).not.toHaveBeenCalled();
+
+      // Verify the warning was logged (but suppressed)
+      expect(consoleSpy).toHaveBeenCalledWith("SolarSystemCreationService: Failed to create from UI state", expect.any(Error));
+
+      // Restore console.warn
+      consoleSpy.mockRestore();
     });
   });
 

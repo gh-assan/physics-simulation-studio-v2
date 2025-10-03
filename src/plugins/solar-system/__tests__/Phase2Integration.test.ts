@@ -211,7 +211,7 @@ describe("Solar System Phase 2 Integration Tests", () => {
     });
   });
 
-  describe("2.4 - Runtime loop integrated with ECS systems", () => {
+  describe("2.4 - ECS systems integration", () => {
     it("plugin systems are properly registered", () => {
       const systems = plugin.getSystems();
 

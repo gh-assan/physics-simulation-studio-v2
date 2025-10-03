@@ -35,9 +35,6 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   // World reference for entity creation
   private worldRef: ECSWorld | null = null;
 
-  // Runtime loop registration for test compatibility
-  private loopRegistered = false;
-  private loopRef: any;
   private timeScale = 86400; // Default to 1 day per second for visible orbital motion
 
   // ECS-specific components
@@ -48,15 +45,8 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   private metricsSystem: SolarSystemMetricsSystem | null = null;
 
   constructor(physicsEngine?: any, world?: any) {
-    // Accept but ignore legacy parameters for plugin factory compatibility
-
-    // Initialize physics adapter with default options
-    this.physicsAdapter = new SolarSystemPhysicsAdapter({
-      gravitationalConstant: 6.6743e-11, // m^3 kg^-1 s^-2
-      mutualGravity: true, // Enable full N-body simulation
-    });
-
-    // Initialize entity creation service
+    // Initialize physics adapter (parameters ignored - using ECS approach)
+    this.physicsAdapter = new SolarSystemPhysicsAdapter();
     this.entityCreationService = new SolarSystemCreationService();
   }
 
@@ -74,7 +64,6 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       studio: context,
       graphics: (context as any).graphics,
       renderOrchestrator: (context as any).renderOrchestrator,
-      scheduler: (context as any).getRuntimeScheduler?.(),
       controlPanelProviders: [],
     });
   }
@@ -88,7 +77,6 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       studio: null,
       graphics: (bag.renderingHost as any) || (bag.studio as any)?.graphics,
       renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
-      scheduler: bag.scheduler,
       controlPanelProviders: bag.controlPanelProviders,
     });
   }
@@ -101,7 +89,6 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     studio: IStudio | null;
     graphics?: any;
     renderOrchestrator?: any;
-    scheduler?: any;
     controlPanelProviders?: any[];
   }): void {
     this.logger = deps.logger || {};
@@ -145,26 +132,6 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
       // Set the entity creation service as the plugin's creation service
       this.creationService = this.entityCreationService as any;
-
-      // Register runtime loop for compatibility (ECS systems handle physics)
-      if (deps.scheduler && !this.loopRegistered) {
-        this.loopRef = {
-          id: "solar-system-physics",
-          priority: 85,
-          active: true,
-          tick: (dt: number) => {
-            // ECS systems are automatically called by the framework
-            // This loop is for compatibility and time scale updates
-          },
-        };
-        try {
-          deps.scheduler.register(this.loopRef);
-          this.loopRegistered = true;
-          this.logger.info?.("SolarSystemPlugin: runtime loop registered");
-        } catch (e) {
-          this.logger.warn?.("SolarSystemPlugin: failed to register loop", e);
-        }
-      }
 
       // Register control panel provider
       if (deps.controlPanelProviders) {

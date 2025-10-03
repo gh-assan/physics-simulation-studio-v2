@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-10-03T18:33:14.965Z",
+    "detectionDate": "2025-10-03T20:29:59.554Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -556,9 +556,117 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/solar-system/systems/SolarSystemPhysicsSystem.ts": {
+            "lines": 137,
+            "tokens": 904,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/systems/SolarSystemMetricsSystem.ts": {
+            "lines": 183,
+            "tokens": 1192,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 14,
+            "duplicatedTokens": 130,
+            "percentage": 7.65,
+            "percentageTokens": 10.91,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/systems/CelestialDebugSystem.ts": {
+            "lines": 129,
+            "tokens": 926,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 16,
+            "duplicatedTokens": 142,
+            "percentage": 12.4,
+            "percentageTokens": 15.33,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/solar-system/physics/types.ts": {
             "lines": 11,
             "tokens": 68,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/physics/SolarSystemPhysicsAdapter.ts": {
+            "lines": 216,
+            "tokens": 1636,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/components/index.ts": {
+            "lines": 9,
+            "tokens": 58,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/components/Velocity.ts": {
+            "lines": 10,
+            "tokens": 96,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 10,
+            "duplicatedTokens": 96,
+            "percentage": 100,
+            "percentageTokens": 100,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/components/Rotation.ts": {
+            "lines": 8,
+            "tokens": 72,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 62,
+            "percentage": 75,
+            "percentageTokens": 86.11,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/components/Position.ts": {
+            "lines": 7,
+            "tokens": 57,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 7,
+            "duplicatedTokens": 57,
+            "percentage": 100,
+            "percentageTokens": 100,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/components/OrbitalElements.ts": {
+            "lines": 31,
+            "tokens": 326,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -580,9 +688,33 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/solar-system/components/GravitationalBody.ts": {
+            "lines": 9,
+            "tokens": 65,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/solar-system/components/CelestialBodyComponent.ts": {
             "lines": 19,
             "tokens": 118,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/components/CelestialBody.ts": {
+            "lines": 28,
+            "tokens": 283,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -640,15 +772,15 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/plugins/solar-system/__tests__/SolarSystemPlugin.visuals.test.ts": {
-            "lines": 42,
-            "tokens": 398,
+          "src/plugins/solar-system/__tests__/SolarSystemPluginECS.test.ts": {
+            "lines": 113,
+            "tokens": 1042,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 6,
+            "duplicatedLines": 54,
+            "duplicatedTokens": 432,
+            "percentage": 47.79,
+            "percentageTokens": 41.46,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -667,6 +799,30 @@
           "src/plugins/solar-system/__tests__/SolarSystemPlugin.test.ts": {
             "lines": 17,
             "tokens": 261,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/__tests__/SolarSystemPlugin.renderinghost.test.ts": {
+            "lines": 51,
+            "tokens": 459,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/__tests__/SolarSystemPlugin.parameters.test.ts": {
+            "lines": 31,
+            "tokens": 368,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -772,15 +928,27 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/plugins/rigid-body/systems/RigidBodyDebugSystem.ts": {
-            "lines": 62,
-            "tokens": 588,
+          "src/plugins/solar-system/__tests__/ECSComponents.test.ts": {
+            "lines": 85,
+            "tokens": 1044,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
             "duplicatedTokens": 0,
             "percentage": 0,
             "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/rigid-body/systems/RigidBodyDebugSystem.ts": {
+            "lines": 62,
+            "tokens": 588,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 16,
+            "duplicatedTokens": 142,
+            "percentage": 25.81,
+            "percentageTokens": 24.15,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -800,11 +968,11 @@
             "lines": 57,
             "tokens": 517,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 50,
-            "percentage": 8.77,
-            "percentageTokens": 9.67,
+            "clones": 3,
+            "duplicatedLines": 19,
+            "duplicatedTokens": 180,
+            "percentage": 33.33,
+            "percentageTokens": 34.82,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -896,11 +1064,11 @@
             "lines": 10,
             "tokens": 96,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 1,
+            "duplicatedLines": 10,
+            "duplicatedTokens": 96,
+            "percentage": 100,
+            "percentageTokens": 100,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -920,11 +1088,11 @@
             "lines": 8,
             "tokens": 70,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 1,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 62,
+            "percentage": 75,
+            "percentageTokens": 88.57,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -932,11 +1100,11 @@
             "lines": 7,
             "tokens": 57,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 1,
+            "duplicatedLines": 7,
+            "duplicatedTokens": 57,
+            "percentage": 100,
+            "percentageTokens": 100,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1145,8 +1313,8 @@
             "newClones": 0
           },
           "src/plugins/solar-system/index.ts": {
-            "lines": 377,
-            "tokens": 3586,
+            "lines": 359,
+            "tokens": 3401,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1165,6 +1333,18 @@
             "duplicatedTokens": 78,
             "percentage": 10.45,
             "percentageTokens": 15.51,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/SolarSystemPluginECS.ts": {
+            "lines": 155,
+            "tokens": 1193,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 52,
+            "percentage": 3.87,
+            "percentageTokens": 4.36,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1196,11 +1376,11 @@
             "lines": 327,
             "tokens": 3628,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 1,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 52,
+            "percentage": 1.83,
+            "percentageTokens": 1.43,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1313,8 +1493,8 @@
             "newClones": 0
           },
           "src/studio/eventWiring.ts": {
-            "lines": 122,
-            "tokens": 1013,
+            "lines": 130,
+            "tokens": 1076,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1325,8 +1505,8 @@
             "newClones": 0
           },
           "src/studio/bootstrap.ts": {
-            "lines": 110,
-            "tokens": 1050,
+            "lines": 111,
+            "tokens": 1041,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1733,14 +1913,14 @@
             "newClones": 0
           },
           "src/core/UIManager.ts": {
-            "lines": 442,
-            "tokens": 4742,
+            "lines": 486,
+            "tokens": 4981,
             "sources": 1,
             "clones": 3,
             "duplicatedLines": 19,
             "duplicatedTokens": 197,
-            "percentage": 4.3,
-            "percentageTokens": 4.15,
+            "percentage": 3.91,
+            "percentageTokens": 3.96,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1926,14 +2106,14 @@
           }
         },
         "total": {
-          "lines": 15085,
-          "tokens": 149039,
-          "sources": 160,
-          "clones": 103,
-          "duplicatedLines": 832,
-          "duplicatedTokens": 8442,
-          "percentage": 5.52,
-          "percentageTokens": 5.66,
+          "lines": 16280,
+          "tokens": 158470,
+          "sources": 175,
+          "clones": 114,
+          "duplicatedLines": 918,
+          "duplicatedTokens": 9197,
+          "percentage": 5.64,
+          "percentageTokens": 5.8,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2020,14 +2200,14 @@
       }
     },
     "total": {
-      "lines": 15552,
-      "tokens": 153885,
-      "sources": 164,
-      "clones": 103,
-      "duplicatedLines": 832,
-      "duplicatedTokens": 8442,
-      "percentage": 5.35,
-      "percentageTokens": 5.49,
+      "lines": 16747,
+      "tokens": 163316,
+      "sources": 179,
+      "clones": 114,
+      "duplicatedLines": 918,
+      "duplicatedTokens": 9197,
+      "percentage": 5.48,
+      "percentageTokens": 5.63,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -5383,6 +5563,258 @@
     },
     {
       "format": "typescript",
+      "lines": 10,
+      "fragment": ", () => {\n    const mockServiceBag = {\n      world,\n      eventBus,\n      logger: { info: jest.fn(), warn: jest.fn() },\n    };\n\n    plugin.registerWithServices(mockServiceBag as any);\n\n    // Plugin should initialize even with no entities",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemPluginECS.test.ts",
+        "start": 37,
+        "end": 46,
+        "startLoc": {
+          "line": 37,
+          "column": 39,
+          "position": 363
+        },
+        "endLoc": {
+          "line": 46,
+          "column": 50,
+          "position": 437
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemPluginECS.test.ts",
+        "start": 21,
+        "end": 30,
+        "startLoc": {
+          "line": 21,
+          "column": 51,
+          "position": 197
+        },
+        "endLoc": {
+          "line": 30,
+          "column": 6,
+          "position": 271
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ", () => {\n    const mockServiceBag = {\n      world,\n      eventBus,\n      logger: { info: jest.fn(), warn: jest.fn() },\n    };\n\n    plugin.registerWithServices(mockServiceBag as any);\n\n    const debugInfo",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemPluginECS.test.ts",
+        "start": 51,
+        "end": 60,
+        "startLoc": {
+          "line": 51,
+          "column": 35,
+          "position": 480
+        },
+        "endLoc": {
+          "line": 60,
+          "column": 10,
+          "position": 556
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemPluginECS.test.ts",
+        "start": 21,
+        "end": 30,
+        "startLoc": {
+          "line": 21,
+          "column": 51,
+          "position": 197
+        },
+        "endLoc": {
+          "line": 30,
+          "column": 8,
+          "position": 273
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "\n    const mockServiceBag = {\n      world,\n      eventBus,\n      logger: { info: jest.fn(), warn: jest.fn() },\n    };\n\n    plugin.registerWithServices(mockServiceBag as any);\n\n    // Should detect the entity",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemPluginECS.test.ts",
+        "start": 86,
+        "end": 95,
+        "startLoc": {
+          "line": 86,
+          "column": 19,
+          "position": 795
+        },
+        "endLoc": {
+          "line": 95,
+          "column": 28,
+          "position": 861
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemPluginECS.test.ts",
+        "start": 21,
+        "end": 30,
+        "startLoc": {
+          "line": 21,
+          "column": 2,
+          "position": 205
+        },
+        "endLoc": {
+          "line": 30,
+          "column": 6,
+          "position": 271
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": " extends System {\n  public lastOverlayCount = 0; // Exposed for tests\n  private previousActive = false;\n\n  constructor(\n    private world: World,\n    private eventBus: ApplicationEventBus\n  ) {\n    super();\n    // Self-subscribe so diagnostics snapshot lists this event even if no external listeners.",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/systems/RigidBodyDebugSystem.ts",
+        "start": 11,
+        "end": 20,
+        "startLoc": {
+          "line": 11,
+          "column": 21,
+          "position": 101
+        },
+        "endLoc": {
+          "line": 20,
+          "column": 90,
+          "position": 164
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/systems/CelestialDebugSystem.ts",
+        "start": 18,
+        "end": 27,
+        "startLoc": {
+          "line": 18,
+          "column": 21,
+          "position": 79
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 34,
+          "position": 142
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "\n  execute = (_entities: any[], _delta: number): void => {\n    const entities = this.world.getEntities();\n    if (!entities || entities.length === 0) {\n      this.handleDeactivation();\n      return;\n    }\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/systems/RigidBodyDebugSystem.ts",
+        "start": 24,
+        "end": 31,
+        "startLoc": {
+          "line": 24,
+          "column": 85,
+          "position": 196
+        },
+        "endLoc": {
+          "line": 31,
+          "column": 5,
+          "position": 275
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/systems/CelestialDebugSystem.ts",
+        "start": 35,
+        "end": 43,
+        "startLoc": {
+          "line": 35,
+          "column": 6,
+          "position": 179
+        },
+        "endLoc": {
+          "line": 43,
+          "column": 1,
+          "position": 258
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": " extends System {\n  private frameCounter = 0;\n  private readonly sampleEvery: number;\n  private pendingEnrich = false;\n  private subscribed = false;\n  private lastStepMs",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/systems/MetricsSamplerSystem.ts",
+        "start": 14,
+        "end": 19,
+        "startLoc": {
+          "line": 14,
+          "column": 21,
+          "position": 96
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 11,
+          "position": 147
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/systems/SolarSystemMetricsSystem.ts",
+        "start": 24,
+        "end": 29,
+        "startLoc": {
+          "line": 24,
+          "column": 25,
+          "position": 105
+        },
+        "endLoc": {
+          "line": 29,
+          "column": 12,
+          "position": 156
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "\n  execute = (_entities: any[], _delta: number): void => {\n    this.frameCounter++;\n    if (this.frameCounter >= this.sampleEvery) {\n      this.frameCounter = 0;\n      this.prepareEnrichment();\n    }\n  };\n\n  private",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/systems/MetricsSamplerSystem.ts",
+        "start": 30,
+        "end": 39,
+        "startLoc": {
+          "line": 30,
+          "column": 71,
+          "position": 226
+        },
+        "endLoc": {
+          "line": 39,
+          "column": 8,
+          "position": 305
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/systems/SolarSystemMetricsSystem.ts",
+        "start": 43,
+        "end": 54,
+        "startLoc": {
+          "line": 43,
+          "column": 6,
+          "position": 245
+        },
+        "endLoc": {
+          "line": 54,
+          "column": 6,
+          "position": 324
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 6,
       "fragment": " } from \"@core/runtimeEvents\";\nimport { System } from \"@core/System\";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"../components/PhysicsBody\";\n\nexport class",
       "tokens": 0,
@@ -5419,6 +5851,114 @@
     },
     {
       "format": "typescript",
+      "lines": 11,
+      "fragment": "export class Velocity {\n  constructor(\n    public linearX: number = 0,\n    public linearY: number = 0,\n    public linearZ: number = 0,\n    public angularX: number = 0,\n    public angularY: number = 0,\n    public angularZ: number = 0\n  ) {}\n}\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/components/Velocity.ts",
+        "start": 1,
+        "end": 11,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 11,
+          "column": 1,
+          "position": 96
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/components/Velocity.ts",
+        "start": 1,
+        "end": 11,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 11,
+          "column": 1,
+          "position": 96
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "export class Rotation {\n  constructor(\n    public x: number = 0,\n    public y: number = 0,\n    public z: number = 0,\n    public w: number = 1\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/components/Rotation.ts",
+        "start": 1,
+        "end": 7,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 7,
+          "column": 1,
+          "position": 62
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/components/Rotation.ts",
+        "start": 1,
+        "end": 6,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 6,
+          "column": 2,
+          "position": 62
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "export class Position {\n  constructor(\n    public x: number = 0,\n    public y: number = 0,\n    public z: number = 0\n  ) {}\n}\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/components/Position.ts",
+        "start": 1,
+        "end": 8,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 8,
+          "column": 1,
+          "position": 57
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/components/Position.ts",
+        "start": 1,
+        "end": 8,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 8,
+          "column": 1,
+          "position": 57
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 6,
       "fragment": "import { Entity } from \"@core/Entity\";\nimport { GraphicsManager } from \"@core/GraphicsManager\";\nimport { World as ECSWorld } from \"@core/World\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { RigidBodyRenderer",
       "tokens": 0,
@@ -5450,6 +5990,42 @@
           "line": 6,
           "column": 6,
           "position": 73
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "\n    this.__internalSetup({\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/index.ts",
+        "start": 49,
+        "end": 55,
+        "startLoc": {
+          "line": 49,
+          "column": 74,
+          "position": 578
+        },
+        "endLoc": {
+          "line": 55,
+          "column": 7,
+          "position": 630
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemPluginECS.ts",
+        "start": 52,
+        "end": 58,
+        "startLoc": {
+          "line": 52,
+          "column": 29,
+          "position": 444
+        },
+        "endLoc": {
+          "line": 58,
+          "column": 5,
+          "position": 496
         }
       }
     },
@@ -5532,17 +6108,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/UIManager.ts",
-        "start": 353,
-        "end": 358,
+        "start": 397,
+        "end": 402,
         "startLoc": {
-          "line": 353,
+          "line": 397,
           "column": 2,
-          "position": 3871
+          "position": 4110
         },
         "endLoc": {
-          "line": 358,
+          "line": 402,
           "column": 2,
-          "position": 3966
+          "position": 4205
         }
       },
       "secondFile": {
@@ -5568,32 +6144,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/UIManager.ts",
-        "start": 381,
-        "end": 388,
+        "start": 425,
+        "end": 432,
         "startLoc": {
-          "line": 381,
+          "line": 425,
           "column": 12,
-          "position": 4182
+          "position": 4421
         },
         "endLoc": {
-          "line": 388,
+          "line": 432,
           "column": 5,
-          "position": 4233
+          "position": 4472
         }
       },
       "secondFile": {
         "name": "src/core/UIManager.ts",
-        "start": 373,
-        "end": 380,
+        "start": 417,
+        "end": 424,
         "startLoc": {
-          "line": 373,
+          "line": 417,
           "column": 12,
-          "position": 4121
+          "position": 4360
         },
         "endLoc": {
-          "line": 380,
+          "line": 424,
           "column": 5,
-          "position": 4172
+          "position": 4411
         }
       }
     },

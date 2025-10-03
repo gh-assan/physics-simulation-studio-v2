@@ -89,6 +89,14 @@ export function setupStudioEventBridges(studio: Studio) {
           }
         }
 
+        // Update UI panels for active plugin
+        try {
+          studio.ui.updateActivePluginPanels(target);
+          logger.info?.(`PluginActivationBridge: updated control panels for '${pluginName}'`);
+        } catch (e) {
+          logger.warn?.("PluginActivationBridge: failed to update control panels", e);
+        }
+
         // Update scene builder registry for new active plugin
         try {
           const sceneBuilder = target?.getSceneBuilder?.();

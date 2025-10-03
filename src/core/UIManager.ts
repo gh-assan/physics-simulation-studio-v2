@@ -16,8 +16,8 @@ export class UIManager implements IUIManager {
   private controlPanelState: Record<string, Record<string, any>> = {};
   // Track providers already initialized to avoid duplicate folder creation (performance safeguard)
   private initializedProviderIds: Set<string> = new Set();
-  // Test hook: expose last parameter folder title for assertions
-  public __test_lastParameterFolderTitle: string | null = null;
+  // Track provider-created folders for clean removal during plugin switching
+  private providerFolders: any[] = [];
 
   private worldRef: World | null = null;
 
@@ -204,12 +204,56 @@ export class UIManager implements IUIManager {
     }
   }
 
+  /**
+   * Clear all provider-created control panel folders.
+   * Used when switching plugins to remove previous plugin's UI.
+   */
+  public clearProviderPanels(): void {
+    // Dispose of all provider-created folders
+    this.providerFolders.forEach((folder) => {
+      try {
+        if (folder && typeof folder.dispose === "function") {
+          folder.dispose();
+        }
+      } catch (_e) {
+        // Ignore disposal errors
+      }
+    });
+
+    // Clear tracking arrays and state
+    this.providerFolders = [];
+    this.initializedProviderIds.clear();
+    this.controlPanelState = {};
+  }
+
+  /**
+   * Update control panels to show only the active plugin's parameters.
+   * This is the main method called by PluginActivationBridge during plugin switching.
+   */
+  public updateActivePluginPanels(activePlugin: import("@interfaces/ISimulationPlugin").ISimulationPlugin): void {
+    // Clear existing provider panels
+    this.clearProviderPanels();
+
+    // Get the control panel provider from the active plugin
+    const provider = activePlugin?.getControlPanelProvider?.();
+    if (!provider) {
+      return; // No provider means no panels to show
+    }
+
+    // Set up panels for the active plugin only
+    this.setupControlPanels(provider);
+  }
+
   private addControlPanelGroup(provider: { updateParameter?: (groupId: string, paramId: string, value: any) => void } | { providerId?: string; getParameterGroups?: () => any }, g: any): void {
     const folderOptions: any = { title: g.title };
     if (g.collapsed !== undefined) {
       folderOptions.expanded = !g.collapsed;
     }
     const folder = this.pane.addFolder(folderOptions);
+
+    // Track provider-created folders for cleanup during plugin switching
+    this.providerFolders.push(folder);
+
     if (!this.controlPanelState[g.id]) this.controlPanelState[g.id] = {};
     g.schema.forEach((def: any) => this.addControlPanelParameter(provider, g.id, folder, def));
     (g.actions || []).forEach((a: any) => this.addControlPanelAction(g.id, folder, a));

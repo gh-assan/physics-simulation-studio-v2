@@ -8,22 +8,30 @@ import { Studio } from "@studio/Studio";
 // (Removed fragile tweakpane introspection helper.)
 
 describe("Studio Plugin Parameter Panel (Task23 UI Integration)", () => {
-  it("creates either legacy or provider-driven parameter panels", async () => {
+  it("creates provider-driven parameter panels dynamically on plugin activation", async () => {
     const studio = new Studio();
     await studio.start();
 
     const registry: PluginRegistry = (studio as any).pluginRegistry;
     expect(registry.getPlugins().length).toBeGreaterThan(0);
-    const hookTitle = (studio.ui as any).__test_lastParameterFolderTitle;
-    // When a control panel provider is present, legacy panel is skipped; accept null in that case.
-    if (hookTitle !== null) {
-      expect(hookTitle).toBe("Plugin Parameters");
-    } else {
-      // Provider path: ensure control panel state has at least one group (uses new API)
-      const cpState = (studio.ui as any).__test_getControlPanelState?.();
-      expect(cpState && Object.keys(cpState).length).toBeGreaterThan(0);
-    }
 
-    // Future: refine to assert Shape control detection when we expose bindings metadata.
+    // With the new dynamic system, panels are only created when a plugin is activated
+    // Check that plugins have control panel providers available
+    const rigidBodyPlugin = registry.getPlugins().find((p: any) => p.getName?.().includes("Rigid Body"));
+    expect(rigidBodyPlugin).toBeDefined();
+
+    const provider = rigidBodyPlugin?.getControlPanelProvider?.();
+    expect(provider).toBeDefined();
+    expect(provider?.getParameterGroups?.().length).toBeGreaterThan(0);
+
+    // Simulate plugin activation to trigger panel creation
+    studio.eventBus.publish("plugin-changed" as any, { pluginName: rigidBodyPlugin?.getName() });
+
+    // Allow async event processing
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    // Check that control panel state was created for the active plugin
+    const cpState = (studio.ui as any).__test_getControlPanelState?.();
+    expect(cpState && Object.keys(cpState).length).toBeGreaterThan(0);
   });
 });

@@ -330,6 +330,11 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     }
   }
 
+  /** Get control panel provider for UI parameter management. */
+  public getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider {
+    return this.buildControlPanelProvider();
+  }
+
   /** Get scene builder for solar system scenes (Task29 scene integration). */
   getSceneBuilder(): SolarSystemSceneBuilder | undefined {
     if (!this.sceneBuilder) {

@@ -1,8 +1,9 @@
 import { World } from "@core/World";
 import { SolarSystemPlugin } from "@plugins/solar-system";
+import { runSlow } from "@test/helpers/slowTest";
 
-describe("SolarSystemPlugin - Mutual Gravity Toggle (Phase 2)", () => {
-  it("toggles mutualGravity via control panel and reinitializes physics", () => {
+(runSlow ? describe : describe.skip)("SolarSystemPlugin - Mutual Gravity Toggle (Phase 2)", () => {
+  (runSlow ? it : it.skip)("toggles mutualGravity via control panel and reinitializes physics", () => {
     const world = new World();
     const plugin = new SolarSystemPlugin();
 

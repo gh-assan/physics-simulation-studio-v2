@@ -7,6 +7,7 @@ import { Position } from "@plugins/solar-system/components/Position";
 import { Velocity } from "@plugins/solar-system/components/Velocity";
 import { SolarSystemPhysicsAdapter } from "@plugins/solar-system/physics/SolarSystemPhysicsAdapter";
 import { SolarSystemCreationService } from "@plugins/solar-system/services/SolarSystemCreationService";
+import { runSlow } from "@test/helpers/slowTest";
 
 describe("Solar System Phase 2 Integration Tests", () => {
   let plugin: SolarSystemPlugin;
@@ -350,7 +351,7 @@ describe("Solar System Phase 2 Integration Tests", () => {
       expect(positionChanged).toBe(true);
     });
 
-    it("N-body gravitational physics preserved and accurate", () => {
+    (runSlow ? it : it.skip)("N-body gravitational physics preserved and accurate", () => {
       const entities = creationService.getInternalService().createBasicSolarSystem();
       for (const entity of entities) {
         world.addEntity(entity);

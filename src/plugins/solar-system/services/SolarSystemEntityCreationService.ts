@@ -5,6 +5,7 @@ import { OrbitalElements } from "@plugins/solar-system/components/OrbitalElement
 import { Position } from "@plugins/solar-system/components/Position";
 import { Rotation } from "@plugins/solar-system/components/Rotation";
 import { Velocity } from "@plugins/solar-system/components/Velocity";
+import { MASS_SUN, SOLAR_SYSTEM_BODIES } from "@plugins/solar-system/data/solarSystemData";
 
 /**
  * Configuration for creating a celestial body entity
@@ -51,6 +52,13 @@ export interface CelestialBodyConfig {
  * - Support batch entity creation for solar system initialization
  */
 export class SolarSystemEntityCreationService {
+  /** Normalize any angle (radians) to [0, 2π) */
+  private normalizeAngle(rad: number): number {
+    const twoPi = 2 * Math.PI;
+    let x = rad % twoPi;
+    if (x < 0) x += twoPi;
+    return x;
+  }
   /**
    * Create a single celestial body entity from configuration
    */
@@ -172,11 +180,53 @@ export class SolarSystemEntityCreationService {
    * Create an extended solar system with additional planets
    */
   createExtendedSolarSystem(): Entity[] {
-    const basicSystem = this.createBasicSolarSystem();
+    // Prefer dataset-driven creation when available
+    const configs: CelestialBodyConfig[] = SOLAR_SYSTEM_BODIES.map((b) => {
+      const cfg: CelestialBodyConfig = {
+        name: b.name,
+        mass: b.mass,
+        radius: b.radius,
+        bodyType: b.bodyType,
+        albedo: b.albedo,
+        temperature: b.temperature,
+        parent: b.parent,
+        // Initial heliocentric placement: if orbit provided, start at (a, 0, 0) with circular-speed tangent
+        // For elliptical/eccentric cases, this is a reasonable first approximation; precise phase is refined by engine.
+        position: { x: 0, y: 0, z: 0 },
+        velocity: { x: 0, y: 0, z: 0 },
+        affectedByGravity: b.bodyType !== "star" ? true : false,
+        exertsGravity: true,
+      };
 
-    // TODO: Add additional planets (Mercury, Venus, Jupiter, Saturn, etc.)
-    // For now, return the basic system
-    return basicSystem;
+      if (b.orbit) {
+        cfg.orbitalElements = {
+          semiMajorAxis: b.orbit.semiMajorAxis,
+          eccentricity: b.orbit.eccentricity,
+          inclination: this.normalizeAngle(b.orbit.inclination),
+          longitudeOfAscendingNode: this.normalizeAngle(b.orbit.longitudeOfAscendingNode),
+          argumentOfPeriapsis: this.normalizeAngle(b.orbit.argumentOfPeriapsis),
+          meanAnomaly: this.normalizeAngle(b.orbit.meanAnomalyAtEpoch),
+        };
+
+        // Basic initial condition: place at periapsis direction along +x if mean anomaly ~0, else still along +x
+        // Velocity magnitude for circular proxy; engine integrates full gravity thereafter
+        const G = 6.6743e-11;
+        const mCentral = MASS_SUN;
+        const a = b.orbit.semiMajorAxis;
+        const vCirc = Math.sqrt((G * mCentral) / a);
+        cfg.position = { x: a, y: 0, z: 0 };
+        cfg.velocity = { x: 0, y: vCirc, z: 0 };
+      }
+
+      if (b.bodyType === "star") {
+        cfg.position = { x: 0, y: 0, z: 0 };
+        cfg.velocity = { x: 0, y: 0, z: 0 };
+      }
+
+      return cfg;
+    });
+
+    return this.createCelestialBodyEntities(configs);
   }
 
   /**

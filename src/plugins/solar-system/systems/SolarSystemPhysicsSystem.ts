@@ -22,6 +22,7 @@ export class SolarSystemPhysicsSystem extends System {
   private initialized = false;
   private lastEntityCount = 0;
   private logger = getLogger();
+  private mutualGravity = true;
 
   constructor(
     private world: World,
@@ -78,6 +79,7 @@ export class SolarSystemPhysicsSystem extends System {
     if (!this.initialized || currentEntityCount !== this.lastEntityCount) {
       if (relevantEntities.length > 0) {
         try {
+          this.adapter = new SolarSystemPhysicsAdapter({ mutualGravity: this.mutualGravity });
           this.adapter.initializeFromEntities(relevantEntities);
           this.initialized = true;
           this.lastEntityCount = currentEntityCount;
@@ -139,5 +141,13 @@ export class SolarSystemPhysicsSystem extends System {
    */
   public isInitialized(): boolean {
     return this.initialized && this.adapter.isInitialized();
+  }
+
+  /** Update mutual gravity mode and force reinitialization */
+  public setMutualGravity(enabled: boolean): void {
+    this.mutualGravity = !!enabled;
+    this.initialized = false;
+    this.lastEntityCount = -1;
+    this.ensureAdapterInitialized();
   }
 }

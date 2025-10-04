@@ -193,12 +193,12 @@ describe("SolarSystemCreationService", () => {
       expect(velocity.linearZ).toBe(30);
     });
 
-    it("creates basic solar system when kind is solar-system", () => {
+    it("creates extended solar system when kind is solar-system", () => {
       const state = { shape: "solar-system" };
 
       service.createFromUIState(state, mockWorld);
 
-      expect(mockWorld.addEntity).toHaveBeenCalledTimes(3); // Sun, Earth, Mars
+      expect(mockWorld.addEntity).toHaveBeenCalledTimes(10); // Sun + 8 planets + Luna
 
       // Verify that entities have correct names
       const addedEntities = mockWorld.addEntity.mock.calls.map((call) => call[0] as Entity);
@@ -210,6 +210,13 @@ describe("SolarSystemCreationService", () => {
       expect(names).toContain("sun");
       expect(names).toContain("earth");
       expect(names).toContain("mars");
+      expect(names).toContain("mercury");
+      expect(names).toContain("venus");
+      expect(names).toContain("jupiter");
+      expect(names).toContain("saturn");
+      expect(names).toContain("uranus");
+      expect(names).toContain("neptune");
+      expect(names).toContain("luna");
     });
 
     it("uses fallback defaults for missing properties", () => {

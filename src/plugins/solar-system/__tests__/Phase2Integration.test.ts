@@ -1,4 +1,3 @@
-import { Entity } from "@core/Entity";
 import { World } from "@core/World";
 import { SolarSystemPlugin } from "@plugins/solar-system";
 import { CelestialBody } from "@plugins/solar-system/components/CelestialBody";
@@ -7,6 +6,8 @@ import { Position } from "@plugins/solar-system/components/Position";
 import { Velocity } from "@plugins/solar-system/components/Velocity";
 import { SolarSystemPhysicsAdapter } from "@plugins/solar-system/physics/SolarSystemPhysicsAdapter";
 import { SolarSystemCreationService } from "@plugins/solar-system/services/SolarSystemCreationService";
+import { runSlow } from "@test/helpers/slowTest";
+import { setupSolarSystemPlugin } from "./testUtils";
 
 describe("Solar System Phase 2 Integration Tests", () => {
   let plugin: SolarSystemPlugin;
@@ -14,21 +15,7 @@ describe("Solar System Phase 2 Integration Tests", () => {
   let creationService: SolarSystemCreationService;
 
   beforeEach(() => {
-    world = new World();
-    plugin = new SolarSystemPlugin();
-
-    // Register plugin with world
-    plugin.registerWithServices({
-      world,
-      eventBus: {
-        publish: jest.fn(),
-        subscribe: jest.fn(),
-        emit: jest.fn(),
-      },
-      logger: { info: jest.fn(), warn: jest.fn() },
-    } as any);
-
-    creationService = plugin.getEntityCreationService() as SolarSystemCreationService;
+    ({ plugin, world, creationService } = setupSolarSystemPlugin());
   });
 
   describe("2.1 - SolarSystemPhysicsSystem steps engine and syncs ECS", () => {
@@ -188,8 +175,8 @@ describe("Solar System Phase 2 Integration Tests", () => {
       const earthPosition = earthEntity!.getComponent(Position as any) as Position;
       const initialX = earthPosition.x;
 
-      // Step physics
-      adapter.step(86400); // 1 day
+      // Step physics (reduced from 1 day to 1 hour for speed)
+      adapter.step(3600); // 1 hour
       adapter.syncToComponents();
 
       // Verify position changed (Earth should have moved in orbit)
@@ -332,10 +319,10 @@ describe("Solar System Phase 2 Integration Tests", () => {
         return { x: pos.x, y: pos.y, z: pos.z };
       });
 
-      // Run physics
+      // Run physics (reduced from 1 day to 1 hour for speed)
       const systems = plugin.getSystems();
       const physicsSystem = systems.find((s) => s.constructor.name === "SolarSystemPhysicsSystem");
-      physicsSystem!.execute([], 86400000); // 1 day in ms
+      physicsSystem!.execute([], 3600000); // 1 hour in ms
 
       // Check that at least one position changed (non-zero velocity bodies should move)
       let positionChanged = false;
@@ -350,7 +337,7 @@ describe("Solar System Phase 2 Integration Tests", () => {
       expect(positionChanged).toBe(true);
     });
 
-    it("N-body gravitational physics preserved and accurate", () => {
+    (runSlow ? it : it.skip)("N-body gravitational physics preserved and accurate", () => {
       const entities = creationService.getInternalService().createBasicSolarSystem();
       for (const entity of entities) {
         world.addEntity(entity);

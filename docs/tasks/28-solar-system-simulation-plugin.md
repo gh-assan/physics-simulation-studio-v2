@@ -1,6 +1,6 @@
 # Task 28: Solar System Simulation Plugin
 
-> Status: In Progress (Phase 1 largely complete + early Phase 2 groundwork). This is the canonical spec for an independent, astronomy‑focused simulation plugin leveraging ECS systems, current interfaces, generated plugin index, and control panel providers — with no core modifications.
+> Status: In Progress — Phase 1 complete; Phase 2 groundwork landed (basic N‑body across Sun/Earth/Mars, adapter sync, metrics incl. per‑body period tracking, time‑scale controls). Next: full dataset + accuracy/perf validations.
 
 ## Overview
 
@@ -142,6 +142,8 @@ Working now:
 - Renderer registration path implemented and safe in headless
 - Entity creation service creates a basic solar system preset
 - Metrics and debug systems available for tests and diagnostics
+- Physics adapter exposes total energy, simulation time, and per‑body last measured orbital periods
+- Basic mutual gravity verified for 3‑body (Sun/Earth/Mars) scenario; ECS systems integration tests green
 
 Not yet implemented (planned in next phases):
 - Full planet/moon dataset coverage and accuracy thresholds
@@ -270,6 +272,21 @@ Each phase MUST follow: (a) write failing tests; (b) minimal implementation; (c)
 - [ ] Performance target maintained (see perf harness)
 - [ ] Energy conservation within acceptable bounds
 - [ ] Complex scenarios compute correctly
+
+Progress (Phase 2 to date):
+- Adapter/entity sync in place; physics system steps engine and updates ECS
+- Per‑body period detection/estimation available via metrics; no reference validation yet
+- Basic 3‑body mutual gravity scenario stable in tests; energy drift ~<1% over 1 simulated day (stricter year‑scale goal pending)
+- Time scaling honored end‑to‑end; control panel wiring for time scale active
+- Full dataset (planets + major moons) and perf harness not yet implemented
+
+Remaining work (headlines):
+- Data: add `solarSystemData.ts` with complete planets + major moons (masses, radii, orbital elements)
+- Accuracy: implement and automate period validation (±0.01%) against reference values
+- Stability: add long‑run energy drift test (<0.001% over 1 simulated year)
+- Performance: implement adaptive timestep and perf harness to assert 60 FPS budget
+- Hierarchy: support planet–moon systems and validate stability (Sun–Earth–Moon)
+- UI: expose integrator/physics toggles and scenario presets (inner/outer planets)
 
 ### Phase 3: Visual Enhancement & Realism (Planned)
 

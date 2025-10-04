@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-10-04T21:32:50.604Z",
+    "detectionDate": "2025-10-04T22:50:29.409Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -25,6 +25,42 @@
             "duplicatedTokens": 0,
             "percentage": 0,
             "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/__tests__/rendering/TextureManager.test.ts": {
+            "lines": 132,
+            "tokens": 1151,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/__tests__/rendering/MaterialManager.test.ts": {
+            "lines": 197,
+            "tokens": 1838,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/__tests__/rendering/EnhancedSolarSystemRenderer.test.ts": {
+            "lines": 115,
+            "tokens": 1013,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 174,
+            "percentage": 15.65,
+            "percentageTokens": 17.18,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -616,6 +652,30 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/solar-system/rendering/TextureManager.ts": {
+            "lines": 110,
+            "tokens": 637,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/solar-system/rendering/MaterialManager.ts": {
+            "lines": 208,
+            "tokens": 1301,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/solar-system/physics/types.ts": {
             "lines": 11,
             "tokens": 68,
@@ -953,14 +1013,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts": {
-            "lines": 284,
-            "tokens": 2263,
+            "lines": 443,
+            "tokens": 3312,
             "sources": 1,
-            "clones": 6,
-            "duplicatedLines": 48,
-            "duplicatedTokens": 408,
-            "percentage": 16.9,
-            "percentageTokens": 18.03,
+            "clones": 8,
+            "duplicatedLines": 66,
+            "duplicatedTokens": 566,
+            "percentage": 14.9,
+            "percentageTokens": 17.09,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1409,14 +1469,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/SolarSystemRenderer.ts": {
-            "lines": 110,
-            "tokens": 1113,
+            "lines": 120,
+            "tokens": 1261,
             "sources": 1,
             "clones": 3,
-            "duplicatedLines": 30,
-            "duplicatedTokens": 310,
-            "percentage": 27.27,
-            "percentageTokens": 27.85,
+            "duplicatedLines": 22,
+            "duplicatedTokens": 258,
+            "percentage": 18.33,
+            "percentageTokens": 20.46,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1497,10 +1557,10 @@
             "tokens": 1838,
             "sources": 1,
             "clones": 4,
-            "duplicatedLines": 35,
-            "duplicatedTokens": 368,
-            "percentage": 25.36,
-            "percentageTokens": 20.02,
+            "duplicatedLines": 27,
+            "duplicatedTokens": 316,
+            "percentage": 19.57,
+            "percentageTokens": 17.19,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2190,14 +2250,14 @@
           }
         },
         "total": {
-          "lines": 18860,
-          "tokens": 183560,
-          "sources": 182,
-          "clones": 177,
-          "duplicatedLines": 1368,
-          "duplicatedTokens": 14421,
-          "percentage": 7.25,
-          "percentageTokens": 7.86,
+          "lines": 19791,
+          "tokens": 190697,
+          "sources": 187,
+          "clones": 179,
+          "duplicatedLines": 1378,
+          "duplicatedTokens": 14535,
+          "percentage": 6.96,
+          "percentageTokens": 7.62,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2284,19 +2344,55 @@
       }
     },
     "total": {
-      "lines": 19327,
-      "tokens": 188406,
-      "sources": 186,
-      "clones": 177,
-      "duplicatedLines": 1368,
-      "duplicatedTokens": 14421,
-      "percentage": 7.08,
-      "percentageTokens": 7.65,
+      "lines": 20258,
+      "tokens": 195543,
+      "sources": 191,
+      "clones": 179,
+      "duplicatedLines": 1378,
+      "duplicatedTokens": 14535,
+      "percentage": 6.8,
+      "percentageTokens": 7.43,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
   },
   "duplicates": [
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ");\n      const position = new Position(0, 0, 0);\n      const rotation = new Rotation(0, 0, 0, 1);\n\n      entity.addComponent(celestialBody);\n      entity.addComponent(position);\n      entity.addComponent(rotation);\n      world.addEntity(entity);\n\n      // Mock getMesh to return null (simulating missing mesh)",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/rendering/EnhancedSolarSystemRenderer.test.ts",
+        "start": 90,
+        "end": 99,
+        "startLoc": {
+          "line": 90,
+          "column": 9,
+          "position": 806
+        },
+        "endLoc": {
+          "line": 99,
+          "column": 57,
+          "position": 893
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/rendering/EnhancedSolarSystemRenderer.test.ts",
+        "start": 63,
+        "end": 72,
+        "startLoc": {
+          "line": 63,
+          "column": 7,
+          "position": 552
+        },
+        "endLoc": {
+          "line": 72,
+          "column": 6,
+          "position": 639
+        }
+      }
+    },
     {
       "format": "typescript",
       "lines": 8,
@@ -7740,32 +7836,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 90,
-        "end": 98,
+        "start": 111,
+        "end": 119,
         "startLoc": {
-          "line": 90,
+          "line": 111,
           "column": 65,
-          "position": 715
+          "position": 730
         },
         "endLoc": {
-          "line": 98,
+          "line": 119,
           "column": 49,
-          "position": 783
+          "position": 798
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 71,
-        "end": 79,
+        "start": 92,
+        "end": 100,
         "startLoc": {
-          "line": 71,
+          "line": 92,
           "column": 67,
-          "position": 550
+          "position": 565
         },
         "endLoc": {
-          "line": 79,
+          "line": 100,
           "column": 71,
-          "position": 618
+          "position": 633
         }
       }
     },
@@ -7776,68 +7872,104 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 109,
-        "end": 117,
+        "start": 130,
+        "end": 138,
         "startLoc": {
-          "line": 109,
+          "line": 130,
           "column": 65,
-          "position": 878
+          "position": 893
         },
         "endLoc": {
-          "line": 117,
+          "line": 138,
           "column": 49,
-          "position": 946
+          "position": 961
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 71,
-        "end": 79,
+        "start": 92,
+        "end": 100,
         "startLoc": {
-          "line": 71,
+          "line": 92,
           "column": 67,
-          "position": 550
+          "position": 565
         },
         "endLoc": {
-          "line": 79,
+          "line": 100,
           "column": 71,
-          "position": 618
+          "position": 633
         }
       }
     },
     {
       "format": "typescript",
       "lines": 9,
-      "fragment": ", async () => {\n      creationService.createFromUIState({ kind: \"solar-system\" }, world);\n      physicsAdapter.setMutualGravity(true);\n\n      // Reinitialize physics adapter with newly created entities\n      const entities = world.getEntities();\n      physicsAdapter.initializeFromEntities(entities);\n\n      // Mars period ~687 days, run for 2 full orbits",
+      "fragment": ", async () => {\n      creationService.createFromUIState({ kind: \"solar-system\" }, world);\n      physicsAdapter.setMutualGravity(true);\n\n      // Reinitialize physics adapter with newly created entities\n      const entities = world.getEntities();\n      physicsAdapter.initializeFromEntities(entities);\n\n      // Mars period ~687 days, run for 1.6 orbits (reduced for speed)",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 128,
-        "end": 136,
+        "start": 149,
+        "end": 157,
         "startLoc": {
-          "line": 128,
-          "column": 64,
-          "position": 1041
+          "line": 149,
+          "column": 63,
+          "position": 1056
         },
         "endLoc": {
-          "line": 136,
-          "column": 48,
-          "position": 1109
+          "line": 157,
+          "column": 65,
+          "position": 1124
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 71,
-        "end": 79,
+        "start": 92,
+        "end": 100,
         "startLoc": {
-          "line": 71,
+          "line": 92,
           "column": 67,
-          "position": 550
+          "position": 565
         },
         "endLoc": {
-          "line": 79,
+          "line": 100,
           "column": 71,
-          "position": 618
+          "position": 633
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ", () => {\n  let world: World;\n  let creationService: SolarSystemCreationService;\n  let physicsAdapter: SolarSystemPhysicsAdapter;\n\n  beforeEach(() => {\n    const setup = setupSolarSystemPlugin();\n    world = setup.world;\n    creationService = setup.creationService;\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
+        "start": 383,
+        "end": 392,
+        "startLoc": {
+          "line": 383,
+          "column": 32,
+          "position": 2708
+        },
+        "endLoc": {
+          "line": 392,
+          "column": 5,
+          "position": 2787
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
+        "start": 73,
+        "end": 83,
+        "startLoc": {
+          "line": 73,
+          "column": 37,
+          "position": 436
+        },
+        "endLoc": {
+          "line": 83,
+          "column": 1,
+          "position": 515
         }
       }
     },
@@ -8311,37 +8443,37 @@
     },
     {
       "format": "typescript",
-      "lines": 14,
-      "fragment": "\n  public __test_getColor = (id: string): string | undefined => this.colors.get(id);\n\n  constructor(\n    private graphicsManager: GraphicsManager,\n    private world: ECSWorld\n  ) {\n    // constructor intentionally empty; dependencies injected for rendering operations\n  }\n\n  update(scene: THREE.Scene, deltaTime: number): void {\n    const entities = this.world.getEntities();\n\n    // Fallback: ensure any entities missing meshes are created (addresses studio tests that",
+      "lines": 8,
+      "fragment": "\n  public __test_getColor = (id: string): string | undefined => this.colors.get(id);\n\n  constructor(\n    private graphicsManager: GraphicsManager,\n    private world: ECSWorld\n  ) {\n    // constructor intentionally empty; dependencies injected for rendering operations",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
         "start": 16,
-        "end": 29,
+        "end": 23,
         "startLoc": {
           "line": 16,
           "column": 70,
           "position": 206
         },
         "endLoc": {
-          "line": 29,
-          "column": 89,
-          "position": 314
+          "line": 23,
+          "column": 83,
+          "position": 268
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
-        "start": 19,
-        "end": 32,
+        "start": 22,
+        "end": 29,
         "startLoc": {
-          "line": 19,
+          "line": 22,
           "column": 50,
-          "position": 234
+          "position": 278
         },
         "endLoc": {
-          "line": 32,
-          "column": 85,
-          "position": 342
+          "line": 29,
+          "column": 5,
+          "position": 340
         }
       }
     },
@@ -8367,53 +8499,53 @@
       },
       "secondFile": {
         "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
-        "start": 63,
-        "end": 68,
+        "start": 72,
+        "end": 77,
         "startLoc": {
-          "line": 63,
+          "line": 72,
           "column": 52,
-          "position": 724
+          "position": 852
         },
         "endLoc": {
-          "line": 68,
+          "line": 77,
           "column": 5,
-          "position": 827
+          "position": 955
         }
       }
     },
     {
       "format": "typescript",
-      "lines": 13,
-      "fragment": "\n    }\n  }\n\n  clear(): void {\n    const entities = this.world.getEntities();\n    for (const entity of entities) {\n      if (this.created.has(entity.id)) {\n        this.graphicsManager.removeMesh(entity.id);\n        this.created.delete(entity.id);\n      }\n    }\n  ",
+      "lines": 11,
+      "fragment": "\n    }\n  }\n\n  clear(): void {\n    const entities = this.world.getEntities();\n    for (const entity of entities) {\n      if (this.created.has(entity.id)) {\n        this.graphicsManager.removeMesh(entity.id);\n        this.created.delete(entity.id);\n      ",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
         "start": 120,
-        "end": 132,
+        "end": 130,
         "startLoc": {
           "line": 120,
           "column": 2,
           "position": 1710
         },
         "endLoc": {
-          "line": 132,
-          "column": 3,
-          "position": 1809
+          "line": 130,
+          "column": 7,
+          "position": 1803
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
-        "start": 91,
-        "end": 103,
+        "start": 100,
+        "end": 110,
         "startLoc": {
-          "line": 91,
+          "line": 100,
           "column": 17,
-          "position": 975
+          "position": 1103
         },
         "endLoc": {
-          "line": 103,
-          "column": 5,
-          "position": 1074
+          "line": 110,
+          "column": 9,
+          "position": 1196
         }
       }
     },

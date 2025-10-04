@@ -5,11 +5,14 @@ import * as THREE from "three";
 import { CelestialBody } from "./components/CelestialBody";
 import { Position } from "./components/Position";
 import { Rotation } from "./components/Rotation";
+import { MaterialManager } from "./rendering/MaterialManager";
 
 export class SolarSystemRenderer implements IRenderer {
   private created: Set<string> = new Set();
+  private enhanced: Set<string> = new Set(); // Track enhanced meshes to avoid re-enhancement
   private warned: Set<string> = new Set(); // avoid spamming logs
   private colors: Map<string, string> = new Map(); // celestial body type-based coloring cache
+  private materialManager: MaterialManager;
 
   // Astronomical unit scaling constants (preserve from original implementation)
   private static readonly AU_METERS = 1.495978707e11;
@@ -23,7 +26,7 @@ export class SolarSystemRenderer implements IRenderer {
     private graphicsManager: GraphicsManager,
     private world: ECSWorld
   ) {
-    // constructor intentionally empty; dependencies injected for rendering operations
+    this.materialManager = new MaterialManager();
   }
 
   update(scene: THREE.Scene, deltaTime: number): void {
@@ -57,6 +60,12 @@ export class SolarSystemRenderer implements IRenderer {
       } else {
         // Update existing mesh position
         this.graphicsManager.updateMesh(entity.id, scenePosition, { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w });
+      }
+
+      // Phase 3A Enhancement: Apply advanced materials to mesh after creation
+      if (this.created.has(entity.id) && !this.enhanced.has(entity.id)) {
+        this.materialManager.enhanceMesh(entity.id, celestialBody, this.graphicsManager);
+        this.enhanced.add(entity.id);
       }
     }
 
@@ -98,6 +107,7 @@ export class SolarSystemRenderer implements IRenderer {
       if (this.created.has(entity.id)) {
         this.graphicsManager.removeMesh(entity.id);
         this.created.delete(entity.id);
+        this.enhanced.delete(entity.id);
       }
     }
     this.colors.clear();
@@ -105,6 +115,6 @@ export class SolarSystemRenderer implements IRenderer {
 
   dispose(): void {
     this.clear();
-    // Any other cleanup if necessary
+    this.materialManager.dispose();
   }
 }

@@ -7,6 +7,7 @@ import { Velocity } from "@plugins/solar-system/components/Velocity";
 import { SolarSystemPhysicsAdapter } from "@plugins/solar-system/physics/SolarSystemPhysicsAdapter";
 import { SolarSystemCreationService } from "@plugins/solar-system/services/SolarSystemCreationService";
 import { runSlow } from "@test/helpers/slowTest";
+import { setupSolarSystemPlugin } from "./testUtils";
 
 describe("Solar System Phase 2 Integration Tests", () => {
   let plugin: SolarSystemPlugin;
@@ -14,21 +15,7 @@ describe("Solar System Phase 2 Integration Tests", () => {
   let creationService: SolarSystemCreationService;
 
   beforeEach(() => {
-    world = new World();
-    plugin = new SolarSystemPlugin();
-
-    // Register plugin with world
-    plugin.registerWithServices({
-      world,
-      eventBus: {
-        publish: jest.fn(),
-        subscribe: jest.fn(),
-        emit: jest.fn(),
-      },
-      logger: { info: jest.fn(), warn: jest.fn() },
-    } as any);
-
-    creationService = plugin.getEntityCreationService() as SolarSystemCreationService;
+    ({ plugin, world, creationService } = setupSolarSystemPlugin());
   });
 
   describe("2.1 - SolarSystemPhysicsSystem steps engine and syncs ECS", () => {

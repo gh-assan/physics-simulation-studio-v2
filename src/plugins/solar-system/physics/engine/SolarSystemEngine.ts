@@ -162,8 +162,8 @@ export class SolarSystemEngine {
         let delta = angle - record.prevAngle;
         if (delta > Math.PI) delta -= 2 * Math.PI;
         else if (delta < -Math.PI) delta += 2 * Math.PI;
-        record.accAngle += Math.abs(delta);
-        if (record.accAngle >= 2 * Math.PI) {
+        record.accAngle += delta; // Remove Math.abs - track signed angular motion
+        if (Math.abs(record.accAngle) >= 2 * Math.PI) {
           const period = this.simTime - record.baseTime;
           record.lastPeriod = period;
           record.baseTime = this.simTime;

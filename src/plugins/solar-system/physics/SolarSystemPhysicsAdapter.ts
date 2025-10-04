@@ -213,4 +213,38 @@ export class SolarSystemPhysicsAdapter {
       this.engine = null;
     }
   }
+
+  /**
+   * Get direct access to the underlying physics engine
+   * Use with caution - prefer adapter methods when possible
+   */
+  getEngine(): SolarSystemEngine | null {
+    return this.engine;
+  }
+
+  /**
+   * Enable or disable mutual gravity interactions
+   * Note: This requires engine reinitialization - expensive operation
+   */
+  setMutualGravity(enabled: boolean): void {
+    if (!enabled !== !this.options?.mutualGravity) {
+      // Update options and reinitialize engine
+      this.options = { ...this.options, mutualGravity: enabled };
+
+      // Reinitialize with current entities if engine exists
+      if (this.engine) {
+        const currentEntities = Array.from(this.bodyIndexToEntity.values());
+        if (currentEntities.length > 0) {
+          this.initializeFromEntities(currentEntities);
+        }
+      }
+    }
+  }
+
+  /**
+   * Check if mutual gravity is currently enabled
+   */
+  isMutualGravityEnabled(): boolean {
+    return this.options?.mutualGravity ?? true;
+  }
 }

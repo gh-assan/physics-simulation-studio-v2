@@ -134,22 +134,29 @@ F = G * (m1 * m2) / r²
 - Time scale manipulation
 - Scenario selection and management
 
-## Feature status snapshot (2025‑10‑04)
+## Feature status snapshot (2025‑10‑04 - Updated after full planet fix)
 
-Working now:
+✅ **Working now:**
 - ECS-based solar system physics using Velocity Verlet
-- Control panel provider exposes Time Scale and Create Solar System action
+- Control panel provider exposes Time Scale, Mutual Gravity toggle, and Create Solar System action
 - Renderer registration path implemented and safe in headless
-- Entity creation service creates a basic solar system preset
+- **Entity creation service creates complete solar system (10 bodies: Sun + 8 planets + Luna)**
+- **Scenario differentiation working (inner-planets vs full-basic presets)**
 - Metrics and debug systems available for tests and diagnostics
 - Physics adapter exposes total energy, simulation time, and per‑body last measured orbital periods
-- Basic mutual gravity verified for 3‑body (Sun/Earth/Mars) scenario; ECS systems integration tests green
+- N-body mutual gravity verified for 3‑body + expandable to full system; ECS systems integration tests green
+- Complete astronomical dataset (`solarSystemData.ts`) with all planets, masses, orbital elements
 
-Not yet implemented (planned in next phases):
-- Full planet/moon dataset coverage and accuracy thresholds
+🔄 **In Progress/Next Phase 2 Priorities:**
+- **Automated orbital period validation against reference astronomical data (±0.01% accuracy requirement)**
+- **Long-term energy conservation testing (<0.001% drift over 1 simulated year)**
+- **Performance optimization and 60 FPS harness**
+- Hierarchical planet-moon systems (Sun-Earth-Moon barycentric)
+
+⏭️ **Deferred to Later Phases:**
 - Advanced visualization (textures, lighting, trails)
-- Adaptive timestep and performance optimizations
-- Expanded UI (scenario management, parameter groups)
+- Adaptive timestep and computational optimizations (Barnes-Hut)
+- Expanded UI (live metrics panel, body management)
 
 ## Implementation Phases
 
@@ -273,24 +280,44 @@ Each phase MUST follow: (a) write failing tests; (b) minimal implementation; (c)
 - [x] Energy conservation within acceptable bounds (basic validation complete)
 - [x] Complex scenarios compute correctly (3-body mutual gravity validated)
 
-Progress (Phase 2 to date):
-- ✅ **Complete Solar System Data**: `solarSystemData.ts` implemented with all 8 planets + Sun + Luna (stub), masses, radii, orbital elements
+Progress (Phase 2 to date - Updated 2025-10-04):
+- ✅ **Complete Solar System Data**: `solarSystemData.ts` implemented with all 8 planets + Sun + Luna, masses, radii, orbital elements
 - ✅ **Enhanced Gravitational System**: N-body gravitational interactions via mutual gravity toggle, Velocity Verlet integrator 
 - ✅ **ECS Integration**: Adapter/entity sync in place; physics system steps engine and updates ECS
 - ✅ **Per-body Metrics**: Per‑body period detection/estimation available via metrics system
-- ✅ **Mutual Gravity**: Basic 3‑body mutual gravity scenario stable in tests; energy drift ~<1% over 1 simulated day 
+- ✅ **Mutual Gravity**: N‑body mutual gravity working across full system; energy drift ~<1% over 1 simulated day 
 - ✅ **Time Scaling**: Time scaling honored end‑to‑end; control panel wiring for time scale active
 - ✅ **UI Controls**: Control panel exposes mutual gravity toggle, time scale, and scenario presets (inner-planets, full-basic)
-- ✅ **Test Coverage**: 16 test suites passing (108 tests), including Phase 2 integration tests and energy conservation
+- ✅ **Full Planet Creation**: "Create Solar System" button now creates all 10 bodies (Sun + 8 planets + Luna)
+- ✅ **Scenario Differentiation**: inner-planets (3 bodies) vs full-basic (10 bodies) scenarios working correctly
+- ✅ **Test Coverage**: 17 test suites passing (114 tests), including comprehensive full system creation tests
 - ⚠️ **Energy Conservation**: Basic energy conservation validated (<1% drift over 1 day), stricter year-scale goal pending
 
-Remaining work (headlines):
-- ❌ **Accuracy Validation**: Implement automated period validation (±0.01%) against reference astronomical data
-- ❌ **Long-term Stability**: Add long‑run energy drift test (<0.001% over 1 simulated year)  
-- ❌ **Performance Optimization**: Implement adaptive timestep and perf harness to assert 60 FPS budget
-- ❌ **Hierarchical Systems**: Support planet–moon systems and validate stability (Sun–Earth–Moon barycentric)
-- ❌ **Computational Optimization**: Spatial trees, force approximation for large N-body systems
-- ⚠️ **Scenario Implementation**: Scenario presets exist in UI but currently reuse basic system (need distinct inner/outer planet datasets)
+## Phase 2 Critical Remaining Work (High Priority):
+
+**🎯 Next 3 High-Impact Items:**
+
+1. **❌ Orbital Period Accuracy Validation** ⚠️ **CRITICAL BLOCKER**
+   - **Goal**: Validate all planetary periods within ±0.01% of astronomical reference data
+   - **Current Status**: Period detection exists but no reference data validation
+   - **Effort**: 3-4 days
+   - **Blocker Impact**: This is the main Phase 2 acceptance criteria preventing completion
+
+2. **❌ Long-term Energy Conservation** ⚠️ **CRITICAL BLOCKER**  
+   - **Goal**: Energy drift <0.001% over 1 simulated year
+   - **Current Status**: Only short-term (1 day) validation exists
+   - **Effort**: 2-3 days
+   - **Blocker Impact**: Required for Phase 2 stability validation
+
+3. **❌ Performance Harness & 60 FPS Validation** ⚠️ **MEDIUM PRIORITY**
+   - **Goal**: 60 FPS with full system on baseline hardware
+   - **Current Status**: No performance test harness
+   - **Effort**: 4-5 days
+   - **Note**: Can be deferred to Phase 2.1 if needed
+
+**🔄 Secondary Items (can be tackled in parallel):**
+- **❌ Hierarchical Systems**: Sun–Earth–Moon barycentric calculations (3-4 days)
+- **❌ Computational Optimization**: Spatial trees, adaptive timestep (5-6 days)
 
 ### Phase 3: Visual Enhancement & Realism (Planned)
 

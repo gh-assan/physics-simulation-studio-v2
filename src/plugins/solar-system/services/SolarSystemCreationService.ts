@@ -54,8 +54,8 @@ export class SolarSystemCreationService implements IEntityCreationService {
 
     try {
       if (kind === "solar-system") {
-        // Create entire solar system
-        const entities = this.internalService.createBasicSolarSystem();
+        // Create entire solar system with all planets
+        const entities = this.internalService.createExtendedSolarSystem();
         for (const entity of entities) {
           world.addEntity(entity);
         }

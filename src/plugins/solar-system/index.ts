@@ -268,11 +268,22 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   private applyScenario(preset: string): void {
     if (!this.entityCreationService || !this.worldRef) return;
     try {
-      // For now reuse basic solar system; later extend with richer datasets per preset
-      const entities = (this.entityCreationService as any).internalService.createBasicSolarSystem();
+      let entities: any[];
+
+      if (preset === "inner-planets") {
+        // Create basic system (Sun, Earth, Mars) for inner planets
+        entities = (this.entityCreationService as any).internalService.createBasicSolarSystem();
+      } else if (preset === "full-basic") {
+        // Create extended system with all planets
+        entities = (this.entityCreationService as any).internalService.createExtendedSolarSystem();
+      } else {
+        // Default to full system for unknown presets
+        entities = (this.entityCreationService as any).internalService.createExtendedSolarSystem();
+      }
+
       for (const e of entities) this.worldRef.addEntity(e);
       this.physicsSystem?.reinitializeAdapter();
-      this.logger.info?.(`SolarSystemPlugin: Scenario applied (${preset})`);
+      this.logger.info?.(`SolarSystemPlugin: Scenario applied (${preset}) with ${entities.length} bodies`);
     } catch (e) {
       this.logger.warn?.("SolarSystemPlugin: applyScenario failed", e);
     }

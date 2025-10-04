@@ -1,4 +1,3 @@
-import { Entity } from "@core/Entity";
 import { World } from "@core/World";
 import { SolarSystemPlugin } from "@plugins/solar-system";
 import { CelestialBody } from "@plugins/solar-system/components/CelestialBody";

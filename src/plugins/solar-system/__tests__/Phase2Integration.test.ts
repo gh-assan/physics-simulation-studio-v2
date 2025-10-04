@@ -189,8 +189,8 @@ describe("Solar System Phase 2 Integration Tests", () => {
       const earthPosition = earthEntity!.getComponent(Position as any) as Position;
       const initialX = earthPosition.x;
 
-      // Step physics
-      adapter.step(86400); // 1 day
+      // Step physics (reduced from 1 day to 1 hour for speed)
+      adapter.step(3600); // 1 hour
       adapter.syncToComponents();
 
       // Verify position changed (Earth should have moved in orbit)
@@ -333,10 +333,10 @@ describe("Solar System Phase 2 Integration Tests", () => {
         return { x: pos.x, y: pos.y, z: pos.z };
       });
 
-      // Run physics
+      // Run physics (reduced from 1 day to 1 hour for speed)
       const systems = plugin.getSystems();
       const physicsSystem = systems.find((s) => s.constructor.name === "SolarSystemPhysicsSystem");
-      physicsSystem!.execute([], 86400000); // 1 day in ms
+      physicsSystem!.execute([], 3600000); // 1 hour in ms
 
       // Check that at least one position changed (non-zero velocity bodies should move)
       let positionChanged = false;

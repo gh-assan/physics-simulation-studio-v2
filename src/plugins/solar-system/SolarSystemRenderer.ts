@@ -5,14 +5,17 @@ import * as THREE from "three";
 import { CelestialBody } from "./components/CelestialBody";
 import { Position } from "./components/Position";
 import { Rotation } from "./components/Rotation";
+import { LightingManager } from "./rendering/LightingManager";
 import { MaterialManager } from "./rendering/MaterialManager";
 
 export class SolarSystemRenderer implements IRenderer {
   private created: Set<string> = new Set();
   private enhanced: Set<string> = new Set(); // Track enhanced meshes to avoid re-enhancement
+  private lightingInitialized: Set<string> = new Set(); // Track lighting setup to avoid re-initialization
   private warned: Set<string> = new Set(); // avoid spamming logs
   private colors: Map<string, string> = new Map(); // celestial body type-based coloring cache
   private materialManager: MaterialManager;
+  private lightingManager: LightingManager;
 
   // Astronomical unit scaling constants (preserve from original implementation)
   private static readonly AU_METERS = 1.495978707e11;
@@ -27,6 +30,7 @@ export class SolarSystemRenderer implements IRenderer {
     private world: ECSWorld
   ) {
     this.materialManager = new MaterialManager();
+    this.lightingManager = new LightingManager();
   }
 
   update(scene: THREE.Scene, deltaTime: number): void {
@@ -67,6 +71,12 @@ export class SolarSystemRenderer implements IRenderer {
         this.materialManager.enhanceMesh(entity.id, celestialBody, this.graphicsManager);
         this.enhanced.add(entity.id);
       }
+
+      // Phase 3B Enhancement: Apply dynamic lighting for stellar bodies
+      if (this.created.has(entity.id) && celestialBody.bodyType === "star") {
+        this.lightingManager.enhanceSceneLighting(entity.id, celestialBody, scenePosition, this.graphicsManager);
+        this.lightingInitialized.add(entity.id);
+      }
     }
 
     // Test mode invariant: ensure no dangling mesh IDs
@@ -106,8 +116,16 @@ export class SolarSystemRenderer implements IRenderer {
     for (const entity of entities) {
       if (this.created.has(entity.id)) {
         this.graphicsManager.removeMesh(entity.id);
+
+        // Remove lighting if it was a stellar body
+        const lightId = `${entity.id}-light`;
+        if (this.lightingInitialized.has(entity.id) && (this.graphicsManager as any).removeLight) {
+          (this.graphicsManager as any).removeLight(lightId);
+        }
+
         this.created.delete(entity.id);
         this.enhanced.delete(entity.id);
+        this.lightingInitialized.delete(entity.id);
       }
     }
     this.colors.clear();
@@ -116,5 +134,6 @@ export class SolarSystemRenderer implements IRenderer {
   dispose(): void {
     this.clear();
     this.materialManager.dispose();
+    this.lightingManager.dispose();
   }
 }

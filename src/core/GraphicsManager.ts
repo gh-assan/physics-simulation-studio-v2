@@ -241,9 +241,9 @@ export class GraphicsManager implements IGraphicsManager {
     for (let i = 0; i < id.length; i++) {
       hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
     }
-    const existingCount = this.meshes.size;
+    // Deterministic color purely from id hash to ensure stability across creation orders
     const baseIndex = hash % palette.length;
-    const color = palette[(baseIndex + existingCount) % palette.length];
+    const color = palette[baseIndex];
     const material = new THREE.MeshLambertMaterial({ color });
     // Explicit flag for tests in environments where Three's prototype flag may differ
     (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;

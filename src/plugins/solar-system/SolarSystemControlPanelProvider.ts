@@ -10,10 +10,11 @@ export function createSolarSystemControlPanelProvider(
 ): IControlPanelProvider {
   const provider: IControlPanelProvider = {
     providerId: "solar-system-provider",
-    getParameterGroups: () => [buildTimeGroup(getTimeScale()), buildPhysicsSettingsGroup(), buildActivationGroup(createSolarSystem), buildScenariosGroup(applyScenario)],
+    getParameterGroups: () => [buildTimeGroup(getTimeScale()), buildPhysicsSettingsGroup(), buildRenderingGroup(), buildActivationGroup(createSolarSystem), buildScenariosGroup(applyScenario)],
     getCurrentParameters: () => ({
       time: { timeScale: getTimeScale() },
       physicsSettings: { mutualGravity: true },
+      rendering: { dynamicLighting: true },
     }),
     updateParameter: (groupId: string, parameterId: string, value: unknown) => updateParameter(groupId, parameterId, value),
   } as any;
@@ -25,6 +26,15 @@ function buildTimeGroup(currentTimeScale: number): any {
     id: "time",
     title: "Time Controls",
     schema: [{ id: "timeScale", label: "Time Scale", type: "number", defaultValue: currentTimeScale, min: 0.001, max: 1_000_000, step: 1 }],
+    actions: [],
+  };
+}
+
+function buildRenderingGroup(): any {
+  return {
+    id: "rendering",
+    title: "Rendering",
+    schema: [{ id: "dynamicLighting", label: "Dynamic Lighting (Sun-follow)", type: "boolean", defaultValue: true, description: "Move scene's first directional light to follow the Sun" }],
     actions: [],
   };
 }

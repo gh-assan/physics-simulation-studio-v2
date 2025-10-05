@@ -33,6 +33,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   private creationService: IEntityCreationService | null = null;
   private eventBusRef: { publish?: (e: string, p: any) => void } | undefined;
   private logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void } = {};
+  private __orchestratorRef: { registerRenderer?: (r: any) => void; unregisterRenderer?: (r: any) => void } | undefined;
 
   // World reference for entity creation
   private worldRef: ECSWorld | null = null;
@@ -45,6 +46,10 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   private physicsSystem: SolarSystemPhysicsSystem | null = null;
   private debugSystem: CelestialDebugSystem | null = null;
   private metricsSystem: SolarSystemMetricsSystem | null = null;
+
+  // Rendering feature flags/state
+  private dynamicLightingEnabled = true;
+  private dynamicLightingRenderer: DynamicLightingRenderer | null = null;
 
   constructor(physicsEngine?: any, world?: any) {
     // Initialize physics adapter (parameters ignored - using ECS approach)
@@ -96,6 +101,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     this.logger = deps.logger || {};
     this.eventBusRef = deps.eventBus;
     this.worldRef = deps.world;
+    this.__orchestratorRef = deps.renderOrchestrator;
 
     try {
       // Create ECS systems in proper order
@@ -123,9 +129,11 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
       // Register dynamic lighting renderer (Task 29A)
       try {
-        const dynLighting = new DynamicLightingRenderer(deps.world as any, deps.graphics as any);
-        deps.renderOrchestrator?.registerRenderer(dynLighting);
-        this.logger.info?.("SolarSystemPlugin: DynamicLightingRenderer registered via plugin");
+        this.dynamicLightingRenderer = new DynamicLightingRenderer(deps.world as any, deps.graphics as any);
+        if (this.dynamicLightingEnabled) {
+          deps.renderOrchestrator?.registerRenderer(this.dynamicLightingRenderer);
+          this.logger.info?.("SolarSystemPlugin: DynamicLightingRenderer registered via plugin");
+        }
       } catch {
         /* swallow dynamic lighting renderer issues */
       }
@@ -185,26 +193,48 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     if (groupId === "time" && parameterId === "timeScale") {
       const v = Number(value);
       if (!Number.isNaN(v) && v > 0) this.timeScale = v;
-      try {
-        const payload: any = { groupId, parameterId, value };
-        this.eventBusRef?.publish?.("runtime-config-changed", payload);
-      } catch {
-        // ignore publish errors in headless/test env
-      }
+      this.safePublish("runtime-config-changed", { groupId, parameterId, value });
       return;
     }
     if (groupId === "physicsSettings" && parameterId === "mutualGravity") {
       const enabled = Boolean(value);
       // Reconfigure physics adapter via system to reflect new mutualGravity mode
       this.physicsSystem?.setMutualGravity?.(enabled);
-      try {
-        const payload: any = { groupId, parameterId, value };
-        this.eventBusRef?.publish?.("runtime-config-changed", payload);
-        this.eventBusRef?.publish?.("physics-settings-changed", { [parameterId]: value });
-      } catch {
-        // ignore publish errors in headless/test env
-      }
+      this.safePublish("runtime-config-changed", { groupId, parameterId, value });
+      this.safePublish("physics-settings-changed", { [parameterId]: value });
       return;
+    }
+
+    // Rendering parameters
+    if (groupId === "rendering" && parameterId === "dynamicLighting") {
+      const enable = Boolean(value);
+      this.dynamicLightingEnabled = enable;
+      // Toggle registration with the orchestrator if available
+      try {
+        const orchestrator: any = (this as any)["__orchestratorRef"];
+        if (orchestrator && this.dynamicLightingRenderer) {
+          if (!enable) {
+            orchestrator.unregisterRenderer?.(this.dynamicLightingRenderer);
+          } else {
+            orchestrator.registerRenderer?.(this.dynamicLightingRenderer);
+          }
+        }
+      } catch {
+        /* ignore */
+      }
+      this.safePublish("runtime-config-changed", { groupId, parameterId, value });
+      return;
+    }
+  }
+
+  /**
+   * Safely publish UI/runtime events without throwing in headless/test environments
+   */
+  private safePublish(event: string, payload: any): void {
+    try {
+      this.eventBusRef?.publish?.(event, payload);
+    } catch {
+      // ignore publish errors in headless/test env
     }
   }
 

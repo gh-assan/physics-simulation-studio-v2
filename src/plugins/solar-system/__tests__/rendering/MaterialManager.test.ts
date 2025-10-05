@@ -118,6 +118,76 @@ describe("MaterialManager", () => {
         materialManager.enhanceMesh("test-entity", celestialBody, mockGraphicsManager);
       }).not.toThrow();
     });
+
+    it("should enhance meshes with multi-material arrays", () => {
+      const celestialBody = new CelestialBody("sun", 1.989e30, 6.96e8, "star");
+
+      // Mock mesh with multi-material (array)
+      const mat1 = {
+        color: { setHex: jest.fn() },
+        emissive: { setHex: jest.fn() },
+        emissiveIntensity: 0,
+        needsUpdate: false,
+      } as any;
+      const mat2 = {
+        color: { setHex: jest.fn() },
+        // No emissive on this one to verify safe skipping
+        needsUpdate: false,
+      } as any;
+      const mockMesh = {
+        material: [mat1, mat2],
+        userData: {} as any,
+      };
+
+      const mockGraphicsManager = {
+        getMesh: jest.fn().mockReturnValue(mockMesh),
+      };
+
+      materialManager.enhanceMesh("entity-1", celestialBody, mockGraphicsManager);
+
+      expect(mockGraphicsManager.getMesh).toHaveBeenCalledWith("entity-1");
+      // Both materials receive color updates
+      expect(mat1.color.setHex).toHaveBeenCalledWith(0xfdb813);
+      expect(mat2.color.setHex).toHaveBeenCalledWith(0xfdb813);
+      // Only first material has emissive fields; ensure applied safely
+      expect(mat1.emissive.setHex).toHaveBeenCalledWith(0xff6600);
+      expect(mat1.emissiveIntensity).toBe(0.3);
+      // needsUpdate set on both materials
+      expect(mat1.needsUpdate).toBe(true);
+      expect(mat2.needsUpdate).toBe(true);
+      // Mesh-level markers
+      expect(mockMesh.userData.enhanced).toBe(true);
+      expect(mockMesh.userData.bodyType).toBe("star");
+      expect(mockMesh.userData.materialConfig).toBeDefined();
+    });
+
+    it("should skip unsupported fields without throwing", () => {
+      const celestialBody = new CelestialBody("venus", 4.8675e24, 6.0518e6, "planet");
+
+      // Materials lacking some fields
+      const matNoColor = { needsUpdate: false } as any;
+      const matOnlyColor = { color: { setHex: jest.fn() }, needsUpdate: false } as any;
+      const mockMesh = {
+        material: [matNoColor, matOnlyColor],
+        userData: {} as any,
+      };
+      const mockGraphicsManager = {
+        getMesh: jest.fn().mockReturnValue(mockMesh),
+      };
+
+      expect(() => materialManager.enhanceMesh("entity-2", celestialBody, mockGraphicsManager)).not.toThrow();
+
+      // matNoColor has no color -> should not attempt setHex
+      expect((matNoColor.color && matNoColor.color.setHex) || undefined).toBeUndefined();
+      // matOnlyColor should receive color
+      expect(matOnlyColor.color.setHex).toHaveBeenCalledWith(0xffff00);
+      // needsUpdate set on each
+      expect(matNoColor.needsUpdate).toBe(true);
+      expect(matOnlyColor.needsUpdate).toBe(true);
+      // Mesh marked enhanced
+      expect(mockMesh.userData.enhanced).toBe(true);
+      expect(mockMesh.userData.bodyType).toBe("planet");
+    });
   });
 
   describe("Planet-Specific Configurations", () => {

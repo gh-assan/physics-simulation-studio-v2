@@ -4,7 +4,7 @@
  */
 
 import { CelestialBody } from "../../components/CelestialBody";
-import { LightingConfig, LightingManager } from "../../rendering/LightingManager";
+import { LightingManager } from "../../rendering/LightingManager";
 
 describe("LightingManager", () => {
   let lightingManager: LightingManager;

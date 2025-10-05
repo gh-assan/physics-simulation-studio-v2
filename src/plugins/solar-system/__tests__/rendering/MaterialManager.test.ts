@@ -4,7 +4,7 @@
  */
 
 import { CelestialBody } from "../../components/CelestialBody";
-import { MaterialConfig, MaterialManager } from "../../rendering/MaterialManager";
+import { MaterialManager } from "../../rendering/MaterialManager";
 
 describe("MaterialManager", () => {
   let materialManager: MaterialManager;

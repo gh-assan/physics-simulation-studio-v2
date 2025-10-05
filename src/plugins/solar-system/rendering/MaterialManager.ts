@@ -65,21 +65,32 @@ export class MaterialManager {
 
     const config = this.getMaterialConfigFor(celestialBody.name, celestialBody);
 
-    // Apply configuration to existing material
-    if (mesh.material.color) {
-      mesh.material.color.setHex(config.color);
-    }
+    const applyToMaterial = (mat: any) => {
+      try {
+        if (mat?.color?.setHex) {
+          mat.color.setHex(config.color);
+        }
+        if (config.emissive !== undefined && mat?.emissive?.setHex) {
+          mat.emissive.setHex(config.emissive);
+        }
+        if (config.emissiveIntensity !== undefined && typeof mat === "object" && "emissiveIntensity" in mat) {
+          mat.emissiveIntensity = config.emissiveIntensity as number;
+        }
+      } finally {
+        // Always request material update if present
+        if (typeof mat === "object") {
+          (mat as any).needsUpdate = true;
+        }
+      }
+    };
 
-    if (config.emissive && mesh.material.emissive) {
-      mesh.material.emissive.setHex(config.emissive);
+    if (Array.isArray(mesh.material)) {
+      for (const sub of mesh.material) {
+        applyToMaterial(sub);
+      }
+    } else {
+      applyToMaterial(mesh.material);
     }
-
-    if (config.emissiveIntensity !== undefined && "emissiveIntensity" in mesh.material) {
-      mesh.material.emissiveIntensity = config.emissiveIntensity;
-    }
-
-    // Mark material for update
-    mesh.material.needsUpdate = true;
 
     // Mark mesh as enhanced
     mesh.userData.enhanced = true;

@@ -9,6 +9,7 @@ import { IStudio } from "@interfaces/IStudio";
 import { solarSystemParameterSchema } from "./parameterSchema";
 // Import ECS systems and physics adapter
 import { SolarSystemPhysicsAdapter } from "./physics/SolarSystemPhysicsAdapter";
+import { DynamicLightingRenderer } from "./rendering/DynamicLightingRenderer";
 import { createSolarSystemControlPanelProvider } from "./SolarSystemControlPanelProvider";
 import { SolarSystemRenderer } from "./SolarSystemRenderer";
 import { __setSolarSystemSceneBuilderContext } from "./SolarSystemSceneBuilder";
@@ -111,13 +112,22 @@ export class SolarSystemPlugin implements ISimulationPlugin {
         deps.world.addSystem(system);
       }
 
-      // Register renderer with render orchestrator (Progress Marker 3.1)
+      // Register renderers with render orchestrator (Progress Marker 3.1)
       try {
         const renderer = new SolarSystemRenderer(deps.graphics as any, deps.world as any);
         deps.renderOrchestrator?.registerRenderer(renderer);
         this.logger.info?.("SolarSystemPlugin: SolarSystemRenderer registered via plugin");
       } catch {
         /* swallow renderer registration issues (e.g., headless test env) */
+      }
+
+      // Register dynamic lighting renderer (Task 29A)
+      try {
+        const dynLighting = new DynamicLightingRenderer(deps.world as any, deps.graphics as any);
+        deps.renderOrchestrator?.registerRenderer(dynLighting);
+        this.logger.info?.("SolarSystemPlugin: DynamicLightingRenderer registered via plugin");
+      } catch {
+        /* swallow dynamic lighting renderer issues */
       }
 
       // Set up scene builder context (Progress Marker 3.5)
@@ -178,7 +188,9 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       try {
         const payload: any = { groupId, parameterId, value };
         this.eventBusRef?.publish?.("runtime-config-changed", payload);
-      } catch {}
+      } catch {
+        // ignore publish errors in headless/test env
+      }
       return;
     }
     if (groupId === "physicsSettings" && parameterId === "mutualGravity") {
@@ -189,7 +201,9 @@ export class SolarSystemPlugin implements ISimulationPlugin {
         const payload: any = { groupId, parameterId, value };
         this.eventBusRef?.publish?.("runtime-config-changed", payload);
         this.eventBusRef?.publish?.("physics-settings-changed", { [parameterId]: value });
-      } catch {}
+      } catch {
+        // ignore publish errors in headless/test env
+      }
       return;
     }
   }

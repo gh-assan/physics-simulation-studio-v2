@@ -32,7 +32,9 @@ jest.mock("three", () => {
     })),
     AmbientLight: jest.fn(),
     DirectionalLight: jest.fn(() => ({
-      position: { set: jest.fn() },
+      type: "DirectionalLight",
+      position: { set: jest.fn(), x: 0, y: 0, z: 0 },
+      target: { position: { x: 0, y: 0, z: 0 }, updateMatrixWorld: jest.fn() },
       castShadow: false,
     })),
     GridHelper: jest.fn(),

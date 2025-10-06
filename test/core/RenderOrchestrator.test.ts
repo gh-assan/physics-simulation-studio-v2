@@ -50,6 +50,15 @@ describe("RenderOrchestrator", () => {
       ensureInfrastructure: jest.fn().mockReturnValue({ added: 0, total: 0 }),
       setBackgroundColor: jest.fn(),
       attachVisualEffects: jest.fn(),
+      // Phase 31.A: New API mocks
+      addLight: jest.fn(),
+      updateLight: jest.fn(),
+      removeLight: jest.fn(),
+      setAppearancePolicy: jest.fn(),
+      getAppearancePolicy: jest.fn().mockReturnValue("core-default"),
+      setInfrastructureMode: jest.fn(),
+      getInfrastructureMode: jest.fn().mockReturnValue("studio-default"),
+      registerMeshObserver: jest.fn().mockReturnValue(() => {}),
     };
 
     mockRenderer = {

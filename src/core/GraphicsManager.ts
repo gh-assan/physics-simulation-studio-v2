@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { IGraphicsManager } from "../interfaces/IGraphicsManager";
+import { AppearancePolicy, InfrastructureMode, LightConfig, MeshObserver } from "../interfaces/LightConfig";
+import { getLogger } from "./SharedLogger";
 
 // Internal helper types to avoid any-casts while interacting with optional renderer / shadow props
 type RendererExt = THREE.WebGLRenderer & {
@@ -32,6 +34,12 @@ export class GraphicsManager implements IGraphicsManager {
   };
   // Track whether infrastructure has been ensured already to guarantee idempotency
   private infrastructureEnsured = false;
+
+  // Phase 31.A: New API state tracking
+  private lights: Map<string, THREE.Light> = new Map();
+  private appearancePolicy: AppearancePolicy = "core-default";
+  private infrastructureMode: InfrastructureMode = "studio-default";
+  private meshObservers: MeshObserver[] = [];
 
   constructor() {
     this.scene = new THREE.Scene();
@@ -255,6 +263,9 @@ export class GraphicsManager implements IGraphicsManager {
     (mesh.userData ||= {}).__assignedColor = color;
     this.scene.add(mesh);
     this.meshes.set(id, mesh);
+
+    // Phase 31.A: Notify mesh observers
+    this.notifyMeshObservers("added", id, mesh);
   }
 
   public removeMesh(id: string): void {
@@ -314,6 +325,9 @@ export class GraphicsManager implements IGraphicsManager {
 
     this.scene.add(mesh);
     this.meshes.set(id, mesh);
+
+    // Phase 31.A: Notify mesh observers
+    this.notifyMeshObservers("added", id, mesh);
 
     return mesh;
   }
@@ -407,6 +421,9 @@ export class GraphicsManager implements IGraphicsManager {
     if (!mesh) return;
     this.scene.remove(mesh);
     this.meshes.delete(id);
+
+    // Phase 31.A: Notify mesh observers
+    this.notifyMeshObservers("removed", id);
   }
 
   private setTransform(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
@@ -455,5 +472,150 @@ export class GraphicsManager implements IGraphicsManager {
     this.infrastructureEnsured = true; // mark as ensured regardless of partial adds
     const total = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
     return { added, total };
+  }
+
+  // Phase 31.A: Light management API implementations
+  public addLight(id: string, config: LightConfig): void {
+    try {
+      // Remove existing light with same id if it exists
+      this.removeLight(id);
+
+      let light: THREE.Light;
+
+      switch (config.type) {
+        case "directional": {
+          const dirLight = new THREE.DirectionalLight(config.color, config.intensity);
+          dirLight.position.set(config.position.x, config.position.y, config.position.z);
+          dirLight.target.position.set(config.target.x, config.target.y, config.target.z);
+
+          if (config.castShadow) {
+            dirLight.castShadow = true;
+            if (config.shadow && dirLight.shadow) {
+              dirLight.shadow.mapSize.width = config.shadow.mapSize.width;
+              dirLight.shadow.mapSize.height = config.shadow.mapSize.height;
+              const camera = dirLight.shadow.camera as THREE.OrthographicCamera;
+              camera.left = config.shadow.camera.left;
+              camera.right = config.shadow.camera.right;
+              camera.top = config.shadow.camera.top;
+              camera.bottom = config.shadow.camera.bottom;
+              camera.near = config.shadow.camera.near;
+              camera.far = config.shadow.camera.far;
+            }
+          }
+          this.scene.add(dirLight.target); // DirectionalLight needs its target in scene
+          light = dirLight;
+          break;
+        }
+
+        case "ambient": {
+          light = new THREE.AmbientLight(config.color, config.intensity);
+          break;
+        }
+
+        case "point": {
+          const pointLight = new THREE.PointLight(config.color, config.intensity, config.distance, config.decay);
+          pointLight.position.set(config.position.x, config.position.y, config.position.z);
+
+          if (config.castShadow) {
+            pointLight.castShadow = true;
+            if (config.shadow && pointLight.shadow) {
+              pointLight.shadow.mapSize.width = config.shadow.mapSize.width;
+              pointLight.shadow.mapSize.height = config.shadow.mapSize.height;
+              const camera = pointLight.shadow.camera as THREE.PerspectiveCamera;
+              camera.near = config.shadow.camera.near;
+              camera.far = config.shadow.camera.far;
+            }
+          }
+          light = pointLight;
+          break;
+        }
+
+        default:
+          // TypeScript exhaustiveness check
+          const _exhaustive: never = config;
+          throw new Error(`Unknown light type: ${String((_exhaustive as { type: string }).type)}`);
+      }
+
+      light.userData = { ...light.userData, managedLightId: id, managedLightConfig: config };
+      this.lights.set(id, light);
+      this.scene.add(light);
+    } catch (error) {
+      // Headless safety: don't throw if THREE objects can't be created
+      getLogger().warn?.(`Failed to add light ${id}`, { error });
+    }
+  }
+
+  public updateLight(id: string, config: LightConfig): void {
+    // For now, implement as remove + add for simplicity
+    // In the future, we could optimize by updating existing lights in place
+    if (this.lights.has(id)) {
+      this.removeLight(id);
+      this.addLight(id, config);
+    }
+  }
+
+  public removeLight(id: string): void {
+    try {
+      const light = this.lights.get(id);
+      if (light) {
+        // Remove target for directional lights
+        if (light instanceof THREE.DirectionalLight && light.target) {
+          this.scene.remove(light.target);
+        }
+        this.scene.remove(light);
+        this.lights.delete(id);
+      }
+    } catch (error) {
+      // Headless safety
+      getLogger().warn?.(`Failed to remove light ${id}`, { error });
+    }
+  }
+
+  // Phase 31.A: Appearance policy API implementations
+  public setAppearancePolicy(policy: AppearancePolicy): void {
+    this.appearancePolicy = policy;
+  }
+
+  public getAppearancePolicy(): AppearancePolicy {
+    return this.appearancePolicy;
+  }
+
+  // Phase 31.A: Infrastructure mode API implementations
+  public setInfrastructureMode(mode: InfrastructureMode): void {
+    this.infrastructureMode = mode;
+    // Note: This doesn't retroactively change existing infrastructure
+    // The mode will be respected on next ensureInfrastructure() call
+  }
+
+  public getInfrastructureMode(): InfrastructureMode {
+    return this.infrastructureMode;
+  }
+
+  // Phase 31.A: Mesh observer API implementation
+  public registerMeshObserver(observer: MeshObserver): () => void {
+    this.meshObservers.push(observer);
+
+    // Return unregister function
+    return () => {
+      const index = this.meshObservers.indexOf(observer);
+      if (index >= 0) {
+        this.meshObservers.splice(index, 1);
+      }
+    };
+  }
+
+  // Helper method to notify observers when meshes are added
+  private notifyMeshObservers(event: "added" | "removed", id: string, mesh?: THREE.Mesh): void {
+    try {
+      for (const observer of this.meshObservers) {
+        if (event === "added" && observer.onAdded && mesh) {
+          observer.onAdded(id, mesh);
+        } else if (event === "removed" && observer.onRemoved) {
+          observer.onRemoved(id);
+        }
+      }
+    } catch (error) {
+      getLogger().warn?.(`Error notifying mesh observers for ${event} event on ${id}`, { error });
+    }
   }
 }

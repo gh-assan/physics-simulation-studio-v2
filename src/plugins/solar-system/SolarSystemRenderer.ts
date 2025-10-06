@@ -67,9 +67,35 @@ export class SolarSystemRenderer implements IRenderer {
       }
 
       // Phase 3A Enhancement: Apply advanced materials to mesh after creation
-      if (this.created.has(entity.id) && !this.enhanced.has(entity.id)) {
-        this.materialManager.enhanceMesh(entity.id, celestialBody, this.graphicsManager);
-        this.enhanced.add(entity.id);
+      if (this.created.has(entity.id)) {
+        // Ensure enhancement is applied deterministically; re-apply if missing or drifted
+        const mesh: any = (this.graphicsManager as any).getMesh?.(entity.id);
+        let needsEnhance = !this.enhanced.has(entity.id);
+        try {
+          if (mesh) {
+            const cfg = this.materialManager.getMaterialConfigFor(celestialBody.name, celestialBody);
+            const hasUserFlag = !!mesh.userData?.enhanced;
+            // Compare current color with config when possible; guards for headless
+            const mat = mesh.material;
+            const mats = Array.isArray(mat) ? mat : mat ? [mat] : [];
+            let colorMismatch = false;
+            for (const m of mats) {
+              const hex = typeof m?.color?.getHex === "function" ? m.color.getHex() : undefined;
+              if (typeof hex === "number" && typeof cfg?.color === "number" && hex !== cfg.color) {
+                colorMismatch = true;
+                break;
+              }
+            }
+            needsEnhance = needsEnhance || !hasUserFlag || colorMismatch;
+          }
+        } catch {
+          // If any checks fail (headless), fall back to single enhance pass when not marked
+        }
+
+        if (needsEnhance) {
+          this.materialManager.enhanceMesh(entity.id, celestialBody, this.graphicsManager);
+          this.enhanced.add(entity.id);
+        }
       }
 
       // Phase 3B Enhancement: Apply dynamic lighting for stellar bodies

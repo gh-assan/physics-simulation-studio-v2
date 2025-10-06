@@ -61,9 +61,17 @@ export class MaterialManager {
    */
   enhanceMesh(entityId: string, celestialBody: CelestialBody, graphicsManager: any): void {
     const mesh = graphicsManager.getMesh?.(entityId);
-    if (!mesh || !mesh.material) return;
+    if (!mesh) return;
 
     const config = this.getMaterialConfigFor(celestialBody.name, celestialBody);
+
+    // Mark mesh as enhanced regardless of material presence (headless-safe)
+    mesh.userData.enhanced = true;
+    mesh.userData.bodyType = celestialBody.bodyType;
+    mesh.userData.materialConfig = config;
+
+    // If there's no material to enhance, stop here safely
+    if (!mesh.material) return;
 
     const applyToMaterial = (mat: any) => {
       try {
@@ -92,10 +100,7 @@ export class MaterialManager {
       applyToMaterial(mesh.material);
     }
 
-    // Mark mesh as enhanced
-    mesh.userData.enhanced = true;
-    mesh.userData.bodyType = celestialBody.bodyType;
-    mesh.userData.materialConfig = config;
+    // Mesh metadata already set above
   }
 
   /**

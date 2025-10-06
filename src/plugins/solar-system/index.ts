@@ -85,7 +85,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       eventBus: bag.eventBus,
       logger: bag.logger,
       studio: null,
-      graphics: (bag.renderingHost as any) || (bag.studio as any)?.graphics,
+      graphics: (bag.studio as any)?.graphics || (bag.renderingHost as any), // Try studio.graphics first for full API
       renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
       controlPanelProviders: bag.controlPanelProviders,
     });
@@ -125,40 +125,44 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
       // Register mesh observer for immediate material enhancement
       try {
-        const unregisterObserver = deps.graphics.registerMeshObserver({
-          onAdded: (id: string, mesh: any) => {
-            this.logger.info?.(`SolarSystemPlugin: Mesh observer - enhancing mesh ${id} immediately`);
+        if (typeof deps.graphics?.registerMeshObserver === "function") {
+          const unregisterObserver = deps.graphics.registerMeshObserver({
+            onAdded: (id: string, mesh: any) => {
+              this.logger.info?.(`SolarSystemPlugin: Mesh observer - enhancing mesh ${id} immediately`);
 
-            // Find the entity with this ID and enhance its material immediately
-            if (this.worldRef) {
-              const entities = this.worldRef.getEntities();
-              const entity = entities.find((e) => e.id === id);
-              if (entity) {
-                const celestialBody = entity.getComponent("CelestialBody" as any) as any;
-                if (celestialBody) {
-                  // Import MaterialManager locally for immediate enhancement
-                  import("./rendering/MaterialManager")
-                    .then(({ MaterialManager }) => {
-                      const materialManager = new MaterialManager();
-                      materialManager.enhanceMesh(id, celestialBody, deps.graphics);
-                      this.logger.info?.(`SolarSystemPlugin: Immediately enhanced mesh ${id} with celestial body materials`);
-                    })
-                    .catch((error) => {
-                      this.logger.warn?.(`SolarSystemPlugin: Failed to enhance mesh ${id}`, error);
-                    });
+              // Find the entity with this ID and enhance its material immediately
+              if (this.worldRef) {
+                const entities = this.worldRef.getEntities();
+                const entity = entities.find((e) => e.id === id);
+                if (entity) {
+                  const celestialBody = entity.getComponent("CelestialBody" as any) as any;
+                  if (celestialBody) {
+                    // Import MaterialManager locally for immediate enhancement
+                    import("./rendering/MaterialManager")
+                      .then(({ MaterialManager }) => {
+                        const materialManager = new MaterialManager();
+                        materialManager.enhanceMesh(id, celestialBody, deps.graphics);
+                        this.logger.info?.(`SolarSystemPlugin: Immediately enhanced mesh ${id} with celestial body materials`);
+                      })
+                      .catch((error) => {
+                        this.logger.warn?.(`SolarSystemPlugin: Failed to enhance mesh ${id}`, error);
+                      });
+                  }
                 }
               }
-            }
-          },
-          onRemoved: (id: string) => {
-            this.logger.info?.(`SolarSystemPlugin: Mesh observer - mesh ${id} removed`);
-          },
-        });
+            },
+            onRemoved: (id: string) => {
+              this.logger.info?.(`SolarSystemPlugin: Mesh observer - mesh ${id} removed`);
+            },
+          });
 
-        this.logger.info?.("SolarSystemPlugin: Registered mesh observer for immediate material enhancement");
+          this.logger.info?.("SolarSystemPlugin: Registered mesh observer for immediate material enhancement");
 
-        // Store unregister function for cleanup
-        this.meshObserverUnregister = unregisterObserver;
+          // Store unregister function for cleanup
+          this.meshObserverUnregister = unregisterObserver;
+        } else {
+          this.logger.warn?.("SolarSystemPlugin: registerMeshObserver not available on graphics manager");
+        }
       } catch (error) {
         this.logger.warn?.("SolarSystemPlugin: Failed to register mesh observer", error);
       }

@@ -212,4 +212,28 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
       expect((plugin as any).entityCreationService).toBeDefined();
     });
   });
+
+  describe("API availability handling", () => {
+    it("should handle missing registerMeshObserver gracefully", () => {
+      const pluginInstance = new SolarSystemPlugin();
+      const mockStudioWithoutAPI = {
+        ...mockStudio,
+        graphics: {
+          // Graphics manager without Phase 31.A APIs
+          getScene: jest.fn(),
+          addMesh: jest.fn(),
+          ensureInfrastructure: jest.fn(() => ({ added: 0, total: 0 })),
+          // Missing: registerMeshObserver, setAppearancePolicy, setInfrastructureMode
+        },
+      };
+
+      // Should not throw when APIs are missing
+      expect(() => {
+        pluginInstance.register(mockRapierWorld, mockStudioWithoutAPI);
+      }).not.toThrow();
+
+      // Should log warning about missing API
+      expect(mockLogger.warn).toHaveBeenCalledWith(expect.stringContaining("registerMeshObserver not available"));
+    });
+  });
 });

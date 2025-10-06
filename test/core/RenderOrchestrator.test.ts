@@ -1,5 +1,4 @@
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
-import { World } from "@dimforge/rapier3d-compat"; // legacy (to be removed) but no longer used in update path
 import { IGraphicsManager } from "@interfaces/IGraphicsManager";
 import { IRenderer } from "@interfaces/IRenderer";
 import * as THREE from "three";

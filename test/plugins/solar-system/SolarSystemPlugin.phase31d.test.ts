@@ -67,19 +67,20 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
     it("should keep global appearance policy as core-default", () => {
       // Plugin should NOT change global appearance policy to avoid affecting other plugins
       expect(graphicsManager.getAppearancePolicy()).toBe("core-default");
-      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("Configured no-infrastructure mode for plugin-controlled lighting"));
+      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("Preserving basic lighting infrastructure for compatibility with other plugins"));
     });
 
-    it("should configure none infrastructure mode", () => {
-      expect(graphicsManager.getInfrastructureMode()).toBe("none");
+    it("should preserve studio-default infrastructure mode for compatibility", () => {
+      // Changed behavior: keep studio-default to preserve basic lighting for other plugins like rigid-body
+      expect(graphicsManager.getInfrastructureMode()).toBe("studio-default");
 
-      // Verify no infrastructure was added
+      // Verify basic infrastructure is available
       const result = graphicsManager.ensureInfrastructure();
-      expect(result.total).toBe(0); // No lights or grid
+      expect(result.total).toBeGreaterThan(0); // Basic lights and grid should be present
     });
 
-    it("should log lighting-only configuration approach", () => {
-      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("SolarSystemPlugin: Configured no-infrastructure mode for plugin-controlled lighting"));
+    it("should log compatibility-focused configuration approach", () => {
+      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("SolarSystemPlugin: Preserving basic lighting infrastructure for compatibility with other plugins"));
     });
   });
 
@@ -115,22 +116,24 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
   });
 
   describe("lighting control", () => {
-    it("should have no core infrastructure lights", () => {
+    it("should have basic core infrastructure lights for compatibility", () => {
       const scene = graphicsManager.getScene();
       const lights = scene.children.filter((child) => ["AmbientLight", "HemisphereLight", "DirectionalLight"].includes(child.type));
 
-      expect(lights.length).toBe(0); // No core lights
+      // Changed behavior: basic lights should be present for other plugins like rigid-body
+      expect(lights.length).toBeGreaterThan(0); // Basic core lights preserved
     });
 
-    it("should have no grid helper", () => {
+    it("should have grid helper for spatial reference", () => {
       const scene = graphicsManager.getScene();
       const grids = scene.children.filter((child) => child.type === "GridHelper");
 
-      expect(grids.length).toBe(0); // No grid
+      // Changed behavior: grid should be present for spatial reference
+      expect(grids.length).toBeGreaterThan(0); // Grid preserved
     });
 
-    it("should allow plugin to add lights via formal API", () => {
-      // Plugin should be able to add lights
+    it("should allow plugin to add additional lights via formal API", () => {
+      // Plugin should be able to add lights in addition to basic infrastructure
       const lightConfig = {
         type: "directional" as const,
         color: 0xffffff,
@@ -144,10 +147,10 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
         graphicsManager.addLight("sun-light", lightConfig);
       }).not.toThrow();
 
-      // Verify light was added
+      // Verify additional light was added (should be more than just basic infrastructure)
       const scene = graphicsManager.getScene();
       const lights = scene.children.filter((child) => child.type === "DirectionalLight");
-      expect(lights.length).toBe(1);
+      expect(lights.length).toBeGreaterThan(1); // Basic infrastructure + plugin light
     });
   });
 
@@ -210,26 +213,26 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
   });
 
   describe("API availability handling", () => {
-    it("should handle missing registerMeshObserver gracefully", () => {
+    it("should handle missing advanced APIs gracefully", () => {
       const pluginInstance = new SolarSystemPlugin();
       const mockStudioWithoutAPI = {
         ...mockStudio,
         graphics: {
-          // Graphics manager without Phase 31.A APIs
+          // Graphics manager with basic APIs (current compatibility approach)
           getScene: jest.fn(),
           addMesh: jest.fn(),
-          ensureInfrastructure: jest.fn(() => ({ added: 0, total: 0 })),
-          // Missing: registerMeshObserver, setAppearancePolicy, setInfrastructureMode
+          ensureInfrastructure: jest.fn(() => ({ added: 3, total: 4 })), // Basic infrastructure
+          // Missing advanced APIs: registerMeshObserver, setAppearancePolicy, setInfrastructureMode
         },
       };
 
-      // Should not throw when APIs are missing
+      // Should not throw when advanced APIs are missing (basic infrastructure preserved)
       expect(() => {
         pluginInstance.register(mockRapierWorld, mockStudioWithoutAPI);
       }).not.toThrow();
 
-      // Should log warning about missing infrastructure policy APIs
-      expect(mockLogger.warn).toHaveBeenCalledWith(expect.stringContaining("Failed to configure infrastructure policies"), expect.any(Error));
+      // Should successfully configure basic infrastructure
+      expect(mockStudioWithoutAPI.graphics.ensureInfrastructure).toHaveBeenCalled();
     });
   });
 });

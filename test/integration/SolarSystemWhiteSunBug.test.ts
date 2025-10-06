@@ -1,7 +1,3 @@
-import { GraphicsManager } from "@core/GraphicsManager";
-import { World } from "@core/World";
-import { SolarSystemPlugin } from "@plugins/solar-system";
-
 /**
  * Validation test that documents the bug fix for "white sun in full system".
  * The issue was resolved by simplifying the material enhancement architecture

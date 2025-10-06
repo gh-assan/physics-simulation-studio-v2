@@ -1,5 +1,4 @@
 import { GraphicsManager } from "@core/GraphicsManager";
-import * as THREE from "three";
 
 jest.mock("three", () => {
   const originalThree = jest.requireActual("three");

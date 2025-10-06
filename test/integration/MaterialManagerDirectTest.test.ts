@@ -1,4 +1,3 @@
-import { CelestialBody } from "@plugins/solar-system/components/CelestialBody";
 import { MaterialManager } from "@plugins/solar-system/rendering/MaterialManager";
 
 /**

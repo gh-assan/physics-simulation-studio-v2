@@ -7,7 +7,6 @@ import { IParameterSchema } from "@interfaces/IParameterSchema";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { IStudio } from "@interfaces/IStudio";
 // Import ECS systems and physics adapter
-import { CelestialBody } from "./components/CelestialBody";
 import { solarSystemParameterSchema } from "./parameterSchema";
 import { SolarSystemPhysicsAdapter } from "./physics/SolarSystemPhysicsAdapter";
 import { DynamicLightingRenderer } from "./rendering/DynamicLightingRenderer";
@@ -104,16 +103,17 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     this.worldRef = deps.world;
     this.__orchestratorRef = deps.renderOrchestrator;
 
-    // Phase 31.D: Configure plugin-owned lighting (but not global appearance policy)
+    // Phase 31.D: Configure plugin-owned lighting (but keep global infrastructure for other plugins)
     if (deps.graphics) {
       try {
-        // Set infrastructure mode to none - plugin will manage all lighting
-        deps.graphics.setInfrastructureMode("none");
+        // Keep infrastructure mode as studio-default to preserve basic lighting for other plugins
+        // The Solar System plugin will manage its own additional lighting through LightingManager
+        // but won't remove the foundational lighting that rigid-body and other plugins need
 
-        // Ensure infrastructure setup reflects the new mode
+        // Ensure basic infrastructure is available
         deps.graphics.ensureInfrastructure();
 
-        this.logger.info?.("SolarSystemPlugin: Configured no-infrastructure mode for plugin-controlled lighting");
+        this.logger.info?.("SolarSystemPlugin: Preserving basic lighting infrastructure for compatibility with other plugins");
       } catch (error) {
         this.logger.warn?.("SolarSystemPlugin: Failed to configure infrastructure policies", error);
       }

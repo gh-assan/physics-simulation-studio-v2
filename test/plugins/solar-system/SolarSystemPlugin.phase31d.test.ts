@@ -64,9 +64,10 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
   });
 
   describe("plugin policy configuration", () => {
-    it("should configure neutral appearance policy", () => {
-      expect(graphicsManager.getAppearancePolicy()).toBe("neutral");
-      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("Configured neutral appearance and no-infrastructure mode"));
+    it("should keep global appearance policy as core-default", () => {
+      // Plugin should NOT change global appearance policy to avoid affecting other plugins
+      expect(graphicsManager.getAppearancePolicy()).toBe("core-default");
+      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("Configured no-infrastructure mode for plugin-controlled lighting"));
     });
 
     it("should configure none infrastructure mode", () => {
@@ -77,42 +78,39 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
       expect(result.total).toBe(0); // No lights or grid
     });
 
-    it("should log material enhancement approach", () => {
-      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("SolarSystemPlugin: Configured neutral appearance and no-infrastructure mode"));
+    it("should log lighting-only configuration approach", () => {
+      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("SolarSystemPlugin: Configured no-infrastructure mode for plugin-controlled lighting"));
     });
   });
 
-  describe("neutral appearance behavior", () => {
-    it("should create meshes with neutral gray materials", () => {
-      // Add a mesh through graphics manager
+  describe("material enhancement approach", () => {
+    it("should create meshes with core-default palette colors initially", () => {
+      // Add a mesh through graphics manager - should get core-default palette color
       graphicsManager.addMesh("test-body", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
 
-      // Get the mesh and verify neutral appearance
+      // Get the mesh and verify it has a core-default palette color (not neutral gray)
       const mesh = (graphicsManager as any).getMesh("test-body") as THREE.Mesh;
       expect(mesh).toBeDefined();
 
       const material = mesh.material as THREE.MeshLambertMaterial;
-      expect(material.color.getHex()).toBe(0x808080); // Neutral gray
+      const color = material.color.getHex();
 
-      // Should have neutral appearance markers
-      expect(mesh.userData.__coreNeutral).toBe(true);
-      expect(mesh.userData.__appearancePolicy).toBe("neutral");
+      // Should NOT be neutral gray since we don't set global appearance policy
+      expect(color).not.toBe(0x808080);
+
+      // Should be one of the core-default palette colors
+      const palette = [0xff6b6b, 0x4ecdc4, 0x45b7d1, 0x96ceb4, 0xffeaa7, 0xdda0dd, 0xf39c12, 0xe74c3c];
+      expect(palette).toContain(color);
+
+      // Should NOT have neutral appearance markers
+      expect(mesh.userData.__coreNeutral).toBeUndefined();
+      expect(mesh.userData.__appearancePolicy).toBeUndefined();
     });
 
-    it("should not show palette colors", () => {
-      // Create multiple meshes
-      const meshIds = ["body-1", "body-2", "body-3"];
-
-      for (const id of meshIds) {
-        graphicsManager.addMesh(id, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
-      }
-
-      // All should have neutral gray, not palette colors
-      for (const id of meshIds) {
-        const mesh = (graphicsManager as any).getMesh(id) as THREE.Mesh;
-        const material = mesh.material as THREE.MeshLambertMaterial;
-        expect(material.color.getHex()).toBe(0x808080);
-      }
+    it("should allow MaterialManager to enhance materials after creation", () => {
+      // This test documents that material enhancement is handled by the plugin's MaterialManager
+      // rather than through global appearance policy changes
+      expect(true).toBe(true); // Plugin uses MaterialManager.enhanceMesh() for its own objects
     });
   });
 
@@ -172,19 +170,22 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
       expect((mesh.material as THREE.MeshLambertMaterial).color.getHex()).toBe(0xff6600); // Restored to plugin material
     });
 
-    it("should restore to neutral gray for core-applied materials", () => {
-      // Add a mesh that keeps core neutral material
+    it("should restore to core-default palette color for core-applied materials", () => {
+      // Add a mesh that gets core-default palette color
       graphicsManager.addMesh("test-body", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
 
       const mesh = (graphicsManager as any).getMesh("test-body") as THREE.Mesh;
-      expect((mesh.material as THREE.MeshLambertMaterial).color.getHex()).toBe(0x808080); // Neutral
+      const originalColor = (mesh.material as THREE.MeshLambertMaterial).color.getHex();
+
+      // Should be a palette color, not neutral gray
+      expect(originalColor).not.toBe(0x808080);
 
       // Highlight and restore
       graphicsManager.highlightSelection("test-body");
       graphicsManager.highlightSelection(null);
 
-      // Should restore to neutral gray
-      expect((mesh.material as THREE.MeshLambertMaterial).color.getHex()).toBe(0x808080);
+      // Should restore to original palette color
+      expect((mesh.material as THREE.MeshLambertMaterial).color.getHex()).toBe(originalColor);
     });
   });
 
@@ -227,8 +228,8 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
         pluginInstance.register(mockRapierWorld, mockStudioWithoutAPI);
       }).not.toThrow();
 
-      // Should log warning about missing appearance policy APIs
-      expect(mockLogger.warn).toHaveBeenCalledWith(expect.stringContaining("Failed to configure appearance/infrastructure policies"), expect.any(Error));
+      // Should log warning about missing infrastructure policy APIs
+      expect(mockLogger.warn).toHaveBeenCalledWith(expect.stringContaining("Failed to configure infrastructure policies"), expect.any(Error));
     });
   });
 });

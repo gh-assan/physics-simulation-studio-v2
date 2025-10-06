@@ -104,24 +104,22 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     this.worldRef = deps.world;
     this.__orchestratorRef = deps.renderOrchestrator;
 
-    // Phase 31.D: Configure plugin-owned appearance and lighting
+    // Phase 31.D: Configure plugin-owned lighting (but not global appearance policy)
     if (deps.graphics) {
       try {
-        // Set neutral appearance policy - plugin will control all material appearance
-        deps.graphics.setAppearancePolicy("neutral");
-
         // Set infrastructure mode to none - plugin will manage all lighting
         deps.graphics.setInfrastructureMode("none");
 
         // Ensure infrastructure setup reflects the new mode
         deps.graphics.ensureInfrastructure();
 
-        this.logger.info?.("SolarSystemPlugin: Configured neutral appearance and no-infrastructure mode");
+        this.logger.info?.("SolarSystemPlugin: Configured no-infrastructure mode for plugin-controlled lighting");
       } catch (error) {
-        this.logger.warn?.("SolarSystemPlugin: Failed to configure appearance/infrastructure policies", error);
+        this.logger.warn?.("SolarSystemPlugin: Failed to configure infrastructure policies", error);
       }
 
       // Material enhancement is handled directly by SolarSystemRenderer during mesh creation
+      // Note: We don't set global appearance policy to avoid affecting other plugins like rigid-body
     }
 
     try {

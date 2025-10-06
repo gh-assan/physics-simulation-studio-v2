@@ -55,7 +55,7 @@ export class LightingManager {
    * Enhance scene lighting by adding/updating lights based on celestial body positions
    * This works by providing light configurations to the graphics manager
    */
-  enhanceSceneLighting(entityId: string, celestialBody: CelestialBody, position: { x: number; y: number; z: number }, graphicsManager: any): void {
+  enhanceSceneLighting(entityId: string, celestialBody: CelestialBody, position: { x: number; y: number; z: number }, graphicsManager: import("@interfaces/IGraphicsManager").IGraphicsManager): void {
     if (this.disposed) return;
 
     const config = this.getLightConfigFor(celestialBody.name, celestialBody);
@@ -71,15 +71,11 @@ export class LightingManager {
     // Add or update light in graphics manager
     if (this.activeLights.has(lightId)) {
       // Update existing light
-      if (graphicsManager.updateLight) {
-        graphicsManager.updateLight(lightId, lightConfig);
-      }
+      graphicsManager.updateLight(lightId, lightConfig);
     } else {
       // Add new light
-      if (graphicsManager.addLight) {
-        graphicsManager.addLight(lightId, lightConfig);
-        this.activeLights.add(lightId);
-      }
+      graphicsManager.addLight(lightId, lightConfig);
+      this.activeLights.add(lightId);
     }
   }
 
@@ -128,8 +124,19 @@ export class LightingManager {
   /**
    * Dispose of all cached configurations and cleanup resources
    */
-  dispose(): void {
+  dispose(graphicsManager?: import("@interfaces/IGraphicsManager").IGraphicsManager): void {
     if (this.disposed) return;
+
+    // Phase 31.D: Clean up lights from graphics manager
+    if (graphicsManager) {
+      for (const lightId of this.activeLights) {
+        try {
+          graphicsManager.removeLight(lightId);
+        } catch (_error) {
+          // Ignore cleanup errors
+        }
+      }
+    }
 
     this.configCache.clear();
     this.activeLights.clear();

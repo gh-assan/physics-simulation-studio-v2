@@ -160,6 +160,6 @@ export class SolarSystemRenderer implements IRenderer {
   dispose(): void {
     this.clear();
     this.materialManager.dispose();
-    this.lightingManager.dispose();
+    this.lightingManager.dispose(this.graphicsManager);
   }
 }

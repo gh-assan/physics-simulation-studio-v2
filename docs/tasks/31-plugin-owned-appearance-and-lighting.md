@@ -87,7 +87,22 @@ so the final visuals can drift, flicker, or be non-deterministic.
 - Maintained deterministic behavior and full backward compatibility (core-default policy unchanged)
 - Test-driven development approach with failing tests first, then minimal implementation
 
-**Next**: Phase 31.C will implement infrastructure modes (studio-default/minimal/none) for core lights and grid.
+### Phase 31.C ✅ COMPLETED (Oct 6, 2025)
+**Commit**: 68885ae - feat: implement Phase 31.C - Infrastructure Mode Behavior
+
+**What was delivered**:
+- Infrastructure mode switching logic in `ensureInfrastructure()` method
+- Complete support for all three modes:
+  - `studio-default`: All lights + grid (original behavior, backward compatible)
+  - `minimal`: Grid helper only (plugins handle lighting)  
+  - `none`: No infrastructure (plugins must add everything)
+- Modified constructor to defer infrastructure setup for proper mode control
+- Reset `infrastructureEnsured` flag when mode changes to enable re-evaluation
+- Comprehensive test suite with 12 test cases covering all infrastructure modes and edge cases
+- Maintained idempotency and accurate object counting per mode
+- Test-driven development approach with failing tests driving implementation
+
+**Next**: Phase 31.D will adopt these APIs in the Solar System plugin for real-world validation.
 
 ---
 
@@ -198,9 +213,10 @@ Introduce an explicit ownership/policy model and formalize missing APIs.
   - ✅ Tests: verify no palette color is applied and plugin can set materials deterministically.
   - **Commit**: 32259a0 - feat: implement Phase 31.B - Neutral Appearance Policy Behavior
 
-- 31.C: Infrastructure modes
-  - Respect mode in `ensureInfrastructure()`; no lights/grid when `none`.
-  - Tests: verify idempotency and correct object counts per mode.
+- 31.C: Infrastructure modes ✅ COMPLETED (Oct 6, 2025)
+  - ✅ Respect mode in `ensureInfrastructure()`; no lights/grid when `none`.
+  - ✅ Tests: verify idempotency and correct object counts per mode.
+  - **Commit**: 68885ae - feat: implement Phase 31.C - Infrastructure Mode Behavior
 
 - 31.D: Plugin adoption (Solar System)
   - Set `appearancePolicy = 'neutral'` and `infrastructureMode = 'none'` at scene setup.

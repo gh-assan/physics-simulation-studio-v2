@@ -1,5 +1,4 @@
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
-import { World } from "@dimforge/rapier3d-compat"; // legacy (to be removed) but no longer used in update path
 import { IGraphicsManager } from "@interfaces/IGraphicsManager";
 import { IRenderer } from "@interfaces/IRenderer";
 import * as THREE from "three";
@@ -50,6 +49,15 @@ describe("RenderOrchestrator", () => {
       ensureInfrastructure: jest.fn().mockReturnValue({ added: 0, total: 0 }),
       setBackgroundColor: jest.fn(),
       attachVisualEffects: jest.fn(),
+      // Phase 31.A: New API mocks
+      addLight: jest.fn(),
+      updateLight: jest.fn(),
+      removeLight: jest.fn(),
+      setAppearancePolicy: jest.fn(),
+      getAppearancePolicy: jest.fn().mockReturnValue("core-default"),
+      setInfrastructureMode: jest.fn(),
+      getInfrastructureMode: jest.fn().mockReturnValue("studio-default"),
+      registerMeshObserver: jest.fn().mockReturnValue(() => {}),
     };
 
     mockRenderer = {

@@ -11,9 +11,10 @@ import { Position } from "../../components/Position";
 import { Rotation } from "../../components/Rotation";
 import { SolarSystemRenderer } from "../../SolarSystemRenderer";
 
-// Mock GraphicsManager
+// Mock GraphicsManager with Phase 31.A light management API
 class MockGraphicsManager {
   private meshes: Map<string, any> = new Map();
+  private lights: Map<string, any> = new Map();
 
   addMesh(id: string, position: any, rotation: any, geometryType: string) {
     const mockMesh = {
@@ -35,6 +36,21 @@ class MockGraphicsManager {
 
   getMesh(id: string) {
     return this.meshes.get(id) || null;
+  }
+
+  // Phase 31.A: Light management methods
+  addLight(id: string, config: any) {
+    this.lights.set(id, config);
+  }
+
+  updateLight(id: string, config: any) {
+    if (this.lights.has(id)) {
+      this.lights.set(id, config);
+    }
+  }
+
+  removeLight(id: string) {
+    this.lights.delete(id);
   }
 }
 

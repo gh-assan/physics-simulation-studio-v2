@@ -6,8 +6,8 @@ import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { IParameterSchema } from "@interfaces/IParameterSchema";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { IStudio } from "@interfaces/IStudio";
-import { solarSystemParameterSchema } from "./parameterSchema";
 // Import ECS systems and physics adapter
+import { solarSystemParameterSchema } from "./parameterSchema";
 import { SolarSystemPhysicsAdapter } from "./physics/SolarSystemPhysicsAdapter";
 import { DynamicLightingRenderer } from "./rendering/DynamicLightingRenderer";
 import { createSolarSystemControlPanelProvider } from "./SolarSystemControlPanelProvider";
@@ -82,7 +82,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
       eventBus: bag.eventBus,
       logger: bag.logger,
       studio: null,
-      graphics: (bag.renderingHost as any) || (bag.studio as any)?.graphics,
+      graphics: (bag.studio as any)?.graphics || (bag.renderingHost as any), // Try studio.graphics first for full API
       renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
       controlPanelProviders: bag.controlPanelProviders,
     });
@@ -102,6 +102,25 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     this.eventBusRef = deps.eventBus;
     this.worldRef = deps.world;
     this.__orchestratorRef = deps.renderOrchestrator;
+
+    // Phase 31.D: Configure plugin-owned lighting (but keep global infrastructure for other plugins)
+    if (deps.graphics) {
+      try {
+        // Keep infrastructure mode as studio-default to preserve basic lighting for other plugins
+        // The Solar System plugin will manage its own additional lighting through LightingManager
+        // but won't remove the foundational lighting that rigid-body and other plugins need
+
+        // Ensure basic infrastructure is available
+        deps.graphics.ensureInfrastructure();
+
+        this.logger.info?.("SolarSystemPlugin: Preserving basic lighting infrastructure for compatibility with other plugins");
+      } catch (error) {
+        this.logger.warn?.("SolarSystemPlugin: Failed to configure infrastructure policies", error);
+      }
+
+      // Material enhancement is handled directly by SolarSystemRenderer during mesh creation
+      // Note: We don't set global appearance policy to avoid affecting other plugins like rigid-body
+    }
 
     try {
       // Create ECS systems in proper order

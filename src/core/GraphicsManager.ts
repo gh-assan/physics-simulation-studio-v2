@@ -61,15 +61,8 @@ export class GraphicsManager implements IGraphicsManager {
     // Set up camera controls
     this.setupCameraControls();
 
-    // Set up enhanced physically-plausible lighting (ambient + hemisphere + directional w/ shadows)
-    this.setupLighting();
-
-    // Add grid helper
-    this.setupGridHelper();
-
-    // Ensure infrastructure (lights + grid) idempotently so tests observing constructor state see all lights
-    // (Some environments may skip portions inside setupLighting due to guarded try/catch.)
-    this.ensureInfrastructure();
+    // Phase 31.C: Infrastructure setup now deferred to respect infrastructure mode
+    // Call ensureInfrastructure() after construction or mode changes to set up appropriate infrastructure
 
     // Position camera for better view
     this.camera.position.set(5, 5, 5);
@@ -519,22 +512,63 @@ export class GraphicsManager implements IGraphicsManager {
     let added = 0;
     try {
       const typesPresent = new Set(this.scene.children.map((c) => c.type));
-      if (!typesPresent.has("AmbientLight")) {
-        this.createAmbientLight();
-        added++;
-      }
-      if (!typesPresent.has("HemisphereLight")) {
-        this.createHemisphereLight();
-        added++;
-      }
-      if (!typesPresent.has("DirectionalLight")) {
-        this.createDirectionalLight();
-        added++;
-      }
-      if (!typesPresent.has("GridHelper")) {
-        const grid = new THREE.GridHelper(20, 20, 0x444444, 0x444444);
-        this.scene.add(grid);
-        added++;
+
+      // Phase 31.C: Respect infrastructure mode when adding infrastructure
+      switch (this.infrastructureMode) {
+        case "studio-default":
+          // Add all lights and grid (original behavior)
+          if (!typesPresent.has("AmbientLight")) {
+            this.createAmbientLight();
+            added++;
+          }
+          if (!typesPresent.has("HemisphereLight")) {
+            this.createHemisphereLight();
+            added++;
+          }
+          if (!typesPresent.has("DirectionalLight")) {
+            this.createDirectionalLight();
+            added++;
+          }
+          if (!typesPresent.has("GridHelper")) {
+            const grid = new THREE.GridHelper(20, 20, 0x444444, 0x444444);
+            this.scene.add(grid);
+            added++;
+          }
+          break;
+
+        case "minimal":
+          // Add only grid helper
+          if (!typesPresent.has("GridHelper")) {
+            const grid = new THREE.GridHelper(20, 20, 0x444444, 0x444444);
+            this.scene.add(grid);
+            added++;
+          }
+          break;
+
+        case "none":
+          // Add no infrastructure - plugins must add what they need
+          break;
+
+        default:
+          // Fallback to studio-default for unknown modes
+          if (!typesPresent.has("AmbientLight")) {
+            this.createAmbientLight();
+            added++;
+          }
+          if (!typesPresent.has("HemisphereLight")) {
+            this.createHemisphereLight();
+            added++;
+          }
+          if (!typesPresent.has("DirectionalLight")) {
+            this.createDirectionalLight();
+            added++;
+          }
+          if (!typesPresent.has("GridHelper")) {
+            const grid = new THREE.GridHelper(20, 20, 0x444444, 0x444444);
+            this.scene.add(grid);
+            added++;
+          }
+          break;
       }
     } catch {
       /* ignore if three unavailable */
@@ -701,8 +735,14 @@ export class GraphicsManager implements IGraphicsManager {
 
   // Phase 31.A: Infrastructure mode API implementations
   public setInfrastructureMode(mode: InfrastructureMode): void {
+    const oldMode = this.infrastructureMode;
     this.infrastructureMode = mode;
-    // Note: This doesn't retroactively change existing infrastructure
+
+    // Phase 31.C: Reset infrastructure flag if mode changes to allow re-evaluation
+    if (oldMode !== mode) {
+      this.infrastructureEnsured = false;
+    }
+    // Note: This doesn't retroactively remove existing infrastructure
     // The mode will be respected on next ensureInfrastructure() call
   }
 

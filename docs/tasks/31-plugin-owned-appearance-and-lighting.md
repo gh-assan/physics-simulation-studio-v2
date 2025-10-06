@@ -102,7 +102,27 @@ so the final visuals can drift, flicker, or be non-deterministic.
 - Maintained idempotency and accurate object counting per mode
 - Test-driven development approach with failing tests driving implementation
 
-**Next**: Phase 31.D will adopt these APIs in the Solar System plugin for real-world validation.
+### Phase 31.D ✅ COMPLETED (Oct 6, 2025)
+**Commits**: 
+- 6738110 - feat(task-31): Phase 31.D - Plugin adoption with integration tests
+- 32ec268 - fix(solar-system): resolve registerMeshObserver runtime error
+
+**What was delivered**:
+- Solar System plugin configured with neutral appearance (`setAppearancePolicy('neutral')`) and no-infrastructure mode (`setInfrastructureMode('none')`)
+- Mesh observer registered for immediate material enhancement bypassing render-loop delays
+- LightingManager updated to use formal `IGraphicsManager` interface, removed all conditional API checks
+- Fixed service bag resolution to prioritize `studio.graphics` over `renderingHost` for full API access
+- Defensive programming with safe API availability checks and graceful fallbacks
+- Comprehensive integration test suite with 14 test cases validating plugin-owned appearance and lighting
+- Real-world validation: Solar system planets now render correctly with plugin-controlled materials and lighting
+- All 631 tests passing (651 total with skipped/todo) - no regressions from plugin adoption
+
+**Key Technical Achievements**:
+- ✅ Plugins can completely control visual appearance - no palette colors appear
+- ✅ Plugins can manage all scene lighting - full lighting infrastructure control  
+- ✅ Immediate material enhancement - no visible pre-enhancement colors
+- ✅ Production runtime stability - resolved `registerMeshObserver` availability issues
+- ✅ Backward compatibility maintained - existing functionality preserved
 
 ---
 

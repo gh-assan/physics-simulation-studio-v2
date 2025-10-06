@@ -13,7 +13,6 @@ export class SolarSystemRenderer implements IRenderer {
   private enhanced: Set<string> = new Set(); // Track enhanced meshes to avoid re-enhancement
   private lightingInitialized: Set<string> = new Set(); // Track lighting setup to avoid re-initialization
   private warned: Set<string> = new Set(); // avoid spamming logs
-  private colors: Map<string, string> = new Map(); // celestial body type-based coloring cache
   private materialManager: MaterialManager;
   private lightingManager: LightingManager;
 
@@ -21,9 +20,6 @@ export class SolarSystemRenderer implements IRenderer {
   private static readonly AU_METERS = 1.495978707e11;
   private static readonly AU_SCENE_UNITS = 5; // 1 AU -> 5 scene units
   private static readonly AU_RENDER_SCALE = SolarSystemRenderer.AU_SCENE_UNITS / SolarSystemRenderer.AU_METERS;
-
-  // Test hook: Returns hex color string if present
-  public __test_getColor = (id: string): string | undefined => this.colors.get(id);
 
   constructor(
     private graphicsManager: GraphicsManager,
@@ -51,11 +47,6 @@ export class SolarSystemRenderer implements IRenderer {
         z: position.z * SolarSystemRenderer.AU_RENDER_SCALE,
       };
 
-      // Color coding by celestial body type (Progress Marker 3.4)
-      if (!this.colors.has(entity.id)) {
-        this.colors.set(entity.id, this.getColorForBodyType(celestialBody.bodyType));
-      }
-
       if (!this.created.has(entity.id)) {
         // Create new mesh - all celestial bodies are spheres
         this.graphicsManager.addMesh(entity.id, scenePosition, { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w }, "sphere");
@@ -66,36 +57,10 @@ export class SolarSystemRenderer implements IRenderer {
         this.graphicsManager.updateMesh(entity.id, scenePosition, { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w });
       }
 
-      // Phase 3A Enhancement: Apply advanced materials to mesh after creation
-      if (this.created.has(entity.id)) {
-        // Ensure enhancement is applied deterministically; re-apply if missing or drifted
-        const mesh: any = (this.graphicsManager as any).getMesh?.(entity.id);
-        let needsEnhance = !this.enhanced.has(entity.id);
-        try {
-          if (mesh) {
-            const cfg = this.materialManager.getMaterialConfigFor(celestialBody.name, celestialBody);
-            const hasUserFlag = !!mesh.userData?.enhanced;
-            // Compare current color with config when possible; guards for headless
-            const mat = mesh.material;
-            const mats = Array.isArray(mat) ? mat : mat ? [mat] : [];
-            let colorMismatch = false;
-            for (const m of mats) {
-              const hex = typeof m?.color?.getHex === "function" ? m.color.getHex() : undefined;
-              if (typeof hex === "number" && typeof cfg?.color === "number" && hex !== cfg.color) {
-                colorMismatch = true;
-                break;
-              }
-            }
-            needsEnhance = needsEnhance || !hasUserFlag || colorMismatch;
-          }
-        } catch {
-          // If any checks fail (headless), fall back to single enhance pass when not marked
-        }
-
-        if (needsEnhance) {
-          this.materialManager.enhanceMesh(entity.id, celestialBody, this.graphicsManager);
-          this.enhanced.add(entity.id);
-        }
+      // Apply material enhancement once when mesh is created
+      if (this.created.has(entity.id) && !this.enhanced.has(entity.id)) {
+        this.materialManager.enhanceMesh(entity.id, celestialBody, this.graphicsManager);
+        this.enhanced.add(entity.id);
       }
 
       // Phase 3B Enhancement: Apply dynamic lighting for stellar bodies
@@ -117,26 +82,6 @@ export class SolarSystemRenderer implements IRenderer {
     }
   }
 
-  /**
-   * Get color based on celestial body type
-   * Progress Marker 3.4: stars (yellow), planets (varied colors), moons (gray), asteroids (brown)
-   */
-  private getColorForBodyType(bodyType: "star" | "planet" | "moon" | "asteroid"): string {
-    switch (bodyType) {
-      case "star":
-        return "#ffdd44"; // Yellow for stars
-      case "planet":
-        // Varied colors for planets - could be enhanced to specific planet colors later
-        return "#4488ff"; // Blue for planets (Earth-like as default)
-      case "moon":
-        return "#888888"; // Gray for moons
-      case "asteroid":
-        return "#8B4513"; // Brown for asteroids
-      default:
-        return "#aaaaaa"; // Fallback gray
-    }
-  }
-
   clear(): void {
     const entities = this.world.getEntities();
     for (const entity of entities) {
@@ -154,7 +99,6 @@ export class SolarSystemRenderer implements IRenderer {
         this.lightingInitialized.delete(entity.id);
       }
     }
-    this.colors.clear();
   }
 
   dispose(): void {

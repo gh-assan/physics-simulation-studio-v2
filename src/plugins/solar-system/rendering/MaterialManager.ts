@@ -61,7 +61,9 @@ export class MaterialManager {
    */
   enhanceMesh(entityId: string, celestialBody: CelestialBody, graphicsManager: any): void {
     const mesh = graphicsManager.getMesh?.(entityId);
-    if (!mesh) return;
+    if (!mesh) {
+      return;
+    }
 
     const config = this.getMaterialConfigFor(celestialBody.name, celestialBody);
 
@@ -71,7 +73,9 @@ export class MaterialManager {
     mesh.userData.materialConfig = config;
 
     // If there's no material to enhance, stop here safely
-    if (!mesh.material) return;
+    if (!mesh.material) {
+      return;
+    }
 
     const applyToMaterial = (mat: any) => {
       try {

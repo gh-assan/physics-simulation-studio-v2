@@ -6,8 +6,9 @@ import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { IParameterSchema } from "@interfaces/IParameterSchema";
 import { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 import { IStudio } from "@interfaces/IStudio";
-import { solarSystemParameterSchema } from "./parameterSchema";
 // Import ECS systems and physics adapter
+import { CelestialBody } from "./components/CelestialBody";
+import { solarSystemParameterSchema } from "./parameterSchema";
 import { SolarSystemPhysicsAdapter } from "./physics/SolarSystemPhysicsAdapter";
 import { DynamicLightingRenderer } from "./rendering/DynamicLightingRenderer";
 import { createSolarSystemControlPanelProvider } from "./SolarSystemControlPanelProvider";
@@ -50,9 +51,6 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   // Rendering feature flags/state
   private dynamicLightingEnabled = true;
   private dynamicLightingRenderer: DynamicLightingRenderer | null = null;
-
-  // Phase 31.D: Mesh observer cleanup function
-  private meshObserverUnregister: (() => void) | null = null;
 
   constructor(physicsEngine?: any, world?: any) {
     // Initialize physics adapter (parameters ignored - using ECS approach)
@@ -123,49 +121,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
         this.logger.warn?.("SolarSystemPlugin: Failed to configure appearance/infrastructure policies", error);
       }
 
-      // Register mesh observer for immediate material enhancement
-      try {
-        if (typeof deps.graphics?.registerMeshObserver === "function") {
-          const unregisterObserver = deps.graphics.registerMeshObserver({
-            onAdded: (id: string, mesh: any) => {
-              this.logger.info?.(`SolarSystemPlugin: Mesh observer - enhancing mesh ${id} immediately`);
-
-              // Find the entity with this ID and enhance its material immediately
-              if (this.worldRef) {
-                const entities = this.worldRef.getEntities();
-                const entity = entities.find((e) => e.id === id);
-                if (entity) {
-                  const celestialBody = entity.getComponent("CelestialBody" as any) as any;
-                  if (celestialBody) {
-                    // Import MaterialManager locally for immediate enhancement
-                    import("./rendering/MaterialManager")
-                      .then(({ MaterialManager }) => {
-                        const materialManager = new MaterialManager();
-                        materialManager.enhanceMesh(id, celestialBody, deps.graphics);
-                        this.logger.info?.(`SolarSystemPlugin: Immediately enhanced mesh ${id} with celestial body materials`);
-                      })
-                      .catch((error) => {
-                        this.logger.warn?.(`SolarSystemPlugin: Failed to enhance mesh ${id}`, error);
-                      });
-                  }
-                }
-              }
-            },
-            onRemoved: (id: string) => {
-              this.logger.info?.(`SolarSystemPlugin: Mesh observer - mesh ${id} removed`);
-            },
-          });
-
-          this.logger.info?.("SolarSystemPlugin: Registered mesh observer for immediate material enhancement");
-
-          // Store unregister function for cleanup
-          this.meshObserverUnregister = unregisterObserver;
-        } else {
-          this.logger.warn?.("SolarSystemPlugin: registerMeshObserver not available on graphics manager");
-        }
-      } catch (error) {
-        this.logger.warn?.("SolarSystemPlugin: Failed to register mesh observer", error);
-      }
+      // Material enhancement is handled directly by SolarSystemRenderer during mesh creation
     }
 
     try {

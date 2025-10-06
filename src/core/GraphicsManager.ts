@@ -231,28 +231,40 @@ export class GraphicsManager implements IGraphicsManager {
     } else {
       geometry = new THREE.SphereGeometry();
     }
-    // Visual Correctness (Task 22): Align fallback renderer path visuals with physics object creation quality.
-    // Use Lambert material for lighting interaction, varied pleasant colors, and enable shadows.
-    // Deterministic palette cycling for test determinism (avoid all cubes sharing same random color in small sample)
-    const palette = [
-      0xff6b6b, // Red
-      0x4ecdc4, // Teal
-      0x45b7d1, // Blue
-      0x96ceb4, // Green
-      0xffeaa7, // Yellow
-      0xdda0dd, // Plum
-      0xf39c12, // Orange
-      0xe74c3c, // Dark Red
-    ];
-    // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
-    let hash = 0;
-    for (let i = 0; i < id.length; i++) {
-      hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+    // Phase 31.B: Create material based on appearance policy
+    let material: THREE.MeshLambertMaterial;
+    let assignedColor: number;
+
+    if (this.appearancePolicy === "neutral") {
+      // Neutral appearance: Use neutral gray for all meshes
+      assignedColor = 0x808080; // Neutral gray
+      material = new THREE.MeshLambertMaterial({ color: assignedColor });
+    } else {
+      // Core-default appearance: Use deterministic palette colors
+      // Visual Correctness (Task 22): Align fallback renderer path visuals with physics object creation quality.
+      // Use Lambert material for lighting interaction, varied pleasant colors, and enable shadows.
+      // Deterministic palette cycling for test determinism (avoid all cubes sharing same random color in small sample)
+      const palette = [
+        0xff6b6b, // Red
+        0x4ecdc4, // Teal
+        0x45b7d1, // Blue
+        0x96ceb4, // Green
+        0xffeaa7, // Yellow
+        0xdda0dd, // Plum
+        0xf39c12, // Orange
+        0xe74c3c, // Dark Red
+      ];
+      // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
+      let hash = 0;
+      for (let i = 0; i < id.length; i++) {
+        hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+      }
+      // Deterministic color purely from id hash to ensure stability across creation orders
+      const baseIndex = hash % palette.length;
+      assignedColor = palette[baseIndex];
+      material = new THREE.MeshLambertMaterial({ color: assignedColor });
     }
-    // Deterministic color purely from id hash to ensure stability across creation orders
-    const baseIndex = hash % palette.length;
-    const color = palette[baseIndex];
-    const material = new THREE.MeshLambertMaterial({ color });
+
     // Explicit flag for tests in environments where Three's prototype flag may differ
     (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
     const mesh = new THREE.Mesh(geometry, material);
@@ -260,7 +272,13 @@ export class GraphicsManager implements IGraphicsManager {
     mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    (mesh.userData ||= {}).__assignedColor = color;
+
+    // Phase 31.B: Add userData markers for tracking core vs plugin materials
+    (mesh.userData ||= {}).__assignedColor = assignedColor;
+    if (this.appearancePolicy === "neutral") {
+      mesh.userData.__coreNeutral = true;
+      mesh.userData.__appearancePolicy = "neutral";
+    }
     this.scene.add(mesh);
     this.meshes.set(id, mesh);
 
@@ -311,17 +329,55 @@ export class GraphicsManager implements IGraphicsManager {
         throw new Error(`Unsupported physics object type: ${type}`);
     }
 
-    // Create material with physics-appropriate appearance
-    const material = new THREE.MeshLambertMaterial({
-      color: this.getRandomColor(),
-      transparent: false,
-    });
+    // Phase 31.B: Create material based on appearance policy (same logic as addMesh)
+    let material: THREE.MeshLambertMaterial;
+    let assignedColor: number;
+
+    if (this.appearancePolicy === "neutral") {
+      // Neutral appearance: Use neutral gray for all meshes
+      assignedColor = 0x808080; // Neutral gray
+      material = new THREE.MeshLambertMaterial({
+        color: assignedColor,
+        transparent: false,
+      });
+    } else {
+      // Core-default appearance: Use deterministic palette colors
+      const palette = [
+        0xff6b6b, // Red
+        0x4ecdc4, // Teal
+        0x45b7d1, // Blue
+        0x96ceb4, // Green
+        0xffeaa7, // Yellow
+        0xdda0dd, // Plum
+        0xf39c12, // Orange
+        0xe74c3c, // Dark Red
+      ];
+      // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
+      let hash = 0;
+      for (let i = 0; i < id.length; i++) {
+        hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+      }
+      const baseIndex = hash % palette.length;
+      assignedColor = palette[baseIndex];
+      material = new THREE.MeshLambertMaterial({
+        color: assignedColor,
+        transparent: false,
+      });
+    }
+
     (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
 
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(position.x, position.y, position.z);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
+
+    // Phase 31.B: Add userData markers for tracking core vs plugin materials
+    (mesh.userData ||= {}).__assignedColor = assignedColor;
+    if (this.appearancePolicy === "neutral") {
+      mesh.userData.__coreNeutral = true;
+      mesh.userData.__appearancePolicy = "neutral";
+    }
 
     this.scene.add(mesh);
     this.meshes.set(id, mesh);
@@ -351,8 +407,22 @@ export class GraphicsManager implements IGraphicsManager {
       const prevId = this.highlightedId;
       const prevMesh = this.meshes.get(prevId);
       const original = this.originalMaterialCache.get(prevId);
+
       if (prevMesh && original) {
-        prevMesh.material = original;
+        // Phase 31.B: Handle neutral appearance policy on restore
+        // Check if the cached material is the core neutral material or a plugin override
+        const originalMaterial = original as THREE.MeshLambertMaterial;
+        const isOriginalNeutral = prevMesh.userData.__coreNeutral && this.appearancePolicy === "neutral" && originalMaterial.color.getHex() === 0x808080;
+
+        if (isOriginalNeutral) {
+          // For core-applied neutral materials, restore to fresh neutral gray material
+          const neutralMaterial = new THREE.MeshLambertMaterial({ color: 0x808080 });
+          (neutralMaterial as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
+          prevMesh.material = neutralMaterial;
+        } else {
+          // For plugin-applied materials or non-neutral materials, use the cached original
+          prevMesh.material = original;
+        }
         (prevMesh.userData ||= {}).__highlighted = false;
       } else if (prevMesh) {
         // Fallback: even if original material missing, ensure flag cleared
@@ -573,11 +643,60 @@ export class GraphicsManager implements IGraphicsManager {
 
   // Phase 31.A: Appearance policy API implementations
   public setAppearancePolicy(policy: AppearancePolicy): void {
+    const oldPolicy = this.appearancePolicy;
     this.appearancePolicy = policy;
+
+    // Phase 31.B: Update existing meshes when policy changes
+    if (oldPolicy !== policy) {
+      this.updateExistingMeshesForPolicy(policy);
+    }
   }
 
   public getAppearancePolicy(): AppearancePolicy {
     return this.appearancePolicy;
+  }
+
+  // Phase 31.B: Helper method to update existing meshes when appearance policy changes
+  private updateExistingMeshesForPolicy(policy: AppearancePolicy): void {
+    try {
+      for (const [id, mesh] of this.meshes) {
+        if (policy === "neutral") {
+          // Switch to neutral gray
+          const material = mesh.material as THREE.MeshLambertMaterial;
+          material.color.setHex(0x808080);
+          mesh.userData.__coreNeutral = true;
+          mesh.userData.__appearancePolicy = "neutral";
+          mesh.userData.__assignedColor = 0x808080;
+        } else if (policy === "core-default") {
+          // Switch to palette color
+          // Generate the same deterministic color as addMesh would
+          let hash = 0;
+          for (let i = 0; i < id.length; i++) {
+            hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+          }
+          const palette = [
+            0xff6b6b, // Red
+            0x4ecdc4, // Teal
+            0x45b7d1, // Blue
+            0x96ceb4, // Green
+            0xffeaa7, // Yellow
+            0xdda0dd, // Plum
+            0xf39c12, // Orange
+            0xe74c3c, // Dark Red
+          ];
+          const baseIndex = hash % palette.length;
+          const paletteColor = palette[baseIndex];
+
+          const material = mesh.material as THREE.MeshLambertMaterial;
+          material.color.setHex(paletteColor);
+          mesh.userData.__assignedColor = paletteColor;
+          delete mesh.userData.__coreNeutral;
+          delete mesh.userData.__appearancePolicy;
+        }
+      }
+    } catch (error) {
+      getLogger().warn?.("Error updating meshes for appearance policy change", { error });
+    }
   }
 
   // Phase 31.A: Infrastructure mode API implementations

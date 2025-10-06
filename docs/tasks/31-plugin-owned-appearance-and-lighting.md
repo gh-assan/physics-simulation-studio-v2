@@ -75,7 +75,19 @@ so the final visuals can drift, flicker, or be non-deterministic.
 - 16 new comprehensive tests covering all APIs, light types, and edge cases
 - All quality gates passed: build ✓, tests ✓, architecture ✓, duplication ✓
 
-**Next**: Phase 31.B will implement the actual behavioral changes (neutral appearance, infrastructure modes).
+### Phase 31.B ✅ COMPLETED (Oct 6, 2025)
+**Commit**: 32259a0 - feat: implement Phase 31.B - Neutral Appearance Policy Behavior
+
+**What was delivered**:
+- Neutral appearance behavior in `addMesh()` and `createPhysicsObject()` - uses neutral gray (0x808080) when `appearancePolicy='neutral'`
+- UserData tracking system with `__coreNeutral` and `__appearancePolicy` markers to distinguish core vs plugin materials
+- Smart highlight restore logic that preserves plugin-applied materials while restoring core materials correctly
+- Dynamic policy change support that updates existing meshes when appearance policy is switched
+- Comprehensive test suite with 7 test cases covering all neutral appearance scenarios
+- Maintained deterministic behavior and full backward compatibility (core-default policy unchanged)
+- Test-driven development approach with failing tests first, then minimal implementation
+
+**Next**: Phase 31.C will implement infrastructure modes (studio-default/minimal/none) for core lights and grid.
 
 ---
 
@@ -180,10 +192,11 @@ Introduce an explicit ownership/policy model and formalize missing APIs.
   - ✅ Refactored existing `LightingManager` to eliminate code duplication.
   - ✅ All safety checks passing (599 tests, architecture compliance, zero linting errors).
 
-- 31.B: Implement neutral appearance path
-  - In `addMesh()`, if policy is `neutral`, use a neutral gray material and mark `userData.__coreNeutral = true` and `userData.__appearancePolicy = 'neutral'`.
-  - Ensure highlight restore preserves plugin-applied materials.
-  - Tests: verify no palette color is applied and plugin can set materials deterministically.
+- 31.B: Implement neutral appearance path ✅ COMPLETED (Oct 6, 2025)
+  - ✅ In `addMesh()`, if policy is `neutral`, use a neutral gray material and mark `userData.__coreNeutral = true` and `userData.__appearancePolicy = 'neutral'`.
+  - ✅ Ensure highlight restore preserves plugin-applied materials.
+  - ✅ Tests: verify no palette color is applied and plugin can set materials deterministically.
+  - **Commit**: 32259a0 - feat: implement Phase 31.B - Neutral Appearance Policy Behavior
 
 - 31.C: Infrastructure modes
   - Respect mode in `ensureInfrastructure()`; no lights/grid when `none`.

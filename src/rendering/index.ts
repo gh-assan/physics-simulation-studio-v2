@@ -8,8 +8,26 @@
 
 export { createRenderingContext } from "./createRenderingContext";
 export { FrameLoopManager } from "./FrameLoopManager";
-export type { FrameCallback, FrameLoop, FrameLoopOptions, LoopMetrics, Unsubscribe } from "./FrameLoopTypes";
+export type {
+  FrameCallback,
+  FrameLoop,
+  FrameLoopOptions,
+  LoopMetrics,
+  Unsubscribe,
+} from "./FrameLoopTypes";
 export { NullRenderer } from "./NullRenderer";
+export { ObjectRegistry } from "./ObjectRegistry";
+export type {
+  ClearOptions,
+  EventHandler,
+  IObjectRegistry,
+  LifecycleEvent,
+  QueryFilter,
+  RegistryEntry,
+  RegistryHandle,
+  TransformUpdate,
+  Vector3Like,
+} from "./ObjectRegistryTypes";
 // Core exports
 export { RenderingContext } from "./RenderingContext";
 // Types

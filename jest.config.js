@@ -20,6 +20,7 @@ module.exports = {
     '^@interfaces/(.*)': '<rootDir>/src/interfaces/$1',
     '^@studio/(.*)': '<rootDir>/src/studio/$1',
     '^@infrastructure/(.*)': '<rootDir>/src/infrastructure/$1',
+    '^@rendering/(.*)': '<rootDir>/src/rendering/$1',
     '^@test/(.*)': '<rootDir>/test/$1',
   },
 };

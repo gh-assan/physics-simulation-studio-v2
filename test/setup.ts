@@ -30,14 +30,136 @@ jest.mock("three", () => {
       position: { set: jest.fn() },
       lookAt: jest.fn(),
     })),
-    AmbientLight: jest.fn(),
-    DirectionalLight: jest.fn(() => ({
-      type: "DirectionalLight",
-      position: { set: jest.fn(), x: 0, y: 0, z: 0 },
-      target: { position: { x: 0, y: 0, z: 0 }, updateMatrixWorld: jest.fn() },
-      castShadow: false,
+    AmbientLight: jest.fn((color: number = 0xffffff, intensity: number = 1) => ({
+      type: "AmbientLight",
+      color: new originalThree.Color(color),
+      intensity,
+      userData: {},
+      dispose: jest.fn(),
     })),
-    GridHelper: jest.fn(),
+    DirectionalLight: jest.fn((color: number = 0xffffff, intensity: number = 1) => {
+      const light: any = {
+        type: "DirectionalLight",
+        color: new originalThree.Color(color),
+        intensity,
+        position: { x: 0, y: 0, z: 0 },
+        target: { position: { x: 0, y: 0, z: 0 }, updateMatrixWorld: jest.fn() },
+        castShadow: false,
+        userData: {},
+        shadow: {
+          mapSize: { width: 512, height: 512 },
+          camera: { near: 0.5, far: 500, left: -5, right: 5, top: 5, bottom: -5 },
+          bias: 0,
+          normalBias: 0,
+        },
+        dispose: jest.fn(),
+      };
+      light.position.set = jest.fn((x, y, z) => {
+        light.position.x = x;
+        light.position.y = y;
+        light.position.z = z;
+        return light.position;
+      });
+      light.target.position.set = jest.fn((x, y, z) => {
+        light.target.position.x = x;
+        light.target.position.y = y;
+        light.target.position.z = z;
+        return light.target.position;
+      });
+      return light;
+    }),
+    PointLight: jest.fn((color: number = 0xffffff, intensity: number = 1, distance: number = 0, decay: number = 2) => {
+      const light: any = {
+        type: "PointLight",
+        color: new originalThree.Color(color),
+        intensity,
+        distance,
+        decay,
+        position: { x: 0, y: 0, z: 0 },
+        castShadow: false,
+        userData: {},
+        shadow: {
+          mapSize: { width: 512, height: 512 },
+          camera: { near: 0.5, far: 500 },
+          bias: 0,
+          normalBias: 0,
+        },
+        dispose: jest.fn(),
+      };
+      light.position.set = jest.fn((x, y, z) => {
+        light.position.x = x;
+        light.position.y = y;
+        light.position.z = z;
+        return light.position;
+      });
+      return light;
+    }),
+    HemisphereLight: jest.fn((skyColor: number = 0xffffff, groundColor: number = 0x444444, intensity: number = 1) => {
+      const light: any = {
+        type: "HemisphereLight",
+        color: new originalThree.Color(skyColor),
+        groundColor: new originalThree.Color(groundColor),
+        intensity,
+        position: { x: 0, y: 0, z: 0 },
+        userData: {},
+        dispose: jest.fn(),
+      };
+      light.position.set = jest.fn((x, y, z) => {
+        light.position.x = x;
+        light.position.y = y;
+        light.position.z = z;
+        return light.position;
+      });
+      return light;
+    }),
+    SpotLight: jest.fn((color: number = 0xffffff, intensity: number = 1, distance: number = 0, angle: number = Math.PI / 3, penumbra: number = 0, decay: number = 2) => {
+      const light: any = {
+        type: "SpotLight",
+        color: new originalThree.Color(color),
+        intensity,
+        distance,
+        angle,
+        penumbra,
+        decay,
+        position: { x: 0, y: 0, z: 0 },
+        target: { position: { x: 0, y: 0, z: 0 }, updateMatrixWorld: jest.fn() },
+        castShadow: false,
+        userData: {},
+        shadow: {
+          mapSize: { width: 512, height: 512 },
+          camera: { near: 0.5, far: 500, left: -5, right: 5, top: 5, bottom: -5 },
+          bias: 0,
+          normalBias: 0,
+        },
+        dispose: jest.fn(),
+      };
+      light.position.set = jest.fn((x, y, z) => {
+        light.position.x = x;
+        light.position.y = y;
+        light.position.z = z;
+        return light.position;
+      });
+      light.target.position.set = jest.fn((x, y, z) => {
+        light.target.position.x = x;
+        light.target.position.y = y;
+        light.target.position.z = z;
+        return light.target.position;
+      });
+      return light;
+    }),
+    GridHelper: jest.fn((size: number = 10, divisions: number = 10, colorCenterLine?: number, colorGrid?: number) => ({
+      type: "GridHelper",
+      dispose: jest.fn(),
+    })),
+    AxesHelper: jest.fn((size: number = 1) => ({
+      type: "AxesHelper",
+      dispose: jest.fn(),
+    })),
+    Fog: jest.fn((color: number, near: number, far: number) => ({
+      color: new originalThree.Color(color),
+      near,
+      far,
+    })),
     // Geometry mocks with dispose method
     BoxGeometry: jest.fn(() => {
       const geom = Object.create(originalThree.BufferGeometry.prototype);

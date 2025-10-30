@@ -9,8 +9,8 @@ describe("GraphicsManager.ensureInfrastructure", () => {
     expect(second.added).toBe(0);
     // Total infra objects should be at least the same after second call
     expect(second.total).toBeGreaterThanOrEqual(first.total);
-    // Sanity: total should be between 0 and 3 (in test env three may be partially mocked)
+    // Sanity: total should be reasonable (lights, grid, axes, fog)
     expect(second.total).toBeGreaterThanOrEqual(0);
-    expect(second.total).toBeLessThanOrEqual(3);
+    expect(second.total).toBeLessThanOrEqual(10);
   });
 });

@@ -25,6 +25,18 @@ export type {
   GeometryType,
   IGeometryPoolManager,
 } from "./GeometryPoolTypes";
+export { InfrastructureService } from "./InfrastructureService";
+export type {
+  AxesConfig,
+  FogConfig,
+  GridConfig,
+  IInfrastructureService,
+  InfrastructureConfig,
+  InfrastructureMode,
+  LightConfig,
+  LightType,
+  ShadowConfig,
+} from "./InfrastructureServiceTypes";
 export { InstancingService } from "./InstancingService";
 export type {
   Color,

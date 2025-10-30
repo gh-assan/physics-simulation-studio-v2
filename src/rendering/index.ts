@@ -1,0 +1,19 @@
+/**
+ * Rendering Module Barrel Export
+ *
+ * Purpose: Public API for rendering system
+ *
+ * @module rendering
+ */
+
+export { createRenderingContext } from "./createRenderingContext";
+export { NullRenderer } from "./NullRenderer";
+// Core exports
+export { RenderingContext } from "./RenderingContext";
+
+// Types
+export type { CameraType, ColorSpaceType, RenderingContextOptions, ToneMappingType } from "./RenderingContextOptions";
+export { DEFAULT_RENDERING_OPTIONS } from "./RenderingContextOptions";
+// Three.js shim (for consumers that need direct Three.js access)
+export * from "./three";
+export type * from "./types";

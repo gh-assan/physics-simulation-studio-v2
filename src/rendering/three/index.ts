@@ -53,6 +53,7 @@ export {
   MeshPhongMaterial,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
+  NoToneMapping,
   Object3D,
   OrthographicCamera,
   PCFShadowMap,
@@ -69,7 +70,9 @@ export {
   SpotLight,
   SRGBColorSpace,
   // Math
+  Vector2,
   Vector3,
+  VSMShadowMap,
   WebGLRenderer,
 } from "three";
 

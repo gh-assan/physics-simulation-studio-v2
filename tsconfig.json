@@ -24,6 +24,9 @@
       "@infrastructure/*": [
         "src/infrastructure/*"
       ],
+      "@rendering/*": [
+        "src/rendering/*"
+      ],
       "@test/*": [
         "test/*"
       ]

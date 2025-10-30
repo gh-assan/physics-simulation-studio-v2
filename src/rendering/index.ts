@@ -7,10 +7,11 @@
  */
 
 export { createRenderingContext } from "./createRenderingContext";
+export { FrameLoopManager } from "./FrameLoopManager";
+export type { FrameCallback, FrameLoop, FrameLoopOptions, LoopMetrics, Unsubscribe } from "./FrameLoopTypes";
 export { NullRenderer } from "./NullRenderer";
 // Core exports
 export { RenderingContext } from "./RenderingContext";
-
 // Types
 export type { CameraType, ColorSpaceType, RenderingContextOptions, ToneMappingType } from "./RenderingContextOptions";
 export { DEFAULT_RENDERING_OPTIONS } from "./RenderingContextOptions";

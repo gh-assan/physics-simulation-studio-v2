@@ -26,6 +26,8 @@ const THREE_NEW_ALLOWED = new Set([
   path.join(SRC_DIR, 'rendering', 'policies', 'DeterministicPalettePolicy.ts'),
   // Phase 32 Task: Geometry Pool system (pooling pattern for geometry lifecycle)
   path.join(SRC_DIR, 'rendering', 'GeometryPoolManager.ts'),
+  // Phase 32 Task: Instancing service (InstancedMesh batching)
+  path.join(SRC_DIR, 'rendering', 'InstancingService.ts'),
 ]);
 
 let violations = [];

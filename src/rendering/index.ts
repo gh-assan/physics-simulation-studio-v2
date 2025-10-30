@@ -25,6 +25,16 @@ export type {
   GeometryType,
   IGeometryPoolManager,
 } from "./GeometryPoolTypes";
+export { InstancingService } from "./InstancingService";
+export type {
+  Color,
+  IInstancingService,
+  InstanceBatch,
+  InstanceBatchOptions,
+  InstancingStats,
+  Quaternion,
+  Vector3,
+} from "./InstancingServiceTypes";
 export { MaterialPolicyManager } from "./MaterialPolicyManager";
 export type {
   MaterialCreationOptions,

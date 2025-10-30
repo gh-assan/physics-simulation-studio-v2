@@ -15,6 +15,16 @@ export type {
   LoopMetrics,
   Unsubscribe,
 } from "./FrameLoopTypes";
+export { GeometryPoolManager } from "./GeometryPoolManager";
+export type {
+  FactoryRegistrationOptions,
+  GeometryFactory,
+  GeometryParams,
+  GeometryPoolOptions,
+  GeometryPoolStats,
+  GeometryType,
+  IGeometryPoolManager,
+} from "./GeometryPoolTypes";
 export { MaterialPolicyManager } from "./MaterialPolicyManager";
 export type {
   MaterialCreationOptions,

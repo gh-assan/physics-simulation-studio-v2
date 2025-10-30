@@ -38,9 +38,29 @@ jest.mock("three", () => {
       castShadow: false,
     })),
     GridHelper: jest.fn(),
-    BoxGeometry: jest.fn(() => ({})),
-    SphereGeometry: jest.fn(() => ({})),
-    CylinderGeometry: jest.fn(() => ({})),
+    // Geometry mocks with dispose method
+    BoxGeometry: jest.fn(() => {
+      const geom = Object.create(originalThree.BufferGeometry.prototype);
+      Object.assign(geom, {
+        dispose: jest.fn(),
+      });
+      return geom;
+    }),
+    SphereGeometry: jest.fn(() => {
+      const geom = Object.create(originalThree.BufferGeometry.prototype);
+      Object.assign(geom, {
+        dispose: jest.fn(),
+      });
+      return geom;
+    }),
+    CylinderGeometry: jest.fn(() => {
+      const geom = Object.create(originalThree.BufferGeometry.prototype);
+      Object.assign(geom, {
+        dispose: jest.fn(),
+      });
+      return geom;
+    }),
+    BufferGeometry: originalThree.BufferGeometry,
     // Create proper material class mocks with prototype chains
     Material: originalThree.Material,
     Color: originalThree.Color,

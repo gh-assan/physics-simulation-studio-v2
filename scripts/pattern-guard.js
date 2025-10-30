@@ -21,6 +21,9 @@ const THREE_NEW_ALLOWED = new Set([
   path.join(SRC_DIR, 'core', 'VisualEffectsSystem.ts'),
   // Allow specialized renderer inside plugin domain
   path.join(SRC_DIR, 'plugins', 'rigid-body', 'VelocityVectorRenderer.ts'),
+  // Phase 32 Task: Material Policy system (strategy pattern for material creation)
+  path.join(SRC_DIR, 'rendering', 'MaterialPolicyManager.ts'),
+  path.join(SRC_DIR, 'rendering', 'policies', 'DeterministicPalettePolicy.ts'),
 ]);
 
 let violations = [];

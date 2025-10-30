@@ -41,21 +41,126 @@ jest.mock("three", () => {
     BoxGeometry: jest.fn(() => ({})),
     SphereGeometry: jest.fn(() => ({})),
     CylinderGeometry: jest.fn(() => ({})),
-    MeshLambertMaterial: jest.fn(() => ({})),
-    MeshBasicMaterial: jest.fn(() => ({})),
-    Mesh: jest.fn(() => ({
-      position: { set: jest.fn(), x: 0, y: 0, z: 0 },
-      quaternion: { set: jest.fn() },
-      castShadow: false,
-      receiveShadow: false,
-      userData: {},
-    })),
-    Raycaster: jest.fn(() => ({
-      setFromCamera: jest.fn(),
-      intersectObjects: jest.fn(() => []),
-    })),
-    Vector2: originalThree.Vector2,
+    // Create proper material class mocks with prototype chains
+    Material: originalThree.Material,
+    Color: originalThree.Color,
   };
+
+  // Create material constructors with proper prototype inheritance
+  mockThree.MeshLambertMaterial = jest.fn(function MeshLambertMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshLambertMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      emissive: new originalThree.Color(props.emissive ?? 0x000000),
+      emissiveIntensity: props.emissiveIntensity ?? 0,
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      isMeshLambertMaterial: true,
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshLambertMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshLambertMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshLambertMaterial.prototype.constructor = mockThree.MeshLambertMaterial;
+
+  mockThree.MeshBasicMaterial = jest.fn(function MeshBasicMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshBasicMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshBasicMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshBasicMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshBasicMaterial.prototype.constructor = mockThree.MeshBasicMaterial;
+
+  mockThree.MeshPhongMaterial = jest.fn(function MeshPhongMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshPhongMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      emissive: new originalThree.Color(props.emissive ?? 0x000000),
+      emissiveIntensity: props.emissiveIntensity ?? 0,
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshPhongMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshPhongMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshPhongMaterial.prototype.constructor = mockThree.MeshPhongMaterial;
+
+  mockThree.MeshStandardMaterial = jest.fn(function MeshStandardMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshStandardMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      emissive: new originalThree.Color(props.emissive ?? 0x000000),
+      emissiveIntensity: props.emissiveIntensity ?? 0,
+      metalness: props.metalness ?? 0,
+      roughness: props.roughness ?? 1,
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshStandardMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshStandardMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshStandardMaterial.prototype.constructor = mockThree.MeshStandardMaterial;
+
+  mockThree.MeshPhysicalMaterial = jest.fn(function MeshPhysicalMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshPhysicalMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      emissive: new originalThree.Color(props.emissive ?? 0x000000),
+      emissiveIntensity: props.emissiveIntensity ?? 0,
+      metalness: props.metalness ?? 0,
+      roughness: props.roughness ?? 1,
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshPhysicalMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshPhysicalMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshPhysicalMaterial.prototype.constructor = mockThree.MeshPhysicalMaterial;
+
+  // Add remaining mock properties
+  mockThree.Mesh = jest.fn(() => ({
+    position: { set: jest.fn(), x: 0, y: 0, z: 0 },
+    quaternion: { set: jest.fn() },
+    castShadow: false,
+    receiveShadow: false,
+    userData: {},
+  }));
+
+  mockThree.Raycaster = jest.fn(() => ({
+    setFromCamera: jest.fn(),
+    intersectObjects: jest.fn(() => []),
+  }));
+
+  mockThree.Vector2 = originalThree.Vector2;
+
   // Provide global THREE to prevent library multi-instance warning triggers
   (global as any).THREE = mockThree;
   return mockThree;

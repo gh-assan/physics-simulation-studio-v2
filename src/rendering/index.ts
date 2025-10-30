@@ -15,6 +15,15 @@ export type {
   LoopMetrics,
   Unsubscribe,
 } from "./FrameLoopTypes";
+export { MaterialPolicyManager } from "./MaterialPolicyManager";
+export type {
+  MaterialCreationOptions,
+  MaterialKind,
+  MaterialPolicy,
+  MaterialRequest,
+  PolicyChangeEvent,
+  PolicyContext,
+} from "./MaterialPolicyTypes";
 export { NullRenderer } from "./NullRenderer";
 export { ObjectRegistry } from "./ObjectRegistry";
 export type {
@@ -28,6 +37,7 @@ export type {
   TransformUpdate,
   Vector3Like,
 } from "./ObjectRegistryTypes";
+export { DeterministicPalettePolicy } from "./policies/DeterministicPalettePolicy";
 // Core exports
 export { RenderingContext } from "./RenderingContext";
 // Types

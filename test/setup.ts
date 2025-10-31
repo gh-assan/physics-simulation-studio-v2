@@ -14,48 +14,336 @@ jest.mock("three", () => {
       const children: any[] = [];
       const sceneObj: any = {
         children,
-        add: jest.fn((obj: any) => {
-          children.push(obj);
-          obj.parent = sceneObj;
+        userData: {},
+        add: jest.fn((...objects: any[]) => {
+          for (const obj of objects) {
+            children.push(obj);
+            obj.parent = sceneObj;
+          }
         }),
         remove: jest.fn((obj: any) => {
           const i = children.indexOf(obj);
           if (i >= 0) children.splice(i, 1);
         }),
         getObjectByName: jest.fn(),
+        traverse: jest.fn((callback: (obj: any) => void) => {
+          const traverseNode = (node: any) => {
+            callback(node);
+            if (node.children) {
+              for (const child of node.children) {
+                traverseNode(child);
+              }
+            }
+          };
+          traverseNode(sceneObj);
+        }),
       };
       return sceneObj;
     }),
-    PerspectiveCamera: jest.fn(() => ({
-      position: { set: jest.fn() },
-      lookAt: jest.fn(),
+    PerspectiveCamera: jest.fn(() => {
+      const position = { x: 0, y: 0, z: 0 };
+      return {
+        position: Object.assign(position, {
+          set: jest.fn((x: number, y: number, z: number) => {
+            position.x = x;
+            position.y = y;
+            position.z = z;
+            return position;
+          }),
+          length: jest.fn(() => Math.sqrt(position.x ** 2 + position.y ** 2 + position.z ** 2)),
+        }),
+        lookAt: jest.fn(),
+      };
+    }),
+    AmbientLight: jest.fn((color: number = 0xffffff, intensity: number = 1) => ({
+      type: "AmbientLight",
+      color: new originalThree.Color(color),
+      intensity,
+      userData: {},
+      dispose: jest.fn(),
     })),
-    AmbientLight: jest.fn(),
-    DirectionalLight: jest.fn(() => ({
-      type: "DirectionalLight",
-      position: { set: jest.fn(), x: 0, y: 0, z: 0 },
-      target: { position: { x: 0, y: 0, z: 0 }, updateMatrixWorld: jest.fn() },
-      castShadow: false,
+    DirectionalLight: jest.fn((color: number = 0xffffff, intensity: number = 1) => {
+      const light: any = {
+        type: "DirectionalLight",
+        color: new originalThree.Color(color),
+        intensity,
+        position: { x: 0, y: 0, z: 0 },
+        target: { position: { x: 0, y: 0, z: 0 }, updateMatrixWorld: jest.fn() },
+        castShadow: false,
+        userData: {},
+        shadow: {
+          mapSize: { width: 512, height: 512 },
+          camera: { near: 0.5, far: 500, left: -5, right: 5, top: 5, bottom: -5 },
+          bias: 0,
+          normalBias: 0,
+        },
+        dispose: jest.fn(),
+      };
+      light.position.set = jest.fn((x, y, z) => {
+        light.position.x = x;
+        light.position.y = y;
+        light.position.z = z;
+        return light.position;
+      });
+      light.target.position.set = jest.fn((x, y, z) => {
+        light.target.position.x = x;
+        light.target.position.y = y;
+        light.target.position.z = z;
+        return light.target.position;
+      });
+      return light;
+    }),
+    PointLight: jest.fn((color: number = 0xffffff, intensity: number = 1, distance: number = 0, decay: number = 2) => {
+      const light: any = {
+        type: "PointLight",
+        color: new originalThree.Color(color),
+        intensity,
+        distance,
+        decay,
+        position: { x: 0, y: 0, z: 0 },
+        castShadow: false,
+        userData: {},
+        shadow: {
+          mapSize: { width: 512, height: 512 },
+          camera: { near: 0.5, far: 500 },
+          bias: 0,
+          normalBias: 0,
+        },
+        dispose: jest.fn(),
+      };
+      light.position.set = jest.fn((x, y, z) => {
+        light.position.x = x;
+        light.position.y = y;
+        light.position.z = z;
+        return light.position;
+      });
+      return light;
+    }),
+    HemisphereLight: jest.fn((skyColor: number = 0xffffff, groundColor: number = 0x444444, intensity: number = 1) => {
+      const light: any = {
+        type: "HemisphereLight",
+        color: new originalThree.Color(skyColor),
+        groundColor: new originalThree.Color(groundColor),
+        intensity,
+        position: { x: 0, y: 0, z: 0 },
+        userData: {},
+        dispose: jest.fn(),
+      };
+      light.position.set = jest.fn((x, y, z) => {
+        light.position.x = x;
+        light.position.y = y;
+        light.position.z = z;
+        return light.position;
+      });
+      return light;
+    }),
+    SpotLight: jest.fn((color: number = 0xffffff, intensity: number = 1, distance: number = 0, angle: number = Math.PI / 3, penumbra: number = 0, decay: number = 2) => {
+      const light: any = {
+        type: "SpotLight",
+        color: new originalThree.Color(color),
+        intensity,
+        distance,
+        angle,
+        penumbra,
+        decay,
+        position: { x: 0, y: 0, z: 0 },
+        target: { position: { x: 0, y: 0, z: 0 }, updateMatrixWorld: jest.fn() },
+        castShadow: false,
+        userData: {},
+        shadow: {
+          mapSize: { width: 512, height: 512 },
+          camera: { near: 0.5, far: 500, left: -5, right: 5, top: 5, bottom: -5 },
+          bias: 0,
+          normalBias: 0,
+        },
+        dispose: jest.fn(),
+      };
+      light.position.set = jest.fn((x, y, z) => {
+        light.position.x = x;
+        light.position.y = y;
+        light.position.z = z;
+        return light.position;
+      });
+      light.target.position.set = jest.fn((x, y, z) => {
+        light.target.position.x = x;
+        light.target.position.y = y;
+        light.target.position.z = z;
+        return light.target.position;
+      });
+      return light;
+    }),
+    GridHelper: jest.fn((size: number = 10, divisions: number = 10, colorCenterLine?: number, colorGrid?: number) => ({
+      type: "GridHelper",
+      dispose: jest.fn(),
     })),
-    GridHelper: jest.fn(),
-    BoxGeometry: jest.fn(() => ({})),
-    SphereGeometry: jest.fn(() => ({})),
-    CylinderGeometry: jest.fn(() => ({})),
-    MeshLambertMaterial: jest.fn(() => ({})),
-    MeshBasicMaterial: jest.fn(() => ({})),
-    Mesh: jest.fn(() => ({
-      position: { set: jest.fn(), x: 0, y: 0, z: 0 },
-      quaternion: { set: jest.fn() },
+    AxesHelper: jest.fn((size: number = 1) => ({
+      type: "AxesHelper",
+      dispose: jest.fn(),
+    })),
+    Fog: jest.fn((color: number, near: number, far: number) => ({
+      color: new originalThree.Color(color),
+      near,
+      far,
+    })),
+    // Geometry mocks with dispose method
+    BoxGeometry: jest.fn(() => {
+      const geom = Object.create(originalThree.BufferGeometry.prototype);
+      Object.assign(geom, {
+        dispose: jest.fn(),
+      });
+      return geom;
+    }),
+    SphereGeometry: jest.fn(() => {
+      const geom = Object.create(originalThree.BufferGeometry.prototype);
+      Object.assign(geom, {
+        dispose: jest.fn(),
+      });
+      return geom;
+    }),
+    CylinderGeometry: jest.fn(() => {
+      const geom = Object.create(originalThree.BufferGeometry.prototype);
+      Object.assign(geom, {
+        dispose: jest.fn(),
+      });
+      return geom;
+    }),
+    BufferGeometry: originalThree.BufferGeometry,
+    // Create proper material class mocks with prototype chains
+    Material: originalThree.Material,
+    Color: originalThree.Color,
+  };
+
+  // Create material constructors with proper prototype inheritance
+  mockThree.MeshLambertMaterial = jest.fn(function MeshLambertMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshLambertMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      emissive: new originalThree.Color(props.emissive ?? 0x000000),
+      emissiveIntensity: props.emissiveIntensity ?? 1,
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      isMeshLambertMaterial: true,
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshLambertMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshLambertMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshLambertMaterial.prototype.constructor = mockThree.MeshLambertMaterial;
+
+  mockThree.MeshBasicMaterial = jest.fn(function MeshBasicMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshBasicMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshBasicMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshBasicMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshBasicMaterial.prototype.constructor = mockThree.MeshBasicMaterial;
+
+  mockThree.MeshPhongMaterial = jest.fn(function MeshPhongMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshPhongMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      emissive: new originalThree.Color(props.emissive ?? 0x000000),
+      emissiveIntensity: props.emissiveIntensity ?? 0,
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshPhongMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshPhongMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshPhongMaterial.prototype.constructor = mockThree.MeshPhongMaterial;
+
+  mockThree.MeshStandardMaterial = jest.fn(function MeshStandardMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshStandardMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      emissive: new originalThree.Color(props.emissive ?? 0x000000),
+      emissiveIntensity: props.emissiveIntensity ?? 0,
+      metalness: props.metalness ?? 0,
+      roughness: props.roughness ?? 1,
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshStandardMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshStandardMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshStandardMaterial.prototype.constructor = mockThree.MeshStandardMaterial;
+
+  mockThree.MeshPhysicalMaterial = jest.fn(function MeshPhysicalMaterial(this: any, props: any = {}) {
+    const mat = Object.create(mockThree.MeshPhysicalMaterial.prototype);
+    Object.assign(mat, {
+      color: new originalThree.Color(props.color ?? 0xffffff),
+      emissive: new originalThree.Color(props.emissive ?? 0x000000),
+      emissiveIntensity: props.emissiveIntensity ?? 0,
+      metalness: props.metalness ?? 0,
+      roughness: props.roughness ?? 1,
+      transparent: props.transparent ?? false,
+      opacity: props.opacity ?? 1,
+      userData: props.userData || {},
+      dispose: jest.fn(),
+      clone: jest.fn(function (this: any) {
+        return new mockThree.MeshPhysicalMaterial({ ...this });
+      }),
+    });
+    return mat;
+  });
+  mockThree.MeshPhysicalMaterial.prototype = Object.create(originalThree.Material.prototype);
+  mockThree.MeshPhysicalMaterial.prototype.constructor = mockThree.MeshPhysicalMaterial;
+
+  // Add remaining mock properties
+  mockThree.Mesh = jest.fn(() => ({
+    position: { set: jest.fn(), x: 0, y: 0, z: 0 },
+    quaternion: { set: jest.fn() },
+    castShadow: false,
+    receiveShadow: false,
+    userData: {},
+  }));
+
+  mockThree.Raycaster = jest.fn(() => ({
+    setFromCamera: jest.fn(),
+    intersectObjects: jest.fn(() => []),
+  }));
+
+  mockThree.Vector2 = originalThree.Vector2;
+
+  // Add Mesh constructor AFTER materials are fully defined
+  mockThree.Mesh = jest.fn(function MeshConstructor(this: any, geometry?: any, material?: any) {
+    return {
+      type: "Mesh",
+      isMesh: true,
+      geometry: geometry || null,
+      material: material || new mockThree.MeshLambertMaterial(),
+      position: { x: 0, y: 0, z: 0, set: jest.fn() },
+      quaternion: { x: 0, y: 0, z: 0, w: 1, set: jest.fn() },
       castShadow: false,
       receiveShadow: false,
       userData: {},
-    })),
-    Raycaster: jest.fn(() => ({
-      setFromCamera: jest.fn(),
-      intersectObjects: jest.fn(() => []),
-    })),
-    Vector2: originalThree.Vector2,
-  };
+      children: [],
+    };
+  });
+
   // Provide global THREE to prevent library multi-instance warning triggers
   (global as any).THREE = mockThree;
   return mockThree;

@@ -21,6 +21,17 @@ const THREE_NEW_ALLOWED = new Set([
   path.join(SRC_DIR, 'core', 'VisualEffectsSystem.ts'),
   // Allow specialized renderer inside plugin domain
   path.join(SRC_DIR, 'plugins', 'rigid-body', 'VelocityVectorRenderer.ts'),
+  // Phase 32 Task: Material Policy system (strategy pattern for material creation)
+  path.join(SRC_DIR, 'rendering', 'MaterialPolicyManager.ts'),
+  path.join(SRC_DIR, 'rendering', 'policies', 'DeterministicPalettePolicy.ts'),
+  // Phase 32 Task: Geometry Pool system (pooling pattern for geometry lifecycle)
+  path.join(SRC_DIR, 'rendering', 'GeometryPoolManager.ts'),
+  // Phase 32 Task: Instancing service (InstancedMesh batching)
+  path.join(SRC_DIR, 'rendering', 'InstancingService.ts'),
+  // Phase 32 Task: Infrastructure service (lights, grid, fog, axes helpers)
+  path.join(SRC_DIR, 'rendering', 'InfrastructureService.ts'),
+  // Phase 32 Task: Camera controls service (OrbitControls wrapper)
+  path.join(SRC_DIR, 'rendering', 'CameraControlsService.ts'),
 ]);
 
 let violations = [];

@@ -8,6 +8,7 @@ export default defineConfig({
       '@plugins': path.resolve(__dirname, './src/plugins'),
       '@interfaces': path.resolve(__dirname, './src/interfaces'),
       '@studio': path.resolve(__dirname, './src/studio'),
+      '@rendering': path.resolve(__dirname, './src/rendering'),
     },
   },
 })

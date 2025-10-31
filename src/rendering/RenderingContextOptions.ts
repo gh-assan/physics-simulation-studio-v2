@@ -6,6 +6,7 @@
  * @module rendering/RenderingContextOptions
  */
 
+import type { ILogger } from "@interfaces/ILogger";
 import type { ShadowMapConfig, SizeStrategy } from "./types";
 
 /**
@@ -27,6 +28,12 @@ export type CameraType = "perspective" | "orthographic";
  * Configuration options for RenderingContext
  */
 export interface RenderingContextOptions {
+  /**
+   * Logger instance for all rendering services
+   * Required for service initialization
+   */
+  logger?: ILogger;
+
   /**
    * Canvas element to render to (optional, can be injected)
    * If not provided and headless=false, will create one
@@ -109,7 +116,7 @@ export interface RenderingContextOptions {
 /**
  * Default options for RenderingContext
  */
-export const DEFAULT_RENDERING_OPTIONS: Required<Omit<RenderingContextOptions, "canvas">> = {
+export const DEFAULT_RENDERING_OPTIONS: Required<Omit<RenderingContextOptions, "canvas" | "logger">> = {
   sizeStrategy: { mode: "auto", defaultWidth: 1280, defaultHeight: 720 },
   headless: false,
   colorSpace: "srgb",

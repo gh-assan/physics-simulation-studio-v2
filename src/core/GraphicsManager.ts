@@ -1,8 +1,24 @@
+import { NullRenderer } from "@rendering/NullRenderer";
+import type { RenderingContext } from "@rendering/RenderingContext";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { IGraphicsManager } from "../interfaces/IGraphicsManager";
 import { AppearancePolicy, InfrastructureMode, LightConfig, MeshObserver } from "../interfaces/LightConfig";
 import { getLogger } from "./SharedLogger";
+
+/**
+ * Options for constructing GraphicsManager
+ * @since Phase 3.B.1
+ */
+export interface GraphicsManagerOptions {
+  /**
+   * Optional RenderingContext to use for scene/camera/renderer/services.
+   * If provided, GraphicsManager will use the provided context and its services
+   * instead of creating its own instances (modern mode).
+   * If omitted, GraphicsManager creates its own scene/camera/renderer (legacy mode).
+   */
+  renderingContext?: RenderingContext;
+}
 
 // Internal helper types to avoid any-casts while interacting with optional renderer / shadow props
 type RendererExt = THREE.WebGLRenderer & {
@@ -19,6 +35,9 @@ type ShadowCameraExt = THREE.OrthographicCamera & {
 };
 
 export class GraphicsManager implements IGraphicsManager {
+  // RenderingContext integration (Phase 3.B.1)
+  private _renderingContext?: RenderingContext;
+
   private scene: THREE.Scene;
   private camera: THREE.Camera;
   private renderer: THREE.WebGLRenderer;
@@ -41,21 +60,48 @@ export class GraphicsManager implements IGraphicsManager {
   private infrastructureMode: InfrastructureMode = "studio-default";
   private meshObservers: MeshObserver[] = [];
 
-  constructor() {
-    this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    this.renderer = new THREE.WebGLRenderer({ antialias: true });
-    this.renderer.setSize(window.innerWidth, window.innerHeight);
-    this.renderer.setClearColor(0x202020);
+  constructor(options: GraphicsManagerOptions = {}) {
+    const { renderingContext } = options;
+    this._renderingContext = renderingContext;
 
-    // Find the app container and append renderer
-    const appContainer = document.getElementById("app");
-    if (appContainer) {
-      // Clear loading message
-      appContainer.innerHTML = "";
-      appContainer.appendChild(this.renderer.domElement);
+    // DUAL-MODE OPERATION (Phase 3.B.1):
+    // If RenderingContext provided → use its scene/camera/renderer (modern mode)
+    // If not provided → create our own (legacy mode for backward compatibility)
+    if (renderingContext) {
+      // Modern mode: Use RenderingContext infrastructure
+      this.scene = renderingContext.scene;
+      this.camera = renderingContext.camera;
+
+      // RenderingContext might have NullRenderer (headless)
+      // GraphicsManager requires WebGLRenderer for full functionality
+      if (renderingContext.renderer instanceof NullRenderer) {
+        throw new Error("GraphicsManager requires WebGLRenderer. RenderingContext has NullRenderer (headless mode not supported).");
+      }
+      this.renderer = renderingContext.renderer as THREE.WebGLRenderer;
+
+      // Camera controls: CameraControlsService manages OrbitControls
+      // For now, create controls manually (future: delegate to service)
+      this.setupCameraControls();
     } else {
-      document.body.appendChild(this.renderer.domElement);
+      // Legacy mode: Create our own scene/camera/renderer
+      this.scene = new THREE.Scene();
+      this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      this.renderer = new THREE.WebGLRenderer({ antialias: true });
+      this.renderer.setSize(window.innerWidth, window.innerHeight);
+      this.renderer.setClearColor(0x202020);
+
+      // Find the app container and append renderer
+      const appContainer = document.getElementById("app");
+      if (appContainer) {
+        // Clear loading message
+        appContainer.innerHTML = "";
+        appContainer.appendChild(this.renderer.domElement);
+      } else {
+        document.body.appendChild(this.renderer.domElement);
+      }
+
+      // Set up camera controls
+      this.setupCameraControls();
     }
 
     // Set up camera controls
@@ -72,6 +118,18 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   private setupCameraControls(): void {
+    // Phase 3.B.4: Use CameraControlsService when RenderingContext provided
+    if (this._renderingContext) {
+      // Service mode - get controls from CameraControlsService
+      // The service was already mounted during RenderingContext construction
+      const controls = this._renderingContext.controls.getControls();
+      if (controls) {
+        this.cameraControls = controls;
+      }
+      return;
+    }
+
+    // Legacy mode - create OrbitControls directly
     this.cameraControls = new OrbitControls(this.camera, this.renderer.domElement);
     this.cameraControls.enableDamping = true;
     this.cameraControls.dampingFactor = 0.05;
@@ -187,8 +245,8 @@ export class GraphicsManager implements IGraphicsManager {
     const animate = () => {
       this.animationFrameId = requestAnimationFrame(animate);
 
-      // Update camera controls
-      this.cameraControls.update();
+      // Update camera controls (if available)
+      this.cameraControls?.update();
 
       // Calculate deltaTime (if needed, for now just pass a dummy value)
       const deltaTime = 1 / 60; // Assuming 60 FPS for now
@@ -206,7 +264,7 @@ export class GraphicsManager implements IGraphicsManager {
       cancelAnimationFrame(this.animationFrameId);
       this.animationFrameId = null;
     }
-    this.cameraControls.dispose();
+    this.cameraControls?.dispose();
   }
 
   public addRenderCallback(callback: (deltaTime: number) => void): void {
@@ -218,48 +276,73 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   public addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: "cube" | "sphere"): void {
+    // Phase 3.B.2: Dual-mode geometry creation
     let geometry: THREE.BufferGeometry;
-    if (geometryType === "cube") {
-      geometry = new THREE.BoxGeometry();
+    if (this._renderingContext) {
+      // Modern mode: Use GeometryPoolManager
+      const geometryType_normalized = geometryType === "cube" ? "box" : "sphere";
+      geometry = this._renderingContext.geometry.acquire(geometryType_normalized, {});
     } else {
-      geometry = new THREE.SphereGeometry();
+      // Legacy mode: Create geometry directly
+      if (geometryType === "cube") {
+        geometry = new THREE.BoxGeometry();
+      } else {
+        geometry = new THREE.SphereGeometry();
+      }
     }
-    // Phase 31.B: Create material based on appearance policy
+
+    // Phase 3.B.2: Dual-mode material creation
     let material: THREE.MeshLambertMaterial;
     let assignedColor: number;
 
-    if (this.appearancePolicy === "neutral") {
-      // Neutral appearance: Use neutral gray for all meshes
-      assignedColor = 0x808080; // Neutral gray
-      material = new THREE.MeshLambertMaterial({ color: assignedColor });
-    } else {
-      // Core-default appearance: Use deterministic palette colors
-      // Visual Correctness (Task 22): Align fallback renderer path visuals with physics object creation quality.
-      // Use Lambert material for lighting interaction, varied pleasant colors, and enable shadows.
-      // Deterministic palette cycling for test determinism (avoid all cubes sharing same random color in small sample)
-      const palette = [
-        0xff6b6b, // Red
-        0x4ecdc4, // Teal
-        0x45b7d1, // Blue
-        0x96ceb4, // Green
-        0xffeaa7, // Yellow
-        0xdda0dd, // Plum
-        0xf39c12, // Orange
-        0xe74c3c, // Dark Red
-      ];
-      // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
-      let hash = 0;
-      for (let i = 0; i < id.length; i++) {
-        hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+    if (this._renderingContext) {
+      // Modern mode: Use MaterialPolicyManager
+      const policy = this.appearancePolicy === "neutral" ? "neutral" : "default";
+      const createdMaterial = this._renderingContext.materials.create({ kind: "lambert" }, { entityId: id, policyName: policy });
+      material = createdMaterial as THREE.MeshLambertMaterial;
+
+      // Extract color from material
+      if (material.color) {
+        assignedColor = material.color.getHex();
+      } else {
+        assignedColor = 0x808080; // Fallback
       }
-      // Deterministic color purely from id hash to ensure stability across creation orders
-      const baseIndex = hash % palette.length;
-      assignedColor = palette[baseIndex];
-      material = new THREE.MeshLambertMaterial({ color: assignedColor });
+    } else {
+      // Legacy mode: Create material directly based on appearance policy
+      if (this.appearancePolicy === "neutral") {
+        // Neutral appearance: Use neutral gray for all meshes
+        assignedColor = 0x808080; // Neutral gray
+        material = new THREE.MeshLambertMaterial({ color: assignedColor });
+      } else {
+        // Core-default appearance: Use deterministic palette colors
+        // Visual Correctness (Task 22): Align fallback renderer path visuals with physics object creation quality.
+        // Use Lambert material for lighting interaction, varied pleasant colors, and enable shadows.
+        // Deterministic palette cycling for test determinism (avoid all cubes sharing same random color in small sample)
+        const palette = [
+          0xff6b6b, // Red
+          0x4ecdc4, // Teal
+          0x45b7d1, // Blue
+          0x96ceb4, // Green
+          0xffeaa7, // Yellow
+          0xdda0dd, // Plum
+          0xf39c12, // Orange
+          0xe74c3c, // Dark Red
+        ];
+        // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
+        let hash = 0;
+        for (let i = 0; i < id.length; i++) {
+          hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+        }
+        // Deterministic color purely from id hash to ensure stability across creation orders
+        const baseIndex = hash % palette.length;
+        assignedColor = palette[baseIndex];
+        material = new THREE.MeshLambertMaterial({ color: assignedColor });
+      }
+
+      // Explicit flag for tests in environments where Three's prototype flag may differ
+      (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
     }
 
-    // Explicit flag for tests in environments where Three's prototype flag may differ
-    (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(position.x, position.y, position.z);
     mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
@@ -395,6 +478,18 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   public highlightSelection(id: string | null): void {
+    // Phase 3.B.4: Delegate to SelectionService when using RenderingContext
+    if (this._renderingContext) {
+      // Service mode - delegate to SelectionService
+      if (id === null) {
+        this._renderingContext.selection.deselect();
+      } else {
+        this._renderingContext.selection.select(id);
+      }
+      return;
+    }
+
+    // Legacy mode - use internal implementation
     // Always clear any existing highlight first to ensure deterministic state
     if (this.highlightedId) {
       const prevId = this.highlightedId;
@@ -447,6 +542,14 @@ export class GraphicsManager implements IGraphicsManager {
    * Each call resets the flash duration (1 frame) so consecutive events persist until a quiet frame.
    */
   public flashCollision(ids: string[]): void {
+    // Phase 3.B.4: Delegate to VisualEffectsBus when using RenderingContext
+    if (this._renderingContext) {
+      // Service mode - delegate to VisualEffectsBus
+      this._renderingContext.effects.flashCollision(ids);
+      return;
+    }
+
+    // Legacy mode - delegate to visualEffectsDelegate if available
     // Backwards-compatible delegating method (kept to satisfy existing interface & tests).
     this.visualEffectsDelegate?.flashCollision(ids);
   }
@@ -505,6 +608,33 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   public ensureInfrastructure(): { added: number; total: number } {
+    // Phase 3.B.4: Delegate to InfrastructureService when using RenderingContext
+    if (this._renderingContext) {
+      // Service mode - delegate to InfrastructureService
+      // Note: InfrastructureService manages its own state internally
+      // For now, ensure basic lighting is added
+      if (!this.infrastructureEnsured) {
+        // Add default infrastructure based on current mode
+        const mode = this.infrastructureMode;
+        this._renderingContext.infrastructure.setMode(mode);
+
+        // Count what was added by checking scene before/after
+        const beforeCount = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
+
+        // Service will add lights based on mode
+        // (Implementation will be enhanced in future phases)
+
+        const afterCount = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
+
+        this.infrastructureEnsured = true;
+        return { added: afterCount - beforeCount, total: afterCount };
+      }
+
+      const totalExisting = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
+      return { added: 0, total: totalExisting };
+    }
+
+    // Legacy mode - use internal implementation
     if (this.infrastructureEnsured) {
       const totalExisting = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
       return { added: 0, total: totalExisting };

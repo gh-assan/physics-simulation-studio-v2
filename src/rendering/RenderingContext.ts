@@ -1,14 +1,22 @@
 /**
  * RenderingContext - Central Hub for Rendering System
  *
- * Purpose: Coordinate scene, camera, renderer, and provide mount/unmount lifecycle
+ * Purpose: Coordinate scene, camera, renderer, and Phase 2 rendering services
  *
  * @module rendering/RenderingContext
  */
 
+import type { ILogger } from "@interfaces/ILogger";
+import { CameraControlsService } from "./CameraControlsService";
+import { DisposalCoordinator } from "./DisposalCoordinator";
+import { GeometryPoolManager } from "./GeometryPoolManager";
+import { InfrastructureService } from "./InfrastructureService";
+import { InstancingService } from "./InstancingService";
+import { MaterialPolicyManager } from "./MaterialPolicyManager";
 import { NullRenderer } from "./NullRenderer";
 import type { ColorSpaceType, RenderingContextOptions, ToneMappingType } from "./RenderingContextOptions";
 import { DEFAULT_RENDERING_OPTIONS } from "./RenderingContextOptions";
+import { SelectionService } from "./SelectionService";
 import {
   ACESFilmicToneMapping,
   BasicShadowMap,
@@ -17,7 +25,6 @@ import {
   LinearSRGBColorSpace,
   LinearToneMapping,
   NoToneMapping,
-  OrbitControls,
   OrthographicCamera,
   PCFShadowMap,
   PCFSoftShadowMap,
@@ -29,16 +36,28 @@ import {
   VSMShadowMap,
   WebGLRenderer,
 } from "./three";
+import { VisualEffectsBus } from "./VisualEffectsBus";
 
 /**
- * Main rendering context coordinating scene, camera, and renderer
+ * Main rendering context coordinating scene, camera, renderer, and all Phase 2 services
  */
 export class RenderingContext {
+  // Core THREE.js objects (backward compatibility)
   public readonly scene: Scene;
   public readonly camera: Camera;
   public readonly renderer: WebGLRenderer | NullRenderer;
-  public readonly controls?: OrbitControls;
 
+  // Phase 2 service layer
+  public readonly materials: MaterialPolicyManager;
+  public readonly geometry: GeometryPoolManager;
+  public readonly instancing: InstancingService;
+  public readonly infrastructure: InfrastructureService;
+  public readonly effects: VisualEffectsBus;
+  public readonly selection: SelectionService;
+  public readonly controls: CameraControlsService;
+  public readonly disposal: DisposalCoordinator;
+
+  private readonly _logger: ILogger;
   private _isMounted = false;
   private _options: Required<RenderingContextOptions>;
   private _disposed = false;
@@ -46,38 +65,61 @@ export class RenderingContext {
   /**
    * Create a new RenderingContext
    *
-   * @param options Configuration options
+   * @param options Configuration options (logger is required)
    */
   constructor(options: RenderingContextOptions = {}) {
+    // Logger is required for service initialization
+    if (!options.logger) {
+      throw new Error("RenderingContext requires a logger instance");
+    }
+
+    this._logger = options.logger;
+
     // Merge with defaults
     this._options = {
       ...DEFAULT_RENDERING_OPTIONS,
       ...options,
       canvas: options.canvas,
+      logger: options.logger,
     } as Required<RenderingContextOptions>;
 
-    // Create scene
+    // Create core THREE.js objects
     this.scene = new Scene();
-
-    // Create camera
     this.camera = this._createCamera();
-
-    // Create renderer
     this.renderer = this._createRenderer();
 
     // Apply configuration
     this._applyConfiguration();
 
-    // Create controls if enabled and not headless
-    if (this._options.enableControls && !this._options.headless && this.renderer instanceof WebGLRenderer) {
-      this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-      this.controls.target.set(...this._options.cameraTarget);
-      this.controls.update();
-    }
+    // Initialize Phase 2 services
+    this.materials = new MaterialPolicyManager();
+    this.geometry = new GeometryPoolManager();
+    this.instancing = new InstancingService();
+    this.infrastructure = new InfrastructureService(this.scene, "none"); // Default mode
+    this.effects = new VisualEffectsBus(this.scene, this._logger);
+    this.selection = new SelectionService(this.scene);
+    this.controls = new CameraControlsService(this.camera, this._logger);
+    this.disposal = new DisposalCoordinator(this._logger);
+
+    // Register all services with DisposalCoordinator (LIFO order)
+    // Services will be disposed in reverse order
+    this.disposal.register("materials", this.materials, "rendering");
+    this.disposal.register("geometry", this.geometry, "rendering");
+    this.disposal.register("instancing", this.instancing, "rendering");
+    this.disposal.register("infrastructure", this.infrastructure, "rendering");
+    this.disposal.register("effects", this.effects, "rendering");
+    this.disposal.register("selection", this.selection, "rendering");
+    this.disposal.register("controls", this.controls, "rendering");
+    this.disposal.register("renderer", this.renderer, "rendering"); // Last to dispose
 
     // Mark as mounted if canvas was provided
     if (this._options.canvas) {
       this._isMounted = true;
+
+      // Mount camera controls if enabled and not headless
+      if (this._options.enableControls && !this._options.headless && this.renderer instanceof WebGLRenderer) {
+        this.controls.mount(this.renderer.domElement);
+      }
     }
   }
 
@@ -109,6 +151,11 @@ export class RenderingContext {
     if (this.renderer instanceof WebGLRenderer) {
       container.appendChild(this.renderer.domElement);
       this._isMounted = true;
+
+      // Mount camera controls if enabled
+      if (this._options.enableControls) {
+        this.controls.mount(this.renderer.domElement);
+      }
     }
   }
 
@@ -128,7 +175,7 @@ export class RenderingContext {
   }
 
   /**
-   * Dispose of all resources
+   * Dispose of all resources via DisposalCoordinator
    */
   dispose(): void {
     if (this._disposed) {
@@ -137,11 +184,8 @@ export class RenderingContext {
 
     this.unmount();
 
-    if (this.controls) {
-      this.controls.dispose();
-    }
-
-    this.renderer.dispose();
+    // Dispose all services via DisposalCoordinator (LIFO order)
+    this.disposal.dispose();
 
     // Clear scene
     while (this.scene.children.length > 0) {

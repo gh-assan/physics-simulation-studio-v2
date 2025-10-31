@@ -330,21 +330,36 @@ jest.mock("three", () => {
 
   // Add Mesh constructor AFTER materials are fully defined
   mockThree.Mesh = jest.fn(function MeshConstructor(this: any, geometry?: any, material?: any) {
+    const position = { x: 0, y: 0, z: 0 };
+    const quaternion = { x: 0, y: 0, z: 0, w: 1 };
     return {
       type: "Mesh",
       isMesh: true,
       geometry: geometry || null,
       material: material || new mockThree.MeshLambertMaterial(),
-      position: { x: 0, y: 0, z: 0, set: jest.fn() },
-      quaternion: { x: 0, y: 0, z: 0, w: 1, set: jest.fn() },
+      position: Object.assign(position, {
+        set: jest.fn((x: number, y: number, z: number) => {
+          position.x = x;
+          position.y = y;
+          position.z = z;
+          return position;
+        }),
+      }),
+      quaternion: Object.assign(quaternion, {
+        set: jest.fn((x: number, y: number, z: number, w: number) => {
+          quaternion.x = x;
+          quaternion.y = y;
+          quaternion.z = z;
+          quaternion.w = w;
+          return quaternion;
+        }),
+      }),
       castShadow: false,
       receiveShadow: false,
       userData: {},
       children: [],
     };
-  });
-
-  // Provide global THREE to prevent library multi-instance warning triggers
+  }); // Provide global THREE to prevent library multi-instance warning triggers
   (global as any).THREE = mockThree;
   return mockThree;
 });

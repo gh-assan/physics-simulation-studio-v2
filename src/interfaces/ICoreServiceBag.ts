@@ -15,6 +15,7 @@
  */
 
 import { World } from "@core/World";
+import type { RenderingContext } from "@rendering/RenderingContext";
 import { IControlPanelProvider } from "./IControlPanelProvider";
 import { IPhysicsEngine } from "./IPhysicsEngine"; // opaque optional capability
 import { IRenderingHost } from "./IRenderingHost";
@@ -28,7 +29,16 @@ export interface ICoreServiceBag {
   eventBus?: any; // TODO: replace with typed event bus interface when available
   /** ECS world container */
   world: World;
-  /** Rendering host (extracted subset of GraphicsManager – may be a pass-through initially) */
+  /**
+   * RenderingContext (Phase 4.2) - Primary rendering service hub
+   * Provides access to registry, materials, geometry, and other Phase 2 services
+   * @since Phase 4.2
+   */
+  renderingContext?: RenderingContext;
+  /**
+   * Rendering host (extracted subset of GraphicsManager – may be a pass-through initially)
+   * @deprecated Use renderingContext instead. Will be removed in v3.0.0
+   */
   renderingHost?: IRenderingHost;
   /** Optional physics engine capability (present only if a physics plugin is loaded) */
   physicsEngine?: IPhysicsEngine;

@@ -234,6 +234,15 @@ export class GraphicsManager implements IGraphicsManager {
     return this.cameraControls;
   }
 
+  /**
+   * Get the RenderingContext (Phase 4.2)
+   * @returns RenderingContext if in service mode, undefined in legacy mode
+   * @since Phase 4.2
+   */
+  public getRenderingContext(): RenderingContext | undefined {
+    return this._renderingContext;
+  }
+
   private animationFrameId: number | null = null;
   private renderCallbacks: ((deltaTime: number) => void)[] = [];
 

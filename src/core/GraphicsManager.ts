@@ -245,8 +245,8 @@ export class GraphicsManager implements IGraphicsManager {
     const animate = () => {
       this.animationFrameId = requestAnimationFrame(animate);
 
-      // Update camera controls
-      this.cameraControls.update();
+      // Update camera controls (if available)
+      this.cameraControls?.update();
 
       // Calculate deltaTime (if needed, for now just pass a dummy value)
       const deltaTime = 1 / 60; // Assuming 60 FPS for now
@@ -264,7 +264,7 @@ export class GraphicsManager implements IGraphicsManager {
       cancelAnimationFrame(this.animationFrameId);
       this.animationFrameId = null;
     }
-    this.cameraControls.dispose();
+    this.cameraControls?.dispose();
   }
 
   public addRenderCallback(callback: (deltaTime: number) => void): void {

@@ -1,6 +1,6 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { CompositeEntityCreationService } from "@core/CompositeEntityCreationService";
-import { createDefaultGraphicsManager } from "@core/createGraphicsManager";
+import { createGraphicsManagerWithServices } from "@core/createGraphicsManager";
 import { createDefaultSceneResetService } from "@core/createSceneResetService";
 import { InteractionSystem } from "@core/InteractionSystem";
 
@@ -67,12 +67,13 @@ export class Studio implements IStudio {
   constructor(
     physicsEngine?: IPhysicsEngine,
     sceneResetService: ISceneResetService = createDefaultSceneResetService(),
-    graphicsManager: IGraphicsManager = createDefaultGraphicsManager(),
+    graphicsManager?: IGraphicsManager,
     options: StudioOptions = {}
   ) {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
-    this.graphics = graphicsManager;
+    // Use service mode by default, but allow custom GraphicsManager injection
+    this.graphics = graphicsManager ?? createGraphicsManagerWithServices(this.logger);
     this.physics = physicsEngine; // Optional - will be supplied by plugins if needed
     this.world = new World();
     this.ui = new UIManager();

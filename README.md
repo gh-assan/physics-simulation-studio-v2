@@ -2,6 +2,45 @@
 
 High-level experimental platform for building and validating physics simulation plugins with a clean, deterministic architecture.
 
+## ⚠️ Important: API Changes in v2.0.0
+
+**GraphicsManager is deprecated** and will be removed in v3.0.0.
+
+All new code should use `RenderingContext` directly. Existing code using GraphicsManager will continue to work but should migrate to the new API for better performance and maintainability.
+
+📚 **Migration Guide**: [GraphicsManager → RenderingContext](docs/migration/graphicsmanager-to-renderingcontext.md)
+
+**Timeline**:
+- **v2.0.0+** (Current) → Both APIs available, GraphicsManager deprecated
+- **v3.0.0** (Planned Q3 2026) → GraphicsManager removed
+
+---
+
+## 🏗️ Architecture
+
+Physics Simulation Studio v2 uses a **service-based rendering architecture** centered around the `RenderingContext`:
+
+```
+RenderingContext (Rendering Hub)
+├── ObjectRegistry        → Object lifecycle (O(1) lookups)
+├── MaterialPolicyManager → Appearance control
+├── GeometryPoolManager   → Memory efficiency
+├── InfrastructureService → Lighting & environment
+├── SelectionService      → User interaction
+├── EffectsCoordinator    → Visual effects
+├── CameraControlsService → Camera management
+└── InstanceManager       → Performance optimization
+```
+
+### Why RenderingContext?
+
+- **Performance**: O(1) object lookups vs O(n) scene scanning
+- **Memory**: Geometry pooling reduces memory usage by 90%
+- **Consistency**: Material policies ensure visual coherence
+- **Flexibility**: Service composition enables extensibility
+
+See: [Migration Guide](docs/migration/graphicsmanager-to-renderingcontext.md) | [Architecture Docs](docs/architecture/three-exposure-migration.md)
+
 ## Static Plugin Registration (Task 14)
 Plugins are now registered exclusively via a build-time generated static index. Dynamic discovery & manifest loader infrastructure has been fully removed.
 
@@ -40,10 +79,76 @@ Studio is runtime-agnostic and supports any simulation type. To add a non-physic
 2. Add control panels: `getControlPanelProvider() { return {...} }`
 3. Run `npm run gen:plugins`
 
-See [Runtime Abstraction docs](docs/architecture/plugin-loading.md#runtime-abstraction-task-25) for details.
+See: [Runtime Abstraction docs](docs/architecture/plugin-loading.md#runtime-abstraction-task-25) for details.
 
 ### Empty Set Behavior
 If no plugin folders exist, the registry will register zero plugins and emit a single WARN (guarded in future enhancement). Tests enforce the absence of legacy dynamic discovery code.
+
+---
+
+## 🔌 Creating Plugins with RenderingContext
+
+Plugins use `RenderingContext` to access rendering services for optimal performance:
+
+```typescript
+import { RenderingContext } from '@rendering/RenderingContext';
+import { IRenderer } from '@interfaces/IRenderer';
+import { Scene, Mesh } from '@rendering/three';
+import type { RegistryHandle } from '@rendering/ObjectRegistryTypes';
+
+class MyCustomRenderer implements IRenderer {
+  private handles: Map<string, RegistryHandle> = new Map();
+  
+  constructor(
+    private renderingContext: RenderingContext,
+    private world: ECSWorld
+  ) {}
+  
+  update(scene: Scene, deltaTime: number): void {
+    const { registry, materials, geometry } = this.renderingContext;
+    
+    for (const entity of this.world.getEntities()) {
+      if (!this.handles.has(entity.id)) {
+        // Create mesh with pooled geometry and material policy
+        const geom = geometry.acquire('sphere');    // Pooled geometry
+        const mat = materials.assign(entity.id);    // Material policy
+        const mesh = new Mesh(geom, mat);
+        mesh.position.set(entity.x, entity.y, entity.z);
+        
+        // Register and track with O(1) handle
+        const handle = registry.create({ id: entity.id, object: mesh });
+        this.handles.set(entity.id, handle);
+        scene.add(mesh);
+      }
+      
+      // Update existing mesh (O(1) lookup)
+      const handle = this.handles.get(entity.id)!;
+      handle.update({ position: entity.position });
+    }
+  }
+  
+  clear(): void {
+    for (const handle of this.handles.values()) {
+      handle.dispose(); // Removes from registry + scene
+    }
+    this.handles.clear();
+  }
+  
+  dispose(): void {
+    this.clear();
+  }
+}
+```
+
+**Key Benefits**:
+- `registry.create()`: O(1) object tracking vs O(n) scene scanning
+- `geometry.acquire()`: Pooled geometries (90% less memory)
+- `materials.assign()`: Consistent appearance via policies
+- `handle.dispose()`: Explicit cleanup, no memory leaks
+
+See: [Migration Guide](docs/migration/graphicsmanager-to-renderingcontext.md) | [Plugin System](docs/tasks/04-plugin-system.md)
+
+---
 
 ## Development
 

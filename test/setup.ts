@@ -14,15 +14,29 @@ jest.mock("three", () => {
       const children: any[] = [];
       const sceneObj: any = {
         children,
-        add: jest.fn((obj: any) => {
-          children.push(obj);
-          obj.parent = sceneObj;
+        userData: {},
+        add: jest.fn((...objects: any[]) => {
+          for (const obj of objects) {
+            children.push(obj);
+            obj.parent = sceneObj;
+          }
         }),
         remove: jest.fn((obj: any) => {
           const i = children.indexOf(obj);
           if (i >= 0) children.splice(i, 1);
         }),
         getObjectByName: jest.fn(),
+        traverse: jest.fn((callback: (obj: any) => void) => {
+          const traverseNode = (node: any) => {
+            callback(node);
+            if (node.children) {
+              for (const child of node.children) {
+                traverseNode(child);
+              }
+            }
+          };
+          traverseNode(sceneObj);
+        }),
       };
       return sceneObj;
     }),
@@ -194,7 +208,7 @@ jest.mock("three", () => {
     Object.assign(mat, {
       color: new originalThree.Color(props.color ?? 0xffffff),
       emissive: new originalThree.Color(props.emissive ?? 0x000000),
-      emissiveIntensity: props.emissiveIntensity ?? 0,
+      emissiveIntensity: props.emissiveIntensity ?? 1,
       transparent: props.transparent ?? false,
       opacity: props.opacity ?? 1,
       userData: props.userData || {},
@@ -302,6 +316,22 @@ jest.mock("three", () => {
   }));
 
   mockThree.Vector2 = originalThree.Vector2;
+
+  // Add Mesh constructor AFTER materials are fully defined
+  mockThree.Mesh = jest.fn(function MeshConstructor(this: any, geometry?: any, material?: any) {
+    return {
+      type: "Mesh",
+      isMesh: true,
+      geometry: geometry || null,
+      material: material || new mockThree.MeshLambertMaterial(),
+      position: { x: 0, y: 0, z: 0, set: jest.fn() },
+      quaternion: { x: 0, y: 0, z: 0, w: 1, set: jest.fn() },
+      castShadow: false,
+      receiveShadow: false,
+      userData: {},
+      children: [],
+    };
+  });
 
   // Provide global THREE to prevent library multi-instance warning triggers
   (global as any).THREE = mockThree;

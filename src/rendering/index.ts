@@ -49,32 +49,46 @@ export type {
 } from "./InstancingServiceTypes";
 export { MaterialPolicyManager } from "./MaterialPolicyManager";
 export type {
-  MaterialCreationOptions,
-  MaterialKind,
-  MaterialPolicy,
-  MaterialRequest,
-  PolicyChangeEvent,
-  PolicyContext,
+	MaterialCreationOptions,
+	MaterialKind,
+	MaterialPolicy,
+	MaterialRequest,
+	PolicyChangeEvent,
+	PolicyContext,
 } from "./MaterialPolicyTypes";
 export { NullRenderer } from "./NullRenderer";
 export { ObjectRegistry } from "./ObjectRegistry";
 export type {
-  ClearOptions,
-  EventHandler,
-  IObjectRegistry,
-  LifecycleEvent,
-  QueryFilter,
-  RegistryEntry,
-  RegistryHandle,
-  TransformUpdate,
-  Vector3Like,
+	ClearOptions,
+	EventHandler,
+	IObjectRegistry,
+	LifecycleEvent,
+	QueryFilter,
+	RegistryEntry,
+	RegistryHandle,
+	TransformUpdate,
+	Vector3Like,
 } from "./ObjectRegistryTypes";
 export { DeterministicPalettePolicy } from "./policies/DeterministicPalettePolicy";
 // Core exports
 export { RenderingContext } from "./RenderingContext";
+export { SelectionService } from "./SelectionService";
+export type { ISelectionService, SelectionOptions } from "./SelectionServiceTypes";
 // Types
-export type { CameraType, ColorSpaceType, RenderingContextOptions, ToneMappingType } from "./RenderingContextOptions";
+export type {
+	CameraType,
+	ColorSpaceType,
+	RenderingContextOptions,
+	ToneMappingType,
+} from "./RenderingContextOptions";
 export { DEFAULT_RENDERING_OPTIONS } from "./RenderingContextOptions";
+export { VisualEffectsBus } from "./VisualEffectsBus";
+export type {
+	EffectHandler,
+	EffectPayload,
+	IVisualEffectsBus,
+	Unsubscribe as EffectUnsubscribe,
+} from "./VisualEffectsBusTypes";
 // Three.js shim (for consumers that need direct Three.js access)
 export * from "./three";
 export type * from "./types";

@@ -83,13 +83,13 @@ export type {
 export { DeterministicPalettePolicy } from "./policies/DeterministicPalettePolicy";
 // Core exports
 export { RenderingContext } from "./RenderingContext";
-// Types
 export type {
   CameraType,
   ColorSpaceType,
   RenderingContextOptions,
   ToneMappingType,
 } from "./RenderingContextOptions";
+// Types
 export { DEFAULT_RENDERING_OPTIONS } from "./RenderingContextOptions";
 export { SelectionService } from "./SelectionService";
 export type { ISelectionService, SelectionOptions } from "./SelectionServiceTypes";

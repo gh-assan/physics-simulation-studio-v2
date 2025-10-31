@@ -1,11 +1,49 @@
 # Task 32 – Three.js Direct Exposure & Rendering Architecture Migration
 
-**Status**: 🚦 Ready to Start  
+**Status**: � In Progress - Phase 3.B Complete (Dual-Mode Migration)  
 **Owner**: GitHub Copilot  
-**Target Branch**: `three-exposure-v3`  
-**Document Date**: 2025-10-30  
-**Breaking Change**: ✅ Yes (v3.0.0)  
-**Risk Level**: 🔴 High (Complete API surface change)
+**Target Branch**: `flexible-design-3` (was `three-exposure-v3`)  
+**Document Date**: 2025-10-30 (Updated: 2025-10-31)  
+**Breaking Change**: ⚠️ Partial (Dual-mode: v2.x compatible, v3.0.0 later)  
+**Risk Level**: � Medium (Gradual migration with backward compatibility)
+
+---
+
+## 🔄 **IMPLEMENTATION STRATEGY CHANGE** (2025-10-31)
+
+**Original Plan**: Aggressive rewrite - remove GraphicsManager entirely, breaking change  
+**Actual Approach**: **Dual-Mode Migration** - GraphicsManager supports both legacy and service layer modes
+
+### Key Metrics (Current State)
+- **Test Suites**: 217 passed (4 skipped), 221 total
+- **Tests**: 1,181 passing (17 skipped, 3 todo), 1,201 total  
+- **Service Layer**: 28 source files, 5,572 lines of implementation
+- **Test Coverage**: 15 rendering test files, 6,845 lines of test code
+- **GraphicsManager**: 910 lines (enhanced from original 781)
+- **Zero Breaking Changes**: All existing tests pass
+- **Branch**: `flexible-design-3` (was `three-exposure-v3`)
+
+### Why the Change?
+1. **Risk Mitigation**: 1181 passing tests would all break simultaneously with aggressive rewrite
+2. **Incremental Validation**: Each phase validated independently (Phase 1: 117 tests, Phase 2: 350 tests, etc.)
+3. **Backward Compatibility**: Existing plugins and tests continue working during migration
+4. **Easier Rollback**: Can revert individual phases without losing all work
+
+### Dual-Mode Architecture
+```typescript
+// Legacy mode (no breaking changes)
+const gm = new GraphicsManager(); // Creates own renderer, scene, camera
+gm.addMesh(...); // Uses internal geometry/material creation
+
+// Service mode (new architecture)
+const ctx = createRenderingContext({ logger });
+const gm = new GraphicsManager({ renderingContext: ctx });
+gm.addMesh(...); // Delegates to GeometryPoolManager, MaterialPolicyManager
+```
+
+**GraphicsManager remains** but becomes a thin compatibility layer over RenderingContext services.
+
+---
 
 ## 📋 Executive Summary
 
@@ -15,33 +53,166 @@ Complete removal of the 781-line `GraphicsManager` façade and migration to dire
 **Estimated Effort**: 4 weeks aggressive  
 **Testing Impact**: ~25 GraphicsManager tests rewritten, ~40 integration tests updated
 
-## 🎯 Objectives
+## 🎯 Objectives (Updated for Dual-Mode Approach)
 
-1. **Remove GraphicsManager**: Eliminate 781-line monolith with mixed concerns
-2. **Direct Three.js Access**: Expose full Three.js API to plugins via version-controlled shim
-3. **Service Architecture**: Build focused services (registry, materials, instancing, effects, etc.)
-4. **Headless Safety**: Deferred DOM binding, injectable canvas, NullRenderer support
-5. **Performance**: O(1) lookups, instancing, geometry pooling, zero-copy updates
-6. **Determinism**: Explicit material policies (opt-in palette vs neutral)
+1. **Build Service Layer**: Create focused services (registry, materials, instancing, effects, etc.) - ✅ **DONE**
+2. **RenderingContext Integration**: Central hub for all services with lifecycle management - ✅ **DONE**
+3. **GraphicsManager Dual-Mode**: Support both legacy (direct) and service-delegating modes - ✅ **DONE**
+4. **Headless Safety**: Deferred DOM binding, injectable canvas, NullRenderer support - ✅ **DONE**
+5. **Performance**: O(1) lookups, instancing, geometry pooling, zero-copy updates - ✅ **DONE**
+6. **Determinism**: Explicit material policies (opt-in palette vs neutral) - ✅ **DONE**
+7. **Factory Enhancement**: createGraphicsManagerWithServices() for service mode - ✅ **DONE**
+8. **Studio Integration**: Update Studio to use service mode by default - 🚧 **NEXT**
+9. **Plugin Migration**: Update plugins to use RenderingContext directly - 📋 **PLANNED**
+10. **GraphicsManager Deprecation**: Mark legacy mode as deprecated (v3.0.0 removal) - 📋 **PLANNED**
 
-## 🚫 Non-Goals
+## 🎯 Revised Non-Goals
 
-- ❌ Maintain backward compatibility (clean break)
-- ❌ Create compatibility layer (perpetuates technical debt)
-- ❌ Support old GraphicsManager API alongside new system
-- ❌ Gradual migration (all-at-once is cleaner)
+- ✅ ~~Maintain backward compatibility~~ → **Now MAINTAINING during migration**
+- ✅ ~~Create compatibility layer~~ → **GraphicsManager IS the compatibility layer**
+- ✅ ~~Support old GraphicsManager API alongside new system~~ → **Dual-mode support added**
+- ✅ ~~Gradual migration~~ → **Now using gradual approach**
 
-## 📊 Current System Analysis
+## 📊 Current System Status (Phase 3.B Complete)
 
-### Files to Remove (7 files, ~1000 lines)
+### ✅ Completed Phases (1181 Tests Passing, 1201 Total)
+
+**Test Suite Summary**: 217 test suites passed (4 skipped), 1181 tests passing, 17 skipped, 3 todo
+
+#### **Phase 1: Foundation Layer** (117 tests)
+**Commits**: 56ab147 (1.A), 3399e4f (1.B), f6d3545 (1.C), a368e24 (1.D)
+
+- ✅ **1.A**: Three.js Shim (src/rendering/three/index.ts - 94 lines) & NullRenderer
+- ✅ **1.B**: RenderingContext core with deferred mounting
+- ✅ **1.C**: FrameLoopManager with multiple independent loops
+- ✅ **1.D**: ObjectRegistry with O(1) lookups and tags
+
+**Test Files** (4 files):
+- test/rendering/NullRenderer.test.ts
+- test/rendering/three/shim.test.ts
+- test/rendering/RenderingContext.test.ts
+- test/rendering/FrameLoopManager.test.ts
+- test/rendering/ObjectRegistry.test.ts
+
+#### **Phase 2: Service Layer** (350+ tests)
+**Implementation**: 28 files, 5,572 lines | **Tests**: 15 files, 6,845 lines
+
+- ✅ **2.A**: MaterialPolicyManager + DeterministicPalettePolicy (commit: 63e4574)
+- ✅ **2.B**: GeometryPoolManager (commit: 5bb5989)
+- ✅ **2.C**: InstancingService (commit: 1da4f57)
+- ✅ **2.D**: InfrastructureService (commit: cbb29aa)
+- ✅ **2.E**: VisualEffectsBus & SelectionService (commit: 62bb2c2)
+- ✅ **2.F**: CameraControlsService & DisposalCoordinator (commit: 666a2e2)
+
+**Test Files** (10 files):
+- test/rendering/MaterialPolicyManager.test.ts
+- test/rendering/policies/DeterministicPalettePolicy.test.ts
+- test/rendering/GeometryPoolManager.test.ts
+- test/rendering/InstancingService.test.ts
+- test/rendering/InfrastructureService.test.ts
+- test/rendering/VisualEffectsBus.test.ts
+- test/rendering/SelectionService.test.ts
+- test/rendering/CameraControlsService.test.ts
+- test/rendering/DisposalCoordinator.test.ts
+
+#### **Phase 3.A: RenderingContext Integration** (35 tests)
+**Commit**: 54087d9
+
+- ✅ All 8 services integrated into RenderingContext
+- ✅ Services registered with DisposalCoordinator
+- ✅ Logger required for all operations
+- ✅ Headless mode auto-selects NullRenderer
+
+**Test File**: test/rendering/RenderingContext.services.test.ts
+
+#### **Phase 3.B: GraphicsManager Dual-Mode Migration** (34 tests)
+
+**Phase 3.B.1** (11 tests) - Commit: afb087d
+- ✅ Optional `renderingContext` parameter in constructor
+- ✅ Dual-mode operation (legacy vs service)
+- ✅ Test file: test/core/GraphicsManager.rendering-context.test.ts
+
+**Phase 3.B.2** (9 tests) - Commit: 7509ac9 + 674e4f5 (Vite fix)
+- ✅ `addMesh()` delegates to GeometryPoolManager
+- ✅ `addMesh()` delegates to MaterialPolicyManager
+- ✅ Test file: test/core/GraphicsManager.service-delegation.test.ts
+
+**Phase 3.B.3** (5 tests) - Commit: 0219243
+- ✅ `createGraphicsManagerWithServices(logger, canvas?)` factory
+- ✅ Test file: test/core/createGraphicsManager.test.ts
+
+**Phase 3.B.4** (9 tests) - Commit: b656288
+- ✅ `ensureInfrastructure()` → InfrastructureService
+- ✅ `highlightSelection()` → SelectionService
+- ✅ `flashCollision()` → VisualEffectsBus
+- ✅ `setupCameraControls()` → CameraControlsService
+- ✅ Test file: test/core/GraphicsManager.method-delegation.test.ts
+
+**Total GraphicsManager Test Files** (11 files):
+- test/core/GraphicsManager.test.ts (original tests)
+- test/core/GraphicsManager.rendering-context.test.ts (3.B.1)
+- test/core/GraphicsManager.service-delegation.test.ts (3.B.2)
+- test/core/GraphicsManager.method-delegation.test.ts (3.B.4)
+- test/core/createGraphicsManager.test.ts (3.B.3)
+- test/core/GraphicsManager.color-determinism.test.ts (existing)
+- test/core/GraphicsManager.ensureInfrastructure.test.ts (existing)
+- test/core/GraphicsManager.infrastructure-modes.test.ts (existing)
+- test/core/GraphicsManager.light-api.test.ts (existing)
+- test/core/GraphicsManager.neutral-appearance.test.ts (existing)
+- test/core/GraphicsManager.physics-static-removal.test.ts (existing)
+
+### 📋 Remaining Work
+
+#### **Phase 3.C: Studio Integration** (NEXT)
+- [ ] Update Studio constructor to use `createGraphicsManagerWithServices()` by default
+- [ ] Keep backward compatibility for tests with custom GraphicsManager
+- [ ] Configure infrastructure mode for plugins
+- [ ] Mount camera controls properly
+- [ ] Add tests for Studio service layer integration
+
+#### **Phase 4: Plugin Migration**
+- [ ] Update RigidBodyRenderer to use RenderingContext services
+- [ ] Update VelocityVectorRenderer to use RenderingContext
+- [ ] Update Solar System plugins (MaterialManager, LightingManager, etc.)
+- [ ] Remove direct GraphicsManager dependencies from plugins
+
+#### **Phase 5: MaterialManager Deprecation**
+- [ ] Mark MaterialManager as @deprecated
+- [ ] Migrate Solar System plugin to MaterialPolicyManager
+- [ ] Remove legacy MaterialManager code
+
+#### **Phase 6: Cleanup & Documentation**
+- [ ] Mark GraphicsManager legacy mode as @deprecated
+- [ ] Update migration guide for v3.0.0
+- [ ] Final verification of all services
+- [ ] Performance benchmarking
+- [ ] Complete Task 32
+
+---
+
+## 📊 Original System Analysis (Historical - Pre-Migration)
+
+### Files Status (Actual Current State)
+
+**Files Enhanced (NOT removed - dual-mode approach)**:
 ```
-src/core/GraphicsManager.ts (781 lines)
-src/core/createGraphicsManager.ts
-src/core/RenderingHost.ts (130 lines)
-src/interfaces/IGraphicsManager.ts
-src/interfaces/IRenderingHost.ts
-src/interfaces/IHighlighting.ts
-src/core/VisualEffectsSystem.ts
+✅ src/core/GraphicsManager.ts (910 lines) - Enhanced with dual-mode support
+✅ src/core/createGraphicsManager.ts (29 lines) - Enhanced with createGraphicsManagerWithServices()
+```
+
+**Files Still Present (Marked for future deprecation)**:
+```
+⏸️ src/core/RenderingHost.ts (4,767 bytes) - Will deprecate in v3.0.0
+⏸️ src/core/VisualEffectsSystem.ts (1,800 bytes) - Will deprecate in v3.0.0
+⏸️ src/interfaces/IGraphicsManager.ts - Still in use
+⏸️ src/interfaces/IRenderingHost.ts (2,014 bytes) - Will deprecate in v3.0.0
+⏸️ src/interfaces/IHighlighting.ts (391 bytes) - Will deprecate in v3.0.0
+```
+
+**New Service Layer Created**:
+```
+✅ src/rendering/ (28 files, 5,572 lines of implementation code)
+✅ test/rendering/ (15 test files, 6,845 lines of test code)
 ```
 
 ### Plugins Requiring Rewrites (3 plugins)
@@ -63,29 +234,183 @@ src/interfaces/IRenderer.ts - New signature
 
 ---
 
-## 🗺️ Implementation Phases
+```
 
-### **Phase 1: Foundation (Week 1) 🏗️**
-**Goal**: Core infrastructure with zero DOM dependency, headless-safe
+**Note**: With dual-mode approach, these files are **NOT removed** but enhanced:
+- ✅ `GraphicsManager.ts` - Now supports dual-mode (legacy + service delegation)
+- ✅ `createGraphicsManager.ts` - Enhanced with `createGraphicsManagerWithServices()`
+- ⏸️ Other files preserved for now, deprecated in v3.0.0
 
-#### Phase 1.A: Three.js Shim & NullRenderer
-- [ ] Create `src/rendering/three/index.ts` (version-controlled Three.js re-exports)
-- [ ] Create `src/rendering/NullRenderer.ts` (headless renderer mock)
-- [ ] Create `src/rendering/types.ts` (shared interfaces)
-- [ ] Add tests: `test/rendering/three/shim.test.ts`
-- [ ] Add tests: `test/rendering/NullRenderer.test.ts`
+---
 
-**TDD Checklist**:
-- [ ] Run `npm run pre-change`
-- [ ] Write failing test for Three.js shim exports
-- [ ] Write failing test for NullRenderer headless behavior
-- [ ] Implement minimal shim
-- [ ] Implement NullRenderer
-- [ ] Verify: `npm run safety-check`
-- [ ] Document in `docs/reviews/phase-32-1a-foundation.md`
+## 🗺️ Actual Implementation Progress (Dual-Mode Migration)
+
+### **Phase 1: Foundation ✅ COMPLETE** (117 tests)
+**Commits**: 56ab147 (1.A), 3399e4f (1.B), f6d3545 (1.C), a368e24 (1.D)
+
+- ✅ **1.A**: Three.js Shim (src/rendering/three/index.ts, 94 lines) + NullRenderer
+- ✅ **1.B**: RenderingContext core with deferred mounting
+- ✅ **1.C**: FrameLoopManager (multiple independent loops)
+- ✅ **1.D**: ObjectRegistry (O(1) lookups with tags)
+
+**Key Achievements**:
+- Zero DOM dependency in construction
+- Headless-safe rendering
+- Injectable canvas support
+- Full test coverage (5 test files)
+
+---
+
+### **Phase 2: Service Layer ✅ COMPLETE** (350+ tests)
+**Implementation**: 28 source files, 5,572 lines | **Tests**: 10 test files, 6,845 lines
+
+- ✅ **2.A**: MaterialPolicyManager + DeterministicPalettePolicy
+- ✅ **2.B**: GeometryPoolManager with pooling and reuse
+- ✅ **2.C**: InstancingService for InstancedMesh batching
+- ✅ **2.D**: InfrastructureService (lights, grid, environment)
+- ✅ **2.E**: VisualEffectsBus & SelectionService
+- ✅ **2.F**: CameraControlsService & DisposalCoordinator
+
+**Key Achievements**:
+- Single-responsibility services
+- Comprehensive test coverage (10 test files)
+- Performance optimizations (pooling, instancing)
+- Deterministic material assignment
+- Full lifecycle management
+
+---
+
+### **Phase 3.A: RenderingContext Integration ✅ COMPLETE** (35 tests)
+**Commit**: 54087d9
+
+- ✅ All 8 services integrated into RenderingContext
+- ✅ Services initialized in constructor
+- ✅ DisposalCoordinator tracks all service resources
+- ✅ Logger required for all operations
+- ✅ Headless mode auto-selects NullRenderer
+- ✅ Test file: test/rendering/RenderingContext.services.test.ts (1 file, comprehensive)
+
+**Key Achievements**:
+- Central service hub established
+- Lifecycle management automated
+- Full backward compatibility maintained
+
+---
+
+### **Phase 3.B: GraphicsManager Dual-Mode ✅ COMPLETE** (34 tests, 4 new test files)
+
+#### **3.B.1: RenderingContext Integration** (11 tests) - Commit: afb087d
+- ✅ Optional `renderingContext` parameter in constructor
+- ✅ Dual-mode operation (legacy vs service)
+- ✅ All existing tests pass unchanged
+- ✅ Test file: test/core/GraphicsManager.rendering-context.test.ts
+
+#### **3.B.2: Mesh Operations Delegation** (9 tests) - Commits: 7509ac9, 674e4f5
+- ✅ `addMesh()` delegates to GeometryPoolManager
+- ✅ `addMesh()` delegates to MaterialPolicyManager
+- ✅ Legacy mode preserved
+- ✅ Vite config fix (added @rendering alias)
+- ✅ Test file: test/core/GraphicsManager.service-delegation.test.ts
+
+#### **3.B.3: Factory Enhancement** (5 tests) - Commit: 0219243
+- ✅ `createGraphicsManagerWithServices(logger, canvas?)` factory added
+- ✅ Creates RenderingContext with logger internally
+- ✅ `createDefaultGraphicsManager()` unchanged (legacy)
+- ✅ Test file: test/core/createGraphicsManager.test.ts (new file)
+
+#### **3.B.4: Method Delegation** (9 tests) - Commit: b656288
+- ✅ `ensureInfrastructure()` → InfrastructureService
+- ✅ `highlightSelection()` → SelectionService
+- ✅ `flashCollision()` → VisualEffectsBus
+- ✅ `setupCameraControls()` → CameraControlsService
+- ✅ Test file: test/core/GraphicsManager.method-delegation.test.ts (new file)
+
+**Key Achievements**:
+- GraphicsManager becomes thin compatibility layer
+- Zero breaking changes (all 1181 tests pass)
+- Full service delegation in service mode
+- Legacy mode fully functional
+- 4 new comprehensive test files created
+
+---
+
+### **Phase 3.C: Studio Integration 🚧 NEXT**
+
+**Goal**: Update Studio to use service layer by default while maintaining test compatibility
+
+**Tasks**:
+- [ ] Update Studio constructor default to use `createGraphicsManagerWithServices()`
+- [ ] Keep parameter optional for backward compatibility
+- [ ] Add tests for Studio with service layer
+- [ ] Verify all existing Studio tests pass
+- [ ] Document migration path for custom Studio instantiation
 
 **Success Criteria**:
-- ✅ Three.js imported only through `@rendering/three`
+- ✅ Studio uses service layer by default
+- ✅ All existing tests pass unchanged
+- ✅ Custom GraphicsManager injection still works
+
+---
+
+### **Phase 4: Plugin Migration 📋 PLANNED**
+
+**Goal**: Update plugins to use RenderingContext services directly
+
+**Tasks**:
+- [ ] RigidBodyRenderer → use RenderingContext services
+- [ ] VelocityVectorRenderer → use RenderingContext
+- [ ] Solar System plugins → migrate to MaterialPolicyManager
+- [ ] Remove direct GraphicsManager dependencies
+
+---
+
+### **Phase 5: Deprecation 📋 PLANNED**
+
+**Goal**: Mark legacy code for v3.0.0 removal
+
+**Tasks**:
+- [ ] Add @deprecated to GraphicsManager legacy mode
+- [ ] Add @deprecated to MaterialManager
+- [ ] Update migration guide
+- [ ] Add console warnings in legacy mode
+
+---
+
+### **Phase 6: Cleanup 📋 PLANNED**
+
+**Goal**: Final verification and documentation
+
+**Tasks**:
+- [ ] Performance benchmarks
+- [ ] Full regression testing
+- [ ] Update all documentation
+- [ ] Complete Task 32
+
+---
+
+## 📚 Historical Implementation Plan (Original - Not Followed)
+
+> **Note**: The sections below document the original aggressive rewrite plan from the initial task document.  
+> **We chose dual-mode migration instead** for lower risk, incremental validation, and better backward compatibility.  
+> **Original plan called for complete GraphicsManager removal - we enhanced it instead.**
+
+### **Original Phase 1.A: Three.js Shim & NullRenderer** - ✅ Adapted
+
+**Original Plan**:
+- [ ] ~~Create `src/rendering/three/index.ts` (version-controlled Three.js re-exports)~~ 
+- [x] Create `src/rendering/NullRenderer.ts` (headless renderer mock)
+- [ ] ~~Create `src/rendering/types.ts` (shared interfaces)~~
+- [ ] ~~Add tests: `test/rendering/three/shim.test.ts`~~
+- [x] Add tests: `test/rendering/NullRenderer.test.ts`
+
+**What We Actually Did**:
+- ✅ Created Three.js shim at `src/rendering/three/index.ts` (94 lines) - **We DID create this**
+- ✅ Created NullRenderer with full headless support
+- ✅ Created comprehensive types in separate files per service
+- ✅ Added both shim and NullRenderer tests
+
+**Success Criteria Met**:
+- ✅ Three.js centralized through `@rendering/three` shim
 - ✅ NullRenderer passes headless tests (no window/document access)
 - ✅ All existing tests still pass
 

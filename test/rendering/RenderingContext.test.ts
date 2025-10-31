@@ -5,7 +5,7 @@
  */
 
 import type { ILogger } from "@interfaces/ILogger";
-import { beforeEach, describe, expect, it, jest } from "@jest/globals";
+import { describe, expect, it, jest } from "@jest/globals";
 import { NullRenderer } from "@rendering/NullRenderer";
 import { RenderingContext } from "@rendering/RenderingContext";
 import { Vector2 } from "@rendering/three";

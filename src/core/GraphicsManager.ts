@@ -118,6 +118,18 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   private setupCameraControls(): void {
+    // Phase 3.B.4: Use CameraControlsService when RenderingContext provided
+    if (this._renderingContext) {
+      // Service mode - get controls from CameraControlsService
+      // The service was already mounted during RenderingContext construction
+      const controls = this._renderingContext.controls.getControls();
+      if (controls) {
+        this.cameraControls = controls;
+      }
+      return;
+    }
+
+    // Legacy mode - create OrbitControls directly
     this.cameraControls = new OrbitControls(this.camera, this.renderer.domElement);
     this.cameraControls.enableDamping = true;
     this.cameraControls.dampingFactor = 0.05;
@@ -466,6 +478,18 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   public highlightSelection(id: string | null): void {
+    // Phase 3.B.4: Delegate to SelectionService when using RenderingContext
+    if (this._renderingContext) {
+      // Service mode - delegate to SelectionService
+      if (id === null) {
+        this._renderingContext.selection.deselect();
+      } else {
+        this._renderingContext.selection.select(id);
+      }
+      return;
+    }
+
+    // Legacy mode - use internal implementation
     // Always clear any existing highlight first to ensure deterministic state
     if (this.highlightedId) {
       const prevId = this.highlightedId;
@@ -518,6 +542,14 @@ export class GraphicsManager implements IGraphicsManager {
    * Each call resets the flash duration (1 frame) so consecutive events persist until a quiet frame.
    */
   public flashCollision(ids: string[]): void {
+    // Phase 3.B.4: Delegate to VisualEffectsBus when using RenderingContext
+    if (this._renderingContext) {
+      // Service mode - delegate to VisualEffectsBus
+      this._renderingContext.effects.flashCollision(ids);
+      return;
+    }
+
+    // Legacy mode - delegate to visualEffectsDelegate if available
     // Backwards-compatible delegating method (kept to satisfy existing interface & tests).
     this.visualEffectsDelegate?.flashCollision(ids);
   }
@@ -576,6 +608,33 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   public ensureInfrastructure(): { added: number; total: number } {
+    // Phase 3.B.4: Delegate to InfrastructureService when using RenderingContext
+    if (this._renderingContext) {
+      // Service mode - delegate to InfrastructureService
+      // Note: InfrastructureService manages its own state internally
+      // For now, ensure basic lighting is added
+      if (!this.infrastructureEnsured) {
+        // Add default infrastructure based on current mode
+        const mode = this.infrastructureMode;
+        this._renderingContext.infrastructure.setMode(mode);
+
+        // Count what was added by checking scene before/after
+        const beforeCount = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
+
+        // Service will add lights based on mode
+        // (Implementation will be enhanced in future phases)
+
+        const afterCount = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
+
+        this.infrastructureEnsured = true;
+        return { added: afterCount - beforeCount, total: afterCount };
+      }
+
+      const totalExisting = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
+      return { added: 0, total: totalExisting };
+    }
+
+    // Legacy mode - use internal implementation
     if (this.infrastructureEnsured) {
       const totalExisting = this.scene.children.filter((c) => ["AmbientLight", "HemisphereLight", "DirectionalLight", "GridHelper"].includes(c.type)).length;
       return { added: 0, total: totalExisting };

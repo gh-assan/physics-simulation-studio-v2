@@ -1,8 +1,24 @@
+import { NullRenderer } from "@rendering/NullRenderer";
+import type { RenderingContext } from "@rendering/RenderingContext";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { IGraphicsManager } from "../interfaces/IGraphicsManager";
 import { AppearancePolicy, InfrastructureMode, LightConfig, MeshObserver } from "../interfaces/LightConfig";
 import { getLogger } from "./SharedLogger";
+
+/**
+ * Options for constructing GraphicsManager
+ * @since Phase 3.B.1
+ */
+export interface GraphicsManagerOptions {
+  /**
+   * Optional RenderingContext to use for scene/camera/renderer/services.
+   * If provided, GraphicsManager will use the provided context and its services
+   * instead of creating its own instances (modern mode).
+   * If omitted, GraphicsManager creates its own scene/camera/renderer (legacy mode).
+   */
+  renderingContext?: RenderingContext;
+}
 
 // Internal helper types to avoid any-casts while interacting with optional renderer / shadow props
 type RendererExt = THREE.WebGLRenderer & {
@@ -19,6 +35,9 @@ type ShadowCameraExt = THREE.OrthographicCamera & {
 };
 
 export class GraphicsManager implements IGraphicsManager {
+  // RenderingContext integration (Phase 3.B.1)
+  private _renderingContext?: RenderingContext;
+
   private scene: THREE.Scene;
   private camera: THREE.Camera;
   private renderer: THREE.WebGLRenderer;
@@ -41,21 +60,48 @@ export class GraphicsManager implements IGraphicsManager {
   private infrastructureMode: InfrastructureMode = "studio-default";
   private meshObservers: MeshObserver[] = [];
 
-  constructor() {
-    this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    this.renderer = new THREE.WebGLRenderer({ antialias: true });
-    this.renderer.setSize(window.innerWidth, window.innerHeight);
-    this.renderer.setClearColor(0x202020);
+  constructor(options: GraphicsManagerOptions = {}) {
+    const { renderingContext } = options;
+    this._renderingContext = renderingContext;
 
-    // Find the app container and append renderer
-    const appContainer = document.getElementById("app");
-    if (appContainer) {
-      // Clear loading message
-      appContainer.innerHTML = "";
-      appContainer.appendChild(this.renderer.domElement);
+    // DUAL-MODE OPERATION (Phase 3.B.1):
+    // If RenderingContext provided → use its scene/camera/renderer (modern mode)
+    // If not provided → create our own (legacy mode for backward compatibility)
+    if (renderingContext) {
+      // Modern mode: Use RenderingContext infrastructure
+      this.scene = renderingContext.scene;
+      this.camera = renderingContext.camera;
+
+      // RenderingContext might have NullRenderer (headless)
+      // GraphicsManager requires WebGLRenderer for full functionality
+      if (renderingContext.renderer instanceof NullRenderer) {
+        throw new Error("GraphicsManager requires WebGLRenderer. RenderingContext has NullRenderer (headless mode not supported).");
+      }
+      this.renderer = renderingContext.renderer as THREE.WebGLRenderer;
+
+      // Camera controls: CameraControlsService manages OrbitControls
+      // For now, create controls manually (future: delegate to service)
+      this.setupCameraControls();
     } else {
-      document.body.appendChild(this.renderer.domElement);
+      // Legacy mode: Create our own scene/camera/renderer
+      this.scene = new THREE.Scene();
+      this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      this.renderer = new THREE.WebGLRenderer({ antialias: true });
+      this.renderer.setSize(window.innerWidth, window.innerHeight);
+      this.renderer.setClearColor(0x202020);
+
+      // Find the app container and append renderer
+      const appContainer = document.getElementById("app");
+      if (appContainer) {
+        // Clear loading message
+        appContainer.innerHTML = "";
+        appContainer.appendChild(this.renderer.domElement);
+      } else {
+        document.body.appendChild(this.renderer.domElement);
+      }
+
+      // Set up camera controls
+      this.setupCameraControls();
     }
 
     // Set up camera controls

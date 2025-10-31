@@ -14,6 +14,7 @@ import { InfrastructureService } from "./InfrastructureService";
 import { InstancingService } from "./InstancingService";
 import { MaterialPolicyManager } from "./MaterialPolicyManager";
 import { NullRenderer } from "./NullRenderer";
+import { ObjectRegistry } from "./ObjectRegistry";
 import type { ColorSpaceType, RenderingContextOptions, ToneMappingType } from "./RenderingContextOptions";
 import { DEFAULT_RENDERING_OPTIONS } from "./RenderingContextOptions";
 import { SelectionService } from "./SelectionService";
@@ -56,6 +57,7 @@ export class RenderingContext {
   public readonly selection: SelectionService;
   public readonly controls: CameraControlsService;
   public readonly disposal: DisposalCoordinator;
+  public readonly registry: ObjectRegistry; // Phase 4.1: Object lifecycle management
 
   private readonly _logger: ILogger;
   private _isMounted = false;
@@ -100,9 +102,11 @@ export class RenderingContext {
     this.selection = new SelectionService(this.scene);
     this.controls = new CameraControlsService(this.camera, this._logger);
     this.disposal = new DisposalCoordinator(this._logger);
+    this.registry = new ObjectRegistry(); // Phase 4.1: Object lifecycle management
 
     // Register all services with DisposalCoordinator (LIFO order)
     // Services will be disposed in reverse order
+    this.disposal.register("registry", this.registry, "rendering"); // Phase 4.1
     this.disposal.register("materials", this.materials, "rendering");
     this.disposal.register("geometry", this.geometry, "rendering");
     this.disposal.register("instancing", this.instancing, "rendering");

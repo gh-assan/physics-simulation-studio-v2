@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-10-30T16:16:00.854Z",
+    "detectionDate": "2025-10-31T08:48:31.099Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1805,8 +1805,8 @@
             "newClones": 0
           },
           "src/rendering/index.ts": {
-            "lines": 94,
-            "tokens": 527,
+            "lines": 105,
+            "tokens": 599,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2047,6 +2047,54 @@
           "src/rendering/FrameLoopManager.ts": {
             "lines": 290,
             "tokens": 1970,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/rendering/DisposalCoordinatorTypes.ts": {
+            "lines": 95,
+            "tokens": 215,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/rendering/DisposalCoordinator.ts": {
+            "lines": 206,
+            "tokens": 1665,
+            "sources": 1,
+            "clones": 6,
+            "duplicatedLines": 48,
+            "duplicatedTokens": 410,
+            "percentage": 23.3,
+            "percentageTokens": 24.62,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/rendering/CameraControlsServiceTypes.ts": {
+            "lines": 118,
+            "tokens": 354,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/rendering/CameraControlsService.ts": {
+            "lines": 178,
+            "tokens": 1421,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2634,14 +2682,14 @@
           }
         },
         "total": {
-          "lines": 26153,
-          "tokens": 233220,
-          "sources": 219,
-          "clones": 198,
-          "duplicatedLines": 1566,
-          "duplicatedTokens": 16178,
-          "percentage": 5.99,
-          "percentageTokens": 6.94,
+          "lines": 26761,
+          "tokens": 236947,
+          "sources": 223,
+          "clones": 201,
+          "duplicatedLines": 1590,
+          "duplicatedTokens": 16383,
+          "percentage": 5.94,
+          "percentageTokens": 6.91,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2728,14 +2776,14 @@
       }
     },
     "total": {
-      "lines": 26620,
-      "tokens": 238066,
-      "sources": 223,
-      "clones": 198,
-      "duplicatedLines": 1566,
-      "duplicatedTokens": 16178,
-      "percentage": 5.88,
-      "percentageTokens": 6.8,
+      "lines": 27228,
+      "tokens": 241793,
+      "sources": 227,
+      "clones": 201,
+      "duplicatedLines": 1590,
+      "duplicatedTokens": 16383,
+      "percentage": 5.84,
+      "percentageTokens": 6.78,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -9506,6 +9554,114 @@
           "line": 202,
           "column": 37,
           "position": 1623
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "(name: string): void {\n    this._checkDisposed();\n\n    if (!this._resources.has(name)) {\n      throw new Error(`Resource '${name}' not registered`);\n    }\n\n    const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/rendering/DisposalCoordinator.ts",
+        "start": 100,
+        "end": 107,
+        "startLoc": {
+          "line": 100,
+          "column": 12,
+          "position": 807
+        },
+        "endLoc": {
+          "line": 107,
+          "column": 6,
+          "position": 865
+        }
+      },
+      "secondFile": {
+        "name": "src/rendering/DisposalCoordinator.ts",
+        "start": 54,
+        "end": 61,
+        "startLoc": {
+          "line": 54,
+          "column": 11,
+          "position": 435
+        },
+        "endLoc": {
+          "line": 61,
+          "column": 25,
+          "position": 493
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "\n    const index = this._registrationOrder.indexOf(name);\n    if (index !== -1) {\n      this._registrationOrder.splice(index, 1);\n    }\n\n    for",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/rendering/DisposalCoordinator.ts",
+        "start": 118,
+        "end": 124,
+        "startLoc": {
+          "line": 118,
+          "column": 2,
+          "position": 959
+        },
+        "endLoc": {
+          "line": 124,
+          "column": 4,
+          "position": 1010
+        }
+      },
+      "secondFile": {
+        "name": "src/rendering/DisposalCoordinator.ts",
+        "start": 64,
+        "end": 70,
+        "startLoc": {
+          "line": 64,
+          "column": 34,
+          "position": 509
+        },
+        "endLoc": {
+          "line": 70,
+          "column": 26,
+          "position": 560
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 12,
+      "fragment": ") {\n      const resource = this._resources.get(name);\n      if (!resource) continue;\n\n      try {\n        resource.dispose();\n        this._logger.debug(`Disposed resource: ${name}`);\n      } catch (error) {\n        this._logger.error(`Error disposing ${name}:`, error);\n        // Continue with remaining disposals\n      }\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/rendering/DisposalCoordinator.ts",
+        "start": 172,
+        "end": 183,
+        "startLoc": {
+          "line": 172,
+          "column": 6,
+          "position": 1424
+        },
+        "endLoc": {
+          "line": 183,
+          "column": 5,
+          "position": 1520
+        }
+      },
+      "secondFile": {
+        "name": "src/rendering/DisposalCoordinator.ts",
+        "start": 142,
+        "end": 154,
+        "startLoc": {
+          "line": 142,
+          "column": 13,
+          "position": 1190
+        },
+        "endLoc": {
+          "line": 154,
+          "column": 1,
+          "position": 1286
         }
       }
     },

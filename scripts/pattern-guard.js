@@ -30,6 +30,8 @@ const THREE_NEW_ALLOWED = new Set([
   path.join(SRC_DIR, 'rendering', 'InstancingService.ts'),
   // Phase 32 Task: Infrastructure service (lights, grid, fog, axes helpers)
   path.join(SRC_DIR, 'rendering', 'InfrastructureService.ts'),
+  // Phase 32 Task: Camera controls service (OrbitControls wrapper)
+  path.join(SRC_DIR, 'rendering', 'CameraControlsService.ts'),
 ]);
 
 let violations = [];

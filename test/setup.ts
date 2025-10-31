@@ -40,10 +40,21 @@ jest.mock("three", () => {
       };
       return sceneObj;
     }),
-    PerspectiveCamera: jest.fn(() => ({
-      position: { set: jest.fn() },
-      lookAt: jest.fn(),
-    })),
+    PerspectiveCamera: jest.fn(() => {
+      const position = { x: 0, y: 0, z: 0 };
+      return {
+        position: Object.assign(position, {
+          set: jest.fn((x: number, y: number, z: number) => {
+            position.x = x;
+            position.y = y;
+            position.z = z;
+            return position;
+          }),
+          length: jest.fn(() => Math.sqrt(position.x ** 2 + position.y ** 2 + position.z ** 2)),
+        }),
+        lookAt: jest.fn(),
+      };
+    }),
     AmbientLight: jest.fn((color: number = 0xffffff, intensity: number = 1) => ({
       type: "AmbientLight",
       color: new originalThree.Color(color),

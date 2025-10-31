@@ -22,6 +22,8 @@ export {
   BasicShadowMap,
   // Geometry
   BoxGeometry,
+  // Attributes
+  BufferAttribute,
   BufferGeometry,
   Camera,
   CineonToneMapping,

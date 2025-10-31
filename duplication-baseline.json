@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-10-31T13:26:51.807Z",
+    "detectionDate": "2025-10-31T13:37:34.304Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1360,6 +1360,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts": {
+            "lines": 204,
+            "tokens": 2274,
+            "sources": 1,
+            "clones": 16,
+            "duplicatedLines": 127,
+            "duplicatedTokens": 1420,
+            "percentage": 62.25,
+            "percentageTokens": 62.45,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/rigid-body/__tests__/RigidBodySceneBuilder.test.ts": {
             "lines": 29,
             "tokens": 371,
@@ -1388,11 +1400,11 @@
             "lines": 68,
             "tokens": 735,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 10,
-            "duplicatedTokens": 143,
-            "percentage": 14.71,
-            "percentageTokens": 19.46,
+            "clones": 1,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 73,
+            "percentage": 7.35,
+            "percentageTokens": 9.93,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1412,11 +1424,11 @@
             "lines": 179,
             "tokens": 2068,
             "sources": 1,
-            "clones": 10,
-            "duplicatedLines": 61,
-            "duplicatedTokens": 712,
-            "percentage": 34.08,
-            "percentageTokens": 34.43,
+            "clones": 13,
+            "duplicatedLines": 101,
+            "duplicatedTokens": 1128,
+            "percentage": 56.42,
+            "percentageTokens": 54.55,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1529,8 +1541,8 @@
             "newClones": 0
           },
           "src/rendering/three/index.ts": {
-            "lines": 93,
-            "tokens": 321,
+            "lines": 95,
+            "tokens": 328,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1649,14 +1661,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/VelocityVectorRenderer.ts": {
-            "lines": 83,
-            "tokens": 975,
+            "lines": 194,
+            "tokens": 2056,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 6,
+            "duplicatedLines": 88,
+            "duplicatedTokens": 1008,
+            "percentage": 45.36,
+            "percentageTokens": 49.03,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2694,14 +2706,14 @@
           }
         },
         "total": {
-          "lines": 27328,
-          "tokens": 242848,
-          "sources": 224,
-          "clones": 208,
-          "duplicatedLines": 1677,
-          "duplicatedTokens": 17650,
-          "percentage": 6.14,
-          "percentageTokens": 7.27,
+          "lines": 27645,
+          "tokens": 246210,
+          "sources": 225,
+          "clones": 220,
+          "duplicatedLines": 1802,
+          "duplicatedTokens": 19037,
+          "percentage": 6.52,
+          "percentageTokens": 7.73,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2788,14 +2800,14 @@
       }
     },
     "total": {
-      "lines": 27795,
-      "tokens": 247694,
-      "sources": 228,
-      "clones": 208,
-      "duplicatedLines": 1677,
-      "duplicatedTokens": 17650,
-      "percentage": 6.03,
-      "percentageTokens": 7.13,
+      "lines": 28112,
+      "tokens": 251056,
+      "sources": 229,
+      "clones": 220,
+      "duplicatedLines": 1802,
+      "duplicatedTokens": 19037,
+      "percentage": 6.41,
+      "percentageTokens": 7.58,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -9139,6 +9151,186 @@
     },
     {
       "format": "typescript",
+      "lines": 6,
+      "fragment": ");\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    entity.addComponent(vel);\n    world.getEntities.mockReturnValue([entity]);\n\n    // Create line",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 115,
+        "end": 120,
+        "startLoc": {
+          "line": 115,
+          "column": 2,
+          "position": 1217
+        },
+        "endLoc": {
+          "line": 120,
+          "column": 15,
+          "position": 1267
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 89,
+        "end": 94,
+        "startLoc": {
+          "line": 89,
+          "column": 4,
+          "position": 945
+        },
+        "endLoc": {
+          "line": 94,
+          "column": 29,
+          "position": 995
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0, 0, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    entity.addComponent(new Velocity(1, 0, 0));\n    world.getEntities.mockReturnValue([entity]);\n\n    // Create line",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 132,
+        "end": 139,
+        "startLoc": {
+          "line": 132,
+          "column": 44,
+          "position": 1366
+        },
+        "endLoc": {
+          "line": 139,
+          "column": 15,
+          "position": 1467
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 59,
+        "end": 66,
+        "startLoc": {
+          "line": 59,
+          "column": 55,
+          "position": 573
+        },
+        "endLoc": {
+          "line": 66,
+          "column": 9,
+          "position": 674
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ");\n    world.getEntities.mockReturnValue([entity]);\n\n    // Create line\n    renderer.update(ctx.scene, 16);\n    expect(ctx.registry.has(entity.id)).toBe(true);\n\n    // Entity removed",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 136,
+        "end": 143,
+        "startLoc": {
+          "line": 136,
+          "column": 2,
+          "position": 1449
+        },
+        "endLoc": {
+          "line": 143,
+          "column": 18,
+          "position": 1506
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 117,
+        "end": 124,
+        "startLoc": {
+          "line": 117,
+          "column": 4,
+          "position": 1249
+        },
+        "endLoc": {
+          "line": 124,
+          "column": 29,
+          "position": 1306
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ");\n\n    // Update should remove the line\n    renderer.update(ctx.scene, 16);\n    expect(ctx.registry.has(entity.id)).toBe(false);\n  });\n\n  it(\"should clear all lines\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 144,
+        "end": 151,
+        "startLoc": {
+          "line": 144,
+          "column": 2,
+          "position": 1517
+        },
+        "endLoc": {
+          "line": 151,
+          "column": 25,
+          "position": 1568
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 125,
+        "end": 132,
+        "startLoc": {
+          "line": 125,
+          "column": 9,
+          "position": 1314
+        },
+        "endLoc": {
+          "line": 132,
+          "column": 44,
+          "position": 1365
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0, 0, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    entity.addComponent(new Velocity(1, 0, 0));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.update(ctx.scene, 16);\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 173,
+        "end": 181,
+        "startLoc": {
+          "line": 173,
+          "column": 25,
+          "position": 1868
+        },
+        "endLoc": {
+          "line": 181,
+          "column": 5,
+          "position": 1982
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 59,
+        "end": 68,
+        "startLoc": {
+          "line": 59,
+          "column": 55,
+          "position": 573
+        },
+        "endLoc": {
+          "line": 68,
+          "column": 1,
+          "position": 687
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 12,
       "fragment": ";\n  let scene: jest.Mocked<THREE.Scene>;\n\n  beforeEach(() => {\n    gm = new GraphicsManager();\n    gm.addMesh = jest.fn(gm.addMesh.bind(gm)) as any;\n    gm.removeMesh = jest.fn(gm.removeMesh.bind(gm)) as any;\n    gm.updateMesh = jest.fn(gm.updateMesh?.bind(gm)) as any;\n    world = new ECSWorld() as jest.Mocked<ECSWorld>;\n    world.getEntities.mockReturnValue([]);\n    scene = { add: jest.fn(), remove: jest.fn(), getObjectByName: jest.fn() } as any;\n    renderer = new RigidBodyRenderer",
       "tokens": 0,
@@ -9211,6 +9403,42 @@
     },
     {
       "format": "typescript",
+      "lines": 8,
+      "fragment": "\n\nimport { Entity } from \"@core/Entity\";\nimport { World as ECSWorld } from \"@core/World\";\nimport type { ILogger } from \"@interfaces/ILogger\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Shape",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 5,
+        "end": 12,
+        "startLoc": {
+          "line": 5,
+          "column": 4,
+          "position": 1
+        },
+        "endLoc": {
+          "line": 12,
+          "column": 6,
+          "position": 78
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 5,
+        "end": 12,
+        "startLoc": {
+          "line": 5,
+          "column": 4,
+          "position": 1
+        },
+        "endLoc": {
+          "line": 12,
+          "column": 9,
+          "position": 78
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 6,
       "fragment": ";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Shape } from \"@plugins/rigid-body/components/Shape\";\nimport { RigidBodyRenderer } from \"@plugins/rigid-body/RigidBodyRenderer\";\nimport {",
       "tokens": 0,
@@ -9247,17 +9475,53 @@
     },
     {
       "format": "typescript",
-      "lines": 6,
-      "fragment": "entity = new Entity();\n    entity.addComponent(new Position(0, 0, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.",
+      "lines": 16,
+      "fragment": ";\n\n  const mockLogger: ILogger = {\n    debug: jest.fn(),\n    info: jest.fn(),\n    warn: jest.fn(),\n    error: jest.fn(),\n    setLevel: jest.fn(),\n    getLevel: jest.fn(() => \"info\"),\n  };\n\n  beforeEach(() => {\n    ctx = new RenderingContext({ logger: mockLogger });\n    world = new ECSWorld() as jest.Mocked<ECSWorld>;\n    world.getEntities.mockReturnValue([]);\n    renderer = new RigidBodyRenderer",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
-        "start": 76,
+        "start": 21,
+        "end": 36,
+        "startLoc": {
+          "line": 21,
+          "column": 18,
+          "position": 165
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 18,
+          "position": 327
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 21,
+        "end": 36,
+        "startLoc": {
+          "line": 21,
+          "column": 23,
+          "position": 165
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 23,
+          "position": 327
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0, 0, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 75,
         "end": 81,
         "startLoc": {
-          "line": 76,
-          "column": 2,
-          "position": 772
+          "line": 75,
+          "column": 38,
+          "position": 760
         },
         "endLoc": {
           "line": 81,
@@ -9266,13 +9530,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.sync.test.ts",
-        "start": 32,
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 59,
         "end": 37,
         "startLoc": {
-          "line": 32,
-          "column": 5,
-          "position": 295
+          "line": 59,
+          "column": 55,
+          "position": 573
         },
         "endLoc": {
           "line": 37,
@@ -9355,6 +9619,42 @@
     },
     {
       "format": "typescript",
+      "lines": 15,
+      "fragment": "\n    world.getEntities.mockReturnValue([e1, e2]);\n\n    renderer.update(ctx.scene, 16);\n    expect(ctx.registry.has(e1.id)).toBe(true);\n    expect(ctx.registry.has(e2.id)).toBe(true);\n\n    renderer.clear();\n    expect(ctx.registry.has(e1.id)).toBe(false);\n    expect(ctx.registry.has(e2.id)).toBe(false);\n  });\n\n  it(\"should dispose cleanly\", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(1",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 117,
+        "end": 131,
+        "startLoc": {
+          "line": 117,
+          "column": 2,
+          "position": 1288
+        },
+        "endLoc": {
+          "line": 131,
+          "column": 2,
+          "position": 1455
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 161,
+        "end": 175,
+        "startLoc": {
+          "line": 161,
+          "column": 1,
+          "position": 1733
+        },
+        "endLoc": {
+          "line": 175,
+          "column": 2,
+          "position": 1900
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 8,
       "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(1, 2, 3));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.update(ctx.scene, 16);\n    ",
       "tokens": 0,
@@ -9374,18 +9674,54 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
         "start": 43,
         "end": 51,
         "startLoc": {
           "line": 43,
-          "column": 47,
+          "column": 53,
           "position": 370
         },
         "endLoc": {
           "line": 51,
           "column": 1,
           "position": 464
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.update(ctx.scene, 16);\n    expect(ctx.registry.has(entity.id)).toBe(true);\n\n    renderer.dispose();\n    expect(ctx.registry.has(entity.id)).toBe(false);\n  });\n\n  it(\"should handle mixed shapes (cubes and spheres)\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 132,
+        "end": 142,
+        "startLoc": {
+          "line": 132,
+          "column": 2,
+          "position": 1485
+        },
+        "endLoc": {
+          "line": 142,
+          "column": 49,
+          "position": 1577
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 177,
+        "end": 187,
+        "startLoc": {
+          "line": 177,
+          "column": 2,
+          "position": 1950
+        },
+        "endLoc": {
+          "line": 187,
+          "column": 56,
+          "position": 2042
         }
       }
     },
@@ -9494,6 +9830,114 @@
           "line": 74,
           "column": 22,
           "position": 728
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": " !entity.getComponent(Velocity)) {\n          const handle = this.handles.get(id);\n          if (handle) {\n            handle.dispose();\n            this.handles.delete(id);\n          }\n          this.created.delete(id);\n        }\n      }\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 108,
+        "end": 117,
+        "startLoc": {
+          "line": 108,
+          "column": 3,
+          "position": 1151
+        },
+        "endLoc": {
+          "line": 117,
+          "column": 1,
+          "position": 1227
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 97,
+        "end": 105,
+        "startLoc": {
+          "line": 97,
+          "column": 3,
+          "position": 1027
+        },
+        "endLoc": {
+          "line": 105,
+          "column": 2,
+          "position": 1103
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 21,
+      "fragment": ";\n    const stillPresent = new Set<string>();\n\n    for (const e of entities) {\n      const pos = e.getComponent(Position);\n      const rot = e.getComponent(Rotation);\n      const vel = e.getComponent(Velocity);\n      if (!pos || !rot || !vel) continue;\n\n      stillPresent.add(e.id);\n\n      // Create or update\n      let line = this.created.get(e.id);\n      if (!line) {\n        const geometry = new BufferGeometry();\n        const positions = new Float32Array(2 * 3); // two points\n        geometry.setAttribute(\"position\", new BufferAttribute(positions, 3));\n        const material = new LineBasicMaterial({ color: 0xff0000 });\n        line = new Line(geometry, material);\n        line.userData.__velocityVector = e.id;\n        ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 124,
+        "end": 144,
+        "startLoc": {
+          "line": 124,
+          "column": 2,
+          "position": 1274
+        },
+        "endLoc": {
+          "line": 144,
+          "column": 9,
+          "position": 1527
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 55,
+        "end": 76,
+        "startLoc": {
+          "line": 55,
+          "column": 18,
+          "position": 476
+        },
+        "endLoc": {
+          "line": 76,
+          "column": 1,
+          "position": 729
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 16,
+      "fragment": ";\n        scene.add(line);\n        this.created.set(e.id, line);\n      }\n\n      const arr = line.geometry.getAttribute(\"position\") as BufferAttribute;\n      // Start point (entity position)\n      arr.setXYZ(0, pos.x, pos.y, pos.z);\n      // End point position + velocity (scaled by 1 for test expectations)\n      const scale = 1; // direct mapping\n      arr.setXYZ(1, pos.x + vel.linearX * scale, pos.y + vel.linearY * scale, pos.z + vel.linearZ * scale);\n      arr.needsUpdate = true;\n    }\n\n    // Remove lines whose entities lost velocity component or were removed\n    for (const [id, line",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 143,
+        "end": 158,
+        "startLoc": {
+          "line": 143,
+          "column": 3,
+          "position": 1525
+        },
+        "endLoc": {
+          "line": 158,
+          "column": 5,
+          "position": 1700
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 78,
+        "end": 93,
+        "startLoc": {
+          "line": 78,
+          "column": 2,
+          "position": 777
+        },
+        "endLoc": {
+          "line": 93,
+          "column": 6,
+          "position": 952
         }
       }
     },

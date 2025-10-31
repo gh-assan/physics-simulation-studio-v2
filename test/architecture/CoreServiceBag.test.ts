@@ -37,4 +37,49 @@ describe("CoreServiceBag interface", () => {
       expect(k.toLowerCase()).not.toContain("rapier");
     }
   });
+
+  // Phase 4.2: RenderingContext integration
+  it("should allow renderingContext property (Phase 4.2)", () => {
+    const mockRenderingContext: any = {
+      scene: {},
+      camera: {},
+      renderer: {},
+      registry: {},
+      materials: {},
+      geometry: {},
+    };
+
+    const bag: CoreServiceBag = {
+      logger,
+      world: mockWorld,
+      renderingContext: mockRenderingContext,
+      renderingHost: undefined, // Still allowed for backward compatibility
+      physicsEngine: undefined,
+      runtimeLoops: [],
+      controlPanelProviders: [],
+      studio: { logger },
+    };
+
+    expect(bag.renderingContext).toBeDefined();
+    expect(bag.renderingContext).toBe(mockRenderingContext);
+  });
+
+  it("should support both renderingContext and renderingHost during migration (Phase 4.2)", () => {
+    const mockRenderingContext: any = { registry: {} };
+    const mockRenderingHost: any = { getScene: () => ({}) };
+
+    const bag: CoreServiceBag = {
+      logger,
+      world: mockWorld,
+      renderingContext: mockRenderingContext, // New
+      renderingHost: mockRenderingHost, // Deprecated but still present
+      physicsEngine: undefined,
+      runtimeLoops: [],
+      controlPanelProviders: [],
+      studio: { logger },
+    };
+
+    expect(bag.renderingContext).toBeDefined();
+    expect(bag.renderingHost).toBeDefined();
+  });
 });

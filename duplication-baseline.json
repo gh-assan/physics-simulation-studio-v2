@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-10-31T08:48:31.099Z",
+    "detectionDate": "2025-10-31T13:53:12.290Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -940,6 +940,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts": {
+            "lines": 175,
+            "tokens": 2004,
+            "sources": 1,
+            "clones": 9,
+            "duplicatedLines": 72,
+            "duplicatedTokens": 863,
+            "percentage": 41.14,
+            "percentageTokens": 43.06,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/solar-system/__tests__/SolarSystemPluginECS.test.ts": {
             "lines": 121,
             "tokens": 1180,
@@ -1360,6 +1372,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts": {
+            "lines": 204,
+            "tokens": 2274,
+            "sources": 1,
+            "clones": 15,
+            "duplicatedLines": 125,
+            "duplicatedTokens": 1347,
+            "percentage": 61.27,
+            "percentageTokens": 59.23,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/rigid-body/__tests__/RigidBodySceneBuilder.test.ts": {
             "lines": 29,
             "tokens": 371,
@@ -1376,11 +1400,11 @@
             "lines": 82,
             "tokens": 1189,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 16,
-            "duplicatedTokens": 276,
-            "percentage": 19.51,
-            "percentageTokens": 23.21,
+            "clones": 5,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 480,
+            "percentage": 39.02,
+            "percentageTokens": 40.37,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1405,6 +1429,18 @@
             "duplicatedTokens": 0,
             "percentage": 0,
             "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts": {
+            "lines": 179,
+            "tokens": 2068,
+            "sources": 1,
+            "clones": 13,
+            "duplicatedLines": 101,
+            "duplicatedTokens": 1128,
+            "percentage": 56.42,
+            "percentageTokens": 54.55,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1517,8 +1553,8 @@
             "newClones": 0
           },
           "src/rendering/three/index.ts": {
-            "lines": 93,
-            "tokens": 321,
+            "lines": 95,
+            "tokens": 328,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1577,14 +1613,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/SolarSystemRenderer.ts": {
-            "lines": 109,
-            "tokens": 1251,
+            "lines": 255,
+            "tokens": 2798,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 16,
-            "duplicatedTokens": 195,
-            "percentage": 14.68,
-            "percentageTokens": 15.59,
+            "clones": 13,
+            "duplicatedLines": 133,
+            "duplicatedTokens": 1319,
+            "percentage": 52.16,
+            "percentageTokens": 47.14,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1637,14 +1673,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/VelocityVectorRenderer.ts": {
-            "lines": 83,
-            "tokens": 975,
+            "lines": 194,
+            "tokens": 2056,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 8,
+            "duplicatedLines": 99,
+            "duplicatedTokens": 1118,
+            "percentage": 51.03,
+            "percentageTokens": 54.38,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1661,14 +1697,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/RigidBodyRenderer.ts": {
-            "lines": 138,
-            "tokens": 1838,
+            "lines": 291,
+            "tokens": 3841,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 21,
-            "duplicatedTokens": 253,
-            "percentage": 15.22,
-            "percentageTokens": 13.76,
+            "clones": 14,
+            "duplicatedLines": 221,
+            "duplicatedTokens": 2667,
+            "percentage": 75.95,
+            "percentageTokens": 69.44,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1769,13 +1805,13 @@
             "newClones": 0
           },
           "src/studio/Studio.ts": {
-            "lines": 362,
-            "tokens": 3077,
+            "lines": 358,
+            "tokens": 3078,
             "sources": 1,
             "clones": 2,
             "duplicatedLines": 21,
             "duplicatedTokens": 138,
-            "percentage": 5.8,
+            "percentage": 5.87,
             "percentageTokens": 4.48,
             "newDuplicatedLines": 0,
             "newClones": 0
@@ -1877,8 +1913,8 @@
             "newClones": 0
           },
           "src/rendering/RenderingContextOptions.ts": {
-            "lines": 125,
-            "tokens": 433,
+            "lines": 132,
+            "tokens": 464,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1889,8 +1925,8 @@
             "newClones": 0
           },
           "src/rendering/RenderingContext.ts": {
-            "lines": 273,
-            "tokens": 1719,
+            "lines": 321,
+            "tokens": 2318,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2381,8 +2417,8 @@
             "newClones": 0
           },
           "src/interfaces/ICoreServiceBag.ts": {
-            "lines": 45,
-            "tokens": 267,
+            "lines": 55,
+            "tokens": 293,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2441,8 +2477,8 @@
             "newClones": 0
           },
           "src/core/createGraphicsManager.ts": {
-            "lines": 6,
-            "tokens": 51,
+            "lines": 27,
+            "tokens": 147,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2585,8 +2621,8 @@
             "newClones": 0
           },
           "src/core/PluginRegistry.ts": {
-            "lines": 138,
-            "tokens": 1375,
+            "lines": 152,
+            "tokens": 1487,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2633,14 +2669,14 @@
             "newClones": 0
           },
           "src/core/GraphicsManager.ts": {
-            "lines": 780,
-            "tokens": 7506,
+            "lines": 919,
+            "tokens": 8471,
             "sources": 1,
-            "clones": 10,
-            "duplicatedLines": 124,
-            "duplicatedTokens": 1024,
-            "percentage": 15.9,
-            "percentageTokens": 13.64,
+            "clones": 6,
+            "duplicatedLines": 76,
+            "duplicatedTokens": 632,
+            "percentage": 8.27,
+            "percentageTokens": 7.46,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2682,14 +2718,14 @@
           }
         },
         "total": {
-          "lines": 26761,
-          "tokens": 236947,
-          "sources": 223,
-          "clones": 201,
-          "duplicatedLines": 1590,
-          "duplicatedTokens": 16383,
-          "percentage": 5.94,
-          "percentageTokens": 6.91,
+          "lines": 27966,
+          "tokens": 249761,
+          "sources": 226,
+          "clones": 234,
+          "duplicatedLines": 1931,
+          "duplicatedTokens": 20286,
+          "percentage": 6.9,
+          "percentageTokens": 8.12,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2776,14 +2812,14 @@
       }
     },
     "total": {
-      "lines": 27228,
-      "tokens": 241793,
-      "sources": 227,
-      "clones": 201,
-      "duplicatedLines": 1590,
-      "duplicatedTokens": 16383,
-      "percentage": 5.84,
-      "percentageTokens": 6.78,
+      "lines": 28433,
+      "tokens": 254607,
+      "sources": 230,
+      "clones": 234,
+      "duplicatedLines": 1931,
+      "duplicatedTokens": 20286,
+      "percentage": 6.79,
+      "percentageTokens": 7.97,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -6824,6 +6860,78 @@
     {
       "format": "typescript",
       "lines": 10,
+      "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0, 0, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    entity.addComponent(new CelestialBody(\"Sun\", 1.989e30, 696340000, \"star\"));\n    world.addEntity(entity);\n\n    renderer.update(scene, 0.016);\n\n    const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts",
+        "start": 97,
+        "end": 106,
+        "startLoc": {
+          "line": 97,
+          "column": 59,
+          "position": 1045
+        },
+        "endLoc": {
+          "line": 106,
+          "column": 6,
+          "position": 1158
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts",
+        "start": 40,
+        "end": 49,
+        "startLoc": {
+          "line": 40,
+          "column": 60,
+          "position": 346
+        },
+        "endLoc": {
+          "line": 49,
+          "column": 26,
+          "position": 459
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "));\n    world.addEntity(entity);\n\n    renderer.update(scene, 0.016);\n\n    const obj = ctx.registry.get(entity.id);\n    expect(obj).toBeDefined();\n    // Material should be enhanced for stars",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts",
+        "start": 101,
+        "end": 108,
+        "startLoc": {
+          "line": 101,
+          "column": 7,
+          "position": 1130
+        },
+        "endLoc": {
+          "line": 108,
+          "column": 41,
+          "position": 1188
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts",
+        "start": 64,
+        "end": 71,
+        "startLoc": {
+          "line": 64,
+          "column": 9,
+          "position": 662
+        },
+        "endLoc": {
+          "line": 71,
+          "column": 52,
+          "position": 720
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
       "fragment": ", () => {\n    const mockServiceBag = {\n      world,\n      eventBus,\n      logger: { info: jest.fn(), warn: jest.fn() },\n    };\n\n    plugin.registerWithServices(mockServiceBag as any);\n\n    // Plugin should initialize even with no entities",
       "tokens": 0,
       "firstFile": {
@@ -9127,6 +9235,258 @@
     },
     {
       "format": "typescript",
+      "lines": 6,
+      "fragment": ");\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    entity.addComponent(vel);\n    world.getEntities.mockReturnValue([entity]);\n\n    // Create line",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 115,
+        "end": 120,
+        "startLoc": {
+          "line": 115,
+          "column": 2,
+          "position": 1217
+        },
+        "endLoc": {
+          "line": 120,
+          "column": 15,
+          "position": 1267
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 89,
+        "end": 94,
+        "startLoc": {
+          "line": 89,
+          "column": 4,
+          "position": 945
+        },
+        "endLoc": {
+          "line": 94,
+          "column": 29,
+          "position": 995
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0, 0, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    entity.addComponent(new Velocity(1, 0, 0));\n    world.getEntities.mockReturnValue([entity]);\n\n    // Create line",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 132,
+        "end": 139,
+        "startLoc": {
+          "line": 132,
+          "column": 44,
+          "position": 1366
+        },
+        "endLoc": {
+          "line": 139,
+          "column": 15,
+          "position": 1467
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts",
+        "start": 40,
+        "end": 66,
+        "startLoc": {
+          "line": 40,
+          "column": 60,
+          "position": 346
+        },
+        "endLoc": {
+          "line": 66,
+          "column": 9,
+          "position": 674
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ");\n    world.getEntities.mockReturnValue([entity]);\n\n    // Create line\n    renderer.update(ctx.scene, 16);\n    expect(ctx.registry.has(entity.id)).toBe(true);\n\n    // Entity removed",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 136,
+        "end": 143,
+        "startLoc": {
+          "line": 136,
+          "column": 2,
+          "position": 1449
+        },
+        "endLoc": {
+          "line": 143,
+          "column": 18,
+          "position": 1506
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 117,
+        "end": 124,
+        "startLoc": {
+          "line": 117,
+          "column": 4,
+          "position": 1249
+        },
+        "endLoc": {
+          "line": 124,
+          "column": 29,
+          "position": 1306
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ");\n\n    // Update should remove the line\n    renderer.update(ctx.scene, 16);\n    expect(ctx.registry.has(entity.id)).toBe(false);\n  });\n\n  it(\"should clear all lines\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 144,
+        "end": 151,
+        "startLoc": {
+          "line": 144,
+          "column": 2,
+          "position": 1517
+        },
+        "endLoc": {
+          "line": 151,
+          "column": 25,
+          "position": 1568
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 125,
+        "end": 132,
+        "startLoc": {
+          "line": 125,
+          "column": 9,
+          "position": 1314
+        },
+        "endLoc": {
+          "line": 132,
+          "column": 44,
+          "position": 1365
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 12,
+      "fragment": ");\n    expect(ctx.registry.has(e1.id)).toBe(true);\n    expect(ctx.registry.has(e2.id)).toBe(true);\n\n    renderer.clear();\n    expect(ctx.registry.has(e1.id)).toBe(false);\n    expect(ctx.registry.has(e2.id)).toBe(false);\n  });\n\n  it(\"should dispose cleanly\", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 164,
+        "end": 175,
+        "startLoc": {
+          "line": 164,
+          "column": 3,
+          "position": 1762
+        },
+        "endLoc": {
+          "line": 175,
+          "column": 2,
+          "position": 1900
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts",
+        "start": 126,
+        "end": 137,
+        "startLoc": {
+          "line": 126,
+          "column": 6,
+          "position": 1422
+        },
+        "endLoc": {
+          "line": 137,
+          "column": 8,
+          "position": 1560
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0, 0, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    entity.addComponent(new Velocity(1, 0, 0));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.update(ctx.scene, 16);\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 173,
+        "end": 181,
+        "startLoc": {
+          "line": 173,
+          "column": 25,
+          "position": 1868
+        },
+        "endLoc": {
+          "line": 181,
+          "column": 5,
+          "position": 1982
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts",
+        "start": 40,
+        "end": 68,
+        "startLoc": {
+          "line": 40,
+          "column": 60,
+          "position": 346
+        },
+        "endLoc": {
+          "line": 68,
+          "column": 1,
+          "position": 687
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ");\n    expect(ctx.registry.has(entity.id)).toBe(true);\n\n    renderer.dispose();\n    expect(ctx.registry.has(entity.id)).toBe(false);\n  });\n\n  it(\"should only render entities with all three components\", () => {\n    const e1 = new Entity(); ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 180,
+        "end": 188,
+        "startLoc": {
+          "line": 180,
+          "column": 3,
+          "position": 1979
+        },
+        "endLoc": {
+          "line": 188,
+          "column": 2,
+          "position": 2065
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts",
+        "start": 142,
+        "end": 151,
+        "startLoc": {
+          "line": 142,
+          "column": 6,
+          "position": 1636
+        },
+        "endLoc": {
+          "line": 151,
+          "column": 1,
+          "position": 1722
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 12,
       "fragment": ";\n  let scene: jest.Mocked<THREE.Scene>;\n\n  beforeEach(() => {\n    gm = new GraphicsManager();\n    gm.addMesh = jest.fn(gm.addMesh.bind(gm)) as any;\n    gm.removeMesh = jest.fn(gm.removeMesh.bind(gm)) as any;\n    gm.updateMesh = jest.fn(gm.updateMesh?.bind(gm)) as any;\n    world = new ECSWorld() as jest.Mocked<ECSWorld>;\n    world.getEntities.mockReturnValue([]);\n    scene = { add: jest.fn(), remove: jest.fn(), getObjectByName: jest.fn() } as any;\n    renderer = new RigidBodyRenderer",
       "tokens": 0,
@@ -9199,6 +9559,474 @@
     },
     {
       "format": "typescript",
+      "lines": 8,
+      "fragment": "\n\nimport { Entity } from \"@core/Entity\";\nimport { World as ECSWorld } from \"@core/World\";\nimport type { ILogger } from \"@interfaces/ILogger\";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Shape",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 5,
+        "end": 12,
+        "startLoc": {
+          "line": 5,
+          "column": 4,
+          "position": 1
+        },
+        "endLoc": {
+          "line": 12,
+          "column": 6,
+          "position": 78
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 5,
+        "end": 12,
+        "startLoc": {
+          "line": 5,
+          "column": 4,
+          "position": 1
+        },
+        "endLoc": {
+          "line": 12,
+          "column": 9,
+          "position": 78
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ";\nimport { Position } from \"@plugins/rigid-body/components/Position\";\nimport { Rotation } from \"@plugins/rigid-body/components/Rotation\";\nimport { Shape } from \"@plugins/rigid-body/components/Shape\";\nimport { RigidBodyRenderer } from \"@plugins/rigid-body/RigidBodyRenderer\";\nimport {",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 9,
+        "end": 14,
+        "startLoc": {
+          "line": 9,
+          "column": 22,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 14,
+          "column": 2,
+          "position": 102
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.test.ts",
+        "start": 3,
+        "end": 8,
+        "startLoc": {
+          "line": 3,
+          "column": 14,
+          "position": 41
+        },
+        "endLoc": {
+          "line": 8,
+          "column": 2,
+          "position": 97
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 16,
+      "fragment": ";\n\n  const mockLogger: ILogger = {\n    debug: jest.fn(),\n    info: jest.fn(),\n    warn: jest.fn(),\n    error: jest.fn(),\n    setLevel: jest.fn(),\n    getLevel: jest.fn(() => \"info\"),\n  };\n\n  beforeEach(() => {\n    ctx = new RenderingContext({ logger: mockLogger });\n    world = new ECSWorld() as jest.Mocked<ECSWorld>;\n    world.getEntities.mockReturnValue([]);\n    renderer = new RigidBodyRenderer",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 21,
+        "end": 36,
+        "startLoc": {
+          "line": 21,
+          "column": 18,
+          "position": 165
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 18,
+          "position": 327
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 21,
+        "end": 36,
+        "startLoc": {
+          "line": 21,
+          "column": 23,
+          "position": 165
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 23,
+          "position": 327
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(0, 0, 0));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 75,
+        "end": 81,
+        "startLoc": {
+          "line": 75,
+          "column": 38,
+          "position": 760
+        },
+        "endLoc": {
+          "line": 81,
+          "column": 2,
+          "position": 842
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/__tests__/SolarSystemRenderer.service-mode.test.ts",
+        "start": 40,
+        "end": 37,
+        "startLoc": {
+          "line": 40,
+          "column": 60,
+          "position": 346
+        },
+        "endLoc": {
+          "line": 37,
+          "column": 2,
+          "position": 365
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.update(ctx.scene, 16);\n\n    const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 77,
+        "end": 83,
+        "startLoc": {
+          "line": 77,
+          "column": 2,
+          "position": 799
+        },
+        "endLoc": {
+          "line": 83,
+          "column": 6,
+          "position": 856
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 45,
+        "end": 51,
+        "startLoc": {
+          "line": 45,
+          "column": 2,
+          "position": 409
+        },
+        "endLoc": {
+          "line": 51,
+          "column": 32,
+          "position": 466
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.update(ctx.scene, 16);\n\n    const obj = ctx.registry.get(entity.id) as any;\n    expect(obj).toBeDefined();\n    expect",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 78,
+        "end": 85,
+        "startLoc": {
+          "line": 78,
+          "column": 2,
+          "position": 822
+        },
+        "endLoc": {
+          "line": 85,
+          "column": 7,
+          "position": 890
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 64,
+        "end": 71,
+        "startLoc": {
+          "line": 64,
+          "column": 2,
+          "position": 666
+        },
+        "endLoc": {
+          "line": 71,
+          "column": 35,
+          "position": 734
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 15,
+      "fragment": "\n    world.getEntities.mockReturnValue([e1, e2]);\n\n    renderer.update(ctx.scene, 16);\n    expect(ctx.registry.has(e1.id)).toBe(true);\n    expect(ctx.registry.has(e2.id)).toBe(true);\n\n    renderer.clear();\n    expect(ctx.registry.has(e1.id)).toBe(false);\n    expect(ctx.registry.has(e2.id)).toBe(false);\n  });\n\n  it(\"should dispose cleanly\", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(1",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 117,
+        "end": 131,
+        "startLoc": {
+          "line": 117,
+          "column": 2,
+          "position": 1288
+        },
+        "endLoc": {
+          "line": 131,
+          "column": 2,
+          "position": 1455
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 161,
+        "end": 137,
+        "startLoc": {
+          "line": 161,
+          "column": 1,
+          "position": 1733
+        },
+        "endLoc": {
+          "line": 137,
+          "column": 8,
+          "position": 1560
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", () => {\n    const entity = new Entity();\n    entity.addComponent(new Position(1, 2, 3));\n    entity.addComponent(new Rotation(0, 0, 0, 1));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.update(ctx.scene, 16);\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 129,
+        "end": 136,
+        "startLoc": {
+          "line": 129,
+          "column": 25,
+          "position": 1423
+        },
+        "endLoc": {
+          "line": 136,
+          "column": 5,
+          "position": 1517
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 43,
+        "end": 51,
+        "startLoc": {
+          "line": 43,
+          "column": 53,
+          "position": 370
+        },
+        "endLoc": {
+          "line": 51,
+          "column": 1,
+          "position": 464
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "));\n    world.getEntities.mockReturnValue([entity]);\n\n    renderer.update(ctx.scene, 16);\n    expect(ctx.registry.has(entity.id)).toBe(true);\n\n    renderer.dispose();\n    expect(ctx.registry.has(entity.id)).toBe(false);\n  });\n\n  it(\"should handle mixed shapes (cubes and spheres)\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 132,
+        "end": 142,
+        "startLoc": {
+          "line": 132,
+          "column": 2,
+          "position": 1485
+        },
+        "endLoc": {
+          "line": 142,
+          "column": 49,
+          "position": 1577
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/VelocityVectorRenderer.service-mode.test.ts",
+        "start": 177,
+        "end": 149,
+        "startLoc": {
+          "line": 177,
+          "column": 2,
+          "position": 1950
+        },
+        "endLoc": {
+          "line": 149,
+          "column": 56,
+          "position": 1699
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ", () => {\n    const cube = new Entity();\n    cube.addComponent(new Position(0, 0, 0));\n    cube.addComponent(new Rotation(0, 0, 0, 1));\n\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 142,
+        "end": 147,
+        "startLoc": {
+          "line": 142,
+          "column": 49,
+          "position": 1578
+        },
+        "endLoc": {
+          "line": 147,
+          "column": 1,
+          "position": 1644
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.test.ts",
+        "start": 67,
+        "end": 71,
+        "startLoc": {
+          "line": 67,
+          "column": 47,
+          "position": 932
+        },
+        "endLoc": {
+          "line": 71,
+          "column": 5,
+          "position": 998
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "\n    const sphere = new Entity();\n    sphere.addComponent(new Position(1, 0, 0));\n    sphere.addComponent(new Rotation(0, 0, 0, 1));\n    sphere.addComponent(new Shape(\"sphere\", { radius: 0.5 }));\n\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.service-mode.test.ts",
+        "start": 146,
+        "end": 152,
+        "startLoc": {
+          "line": 146,
+          "column": 1,
+          "position": 1644
+        },
+        "endLoc": {
+          "line": 152,
+          "column": 1,
+          "position": 1726
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/RigidBodyRenderer.test.ts",
+        "start": 70,
+        "end": 75,
+        "startLoc": {
+          "line": 70,
+          "column": 2,
+          "position": 997
+        },
+        "endLoc": {
+          "line": 75,
+          "column": 5,
+          "position": 1079
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 18,
+      "fragment": "\n    for (const entity of entities) {\n      const position = entity.getComponent(Position as any) as Position;\n      const rotation = entity.getComponent(Rotation as any) as Rotation;\n      const celestialBody = entity.getComponent(CelestialBody as any) as CelestialBody;\n\n      if (!position || !rotation || !celestialBody) continue;\n\n      // Convert position from meters to scene units (astronomical scaling)\n      const scenePosition = {\n        x: position.x * SolarSystemRenderer.AU_RENDER_SCALE,\n        y: position.y * SolarSystemRenderer.AU_RENDER_SCALE,\n        z: position.z * SolarSystemRenderer.AU_RENDER_SCALE,\n      };\n\n      if (!this.created.has(entity.id)) {\n        // Create new mesh - all celestial bodies are spheres\n        this",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 163,
+        "end": 180,
+        "startLoc": {
+          "line": 163,
+          "column": 85,
+          "position": 1812
+        },
+        "endLoc": {
+          "line": 180,
+          "column": 5,
+          "position": 2005
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 67,
+        "end": 84,
+        "startLoc": {
+          "line": 67,
+          "column": 41,
+          "position": 693
+        },
+        "endLoc": {
+          "line": 84,
+          "column": 6,
+          "position": 886
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 17,
+      "fragment": "\n      }\n    }\n\n    // Test mode invariant: ensure no dangling mesh IDs\n    if (typeof process !== \"undefined\" && process?.env?.NODE_ENV === \"test\") {\n      const entityIds = new Set(entities.map((e) => e.id));\n      for (const id of this.created) {\n        if (!entityIds.has(id) && !this.warned.has(id)) {\n          this.warned.add(id);\n          throw new Error(`SolarSystemRenderer invariant: mesh id ${id} no longer mapped to entity`);\n        }\n      }\n    }\n  }\n\n  clear",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 197,
+        "end": 213,
+        "startLoc": {
+          "line": 197,
+          "column": 2,
+          "position": 2279
+        },
+        "endLoc": {
+          "line": 213,
+          "column": 6,
+          "position": 2431
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 139,
+        "end": 157,
+        "startLoc": {
+          "line": 139,
+          "column": 2,
+          "position": 1603
+        },
+        "endLoc": {
+          "line": 157,
+          "column": 6,
+          "position": 1755
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 9,
       "fragment": "\n    this.__internalSetup({\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      graphics: (context as any).graphics,\n      renderOrchestrator: (context as any).renderOrchestrator,\n      ui",
       "tokens": 0,
@@ -9230,6 +10058,186 @@
           "line": 74,
           "column": 22,
           "position": 728
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ": number): void {\n    if (!this._renderingContext) return;\n\n    const entities = this.world.getEntities();\n    const { registry } = this._renderingContext;\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 51,
+        "end": 56,
+        "startLoc": {
+          "line": 51,
+          "column": 7,
+          "position": 422
+        },
+        "endLoc": {
+          "line": 56,
+          "column": 5,
+          "position": 478
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 61,
+        "end": 67,
+        "startLoc": {
+          "line": 61,
+          "column": 10,
+          "position": 634
+        },
+        "endLoc": {
+          "line": 67,
+          "column": 1,
+          "position": 690
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": " !entity.getComponent(Velocity)) {\n          const handle = this.handles.get(id);\n          if (handle) {\n            handle.dispose();\n            this.handles.delete(id);\n          }\n          this.created.delete(id);\n        }\n      }\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 108,
+        "end": 117,
+        "startLoc": {
+          "line": 108,
+          "column": 3,
+          "position": 1151
+        },
+        "endLoc": {
+          "line": 117,
+          "column": 1,
+          "position": 1227
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 97,
+        "end": 105,
+        "startLoc": {
+          "line": 97,
+          "column": 3,
+          "position": 1027
+        },
+        "endLoc": {
+          "line": 105,
+          "column": 2,
+          "position": 1103
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 21,
+      "fragment": ";\n    const stillPresent = new Set<string>();\n\n    for (const e of entities) {\n      const pos = e.getComponent(Position);\n      const rot = e.getComponent(Rotation);\n      const vel = e.getComponent(Velocity);\n      if (!pos || !rot || !vel) continue;\n\n      stillPresent.add(e.id);\n\n      // Create or update\n      let line = this.created.get(e.id);\n      if (!line) {\n        const geometry = new BufferGeometry();\n        const positions = new Float32Array(2 * 3); // two points\n        geometry.setAttribute(\"position\", new BufferAttribute(positions, 3));\n        const material = new LineBasicMaterial({ color: 0xff0000 });\n        line = new Line(geometry, material);\n        line.userData.__velocityVector = e.id;\n        ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 124,
+        "end": 144,
+        "startLoc": {
+          "line": 124,
+          "column": 2,
+          "position": 1274
+        },
+        "endLoc": {
+          "line": 144,
+          "column": 9,
+          "position": 1527
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 55,
+        "end": 76,
+        "startLoc": {
+          "line": 55,
+          "column": 18,
+          "position": 476
+        },
+        "endLoc": {
+          "line": 76,
+          "column": 1,
+          "position": 729
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 16,
+      "fragment": ";\n        scene.add(line);\n        this.created.set(e.id, line);\n      }\n\n      const arr = line.geometry.getAttribute(\"position\") as BufferAttribute;\n      // Start point (entity position)\n      arr.setXYZ(0, pos.x, pos.y, pos.z);\n      // End point position + velocity (scaled by 1 for test expectations)\n      const scale = 1; // direct mapping\n      arr.setXYZ(1, pos.x + vel.linearX * scale, pos.y + vel.linearY * scale, pos.z + vel.linearZ * scale);\n      arr.needsUpdate = true;\n    }\n\n    // Remove lines whose entities lost velocity component or were removed\n    for (const [id, line",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 143,
+        "end": 158,
+        "startLoc": {
+          "line": 143,
+          "column": 3,
+          "position": 1525
+        },
+        "endLoc": {
+          "line": 158,
+          "column": 5,
+          "position": 1700
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 78,
+        "end": 93,
+        "startLoc": {
+          "line": 78,
+          "column": 2,
+          "position": 777
+        },
+        "endLoc": {
+          "line": 93,
+          "column": 6,
+          "position": 952
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "\n    if (this._renderingContext) {\n      for (const handle of this.handles.values()) {\n        handle.dispose();\n      }\n      this.handles.clear();\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
+        "start": 176,
+        "end": 182,
+        "startLoc": {
+          "line": 176,
+          "column": 45,
+          "position": 1917
+        },
+        "endLoc": {
+          "line": 182,
+          "column": 5,
+          "position": 1971
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 214,
+        "end": 221,
+        "startLoc": {
+          "line": 214,
+          "column": 45,
+          "position": 2442
+        },
+        "endLoc": {
+          "line": 221,
+          "column": 1,
+          "position": 2496
         }
       }
     },
@@ -9271,73 +10279,361 @@
     },
     {
       "format": "typescript",
-      "lines": 6,
-      "fragment": "\n    if (typeof process !== \"undefined\" && process?.env?.NODE_ENV === \"test\") {\n      const entityIds = new Set(entities.map((e) => e.id));\n      for (const id of this.created) {\n        if (!entityIds.has(id) && !this.warned.has(id)) {\n          // dangling mesh id (would represent duplication or stale)",
+      "lines": 12,
+      "fragment": ";\n\n  constructor(\n    renderingContextOrGraphicsManager: RenderingContext | GraphicsManager,\n    private world: ECSWorld\n  ) {\n    // Detect which dependency was passed\n    if (\"registry\" in renderingContextOrGraphicsManager) {\n      // It's a RenderingContext (has registry property)\n      this._renderingContext = renderingContextOrGraphicsManager as RenderingContext;\n    } else {\n      // It's a GraphicsManager (legacy)",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
-        "start": 111,
-        "end": 116,
+        "start": 24,
+        "end": 35,
         "startLoc": {
-          "line": 111,
-          "column": 82,
-          "position": 1574
+          "line": 24,
+          "column": 10,
+          "position": 330
         },
         "endLoc": {
-          "line": 116,
-          "column": 59,
-          "position": 1677
+          "line": 35,
+          "column": 35,
+          "position": 402
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
-        "start": 73,
-        "end": 78,
+        "start": 30,
+        "end": 41,
         "startLoc": {
-          "line": 73,
-          "column": 52,
-          "position": 871
+          "line": 30,
+          "column": 10,
+          "position": 415
         },
         "endLoc": {
-          "line": 78,
-          "column": 5,
-          "position": 974
+          "line": 41,
+          "column": 33,
+          "position": 487
         }
       }
     },
     {
       "format": "typescript",
-      "lines": 12,
-      "fragment": "${id} no longer mapped to entity`);\n        }\n      }\n    }\n  }\n\n  clear(): void {\n    const entities = this.world.getEntities();\n    for (const entity of entities) {\n      if (this.created.has(entity.id)) {\n        this.graphicsManager.removeMesh(entity.id);\n        ",
+      "lines": 11,
+      "fragment": "\n    if (this._renderingContext) {\n      this._updateServiceMode(scene, deltaTime);\n    } else if (this._graphicsManager) {\n      this._updateLegacyMode(scene, deltaTime);\n    }\n  }\n\n  /**\n   * Service mode: Use RenderingContext (registry, geometry, materials)\n   */",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
-        "start": 118,
-        "end": 129,
+        "start": 41,
+        "end": 51,
         "startLoc": {
-          "line": 118,
-          "column": 39,
-          "position": 1698
+          "line": 41,
+          "column": 53,
+          "position": 447
         },
         "endLoc": {
-          "line": 129,
-          "column": 9,
-          "position": 1790
+          "line": 51,
+          "column": 6,
+          "position": 506
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
-        "start": 79,
-        "end": 91,
+        "start": 50,
+        "end": 60,
         "startLoc": {
-          "line": 79,
-          "column": 41,
-          "position": 992
+          "line": 50,
+          "column": 53,
+          "position": 561
         },
         "endLoc": {
-          "line": 91,
+          "line": 60,
+          "column": 6,
+          "position": 620
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "\n  private _updateServiceMode(scene: Scene, deltaTime: number): void {\n    if (!this._renderingContext) return;\n\n    const entities = this.world.getEntities();\n    const { registry,",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 51,
+        "end": 56,
+        "startLoc": {
+          "line": 51,
+          "column": 6,
+          "position": 507
+        },
+        "endLoc": {
+          "line": 56,
+          "column": 2,
+          "position": 566
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 60,
+        "end": 65,
+        "startLoc": {
+          "line": 60,
+          "column": 6,
+          "position": 621
+        },
+        "endLoc": {
+          "line": 65,
+          "column": 2,
+          "position": 680
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "\n        const handle = registry.create({ id: entity.id, object: mesh });\n        this.handles.set(entity.id, handle);\n        scene.add(mesh);\n        this.created.add(entity.id);\n      ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 144,
+        "end": 149,
+        "startLoc": {
+          "line": 144,
           "column": 1,
-          "position": 1084
+          "position": 1885
+        },
+        "endLoc": {
+          "line": 149,
+          "column": 7,
+          "position": 1954
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 89,
+        "end": 95,
+        "startLoc": {
+          "line": 89,
+          "column": 29,
+          "position": 975
+        },
+        "endLoc": {
+          "line": 95,
+          "column": 1,
+          "position": 1044
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "\n    if (typeof process !== \"undefined\" && process?.env?.NODE_ENV === \"test\") {\n      const entityIds = new Set(entities.map((e) => e.id));\n      for (const id of this.created) {\n        if (!entityIds.has(id) && !this.warned.has(id)) {\n          this.warned.add(id);\n          throw new Error(`RigidBodyRenderer invariant: mesh id ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 159,
+        "end": 165,
+        "startLoc": {
+          "line": 159,
+          "column": 31,
+          "position": 2053
+        },
+        "endLoc": {
+          "line": 165,
+          "column": 39,
+          "position": 2173
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 143,
+        "end": 149,
+        "startLoc": {
+          "line": 143,
+          "column": 52,
+          "position": 1613
+        },
+        "endLoc": {
+          "line": 149,
+          "column": 41,
+          "position": 1733
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 15,
+      "fragment": "${id} no longer mapped to entity`);\n        }\n      }\n    }\n  }\n\n  /**\n   * Legacy mode: Use GraphicsManager (backward compatibility)\n   */\n  private _updateLegacyMode(scene: Scene, deltaTime: number): void {\n    if (!this._graphicsManager) return;\n\n    const entities = this.world.getEntities();\n\n    // Fallback: ensure any entities missing meshes are created",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 165,
+        "end": 179,
+        "startLoc": {
+          "line": 165,
+          "column": 39,
+          "position": 2174
+        },
+        "endLoc": {
+          "line": 179,
+          "column": 60,
+          "position": 2251
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 149,
+        "end": 163,
+        "startLoc": {
+          "line": 149,
+          "column": 41,
+          "position": 1734
+        },
+        "endLoc": {
+          "line": 163,
+          "column": 85,
+          "position": 1811
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": ";\n\n    // Fallback: ensure any entities missing meshes are created\n    for (const entity of entities) {\n      if (this.created.has(entity.id)) continue;\n      const position = entity.getComponent(Position);\n      const rotation = entity.getComponent(Rotation);\n      const shape = entity.getComponent?.(Shape as any) as Shape | undefined;\n      if (!position || !rotation) continue;\n      if ((entity as any).__rbGround) continue;\n      ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 177,
+        "end": 187,
+        "startLoc": {
+          "line": 177,
+          "column": 2,
+          "position": 2247
+        },
+        "endLoc": {
+          "line": 187,
+          "column": 7,
+          "position": 2380
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 56,
+        "end": 67,
+        "startLoc": {
+          "line": 56,
+          "column": 18,
+          "position": 577
+        },
+        "endLoc": {
+          "line": 67,
+          "column": 1,
+          "position": 710
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 55,
+      "fragment": "\n    let massColoring = false;\n    if (typeof process !== \"undefined\" && process?.env?.RB_MASS_COLORING === \"1\") {\n      massColoring = true;\n    }\n    let minMass = Infinity,\n      maxMass = -Infinity;\n    if (massColoring) {\n      for (const e of entities) {\n        const pb: any = e.getComponent?.(PhysicsBody as any);\n        if (pb && typeof pb.mass === \"number\" && isFinite(pb.mass) && pb.mass !== Infinity) {\n          if (pb.mass < minMass) minMass = pb.mass;\n          if (pb.mass > maxMass) maxMass = pb.mass;\n        }\n      }\n      if (!(maxMass > minMass)) {\n        massColoring = false;\n      }\n    }\n\n    const baseColor = \"#aaaaaa\";\n    function lerp(a: number, b: number, t: number) {\n      return a + (b - a) * t;\n    }\n    function toHex(v: number) {\n      return v.toString(16).padStart(2, \"0\");\n    }\n    function gradient(t: number) {\n      const r = Math.round(lerp(128, 255, t));\n      const g = Math.round(lerp(170, 120, t));\n      const b = Math.round(lerp(255, 60, t));\n      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;\n    }\n\n    for (const entity of entities) {\n      const position = entity.getComponent(Position);\n      const rotation = entity.getComponent(Rotation);\n      if (!position || !rotation) continue;\n      if ((entity as any).__rbGround) continue;\n\n      // Derive color\n      if (massColoring) {\n        const pb: any = (entity as any).getComponent?.(PhysicsBody as any);\n        if (pb && typeof pb.mass === \"number\" && isFinite(pb.mass) && pb.mass !== Infinity) {\n          const norm = (pb.mass - minMass) / (maxMass - minMass);\n          this.colors.set(entity.id, gradient(Math.min(1, Math.max(0, norm))));\n        } else {\n          this.colors.set(entity.id, baseColor);\n        }\n      } else if (!this.colors.has(entity.id)) {\n        this.colors.set(entity.id, baseColor);\n      }\n\n      if (!this.created.has(entity.id)) {\n        const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 192,
+        "end": 246,
+        "startLoc": {
+          "line": 192,
+          "column": 37,
+          "position": 2499
+        },
+        "endLoc": {
+          "line": 246,
+          "column": 6,
+          "position": 3259
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 82,
+        "end": 136,
+        "startLoc": {
+          "line": 82,
+          "column": 61,
+          "position": 943
+        },
+        "endLoc": {
+          "line": 136,
+          "column": 19,
+          "position": 1703
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 17,
+      "fragment": "\n      }\n    }\n\n    // Invariant check (test mode)\n    if (typeof process !== \"undefined\" && process?.env?.NODE_ENV === \"test\") {\n      const entityIds = new Set(entities.map((e) => e.id));\n      for (const id of this.created) {\n        if (!entityIds.has(id) && !this.warned.has(id)) {\n          this.warned.add(id);\n          throw new Error(`RigidBodyRenderer invariant: mesh id ${id} no longer mapped to entity`);\n        }\n      }\n    }\n  }\n\n  clear",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 251,
+        "end": 267,
+        "startLoc": {
+          "line": 251,
+          "column": 2,
+          "position": 3483
+        },
+        "endLoc": {
+          "line": 267,
+          "column": 6,
+          "position": 3635
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 155,
+        "end": 173,
+        "startLoc": {
+          "line": 155,
+          "column": 2,
+          "position": 2043
+        },
+        "endLoc": {
+          "line": 173,
+          "column": 6,
+          "position": 2195
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "\n      const entities = this.world.getEntities();\n      for (const entity of entities) {\n        if (this.created.has(entity.id)) {\n          this._graphicsManager.removeMesh(entity.id);\n          ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
+        "start": 276,
+        "end": 281,
+        "startLoc": {
+          "line": 276,
+          "column": 36,
+          "position": 3727
+        },
+        "endLoc": {
+          "line": 281,
+          "column": 11,
+          "position": 3790
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 226,
+        "end": 232,
+        "startLoc": {
+          "line": 226,
+          "column": 38,
+          "position": 2556
+        },
+        "endLoc": {
+          "line": 232,
+          "column": 1,
+          "position": 2619
         }
       }
     },
@@ -9363,17 +10659,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
-        "start": 4,
-        "end": 9,
+        "start": 6,
+        "end": 11,
         "startLoc": {
-          "line": 4,
-          "column": 8,
-          "position": 56
+          "line": 6,
+          "column": 19,
+          "position": 89
         },
         "endLoc": {
-          "line": 9,
+          "line": 11,
           "column": 20,
-          "position": 114
+          "position": 147
         }
       }
     },
@@ -9795,17 +11091,17 @@
       },
       "secondFile": {
         "name": "src/studio/Studio.ts",
-        "start": 248,
-        "end": 261,
+        "start": 244,
+        "end": 257,
         "startLoc": {
-          "line": 248,
+          "line": 244,
           "column": 53,
-          "position": 2082
+          "position": 2083
         },
         "endLoc": {
-          "line": 261,
+          "line": 257,
           "column": 5,
-          "position": 2170
+          "position": 2171
         }
       }
     },
@@ -9831,89 +11127,17 @@
       },
       "secondFile": {
         "name": "src/studio/Studio.ts",
-        "start": 265,
-        "end": 273,
+        "start": 261,
+        "end": 269,
         "startLoc": {
-          "line": 265,
+          "line": 261,
           "column": 2,
-          "position": 2218
+          "position": 2219
         },
         "endLoc": {
-          "line": 273,
+          "line": 269,
           "column": 18,
-          "position": 2268
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": "\n    let material: THREE.MeshLambertMaterial;\n    let assignedColor: number;\n\n    if (this.appearancePolicy === \"neutral\") {\n      // Neutral appearance: Use neutral gray for all meshes\n      assignedColor = 0x808080; // Neutral gray\n      material = new THREE.MeshLambertMaterial({\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/core/GraphicsManager.ts",
-        "start": 325,
-        "end": 333,
-        "startLoc": {
-          "line": 325,
-          "column": 82,
-          "position": 3211
-        },
-        "endLoc": {
-          "line": 333,
-          "column": 1,
-          "position": 3273
-        }
-      },
-      "secondFile": {
-        "name": "src/core/GraphicsManager.ts",
-        "start": 227,
-        "end": 234,
-        "startLoc": {
-          "line": 227,
-          "column": 58,
-          "position": 2200
-        },
-        "endLoc": {
-          "line": 234,
-          "column": 2,
-          "position": 2262
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 17,
-      "fragment": "\n      const palette = [\n        0xff6b6b, // Red\n        0x4ecdc4, // Teal\n        0x45b7d1, // Blue\n        0x96ceb4, // Green\n        0xffeaa7, // Yellow\n        0xdda0dd, // Plum\n        0xf39c12, // Orange\n        0xe74c3c, // Dark Red\n      ];\n      // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.\n      let hash = 0;\n      for (let i = 0; i < id.length; i++) {\n        hash = (hash * 31 + id.charCodeAt(i)) >>> 0;\n      }\n      const",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/core/GraphicsManager.ts",
-        "start": 337,
-        "end": 353,
-        "startLoc": {
-          "line": 337,
-          "column": 61,
-          "position": 3302
-        },
-        "endLoc": {
-          "line": 353,
-          "column": 6,
-          "position": 3436
-        }
-      },
-      "secondFile": {
-        "name": "src/core/GraphicsManager.ts",
-        "start": 239,
-        "end": 255,
-        "startLoc": {
-          "line": 239,
-          "column": 114,
-          "position": 2290
-        },
-        "endLoc": {
-          "line": 255,
-          "column": 86,
-          "position": 2424
+          "position": 2269
         }
       }
     },
@@ -9924,32 +11148,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 364,
-        "end": 375,
+        "start": 456,
+        "end": 467,
         "startLoc": {
-          "line": 364,
+          "line": 456,
           "column": 2,
-          "position": 3567
+          "position": 4141
         },
         "endLoc": {
-          "line": 375,
+          "line": 467,
           "column": 1,
-          "position": 3656
+          "position": 4230
         }
       },
       "secondFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 265,
-        "end": 275,
+        "start": 357,
+        "end": 367,
         "startLoc": {
-          "line": 265,
+          "line": 357,
           "column": 2,
-          "position": 2578
+          "position": 3152
         },
         "endLoc": {
-          "line": 275,
+          "line": 367,
           "column": 5,
-          "position": 2667
+          "position": 3241
         }
       }
     },
@@ -9960,32 +11184,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 540,
-        "end": 548,
+        "start": 679,
+        "end": 687,
         "startLoc": {
-          "line": 540,
+          "line": 679,
           "column": 24,
-          "position": 5244
+          "position": 6209
         },
         "endLoc": {
-          "line": 548,
+          "line": 687,
           "column": 7,
-          "position": 5313
+          "position": 6278
         }
       },
       "secondFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 531,
-        "end": 539,
+        "start": 670,
+        "end": 678,
         "startLoc": {
-          "line": 531,
+          "line": 670,
           "column": 2,
-          "position": 5170
+          "position": 6135
         },
         "endLoc": {
-          "line": 539,
+          "line": 678,
           "column": 10,
-          "position": 5239
+          "position": 6204
         }
       }
     },
@@ -9996,32 +11220,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 553,
-        "end": 572,
+        "start": 692,
+        "end": 711,
         "startLoc": {
-          "line": 553,
+          "line": 692,
           "column": 48,
-          "position": 5330
+          "position": 6295
         },
         "endLoc": {
-          "line": 572,
+          "line": 711,
           "column": 7,
-          "position": 5488
+          "position": 6453
         }
       },
       "secondFile": {
         "name": "src/core/GraphicsManager.ts",
-        "start": 519,
-        "end": 539,
+        "start": 658,
+        "end": 678,
         "startLoc": {
-          "line": 519,
+          "line": 658,
           "column": 47,
-          "position": 5077
+          "position": 6042
         },
         "endLoc": {
-          "line": 539,
+          "line": 678,
           "column": 1,
-          "position": 5235
+          "position": 6200
         }
       }
     }

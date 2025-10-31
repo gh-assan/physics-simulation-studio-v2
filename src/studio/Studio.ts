@@ -64,12 +64,7 @@ export class Studio implements IStudio {
   // When true, core will skip legacy physics settings panel (plugin-provided group supersedes it)
   private __externalPhysicsSettings = false;
 
-  constructor(
-    physicsEngine?: IPhysicsEngine,
-    sceneResetService: ISceneResetService = createDefaultSceneResetService(),
-    graphicsManager?: IGraphicsManager,
-    options: StudioOptions = {}
-  ) {
+  constructor(physicsEngine?: IPhysicsEngine, sceneResetService: ISceneResetService = createDefaultSceneResetService(), graphicsManager?: IGraphicsManager, options: StudioOptions = {}) {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
     // Use service mode by default, but allow custom GraphicsManager injection

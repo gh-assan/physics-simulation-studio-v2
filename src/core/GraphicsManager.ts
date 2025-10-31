@@ -82,6 +82,31 @@ export class GraphicsManager implements IGraphicsManager {
       // Camera controls: CameraControlsService manages OrbitControls
       // For now, create controls manually (future: delegate to service)
       this.setupCameraControls();
+
+      // Service mode regression fix (Phase 4 dual-mode migration): ensure loading screen cleared & renderer mounted.
+      // Legacy path cleared the #app innerHTML before appending domElement. Service path skipped this causing
+      // the "Loading Physics Simulation Studio..." message to persist. We replicate minimal legacy behavior here.
+      try {
+        const appContainer = typeof document !== "undefined" ? document.getElementById("app") : null;
+        if (appContainer && !renderingContext.isMounted) {
+          // Clear loading content but preserve any non-loading controls (e.g., start button) by selective removal.
+          // Remove .loading element only to avoid deleting other interactive elements inadvertently.
+          const loadingEl = appContainer.querySelector(".loading");
+          if (loadingEl) {
+            loadingEl.remove();
+          }
+          // Mount renderer canvas
+          renderingContext.mount(appContainer);
+        } else if (appContainer) {
+          // Mounted already (e.g., custom canvas provided) -> still clear loading element to guarantee determinism.
+          const loadingEl = appContainer.querySelector(".loading");
+          if (loadingEl) {
+            loadingEl.remove();
+          }
+        }
+      } catch {
+        /* ignore DOM mount errors in headless/test environments */
+      }
     } else {
       // Legacy mode: Create our own scene/camera/renderer
       this.scene = new THREE.Scene();
@@ -234,6 +259,15 @@ export class GraphicsManager implements IGraphicsManager {
     return this.cameraControls;
   }
 
+  /**
+   * Get the RenderingContext (Phase 4.2)
+   * @returns RenderingContext if in service mode, undefined in legacy mode
+   * @since Phase 4.2
+   */
+  public getRenderingContext(): RenderingContext | undefined {
+    return this._renderingContext;
+  }
+
   private animationFrameId: number | null = null;
   private renderCallbacks: ((deltaTime: number) => void)[] = [];
 
@@ -275,6 +309,42 @@ export class GraphicsManager implements IGraphicsManager {
     this.renderCallbacks = this.renderCallbacks.filter((cb) => cb !== callback);
   }
 
+  /**
+   * Add a mesh to the scene.
+   *
+   * @deprecated This method is deprecated as of Phase 4.6. Use RenderingContext with ObjectRegistry instead:
+   *
+   * **Migration Path:**
+   * ```typescript
+   * // OLD (deprecated):
+   * graphicsManager.addMesh(id, position, rotation, geometryType);
+   *
+   * // NEW (recommended):
+   * const { registry, geometry } = renderingContext;
+   * const geom = geometry.acquire(geometryType === "cube" ? "box" : "sphere", {});
+   * const mesh = new Mesh(geom);
+   * mesh.position.set(position.x, position.y, position.z);
+   * mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
+   * const handle = registry.create({ id, object: mesh });
+   * scene.add(mesh);
+   * ```
+   *
+   * **Why Migrate:**
+   * - Better lifecycle management via RegistryHandle
+   * - Geometry pooling for performance
+   * - Material policy management
+   * - O(1) object lookup
+   * - Cleaner separation of concerns
+   *
+   * See examples in:
+   * - `src/plugins/rigid-body/RigidBodyRenderer.ts` (_updateServiceMode)
+   * - `src/plugins/solar-system/SolarSystemRenderer.ts` (_updateServiceMode)
+   *
+   * @param id - Unique identifier for the mesh
+   * @param position - World position {x, y, z}
+   * @param rotation - Quaternion rotation {x, y, z, w}
+   * @param geometryType - "cube" or "sphere"
+   */
   public addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: "cube" | "sphere"): void {
     // Phase 3.B.2: Dual-mode geometry creation
     let geometry: THREE.BufferGeometry;
@@ -362,11 +432,72 @@ export class GraphicsManager implements IGraphicsManager {
     this.notifyMeshObservers("added", id, mesh);
   }
 
+  /**
+   * Remove a mesh from the scene.
+   *
+   * @deprecated This method is deprecated as of Phase 4.6. Use RenderingContext with ObjectRegistry instead:
+   *
+   * **Migration Path:**
+   * ```typescript
+   * // OLD (deprecated):
+   * graphicsManager.removeMesh(id);
+   *
+   * // NEW (recommended):
+   * const handle = this.handles.get(id);
+   * if (handle) {
+   *   handle.dispose(); // Removes from registry AND scene
+   *   this.handles.delete(id);
+   * }
+   * ```
+   *
+   * **Why Migrate:**
+   * - Automatic scene removal via RegistryHandle.dispose()
+   * - Proper cleanup of all resources
+   * - No manual scene manipulation needed
+   * - Prevents memory leaks
+   *
+   * See examples in:
+   * - `src/plugins/rigid-body/RigidBodyRenderer.ts` (clear method)
+   * - `src/plugins/solar-system/SolarSystemRenderer.ts` (clear method)
+   *
+   * @param id - Unique identifier for the mesh to remove
+   */
   public removeMesh(id: string): void {
     this.removeMeshInternal(id);
   }
 
-  /** Generic mesh transform update kept for backwards compatibility. */
+  /**
+   * Update mesh position and rotation.
+   *
+   * @deprecated This method is deprecated as of Phase 4.6. Use RenderingContext with ObjectRegistry instead:
+   *
+   * **Migration Path:**
+   * ```typescript
+   * // OLD (deprecated):
+   * graphicsManager.updateMesh(id, position, rotation);
+   *
+   * // NEW (recommended):
+   * const obj = registry.get(id);
+   * if (obj && "position" in obj) {
+   *   (obj as Mesh).position.set(position.x, position.y, position.z);
+   *   (obj as Mesh).quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
+   * }
+   * ```
+   *
+   * **Why Migrate:**
+   * - Direct object manipulation (no indirection)
+   * - O(1) lookup via ObjectRegistry
+   * - Type-safe operations
+   * - More flexible (update any property)
+   *
+   * See examples in:
+   * - `src/plugins/rigid-body/RigidBodyRenderer.ts` (_updateServiceMode)
+   * - `src/plugins/velocity-vector/VelocityVectorRenderer.ts` (_updateServiceMode)
+   *
+   * @param id - Unique identifier for the mesh
+   * @param position - New world position {x, y, z}
+   * @param rotation - New quaternion rotation {x, y, z, w}
+   */
   public updateMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
     this.setTransform(id, position, rotation);
   }

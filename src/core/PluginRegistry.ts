@@ -21,12 +21,25 @@ export class PluginRegistry {
 
   /**
    * Build (or return cached) core service bag. Transitional implementation:
-   * - renderingHost left undefined until RenderingHost extraction lands
+   * - renderingContext populated from GraphicsManager (Phase 4.2)
+   * - renderingHost kept for backward compatibility (deprecated)
    * - physicsEngine accessed via (studio as any).physics (opaque)
    */
   private getServiceBag(): CoreServiceBag {
     if (this.serviceBag) return this.serviceBag;
     const physicsEngine = (this.studio as any).physics; // optional
+
+    // Phase 4.2: Get RenderingContext from GraphicsManager (if in service mode)
+    let renderingContext;
+    try {
+      const graphics = (this.studio as any).graphics;
+      if (graphics && typeof graphics.getRenderingContext === "function") {
+        renderingContext = graphics.getRenderingContext();
+      }
+    } catch (e) {
+      this.studio.logger.warn?.("PluginRegistry: failed to get RenderingContext (non-fatal)", e);
+    }
+
     // NOTE: eventBus not yet formalized; left undefined.
     // Lazy create minimal rendering host wrapper (non-invasive: underlying graphics remains primary orchestrator)
     let renderingHost;
@@ -41,7 +54,8 @@ export class PluginRegistry {
     this.serviceBag = {
       logger: this.studio.logger,
       world: (this.studio as any).world,
-      renderingHost,
+      renderingContext, // Phase 4.2: New primary rendering API
+      renderingHost, // Deprecated but still present
       physicsEngine,
       runtimeLoops: [],
       controlPanelProviders: [],

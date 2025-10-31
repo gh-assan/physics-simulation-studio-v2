@@ -5,7 +5,7 @@
  */
 
 import type { ILogger } from "@interfaces/ILogger";
-import { beforeEach, describe, expect, it, jest } from "@jest/globals";
+import { describe, expect, it, jest } from "@jest/globals";
 import { NullRenderer } from "@rendering/NullRenderer";
 import { RenderingContext } from "@rendering/RenderingContext";
 import { Vector2 } from "@rendering/three";
@@ -189,5 +189,32 @@ describe("RenderingContext - Canvas Injection", () => {
     const ctx = new RenderingContext({ headless: true, logger: createMockLogger() });
 
     expect(ctx.renderer).toBeInstanceOf(NullRenderer);
+  });
+});
+
+describe("RenderingContext - ObjectRegistry Integration (Phase 4.1)", () => {
+  it("should expose ObjectRegistry as registry property", () => {
+    const ctx = new RenderingContext({ headless: true, logger: createMockLogger() });
+
+    expect(ctx.registry).toBeDefined();
+    expect(ctx.registry).not.toBeNull();
+    expect(typeof ctx.registry.create).toBe("function");
+    expect(typeof ctx.registry.get).toBe("function");
+    expect(typeof ctx.registry.has).toBe("function");
+    expect(typeof ctx.registry.remove).toBe("function");
+  });
+
+  it("should dispose ObjectRegistry when context is disposed", () => {
+    const ctx = new RenderingContext({ headless: true, logger: createMockLogger() });
+
+    // Registry should be functional before disposal
+    expect(() => ctx.registry.has("test-id")).not.toThrow();
+
+    // Dispose context
+    ctx.dispose();
+
+    // Registry should throw on create after disposal
+    const mesh = new (require("three").Mesh)();
+    expect(() => ctx.registry.create({ id: "test-id", object: mesh })).toThrow(/disposed/i);
   });
 });

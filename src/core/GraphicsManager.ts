@@ -264,48 +264,73 @@ export class GraphicsManager implements IGraphicsManager {
   }
 
   public addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: "cube" | "sphere"): void {
+    // Phase 3.B.2: Dual-mode geometry creation
     let geometry: THREE.BufferGeometry;
-    if (geometryType === "cube") {
-      geometry = new THREE.BoxGeometry();
+    if (this._renderingContext) {
+      // Modern mode: Use GeometryPoolManager
+      const geometryType_normalized = geometryType === "cube" ? "box" : "sphere";
+      geometry = this._renderingContext.geometry.acquire(geometryType_normalized, {});
     } else {
-      geometry = new THREE.SphereGeometry();
+      // Legacy mode: Create geometry directly
+      if (geometryType === "cube") {
+        geometry = new THREE.BoxGeometry();
+      } else {
+        geometry = new THREE.SphereGeometry();
+      }
     }
-    // Phase 31.B: Create material based on appearance policy
+
+    // Phase 3.B.2: Dual-mode material creation
     let material: THREE.MeshLambertMaterial;
     let assignedColor: number;
 
-    if (this.appearancePolicy === "neutral") {
-      // Neutral appearance: Use neutral gray for all meshes
-      assignedColor = 0x808080; // Neutral gray
-      material = new THREE.MeshLambertMaterial({ color: assignedColor });
-    } else {
-      // Core-default appearance: Use deterministic palette colors
-      // Visual Correctness (Task 22): Align fallback renderer path visuals with physics object creation quality.
-      // Use Lambert material for lighting interaction, varied pleasant colors, and enable shadows.
-      // Deterministic palette cycling for test determinism (avoid all cubes sharing same random color in small sample)
-      const palette = [
-        0xff6b6b, // Red
-        0x4ecdc4, // Teal
-        0x45b7d1, // Blue
-        0x96ceb4, // Green
-        0xffeaa7, // Yellow
-        0xdda0dd, // Plum
-        0xf39c12, // Orange
-        0xe74c3c, // Dark Red
-      ];
-      // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
-      let hash = 0;
-      for (let i = 0; i < id.length; i++) {
-        hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+    if (this._renderingContext) {
+      // Modern mode: Use MaterialPolicyManager
+      const policy = this.appearancePolicy === "neutral" ? "neutral" : "default";
+      const createdMaterial = this._renderingContext.materials.create({ kind: "lambert" }, { entityId: id, policyName: policy });
+      material = createdMaterial as THREE.MeshLambertMaterial;
+
+      // Extract color from material
+      if (material.color) {
+        assignedColor = material.color.getHex();
+      } else {
+        assignedColor = 0x808080; // Fallback
       }
-      // Deterministic color purely from id hash to ensure stability across creation orders
-      const baseIndex = hash % palette.length;
-      assignedColor = palette[baseIndex];
-      material = new THREE.MeshLambertMaterial({ color: assignedColor });
+    } else {
+      // Legacy mode: Create material directly based on appearance policy
+      if (this.appearancePolicy === "neutral") {
+        // Neutral appearance: Use neutral gray for all meshes
+        assignedColor = 0x808080; // Neutral gray
+        material = new THREE.MeshLambertMaterial({ color: assignedColor });
+      } else {
+        // Core-default appearance: Use deterministic palette colors
+        // Visual Correctness (Task 22): Align fallback renderer path visuals with physics object creation quality.
+        // Use Lambert material for lighting interaction, varied pleasant colors, and enable shadows.
+        // Deterministic palette cycling for test determinism (avoid all cubes sharing same random color in small sample)
+        const palette = [
+          0xff6b6b, // Red
+          0x4ecdc4, // Teal
+          0x45b7d1, // Blue
+          0x96ceb4, // Green
+          0xffeaa7, // Yellow
+          0xdda0dd, // Plum
+          0xf39c12, // Orange
+          0xe74c3c, // Dark Red
+        ];
+        // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
+        let hash = 0;
+        for (let i = 0; i < id.length; i++) {
+          hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+        }
+        // Deterministic color purely from id hash to ensure stability across creation orders
+        const baseIndex = hash % palette.length;
+        assignedColor = palette[baseIndex];
+        material = new THREE.MeshLambertMaterial({ color: assignedColor });
+      }
+
+      // Explicit flag for tests in environments where Three's prototype flag may differ
+      (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
     }
 
-    // Explicit flag for tests in environments where Three's prototype flag may differ
-    (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(position.x, position.y, position.z);
     mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);

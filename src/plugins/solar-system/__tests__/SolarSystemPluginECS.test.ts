@@ -7,11 +7,26 @@ describe("SolarSystemPlugin ECS Integration", () => {
   let plugin: SolarSystemPlugin;
   let world: ECSWorld;
   let eventBus: ApplicationEventBus;
+  let mockRenderingContext: any;
 
   beforeEach(() => {
     world = new ECSWorld();
     eventBus = new ApplicationEventBus();
     plugin = new SolarSystemPlugin();
+
+    // Create mock RenderingContext
+    mockRenderingContext = {
+      registry: {
+        create: jest.fn((opts: any) => opts.object),
+        get: jest.fn(),
+      },
+      geometry: {
+        acquire: jest.fn(() => ({ _mock: true })),
+      },
+      materials: {
+        create: jest.fn(() => ({ _mock: true })),
+      },
+    };
   });
 
   test("should initialize with proper name", () => {
@@ -22,6 +37,7 @@ describe("SolarSystemPlugin ECS Integration", () => {
     const mockServiceBag = {
       world,
       eventBus,
+      renderingContext: mockRenderingContext,
       logger: { info: jest.fn(), warn: jest.fn() },
     };
 
@@ -38,6 +54,7 @@ describe("SolarSystemPlugin ECS Integration", () => {
     const mockServiceBag = {
       world,
       eventBus,
+      renderingContext: mockRenderingContext,
       logger: { info: jest.fn(), warn: jest.fn() },
     };
 
@@ -52,6 +69,7 @@ describe("SolarSystemPlugin ECS Integration", () => {
     const mockServiceBag = {
       world,
       eventBus,
+      renderingContext: mockRenderingContext,
       logger: { info: jest.fn(), warn: jest.fn() },
     };
 
@@ -87,6 +105,7 @@ describe("SolarSystemPlugin ECS Integration", () => {
     const mockServiceBag = {
       world,
       eventBus,
+      renderingContext: mockRenderingContext,
       logger: { info: jest.fn(), warn: jest.fn() },
     };
 

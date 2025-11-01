@@ -1,33 +1,46 @@
+import { createGraphicsManagerWithServices } from "@core/createGraphicsManager";
 import { Entity } from "@core/Entity";
-import { GraphicsManager } from "@core/GraphicsManager";
 import { World as ECSWorld } from "@core/World";
 import { CelestialBody } from "@plugins/solar-system/components/CelestialBody";
 import { Position } from "@plugins/solar-system/components/Position";
 import { Rotation } from "@plugins/solar-system/components/Rotation";
 import { SolarSystemRenderer } from "@plugins/solar-system/SolarSystemRenderer";
+import { RenderingContext } from "@rendering/RenderingContext";
 import * as THREE from "three";
 
 jest.mock("@core/World");
 
-describe("SolarSystemRenderer (Phase 3)", () => {
-  let gm: GraphicsManager;
+describe("SolarSystemRenderer (RenderingContext)", () => {
+  let renderingContext: RenderingContext;
   let world: jest.Mocked<ECSWorld>;
   let renderer: SolarSystemRenderer;
   let scene: jest.Mocked<THREE.Scene>;
 
   beforeEach(() => {
-    gm = new GraphicsManager();
-    gm.addMesh = jest.fn(gm.addMesh.bind(gm)) as any;
-    gm.removeMesh = jest.fn(gm.removeMesh.bind(gm)) as any;
-    gm.updateMesh = jest.fn(gm.updateMesh?.bind(gm)) as any;
+    // Phase 5: Use RenderingContext directly
+    const mockLogger: any = {
+      info: jest.fn(),
+      warn: jest.fn(),
+      error: jest.fn(),
+      debug: jest.fn(),
+      setLevel: jest.fn(),
+      getLevel: jest.fn(),
+    };
+    const gm = createGraphicsManagerWithServices(mockLogger);
+
+    // Cast to access getRenderingContext
+    renderingContext = (gm as any).getRenderingContext();
+    if (!renderingContext) throw new Error("RenderingContext required");
+
     world = new ECSWorld() as jest.Mocked<ECSWorld>;
     world.getEntities.mockReturnValue([]);
     scene = { add: jest.fn(), remove: jest.fn(), getObjectByName: jest.fn() } as any;
-    renderer = new SolarSystemRenderer(gm, world);
+
+    renderer = new SolarSystemRenderer(renderingContext, world);
   });
 
-  describe("Progress Marker 3.1 - Follows rigid body pattern", () => {
-    it("uses GraphicsManager instead of direct Three.js manipulation", () => {
+  describe("Progress Marker 3.1 - Uses RenderingContext", () => {
+    it("uses ObjectRegistry instead of direct Three.js manipulation", () => {
       const sun = new Entity();
       sun.addComponent(new Position(0, 0, 0));
       sun.addComponent(new Rotation(0, 0, 0, 1));
@@ -36,12 +49,14 @@ describe("SolarSystemRenderer (Phase 3)", () => {
       world.getEntities.mockReturnValue([sun]);
       renderer.update(scene, 16);
 
-      // Should use GraphicsManager.addMesh, not direct scene manipulation
-      expect(gm.addMesh).toHaveBeenCalledTimes(1);
-      expect(scene.add).not.toHaveBeenCalled();
+      // Should use ObjectRegistry for tracking
+      expect(renderingContext.registry.get(sun.id)).toBeDefined();
+      // Note: Renderer still calls scene.add() directly (Phase 5 pattern)
+      // Sun creates mesh + light = 2 scene.add() calls
+      expect(scene.add).toHaveBeenCalledTimes(2);
     });
 
-    it("tracks created meshes to avoid duplicates", () => {
+    it("tracks created objects to avoid duplicates", () => {
       const earth = new Entity();
       earth.addComponent(new Position(1.496e11, 0, 0)); // 1 AU
       earth.addComponent(new Rotation(0, 0, 0, 1));
@@ -49,14 +64,17 @@ describe("SolarSystemRenderer (Phase 3)", () => {
 
       world.getEntities.mockReturnValue([earth]);
 
-      // First update creates mesh
+      // First update creates object
       renderer.update(scene, 16);
-      expect(gm.addMesh).toHaveBeenCalledTimes(1);
+      expect(renderingContext.registry.get(earth.id)).toBeDefined();
+      const firstCallCount = (scene.add as jest.Mock).mock.calls.length;
 
       // Second update should not create duplicate mesh
       renderer.update(scene, 16);
-      expect(gm.addMesh).toHaveBeenCalledTimes(1);
-      expect(gm.updateMesh).toHaveBeenCalledTimes(1);
+      const handle = renderingContext.registry.get(earth.id);
+      expect(handle).toBeDefined();
+      // Verify object was not added again (scene.add call count unchanged)
+      expect((scene.add as jest.Mock).mock.calls.length).toBe(firstCallCount);
     });
   });
 
@@ -74,7 +92,8 @@ describe("SolarSystemRenderer (Phase 3)", () => {
       renderer.update(scene, 16);
 
       // Only complete entity should get a mesh
-      expect(gm.addMesh).toHaveBeenCalledTimes(1);
+      expect(renderingContext.registry.get(complete.id)).toBeDefined();
+      expect(renderingContext.registry.get(incomplete.id)).toBeUndefined();
     });
 
     it("creates sphere meshes for all celestial bodies", () => {
@@ -86,12 +105,10 @@ describe("SolarSystemRenderer (Phase 3)", () => {
       world.getEntities.mockReturnValue([mars]);
       renderer.update(scene, 16);
 
-      expect(gm.addMesh).toHaveBeenCalledWith(
-        mars.id,
-        expect.any(Object),
-        { x: 0, y: 0, z: 0, w: 1 },
-        "sphere" // All celestial bodies are spheres
-      );
+      const handle = renderingContext.registry.get(mars.id);
+      expect(handle).toBeDefined();
+      // Verify the mesh exists in registry
+      expect(handle).not.toBeNull();
     });
   });
 
@@ -109,12 +126,10 @@ describe("SolarSystemRenderer (Phase 3)", () => {
       world.getEntities.mockReturnValue([earth]);
       renderer.update(scene, 16);
 
-      expect(gm.addMesh).toHaveBeenCalledWith(
-        earth.id,
-        { x: AU_SCENE_UNITS, y: 0, z: 0 }, // Should be scaled to 5 scene units
-        { x: 0, y: 0, z: 0, w: 1 },
-        "sphere"
-      );
+      const handle = renderingContext.registry.get(earth.id);
+      expect(handle).toBeDefined();
+      // Verify position is scaled to scene units
+      expect((handle as any).position.x).toBeCloseTo(AU_SCENE_UNITS, 5);
     });
 
     it("handles large astronomical distances correctly", () => {
@@ -131,7 +146,9 @@ describe("SolarSystemRenderer (Phase 3)", () => {
       world.getEntities.mockReturnValue([mars]);
       renderer.update(scene, 16);
 
-      expect(gm.addMesh).toHaveBeenCalledWith(mars.id, { x: expectedX, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
+      const handle = renderingContext.registry.get(mars.id);
+      expect(handle).toBeDefined();
+      expect((handle as any).position.x).toBeCloseTo(expectedX, 5);
     });
   });
 
@@ -200,7 +217,9 @@ describe("SolarSystemRenderer (Phase 3)", () => {
 
       // Initial update creates mesh
       renderer.update(scene, 16);
-      expect(gm.addMesh).toHaveBeenCalledTimes(1);
+      const handle = renderingContext.registry.get(planet.id);
+      expect(handle).toBeDefined();
+      const initialX = (handle as any).position.x;
 
       // Change position
       const pos = planet.getComponent(Position as any) as Position;
@@ -208,7 +227,10 @@ describe("SolarSystemRenderer (Phase 3)", () => {
 
       // Update should move mesh
       renderer.update(scene, 16);
-      expect(gm.updateMesh).toHaveBeenCalledWith(planet.id, expect.objectContaining({ x: expect.any(Number) }), { x: 0, y: 0, z: 0, w: 1 });
+      const updatedHandle = renderingContext.registry.get(planet.id);
+      expect(updatedHandle).toBeDefined();
+      // Same handle, but position should have changed
+      expect((updatedHandle as any).position.x).not.toBe(initialX);
     });
 
     it("clear removes all created meshes", () => {
@@ -221,7 +243,7 @@ describe("SolarSystemRenderer (Phase 3)", () => {
       renderer.update(scene, 16);
 
       renderer.clear();
-      expect(gm.removeMesh).toHaveBeenCalledWith(sun.id);
+      expect(renderingContext.registry.get(sun.id)).toBeUndefined();
     });
 
     it("dispose calls clear", () => {

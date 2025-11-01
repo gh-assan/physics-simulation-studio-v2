@@ -12,10 +12,24 @@ describe("RigidBodyPlugin.registerWithServices", () => {
     const mockPhysics: any = createMockPhysicsEngine();
     const logger = createLogger();
     const studioStub: any = createStudioStub(mockWorld, mockPhysics, logger);
+
+    // Phase 5: Need to provide RenderingContext (mock it)
+    const mockRenderingContext: any = {
+      registry: { create: jest.fn(), get: jest.fn(), dispose: jest.fn() },
+      geometry: { acquire: jest.fn() },
+      infrastructure: { ensureInfrastructure: jest.fn() },
+    };
+
+    const mockEventBus: any = {
+      subscribe: jest.fn(),
+      publish: jest.fn(),
+    };
+
     const bag: CoreServiceBag = {
       logger,
+      eventBus: mockEventBus,
       world: mockWorld,
-      renderingHost: undefined,
+      renderingContext: mockRenderingContext,
       physicsEngine: mockPhysics,
       runtimeLoops: [],
       controlPanelProviders: [],

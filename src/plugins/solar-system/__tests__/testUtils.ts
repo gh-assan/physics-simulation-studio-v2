@@ -9,6 +9,8 @@ export function createServiceBag(): { bag: CoreServiceBag } {
   const bag: CoreServiceBag = {
     world: { addSystem: jest.fn(), addComponent: jest.fn() } as any,
     logger: { info: jest.fn(), warn: jest.fn(), error: jest.fn() },
+    eventBus: { subscribe: jest.fn(), publish: jest.fn() } as any,
+    renderingContext: { registry: {}, geometry: {}, infrastructure: {} } as any, // Required in Phase 5
     studio: {} as any,
     scheduler: {} as any, // Keep for interface compatibility but not used
     controlPanelProviders: [],
@@ -20,9 +22,24 @@ export function setupSolarSystemPlugin(): { plugin: SolarSystemPlugin; world: Wo
   const world = new World();
   const plugin = new SolarSystemPlugin();
 
+  // Create mock RenderingContext
+  const mockRenderingContext = {
+    registry: {
+      create: jest.fn((opts: any) => opts.object),
+      get: jest.fn(),
+    },
+    geometry: {
+      acquire: jest.fn(() => ({ _mock: true })),
+    },
+    materials: {
+      create: jest.fn(() => ({ _mock: true })),
+    },
+  };
+
   // Register plugin with world
   plugin.registerWithServices({
     world,
+    renderingContext: mockRenderingContext as any,
     eventBus: {
       publish: jest.fn(),
       subscribe: jest.fn(),

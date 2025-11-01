@@ -20,10 +20,18 @@ class MockPlugin {
 
 describe("PluginRegistry service bag integration", () => {
   function makeStudio() {
+    const mockRenderingContext = {
+      registry: { create: jest.fn(), get: jest.fn(), dispose: jest.fn() },
+      geometry: { acquire: jest.fn() },
+      materials: { create: jest.fn() },
+    };
     return {
       logger: { warn: jest.fn(), info: jest.fn(), error: jest.fn() },
       world: { addSystem: jest.fn() },
       eventBus: {},
+      graphics: {
+        getRenderingContext: jest.fn().mockReturnValue(mockRenderingContext),
+      },
     } as any;
   }
 

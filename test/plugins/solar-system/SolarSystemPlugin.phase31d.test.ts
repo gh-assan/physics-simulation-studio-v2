@@ -117,6 +117,9 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
 
   describe("lighting control", () => {
     it("should have basic core infrastructure lights for compatibility", () => {
+      // Ensure infrastructure is set up
+      graphicsManager.ensureInfrastructure();
+
       const scene = graphicsManager.getScene();
       const lights = scene.children.filter((child) => ["AmbientLight", "HemisphereLight", "DirectionalLight"].includes(child.type));
 
@@ -125,6 +128,9 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
     });
 
     it("should have grid helper for spatial reference", () => {
+      // Ensure infrastructure is set up
+      graphicsManager.ensureInfrastructure();
+
       const scene = graphicsManager.getScene();
       const grids = scene.children.filter((child) => child.type === "GridHelper");
 
@@ -133,6 +139,9 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
     });
 
     it("should allow plugin to add additional lights via formal API", () => {
+      // Ensure infrastructure is set up first
+      graphicsManager.ensureInfrastructure();
+
       // Plugin should be able to add lights in addition to basic infrastructure
       const lightConfig = {
         type: "directional" as const,
@@ -215,14 +224,15 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
   describe("API availability handling", () => {
     it("should handle missing advanced APIs gracefully", () => {
       const pluginInstance = new SolarSystemPlugin();
+      const mockEnsureInfrastructure = jest.fn(() => ({ added: 3, total: 4 }));
       const mockStudioWithoutAPI = {
         ...mockStudio,
         graphics: {
-          // Graphics manager with basic APIs (current compatibility approach)
-          getScene: jest.fn(),
-          addMesh: jest.fn(),
-          ensureInfrastructure: jest.fn(() => ({ added: 3, total: 4 })), // Basic infrastructure
-          // Missing advanced APIs: registerMeshObserver, setAppearancePolicy, setInfrastructureMode
+          getRenderingContext: () => ({
+            infrastructure: {
+              ensureInfrastructure: mockEnsureInfrastructure,
+            },
+          }),
         },
       };
 
@@ -232,7 +242,7 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
       }).not.toThrow();
 
       // Should successfully configure basic infrastructure
-      expect(mockStudioWithoutAPI.graphics.ensureInfrastructure).toHaveBeenCalled();
+      expect(mockEnsureInfrastructure).toHaveBeenCalled();
     });
   });
 });

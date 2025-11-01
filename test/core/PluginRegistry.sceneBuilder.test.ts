@@ -8,9 +8,15 @@ import { ISceneBuilder, SceneType } from "@interfaces/ISceneBuilder";
 // Minimal studio mock implementing subset used by PluginRegistry
 const createStudioMock = () => ({
   logger: { warn: jest.fn(), info: jest.fn(), error: jest.fn() },
-  // Provide physics & world placeholders for plugin factories if needed later
-  physics: {},
+  eventBus: {},
   world: {},
+  graphics: {
+    getRenderingContext: jest.fn().mockReturnValue({
+      registry: { create: jest.fn(), get: jest.fn() },
+      geometry: { acquire: jest.fn() },
+      materials: { create: jest.fn() },
+    }),
+  },
 });
 
 describe("PluginRegistry Scene Builder Resolution (Task 18 Step 3 RED)", () => {

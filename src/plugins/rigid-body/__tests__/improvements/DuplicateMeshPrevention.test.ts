@@ -1,7 +1,6 @@
 /**
  * Task 17 - Duplicate Mesh Prevention Test (TDD First)
- * Ensures RigidBodyRenderer only calls addMesh once per entity even across multiple update cycles.
- * Will fail until renderer gains internal guard logic or GraphicsManager mock integration is enhanced.
+ * Ensures RigidBodyRenderer only calls registry.create once per entity even across multiple update cycles.
  */
 import { Entity } from "@core/Entity";
 import { World } from "@core/World";
@@ -9,36 +8,44 @@ import { Position } from "../../components/Position";
 import { Rotation } from "../../components/Rotation";
 import { RigidBodyRenderer } from "../../RigidBodyRenderer";
 
-class MockGraphicsManager {
-  public addCalls: string[] = [];
-  public updateCalls: string[] = [];
-  addMesh(id: string, _pos: any, _rot: any, _kind: string) {
-    this.addCalls.push(id);
-  }
-  updateMesh(id: string, _pos: any, _rot: any) {
-    this.updateCalls.push(id);
-  }
-  removeMesh(): void {
-    /* not needed */
-  }
+function createMockRenderingContext() {
+  const mockHandles = new Map();
+  return {
+    registry: {
+      create: jest.fn((opts: any) => {
+        mockHandles.set(opts.id, opts.object);
+        return opts.object;
+      }),
+      get: jest.fn((id: string) => mockHandles.get(id)),
+    },
+    geometry: {
+      acquire: jest.fn(() => ({ _mock: true })),
+    },
+    materials: {
+      create: jest.fn(() => ({ _mock: true })),
+    },
+  };
 }
 
 describe("Task17: Duplicate Mesh Prevention", () => {
   it("only adds mesh once per entity across multiple updates", () => {
     const world = new World();
-    const gm = new MockGraphicsManager();
-    const renderer = new RigidBodyRenderer(gm as any, world);
+    const renderingContext = createMockRenderingContext();
+    const renderer = new RigidBodyRenderer(renderingContext as any, world);
 
     const e = new Entity();
     e.addComponent(new Position(0, 1, 0));
     e.addComponent(new Rotation(0, 0, 0, 1));
     world.addEntity(e);
 
-    // Simulate two frames
-    renderer.update({} as any, 16);
-    renderer.update({} as any, 16);
+    const mockScene = { add: jest.fn() };
 
-    expect(gm.addCalls.filter((id) => id === e.id).length).toBe(1);
-    expect(gm.updateCalls.filter((id) => id === e.id).length).toBeGreaterThanOrEqual(1);
+    // Simulate two frames
+    renderer.update(mockScene as any, 16);
+    renderer.update(mockScene as any, 16);
+
+    // Verify mesh was only created once
+    expect(renderingContext.registry.create).toHaveBeenCalledTimes(1);
+    expect(renderingContext.registry.create).toHaveBeenCalledWith(expect.objectContaining({ id: e.id }));
   });
 });

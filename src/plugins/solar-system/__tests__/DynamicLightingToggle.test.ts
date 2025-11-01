@@ -10,7 +10,7 @@ function makeBag() {
     eventBus: { publish: jest.fn() },
     logger: {},
     studio: { renderOrchestrator: { registerRenderer, unregisterRenderer } },
-    renderingHost: undefined,
+    renderingContext: { registry: {}, geometry: {}, infrastructure: {} } as any,
     controlPanelProviders: [],
   };
   return { bag, registerRenderer, unregisterRenderer };

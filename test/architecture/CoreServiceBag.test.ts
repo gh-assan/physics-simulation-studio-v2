@@ -8,11 +8,23 @@ const logger = { info: () => undefined, warn: () => undefined, error: () => unde
 const mockWorld: any = { __type: "ECSWorld", addSystem: () => undefined };
 
 describe("CoreServiceBag interface", () => {
-  it("should allow construction of a minimal compliant bag", () => {
+  it("should allow construction of a compliant bag with required renderingContext (Phase 5)", () => {
+    const mockRenderingContext: any = {
+      registry: {},
+      materials: {},
+      geometry: {},
+    };
+
+    const mockEventBus: any = {
+      subscribe: jest.fn(),
+      publish: jest.fn(),
+    };
+
     const bag: CoreServiceBag = {
       logger,
+      eventBus: mockEventBus,
       world: mockWorld,
-      renderingHost: undefined,
+      renderingContext: mockRenderingContext, // Required in Phase 5
       physicsEngine: undefined,
       runtimeLoops: [],
       controlPanelProviders: [],
@@ -22,9 +34,7 @@ describe("CoreServiceBag interface", () => {
     expect(bag.logger).toBeDefined();
     expect(typeof bag.logger.info).toBe("function");
     expect(bag.world).toBe(mockWorld);
-    // renderingHost optional at this phase
-    expect(Object.prototype.hasOwnProperty.call(bag, "renderingHost")).toBe(true);
-    // physicsEngine optional capability
+    expect(bag.renderingContext).toBeDefined();
     expect(bag.physicsEngine).toBeUndefined();
     expect(Array.isArray(bag.runtimeLoops)).toBe(true);
     expect(Array.isArray(bag.controlPanelProviders)).toBe(true);
@@ -38,8 +48,8 @@ describe("CoreServiceBag interface", () => {
     }
   });
 
-  // Phase 4.2: RenderingContext integration
-  it("should allow renderingContext property (Phase 4.2)", () => {
+  // Phase 5: renderingContext is now REQUIRED
+  it("requires renderingContext (Phase 5)", () => {
     const mockRenderingContext: any = {
       scene: {},
       camera: {},
@@ -49,11 +59,16 @@ describe("CoreServiceBag interface", () => {
       geometry: {},
     };
 
+    const mockEventBus: any = {
+      subscribe: jest.fn(),
+      publish: jest.fn(),
+    };
+
     const bag: CoreServiceBag = {
       logger,
+      eventBus: mockEventBus,
       world: mockWorld,
-      renderingContext: mockRenderingContext,
-      renderingHost: undefined, // Still allowed for backward compatibility
+      renderingContext: mockRenderingContext, // Required
       physicsEngine: undefined,
       runtimeLoops: [],
       controlPanelProviders: [],
@@ -62,24 +77,5 @@ describe("CoreServiceBag interface", () => {
 
     expect(bag.renderingContext).toBeDefined();
     expect(bag.renderingContext).toBe(mockRenderingContext);
-  });
-
-  it("should support both renderingContext and renderingHost during migration (Phase 4.2)", () => {
-    const mockRenderingContext: any = { registry: {} };
-    const mockRenderingHost: any = { getScene: () => ({}) };
-
-    const bag: CoreServiceBag = {
-      logger,
-      world: mockWorld,
-      renderingContext: mockRenderingContext, // New
-      renderingHost: mockRenderingHost, // Deprecated but still present
-      physicsEngine: undefined,
-      runtimeLoops: [],
-      controlPanelProviders: [],
-      studio: { logger },
-    };
-
-    expect(bag.renderingContext).toBeDefined();
-    expect(bag.renderingHost).toBeDefined();
   });
 });

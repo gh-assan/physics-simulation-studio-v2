@@ -1,4 +1,3 @@
-import { RenderingHost } from "@core/RenderingHost";
 import { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { ISceneBuilder } from "@interfaces/ISceneBuilder";
@@ -20,42 +19,36 @@ export class PluginRegistry {
   }
 
   /**
-   * Build (or return cached) core service bag. Transitional implementation:
-   * - renderingContext populated from GraphicsManager (Phase 4.2)
-   * - renderingHost kept for backward compatibility (deprecated)
+   * Build (or return cached) core service bag. Phase 5 implementation:
+   * - renderingContext populated from GraphicsManager - REQUIRED
+   * - renderingHost removed (deprecated in Phase 4, removed in Phase 5)
    * - physicsEngine accessed via (studio as any).physics (opaque)
    */
   private getServiceBag(): CoreServiceBag {
     if (this.serviceBag) return this.serviceBag;
     const physicsEngine = (this.studio as any).physics; // optional
 
-    // Phase 4.2: Get RenderingContext from GraphicsManager (if in service mode)
+    // Phase 5: Get RenderingContext from GraphicsManager - REQUIRED
     let renderingContext;
     try {
       const graphics = (this.studio as any).graphics;
       if (graphics && typeof graphics.getRenderingContext === "function") {
         renderingContext = graphics.getRenderingContext();
       }
-    } catch (e) {
-      this.studio.logger.warn?.("PluginRegistry: failed to get RenderingContext (non-fatal)", e);
-    }
-
-    // NOTE: eventBus not yet formalized; left undefined.
-    // Lazy create minimal rendering host wrapper (non-invasive: underlying graphics remains primary orchestrator)
-    let renderingHost;
-    try {
-      const graphics = (this.studio as any).graphics;
-      if (graphics?.getScene && graphics?.getCamera) {
-        renderingHost = new RenderingHost(graphics);
+      if (!renderingContext) {
+        throw new Error("RenderingContext is required but not available from GraphicsManager");
       }
     } catch (e) {
-      this.studio.logger.warn?.("PluginRegistry: failed to create RenderingHost (non-fatal)", e);
+      this.studio.logger.error?.("PluginRegistry: RenderingContext required", e);
+      throw e;
     }
+
+    // Phase 5: Include eventBus from studio
     this.serviceBag = {
       logger: this.studio.logger,
+      eventBus: this.studio.eventBus,
       world: (this.studio as any).world,
-      renderingContext, // Phase 4.2: New primary rendering API
-      renderingHost, // Deprecated but still present
+      renderingContext, // Phase 5: Required rendering API
       physicsEngine,
       runtimeLoops: [],
       controlPanelProviders: [],

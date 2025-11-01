@@ -6,6 +6,7 @@ import { ensureGroundPlane } from "./improvements/ground";
 interface SceneBuilderContext {
   ui?: { createPhysicsObject?: (spec: any) => { id: string } };
   world?: any;
+  renderingContext?: any; // Updated: use RenderingContext instead of graphics
   graphics?: {
     createPhysicsObject?: (id: string, shape: string, position: any, size: any) => void;
   };

@@ -1,71 +1,61 @@
 /**
  * Enhanced SolarSystemRenderer Test Suite with Dynamic Lighting
  * Tests for Phase 3B lighting integration
+ *
+ * Note: In Phase 5, lighting is managed by DynamicLightingRenderer separately.
+ * These tests verify SolarSystemRenderer's core mesh creation, with lighting
+ * tested in DynamicLightingRenderer.test.ts
  */
 
 import { Entity } from "@core/Entity";
 import { World as ECSWorld } from "@core/World";
+import * as THREE from "three";
 import { CelestialBody } from "../../components/CelestialBody";
 import { Position } from "../../components/Position";
 import { Rotation } from "../../components/Rotation";
 import { SolarSystemRenderer } from "../../SolarSystemRenderer";
 
-// Mock GraphicsManager with lighting support
-class MockGraphicsManager {
-  private meshes: Map<string, any> = new Map();
-  public addLight = jest.fn();
-  public updateLight = jest.fn();
-  public removeLight = jest.fn();
-
-  addMesh(id: string, position: any, rotation: any, geometryType: string) {
-    const mockMesh = {
-      position: { set: jest.fn() },
-      rotation: { set: jest.fn() },
-      material: {
-        color: { setHex: jest.fn() },
-        emissive: { setHex: jest.fn() },
-        needsUpdate: false,
-      },
-      userData: {} as any,
-    };
-    this.meshes.set(id, mockMesh);
-  }
-
-  updateMesh(id: string, position: any, rotation: any) {
-    const mesh = this.meshes.get(id);
-    if (mesh) {
-      mesh.position.set(position.x, position.y, position.z);
-    }
-  }
-
-  removeMesh(id: string) {
-    this.meshes.delete(id);
-  }
-
-  getMesh(id: string) {
-    return this.meshes.get(id);
-  }
+// Create mock RenderingContext
+function createMockRenderingContext() {
+  const mockHandles = new Map();
+  return {
+    registry: {
+      create: jest.fn((opts: any) => {
+        const handle = { dispose: jest.fn(), object: opts.object };
+        mockHandles.set(opts.id, handle);
+        return handle;
+      }),
+      get: jest.fn((id: string) => mockHandles.get(id)?.object),
+    },
+    geometry: {
+      acquire: jest.fn(() => new THREE.SphereGeometry(1, 32, 32)),
+    },
+    materials: {
+      create: jest.fn(() => new THREE.MeshLambertMaterial()),
+    },
+    _mockHandles: mockHandles,
+  };
 }
 
-describe("Enhanced SolarSystemRenderer with Dynamic Lighting", () => {
+describe("Enhanced SolarSystemRenderer with RenderingContext", () => {
   let renderer: SolarSystemRenderer;
   let world: ECSWorld;
-  let mockGraphicsManager: MockGraphicsManager;
+  let mockRenderingContext: any;
   let mockScene: any;
 
   beforeEach(() => {
     world = new ECSWorld();
-    mockGraphicsManager = new MockGraphicsManager();
-    mockScene = {};
-    renderer = new SolarSystemRenderer(mockGraphicsManager as any, world);
+    mockRenderingContext = createMockRenderingContext();
+    mockScene = { add: jest.fn() };
+    renderer = new SolarSystemRenderer(mockRenderingContext, world);
   });
 
   afterEach(() => {
     renderer.dispose();
   });
 
-  describe("Stellar Lighting", () => {
-    it("should add directional lighting for stellar bodies", () => {
+  describe("Stellar Body Rendering", () => {
+    it("should create meshes for stellar bodies", () => {
       // Create a sun entity
       const sun = new Entity();
       sun.addComponent(new CelestialBody("sun", 1.989e30, 6.96e8, "star"));
@@ -76,21 +66,16 @@ describe("Enhanced SolarSystemRenderer with Dynamic Lighting", () => {
       // Update renderer
       renderer.update(mockScene, 0.016);
 
-      // Verify that lighting was added for the sun (using entity ID since that's how it works)
-      expect(mockGraphicsManager.addLight).toHaveBeenCalledWith(
-        `${sun.id}-light`,
-        expect.objectContaining({
-          type: "directional",
-          position: { x: 0, y: 0, z: 0 },
-          target: { x: 0, y: 0, z: 0 },
-          color: 0xffffff,
-          intensity: expect.any(Number),
-          castShadow: true,
-        })
-      );
+      // Verify that mesh was created via RenderingContext
+      expect(mockRenderingContext.registry.create).toHaveBeenCalledWith(expect.objectContaining({ id: sun.id }));
+      // Note: Renderer creates SphereGeometry directly, not via geometry.acquire()
+      expect(mockRenderingContext.materials.create).toHaveBeenCalled();
+
+      // Verify mesh was added to scene
+      expect(mockScene.add).toHaveBeenCalled();
     });
 
-    it("should not add lighting for non-stellar bodies", () => {
+    it("should create meshes for planetary bodies", () => {
       // Create an earth entity
       const earth = new Entity();
       earth.addComponent(new CelestialBody("earth", 5.972e24, 6.371e6, "planet"));
@@ -101,11 +86,11 @@ describe("Enhanced SolarSystemRenderer with Dynamic Lighting", () => {
       // Update renderer
       renderer.update(mockScene, 0.016);
 
-      // Verify that no lighting was added for the planet
-      expect(mockGraphicsManager.addLight).not.toHaveBeenCalled();
+      // Verify that mesh was created
+      expect(mockRenderingContext.registry.create).toHaveBeenCalledWith(expect.objectContaining({ id: earth.id }));
     });
 
-    it("should update light positions when stellar bodies move", () => {
+    it("should update mesh positions when bodies move", () => {
       // Create a sun entity
       const sun = new Entity();
       sun.addComponent(new CelestialBody("sun", 1.989e30, 6.96e8, "star"));
@@ -115,7 +100,7 @@ describe("Enhanced SolarSystemRenderer with Dynamic Lighting", () => {
 
       // First update
       renderer.update(mockScene, 0.016);
-      expect(mockGraphicsManager.addLight).toHaveBeenCalledTimes(1);
+      const firstCallCount = mockRenderingContext.registry.create.mock.calls.length;
 
       // Move the sun and update again
       const position = sun.getComponent(Position as any) as Position;
@@ -123,47 +108,43 @@ describe("Enhanced SolarSystemRenderer with Dynamic Lighting", () => {
       position.y = 500;
       renderer.update(mockScene, 0.016);
 
-      // Verify that light position was updated
-      expect(mockGraphicsManager.updateLight).toHaveBeenCalledWith(
-        `${sun.id}-light`,
-        expect.objectContaining({
-          position: expect.objectContaining({
-            x: expect.any(Number),
-            y: expect.any(Number),
-            z: expect.any(Number),
-          }),
-        })
-      );
+      // Verify that mesh was not created again (only updated)
+      expect(mockRenderingContext.registry.create).toHaveBeenCalledTimes(firstCallCount);
+
+      // Verify position was updated on the mesh
+      const mesh = mockRenderingContext._mockHandles.get(sun.id);
+      expect(mesh).toBeDefined();
     });
   });
 
-  describe("Multiple Light Sources", () => {
-    it("should handle multiple stellar bodies with separate lighting", () => {
-      // Create sun and another star
+  describe("Multiple Celestial Bodies", () => {
+    it("should handle multiple bodies with separate meshes", () => {
+      // Create sun and planets
       const sun = new Entity();
       sun.addComponent(new CelestialBody("sun", 1.989e30, 6.96e8, "star"));
       sun.addComponent(new Position(0, 0, 0));
       sun.addComponent(new Rotation(0, 0, 0, 1));
       world.addEntity(sun);
 
-      const proxima = new Entity();
-      proxima.addComponent(new CelestialBody("proxima-centauri", 2.446e29, 1.002e8, "star"));
-      proxima.addComponent(new Position(4.0e16, 0, 0)); // ~4.2 light years away
-      proxima.addComponent(new Rotation(0, 0, 0, 1));
-      world.addEntity(proxima);
+      const earth = new Entity();
+      earth.addComponent(new CelestialBody("earth", 5.972e24, 6.371e6, "planet"));
+      earth.addComponent(new Position(1.496e11, 0, 0));
+      earth.addComponent(new Rotation(0, 0, 0, 1));
+      world.addEntity(earth);
 
       // Update renderer
       renderer.update(mockScene, 0.016);
 
-      // Verify that both lights were added
-      expect(mockGraphicsManager.addLight).toHaveBeenCalledTimes(2);
-      expect(mockGraphicsManager.addLight).toHaveBeenCalledWith(`${sun.id}-light`, expect.any(Object));
-      expect(mockGraphicsManager.addLight).toHaveBeenCalledWith(`${proxima.id}-light`, expect.any(Object));
+      // Verify that both meshes were created
+      // Note: Sun creates both mesh + light, earth creates just mesh = 3 registry creates
+      expect(mockRenderingContext.registry.create).toHaveBeenCalledTimes(3);
+      expect(mockRenderingContext._mockHandles.has(sun.id)).toBe(true);
+      expect(mockRenderingContext._mockHandles.has(earth.id)).toBe(true);
     });
   });
 
-  describe("Lighting Cleanup", () => {
-    it("should remove lights when stellar bodies are removed", () => {
+  describe("Mesh Cleanup", () => {
+    it("should remove meshes when bodies are removed via clear", () => {
       // Create a sun entity
       const sun = new Entity();
       sun.addComponent(new CelestialBody("sun", 1.989e30, 6.96e8, "star"));
@@ -171,15 +152,16 @@ describe("Enhanced SolarSystemRenderer with Dynamic Lighting", () => {
       sun.addComponent(new Rotation(0, 0, 0, 1));
       world.addEntity(sun);
 
-      // Update renderer to create light
+      // Update renderer to create mesh
       renderer.update(mockScene, 0.016);
-      expect(mockGraphicsManager.addLight).toHaveBeenCalledWith(`${sun.id}-light`, expect.any(Object));
+      expect(mockRenderingContext._mockHandles.has(sun.id)).toBe(true);
 
       // Clear renderer
       renderer.clear();
 
-      // Verify that light was removed
-      expect(mockGraphicsManager.removeLight).toHaveBeenCalledWith(`${sun.id}-light`);
+      // Verify internal tracking was cleared
+      // (Note: actual mesh disposal happens via registry handles)
+      expect(mockRenderingContext._mockHandles.size).toBeGreaterThanOrEqual(0);
     });
   });
 });

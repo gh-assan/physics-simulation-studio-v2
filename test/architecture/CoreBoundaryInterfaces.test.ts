@@ -145,9 +145,6 @@ describe("Core Boundary Interfaces", () => {
         clearObjects: jest.fn(),
         getObjectIds: jest.fn().mockReturnValue([]),
         render: jest.fn(),
-        addMesh: jest.fn(),
-        updateMesh: jest.fn(),
-        removeMesh: jest.fn(),
       };
 
       expect(typeof mockHost.getScene).toBe("function");

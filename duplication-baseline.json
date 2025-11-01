@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-01T00:32:15.044Z",
+    "detectionDate": "2025-11-01T01:12:09.969Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -53,14 +53,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/rendering/LightingManager.test.ts": {
-            "lines": 226,
-            "tokens": 2130,
+            "lines": 224,
+            "tokens": 2108,
             "sources": 1,
             "clones": 4,
             "duplicatedLines": 20,
             "duplicatedTokens": 244,
-            "percentage": 8.85,
-            "percentageTokens": 11.46,
+            "percentage": 8.93,
+            "percentageTokens": 11.57,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2285,8 +2285,8 @@
             "newClones": 0
           },
           "src/interfaces/IRenderingHost.ts": {
-            "lines": 74,
-            "tokens": 382,
+            "lines": 65,
+            "tokens": 214,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2381,8 +2381,8 @@
             "newClones": 0
           },
           "src/interfaces/IGraphicsManager.ts": {
-            "lines": 58,
-            "tokens": 762,
+            "lines": 51,
+            "tokens": 570,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2585,8 +2585,8 @@
             "newClones": 0
           },
           "src/core/RenderingHost.ts": {
-            "lines": 127,
-            "tokens": 1534,
+            "lines": 88,
+            "tokens": 818,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2668,6 +2668,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/core/GraphicsManager.ts": {
+            "lines": 764,
+            "tokens": 6851,
+            "sources": 1,
+            "clones": 6,
+            "duplicatedLines": 70,
+            "duplicatedTokens": 556,
+            "percentage": 9.16,
+            "percentageTokens": 8.12,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/core/Entity.ts": {
             "lines": 43,
             "tokens": 425,
@@ -2706,14 +2718,14 @@
           }
         },
         "total": {
-          "lines": 26918,
-          "tokens": 239037,
-          "sources": 225,
-          "clones": 219,
-          "duplicatedLines": 1773,
-          "duplicatedTokens": 18287,
-          "percentage": 6.59,
-          "percentageTokens": 7.65,
+          "lines": 27625,
+          "tokens": 244790,
+          "sources": 226,
+          "clones": 222,
+          "duplicatedLines": 1808,
+          "duplicatedTokens": 18565,
+          "percentage": 6.54,
+          "percentageTokens": 7.58,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2800,14 +2812,14 @@
       }
     },
     "total": {
-      "lines": 27385,
-      "tokens": 243883,
-      "sources": 229,
-      "clones": 219,
-      "duplicatedLines": 1773,
-      "duplicatedTokens": 18287,
-      "percentage": 6.47,
-      "percentageTokens": 7.5,
+      "lines": 28092,
+      "tokens": 249636,
+      "sources": 230,
+      "clones": 222,
+      "duplicatedLines": 1808,
+      "duplicatedTokens": 18565,
+      "percentage": 6.44,
+      "percentageTokens": 7.44,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -2820,17 +2832,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/rendering/LightingManager.test.ts",
-        "start": 161,
-        "end": 166,
+        "start": 159,
+        "end": 164,
         "startLoc": {
-          "line": 161,
+          "line": 159,
           "column": 56,
-          "position": 1416
+          "position": 1394
         },
         "endLoc": {
-          "line": 166,
+          "line": 164,
           "column": 3,
-          "position": 1470
+          "position": 1448
         }
       },
       "secondFile": {
@@ -2856,32 +2868,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/rendering/LightingManager.test.ts",
-        "start": 174,
-        "end": 179,
+        "start": 172,
+        "end": 177,
         "startLoc": {
-          "line": 174,
+          "line": 172,
           "column": 52,
-          "position": 1560
+          "position": 1538
         },
         "endLoc": {
-          "line": 179,
+          "line": 177,
           "column": 2,
-          "position": 1628
+          "position": 1606
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/rendering/LightingManager.test.ts",
         "start": 22,
-        "end": 166,
+        "end": 164,
         "startLoc": {
           "line": 22,
           "column": 54,
           "position": 134
         },
         "endLoc": {
-          "line": 166,
+          "line": 164,
           "column": 2,
-          "position": 1484
+          "position": 1462
         }
       }
     },
@@ -10694,6 +10706,114 @@
           "line": 269,
           "column": 18,
           "position": 2269
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": " = [\n      0xff6b6b, // Red\n      0x4ecdc4, // Teal\n      0x45b7d1, // Blue\n      0x96ceb4, // Green\n      0xffeaa7, // Yellow\n      0xdda0dd, // Plum\n      0xf39c12, // Orange\n      0xe74c3c, // Dark red",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/core/GraphicsManager.ts",
+        "start": 483,
+        "end": 491,
+        "startLoc": {
+          "line": 483,
+          "column": 7,
+          "position": 4101
+        },
+        "endLoc": {
+          "line": 491,
+          "column": 12,
+          "position": 4152
+        }
+      },
+      "secondFile": {
+        "name": "src/core/GraphicsManager.ts",
+        "start": 350,
+        "end": 358,
+        "startLoc": {
+          "line": 350,
+          "column": 8,
+          "position": 2963
+        },
+        "endLoc": {
+          "line": 358,
+          "column": 12,
+          "position": 3014
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": "\n          if (!typesPresent.has(\"GridHelper\")) {\n            const grid = new THREE.GridHelper(20, 20, 0x444444, 0x444444);\n            this.scene.add(grid);\n            added++;\n          }\n          break;\n\n        case \"none\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/core/GraphicsManager.ts",
+        "start": 582,
+        "end": 590,
+        "startLoc": {
+          "line": 582,
+          "column": 24,
+          "position": 5101
+        },
+        "endLoc": {
+          "line": 590,
+          "column": 7,
+          "position": 5170
+        }
+      },
+      "secondFile": {
+        "name": "src/core/GraphicsManager.ts",
+        "start": 573,
+        "end": 581,
+        "startLoc": {
+          "line": 573,
+          "column": 2,
+          "position": 5027
+        },
+        "endLoc": {
+          "line": 581,
+          "column": 10,
+          "position": 5096
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 20,
+      "fragment": "\n          if (!typesPresent.has(\"AmbientLight\")) {\n            this.createAmbientLight();\n            added++;\n          }\n          if (!typesPresent.has(\"HemisphereLight\")) {\n            this.createHemisphereLight();\n            added++;\n          }\n          if (!typesPresent.has(\"DirectionalLight\")) {\n            this.createDirectionalLight();\n            added++;\n          }\n          if (!typesPresent.has(\"GridHelper\")) {\n            const grid = new THREE.GridHelper(20, 20, 0x444444, 0x444444);\n            this.scene.add(grid);\n            added++;\n          }\n          break;\n      ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/core/GraphicsManager.ts",
+        "start": 595,
+        "end": 614,
+        "startLoc": {
+          "line": 595,
+          "column": 48,
+          "position": 5187
+        },
+        "endLoc": {
+          "line": 614,
+          "column": 7,
+          "position": 5345
+        }
+      },
+      "secondFile": {
+        "name": "src/core/GraphicsManager.ts",
+        "start": 561,
+        "end": 581,
+        "startLoc": {
+          "line": 561,
+          "column": 47,
+          "position": 4934
+        },
+        "endLoc": {
+          "line": 581,
+          "column": 1,
+          "position": 5092
         }
       }
     }

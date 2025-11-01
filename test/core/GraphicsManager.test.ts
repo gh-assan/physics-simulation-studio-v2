@@ -91,20 +91,6 @@ describe("GraphicsManager", () => {
     });
   });
 
-  describe("Appearance Policy API", () => {
-    it("should default to core-default appearance policy", () => {
-      expect(graphicsManager.getAppearancePolicy()).toBe("core-default");
-    });
-
-    it("should set and get appearance policy", () => {
-      graphicsManager.setAppearancePolicy("neutral");
-      expect(graphicsManager.getAppearancePolicy()).toBe("neutral");
-
-      graphicsManager.setAppearancePolicy("core-default");
-      expect(graphicsManager.getAppearancePolicy()).toBe("core-default");
-    });
-  });
-
   describe("Infrastructure Mode API", () => {
     it("should default to studio-default infrastructure mode", () => {
       expect(graphicsManager.getInfrastructureMode()).toBe("studio-default");
@@ -143,8 +129,8 @@ describe("GraphicsManager", () => {
 
       graphicsManager.registerMeshObserver(observer);
 
-      // Add a mesh - observer should be notified
-      graphicsManager.addMesh("test-mesh", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "cube");
+      // Create a physics object - observer should be notified
+      graphicsManager.createPhysicsObject("test-mesh", "cube", { x: 0, y: 0, z: 0 }, { width: 1, height: 1, depth: 1 });
 
       expect(observer.onAdded).toHaveBeenCalledWith("test-mesh", expect.any(Object));
     });
@@ -157,9 +143,9 @@ describe("GraphicsManager", () => {
 
       graphicsManager.registerMeshObserver(observer);
 
-      // Add then remove a mesh
-      graphicsManager.addMesh("test-mesh", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "cube");
-      graphicsManager.removeMesh("test-mesh");
+      // Create then remove a physics object
+      graphicsManager.createPhysicsObject("test-mesh", "cube", { x: 0, y: 0, z: 0 }, { width: 1, height: 1, depth: 1 });
+      graphicsManager.removePhysicsObject("test-mesh");
 
       expect(observer.onRemoved).toHaveBeenCalledWith("test-mesh");
     });

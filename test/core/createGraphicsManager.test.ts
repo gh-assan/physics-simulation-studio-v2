@@ -35,14 +35,15 @@ describe("createGraphicsManager Factory - Phase 3.B.3", () => {
       expect(gm.getRenderer).toBeDefined();
     });
 
-    it("should create GraphicsManager that can add meshes", () => {
+    it("should create GraphicsManager that can manage physics objects", () => {
       const gm = createDefaultGraphicsManager();
 
-      gm.addMesh("test-obj", { x: 1, y: 2, z: 3 }, { x: 0, y: 0, z: 0, w: 1 }, "cube");
+      const mesh = gm.createPhysicsObject("test-obj", "cube", { x: 1, y: 2, z: 3 }, { width: 1, height: 1, depth: 1 });
 
-      const mesh = gm.getMesh("test-obj");
       expect(mesh).toBeDefined();
-      expect(mesh?.position.x).toBe(1);
+      expect(mesh.position.x).toBe(1);
+      expect(mesh.position.y).toBe(2);
+      expect(mesh.position.z).toBe(3);
     });
   });
 
@@ -57,18 +58,17 @@ describe("createGraphicsManager Factory - Phase 3.B.3", () => {
       expect(gm.getRenderer).toBeDefined();
     });
 
-    it("should delegate mesh operations to services", () => {
+    it("should manage physics objects via service layer", () => {
       const mockLogger = createMockLogger();
       const gm = createGraphicsManagerWithServices(mockLogger);
 
-      // Add mesh should work via service layer
-      gm.addMesh("service-test", { x: 5, y: 10, z: 15 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
+      // Create physics object should work via service layer
+      const mesh = gm.createPhysicsObject("service-test", "sphere", { x: 5, y: 10, z: 15 }, { radius: 1 });
 
-      const mesh = gm.getMesh("service-test");
       expect(mesh).toBeDefined();
-      expect(mesh?.position.x).toBe(5);
-      expect(mesh?.position.y).toBe(10);
-      expect(mesh?.position.z).toBe(15);
+      expect(mesh.position.x).toBe(5);
+      expect(mesh.position.y).toBe(10);
+      expect(mesh.position.z).toBe(15);
     });
 
     it("should accept custom canvas parameter", () => {

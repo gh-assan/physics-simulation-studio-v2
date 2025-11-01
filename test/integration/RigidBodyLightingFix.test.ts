@@ -73,26 +73,22 @@ describe("Rigid body lighting fix", () => {
     expect((physicsObj?.material as any)?.type).toBe("MeshLambertMaterial");
   });
 
-  it("should maintain infrastructure when appearance policy is changed", () => {
-    // Set up infrastructure
+  it("should support infrastructure mode toggle", () => {
+    // Start with studio-default
     graphicsManager.ensureInfrastructure();
 
-    // Change appearance policy but keep infrastructure
-    graphicsManager.setAppearancePolicy("neutral");
-
-    // Infrastructure should still be present
-    expect(graphicsManager.getInfrastructureMode()).toBe("studio-default");
+    // Switch to minimal mode - should not affect existing infrastructure
+    graphicsManager.setInfrastructureMode("minimal");
 
     const scene = (graphicsManager as any).scene;
     const lights = scene.children.filter((child: any) => child.type === "AmbientLight" || child.type === "HemisphereLight" || child.type === "DirectionalLight");
 
     expect(lights.length).toBeGreaterThan(0);
 
-    // Objects created with neutral policy should still have the neutral color
-    // but the lights should be available to make them visible
-    const physicsObj = graphicsManager.createPhysicsObject("neutral-rigid-body", "cube", { x: 0, y: 0, z: 0 }, { width: 1, height: 1, depth: 1 });
+    // Objects should use deterministic palette colors
+    const physicsObj = graphicsManager.createPhysicsObject("test-rigid-body", "cube", { x: 0, y: 0, z: 0 }, { width: 1, height: 1, depth: 1 });
 
-    expect(physicsObj?.userData?.__assignedColor).toBe(0x808080); // Neutral gray
-    expect(physicsObj?.userData?.__coreNeutral).toBe(true);
+    expect(physicsObj?.userData?.__assignedColor).toBeDefined();
+    expect(typeof physicsObj?.userData?.__assignedColor).toBe("number");
   });
 });

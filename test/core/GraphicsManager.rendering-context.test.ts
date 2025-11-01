@@ -181,15 +181,15 @@ describe("GraphicsManager - RenderingContext Integration", () => {
       });
       const modernGM = new GraphicsManager({ renderingContext });
 
-      // Both should have same public methods
-      expect(typeof legacyGM.addMesh).toBe("function");
-      expect(typeof modernGM.addMesh).toBe("function");
+      // Both should have same public methods for physics objects
+      expect(typeof legacyGM.createPhysicsObject).toBe("function");
+      expect(typeof modernGM.createPhysicsObject).toBe("function");
 
-      expect(typeof legacyGM.updateMesh).toBe("function");
-      expect(typeof modernGM.updateMesh).toBe("function");
+      expect(typeof legacyGM.removePhysicsObject).toBe("function");
+      expect(typeof modernGM.removePhysicsObject).toBe("function");
 
-      expect(typeof legacyGM.removeMesh).toBe("function");
-      expect(typeof modernGM.removeMesh).toBe("function");
+      expect(typeof legacyGM.updateObjectTransform).toBe("function");
+      expect(typeof modernGM.updateObjectTransform).toBe("function");
 
       expect(typeof legacyGM.getScene).toBe("function");
       expect(typeof modernGM.getScene).toBe("function");

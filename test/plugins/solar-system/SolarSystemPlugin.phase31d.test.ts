@@ -64,15 +64,10 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
   });
 
   describe("plugin policy configuration", () => {
-    it("should keep global appearance policy as core-default", () => {
-      // Plugin should NOT change global appearance policy to avoid affecting other plugins
-      expect(graphicsManager.getAppearancePolicy()).toBe("core-default");
-      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("Preserving basic lighting infrastructure for compatibility with other plugins"));
-    });
-
     it("should preserve studio-default infrastructure mode for compatibility", () => {
-      // Changed behavior: keep studio-default to preserve basic lighting for other plugins like rigid-body
+      // Plugin should preserve studio-default to maintain basic lighting for other plugins like rigid-body
       expect(graphicsManager.getInfrastructureMode()).toBe("studio-default");
+      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("Preserving basic lighting infrastructure for compatibility with other plugins"));
 
       // Verify basic infrastructure is available
       const result = graphicsManager.ensureInfrastructure();
@@ -85,12 +80,10 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
   });
 
   describe("material enhancement approach", () => {
-    it("should create meshes with core-default palette colors initially", () => {
-      // Add a mesh through graphics manager - should get core-default palette color
-      graphicsManager.addMesh("test-body", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
+    it("should create physics objects with core-default palette colors initially", () => {
+      // Create physics object through graphics manager - should get core-default palette color
+      const mesh = graphicsManager.createPhysicsObject("test-body", "sphere", { x: 0, y: 0, z: 0 }, { radius: 1 });
 
-      // Get the mesh and verify it has a core-default palette color (not neutral gray)
-      const mesh = (graphicsManager as any).getMesh("test-body") as THREE.Mesh;
       expect(mesh).toBeDefined();
 
       const material = mesh.material as THREE.MeshLambertMaterial;
@@ -165,10 +158,8 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
 
   describe("highlight compatibility", () => {
     it("should preserve plugin materials during highlight cycle", () => {
-      // Add a mesh with neutral appearance
-      graphicsManager.addMesh("test-body", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
-
-      const mesh = (graphicsManager as any).getMesh("test-body") as THREE.Mesh;
+      // Create physics object
+      const mesh = graphicsManager.createPhysicsObject("test-body", "sphere", { x: 0, y: 0, z: 0 }, { radius: 1 });
 
       // Plugin overrides material (simulating MaterialManager enhancement)
       const pluginMaterial = new THREE.MeshLambertMaterial({ color: 0xff6600 }); // Orange like Mars
@@ -183,10 +174,9 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
     });
 
     it("should restore to core-default palette color for core-applied materials", () => {
-      // Add a mesh that gets core-default palette color
-      graphicsManager.addMesh("test-body", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
+      // Create physics object that gets core-default palette color
+      const mesh = graphicsManager.createPhysicsObject("test-body", "sphere", { x: 0, y: 0, z: 0 }, { radius: 1 });
 
-      const mesh = (graphicsManager as any).getMesh("test-body") as THREE.Mesh;
       const originalColor = (mesh.material as THREE.MeshLambertMaterial).color.getHex();
 
       // Should be a palette color, not neutral gray

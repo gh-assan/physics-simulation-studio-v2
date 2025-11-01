@@ -3,7 +3,7 @@ import type { RenderingContext } from "@rendering/RenderingContext";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { IGraphicsManager } from "../interfaces/IGraphicsManager";
-import { AppearancePolicy, InfrastructureMode, LightConfig, MeshObserver } from "../interfaces/LightConfig";
+import { InfrastructureMode, LightConfig, MeshObserver } from "../interfaces/LightConfig";
 import { getLogger } from "./SharedLogger";
 
 /**
@@ -56,7 +56,6 @@ export class GraphicsManager implements IGraphicsManager {
 
   // Phase 31.A: New API state tracking
   private lights: Map<string, THREE.Light> = new Map();
-  private appearancePolicy: AppearancePolicy = "core-default";
   private infrastructureMode: InfrastructureMode = "studio-default";
   private meshObservers: MeshObserver[] = [];
 
@@ -309,199 +308,6 @@ export class GraphicsManager implements IGraphicsManager {
     this.renderCallbacks = this.renderCallbacks.filter((cb) => cb !== callback);
   }
 
-  /**
-   * Add a mesh to the scene.
-   *
-   * @deprecated This method is deprecated as of Phase 4.6. Use RenderingContext with ObjectRegistry instead:
-   *
-   * **Migration Path:**
-   * ```typescript
-   * // OLD (deprecated):
-   * graphicsManager.addMesh(id, position, rotation, geometryType);
-   *
-   * // NEW (recommended):
-   * const { registry, geometry } = renderingContext;
-   * const geom = geometry.acquire(geometryType === "cube" ? "box" : "sphere", {});
-   * const mesh = new Mesh(geom);
-   * mesh.position.set(position.x, position.y, position.z);
-   * mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
-   * const handle = registry.create({ id, object: mesh });
-   * scene.add(mesh);
-   * ```
-   *
-   * **Why Migrate:**
-   * - Better lifecycle management via RegistryHandle
-   * - Geometry pooling for performance
-   * - Material policy management
-   * - O(1) object lookup
-   * - Cleaner separation of concerns
-   *
-   * See examples in:
-   * - `src/plugins/rigid-body/RigidBodyRenderer.ts` (_updateServiceMode)
-   * - `src/plugins/solar-system/SolarSystemRenderer.ts` (_updateServiceMode)
-   *
-   * @param id - Unique identifier for the mesh
-   * @param position - World position {x, y, z}
-   * @param rotation - Quaternion rotation {x, y, z, w}
-   * @param geometryType - "cube" or "sphere"
-   */
-  public addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: "cube" | "sphere"): void {
-    // Phase 3.B.2: Dual-mode geometry creation
-    let geometry: THREE.BufferGeometry;
-    if (this._renderingContext) {
-      // Modern mode: Use GeometryPoolManager
-      const geometryType_normalized = geometryType === "cube" ? "box" : "sphere";
-      geometry = this._renderingContext.geometry.acquire(geometryType_normalized, {});
-    } else {
-      // Legacy mode: Create geometry directly
-      if (geometryType === "cube") {
-        geometry = new THREE.BoxGeometry();
-      } else {
-        geometry = new THREE.SphereGeometry();
-      }
-    }
-
-    // Phase 3.B.2: Dual-mode material creation
-    let material: THREE.MeshLambertMaterial;
-    let assignedColor: number;
-
-    if (this._renderingContext) {
-      // Modern mode: Use MaterialPolicyManager
-      const policy = this.appearancePolicy === "neutral" ? "neutral" : "default";
-      const createdMaterial = this._renderingContext.materials.create({ kind: "lambert" }, { entityId: id, policyName: policy });
-      material = createdMaterial as THREE.MeshLambertMaterial;
-
-      // Extract color from material
-      if (material.color) {
-        assignedColor = material.color.getHex();
-      } else {
-        assignedColor = 0x808080; // Fallback
-      }
-    } else {
-      // Legacy mode: Create material directly based on appearance policy
-      if (this.appearancePolicy === "neutral") {
-        // Neutral appearance: Use neutral gray for all meshes
-        assignedColor = 0x808080; // Neutral gray
-        material = new THREE.MeshLambertMaterial({ color: assignedColor });
-      } else {
-        // Core-default appearance: Use deterministic palette colors
-        // Visual Correctness (Task 22): Align fallback renderer path visuals with physics object creation quality.
-        // Use Lambert material for lighting interaction, varied pleasant colors, and enable shadows.
-        // Deterministic palette cycling for test determinism (avoid all cubes sharing same random color in small sample)
-        const palette = [
-          0xff6b6b, // Red
-          0x4ecdc4, // Teal
-          0x45b7d1, // Blue
-          0x96ceb4, // Green
-          0xffeaa7, // Yellow
-          0xdda0dd, // Plum
-          0xf39c12, // Orange
-          0xe74c3c, // Dark Red
-        ];
-        // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
-        let hash = 0;
-        for (let i = 0; i < id.length; i++) {
-          hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-        }
-        // Deterministic color purely from id hash to ensure stability across creation orders
-        const baseIndex = hash % palette.length;
-        assignedColor = palette[baseIndex];
-        material = new THREE.MeshLambertMaterial({ color: assignedColor });
-      }
-
-      // Explicit flag for tests in environments where Three's prototype flag may differ
-      (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
-    }
-
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(position.x, position.y, position.z);
-    mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-
-    // Phase 31.B: Add userData markers for tracking core vs plugin materials
-    (mesh.userData ||= {}).__assignedColor = assignedColor;
-    if (this.appearancePolicy === "neutral") {
-      mesh.userData.__coreNeutral = true;
-      mesh.userData.__appearancePolicy = "neutral";
-    }
-    this.scene.add(mesh);
-    this.meshes.set(id, mesh);
-
-    // Phase 31.A: Notify mesh observers
-    this.notifyMeshObservers("added", id, mesh);
-  }
-
-  /**
-   * Remove a mesh from the scene.
-   *
-   * @deprecated This method is deprecated as of Phase 4.6. Use RenderingContext with ObjectRegistry instead:
-   *
-   * **Migration Path:**
-   * ```typescript
-   * // OLD (deprecated):
-   * graphicsManager.removeMesh(id);
-   *
-   * // NEW (recommended):
-   * const handle = this.handles.get(id);
-   * if (handle) {
-   *   handle.dispose(); // Removes from registry AND scene
-   *   this.handles.delete(id);
-   * }
-   * ```
-   *
-   * **Why Migrate:**
-   * - Automatic scene removal via RegistryHandle.dispose()
-   * - Proper cleanup of all resources
-   * - No manual scene manipulation needed
-   * - Prevents memory leaks
-   *
-   * See examples in:
-   * - `src/plugins/rigid-body/RigidBodyRenderer.ts` (clear method)
-   * - `src/plugins/solar-system/SolarSystemRenderer.ts` (clear method)
-   *
-   * @param id - Unique identifier for the mesh to remove
-   */
-  public removeMesh(id: string): void {
-    this.removeMeshInternal(id);
-  }
-
-  /**
-   * Update mesh position and rotation.
-   *
-   * @deprecated This method is deprecated as of Phase 4.6. Use RenderingContext with ObjectRegistry instead:
-   *
-   * **Migration Path:**
-   * ```typescript
-   * // OLD (deprecated):
-   * graphicsManager.updateMesh(id, position, rotation);
-   *
-   * // NEW (recommended):
-   * const obj = registry.get(id);
-   * if (obj && "position" in obj) {
-   *   (obj as Mesh).position.set(position.x, position.y, position.z);
-   *   (obj as Mesh).quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
-   * }
-   * ```
-   *
-   * **Why Migrate:**
-   * - Direct object manipulation (no indirection)
-   * - O(1) lookup via ObjectRegistry
-   * - Type-safe operations
-   * - More flexible (update any property)
-   *
-   * See examples in:
-   * - `src/plugins/rigid-body/RigidBodyRenderer.ts` (_updateServiceMode)
-   * - `src/plugins/velocity-vector/VelocityVectorRenderer.ts` (_updateServiceMode)
-   *
-   * @param id - Unique identifier for the mesh
-   * @param position - New world position {x, y, z}
-   * @param rotation - New quaternion rotation {x, y, z, w}
-   */
-  public updateMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void {
-    this.setTransform(id, position, rotation);
-  }
-
   // New physics object management methods
   public removeTestObjects(): void {
     // Remove the static test objects
@@ -540,37 +346,28 @@ export class GraphicsManager implements IGraphicsManager {
     let material: THREE.MeshLambertMaterial;
     let assignedColor: number;
 
-    if (this.appearancePolicy === "neutral") {
-      // Neutral appearance: Use neutral gray for all meshes
-      assignedColor = 0x808080; // Neutral gray
-      material = new THREE.MeshLambertMaterial({
-        color: assignedColor,
-        transparent: false,
-      });
-    } else {
-      // Core-default appearance: Use deterministic palette colors
-      const palette = [
-        0xff6b6b, // Red
-        0x4ecdc4, // Teal
-        0x45b7d1, // Blue
-        0x96ceb4, // Green
-        0xffeaa7, // Yellow
-        0xdda0dd, // Plum
-        0xf39c12, // Orange
-        0xe74c3c, // Dark Red
-      ];
-      // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
-      let hash = 0;
-      for (let i = 0; i < id.length; i++) {
-        hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-      }
-      const baseIndex = hash % palette.length;
-      assignedColor = palette[baseIndex];
-      material = new THREE.MeshLambertMaterial({
-        color: assignedColor,
-        transparent: false,
-      });
+    // Use deterministic palette colors
+    const palette = [
+      0xff6b6b, // Red
+      0x4ecdc4, // Teal
+      0x45b7d1, // Blue
+      0x96ceb4, // Green
+      0xffeaa7, // Yellow
+      0xdda0dd, // Plum
+      0xf39c12, // Orange
+      0xe74c3c, // Dark Red
+    ];
+    // Deterministic color from id hash to avoid randomness & guarantee variation across multiple entities.
+    let hash = 0;
+    for (let i = 0; i < id.length; i++) {
+      hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
     }
+    const baseIndex = hash % palette.length;
+    assignedColor = palette[baseIndex];
+    material = new THREE.MeshLambertMaterial({
+      color: assignedColor,
+      transparent: false,
+    });
 
     (material as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
 
@@ -579,12 +376,8 @@ export class GraphicsManager implements IGraphicsManager {
     mesh.castShadow = true;
     mesh.receiveShadow = true;
 
-    // Phase 31.B: Add userData markers for tracking core vs plugin materials
+    // Store assigned color in userData for tracking
     (mesh.userData ||= {}).__assignedColor = assignedColor;
-    if (this.appearancePolicy === "neutral") {
-      mesh.userData.__coreNeutral = true;
-      mesh.userData.__appearancePolicy = "neutral";
-    }
 
     this.scene.add(mesh);
     this.meshes.set(id, mesh);
@@ -628,20 +421,8 @@ export class GraphicsManager implements IGraphicsManager {
       const original = this.originalMaterialCache.get(prevId);
 
       if (prevMesh && original) {
-        // Phase 31.B: Handle neutral appearance policy on restore
-        // Check if the cached material is the core neutral material or a plugin override
-        const originalMaterial = original as THREE.MeshLambertMaterial;
-        const isOriginalNeutral = prevMesh.userData.__coreNeutral && this.appearancePolicy === "neutral" && originalMaterial.color.getHex() === 0x808080;
-
-        if (isOriginalNeutral) {
-          // For core-applied neutral materials, restore to fresh neutral gray material
-          const neutralMaterial = new THREE.MeshLambertMaterial({ color: 0x808080 });
-          (neutralMaterial as unknown as { isMeshLambertMaterial?: boolean }).isMeshLambertMaterial = true;
-          prevMesh.material = neutralMaterial;
-        } else {
-          // For plugin-applied materials or non-neutral materials, use the cached original
-          prevMesh.material = original;
-        }
+        // Restore original material
+        prevMesh.material = original;
         (prevMesh.userData ||= {}).__highlighted = false;
       } else if (prevMesh) {
         // Fallback: even if original material missing, ensure flag cleared
@@ -933,64 +714,6 @@ export class GraphicsManager implements IGraphicsManager {
     } catch (error) {
       // Headless safety
       getLogger().warn?.(`Failed to remove light ${id}`, { error });
-    }
-  }
-
-  // Phase 31.A: Appearance policy API implementations
-  public setAppearancePolicy(policy: AppearancePolicy): void {
-    const oldPolicy = this.appearancePolicy;
-    this.appearancePolicy = policy;
-
-    // Phase 31.B: Update existing meshes when policy changes
-    if (oldPolicy !== policy) {
-      this.updateExistingMeshesForPolicy(policy);
-    }
-  }
-
-  public getAppearancePolicy(): AppearancePolicy {
-    return this.appearancePolicy;
-  }
-
-  // Phase 31.B: Helper method to update existing meshes when appearance policy changes
-  private updateExistingMeshesForPolicy(policy: AppearancePolicy): void {
-    try {
-      for (const [id, mesh] of this.meshes) {
-        if (policy === "neutral") {
-          // Switch to neutral gray
-          const material = mesh.material as THREE.MeshLambertMaterial;
-          material.color.setHex(0x808080);
-          mesh.userData.__coreNeutral = true;
-          mesh.userData.__appearancePolicy = "neutral";
-          mesh.userData.__assignedColor = 0x808080;
-        } else if (policy === "core-default") {
-          // Switch to palette color
-          // Generate the same deterministic color as addMesh would
-          let hash = 0;
-          for (let i = 0; i < id.length; i++) {
-            hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-          }
-          const palette = [
-            0xff6b6b, // Red
-            0x4ecdc4, // Teal
-            0x45b7d1, // Blue
-            0x96ceb4, // Green
-            0xffeaa7, // Yellow
-            0xdda0dd, // Plum
-            0xf39c12, // Orange
-            0xe74c3c, // Dark Red
-          ];
-          const baseIndex = hash % palette.length;
-          const paletteColor = palette[baseIndex];
-
-          const material = mesh.material as THREE.MeshLambertMaterial;
-          material.color.setHex(paletteColor);
-          mesh.userData.__assignedColor = paletteColor;
-          delete mesh.userData.__coreNeutral;
-          delete mesh.userData.__appearancePolicy;
-        }
-      }
-    } catch (error) {
-      getLogger().warn?.("Error updating meshes for appearance policy change", { error });
     }
   }
 

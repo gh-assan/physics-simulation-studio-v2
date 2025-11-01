@@ -18,28 +18,26 @@ import { World } from "@core/World";
 import type { RenderingContext } from "@rendering/RenderingContext";
 import { IControlPanelProvider } from "./IControlPanelProvider";
 import { IPhysicsEngine } from "./IPhysicsEngine"; // opaque optional capability
-import { IRenderingHost } from "./IRenderingHost";
 import { IRuntimeLoop } from "./IRuntimeLoop";
 import { IRuntimeScheduler } from "./IRuntimeScheduler";
 
 export interface ICoreServiceBag {
   /** Structured logging */
   logger: { info?: (...args: any[]) => void; warn?: (...args: any[]) => void; error?: (...args: any[]) => void };
-  /** Application event bus (currently implicit on studio; can be refined later) */
-  eventBus?: any; // TODO: replace with typed event bus interface when available
+  /**
+   * Application event bus (REQUIRED)
+   * Provides pub/sub mechanism for runtime events
+   * @since Phase 5
+   */
+  eventBus: any; // TODO: replace with typed event bus interface when available
   /** ECS world container */
   world: World;
   /**
-   * RenderingContext (Phase 4.2) - Primary rendering service hub
+   * RenderingContext - Primary rendering service hub (REQUIRED)
    * Provides access to registry, materials, geometry, and other Phase 2 services
-   * @since Phase 4.2
+   * @since Phase 4.2 (made required in Phase 5)
    */
-  renderingContext?: RenderingContext;
-  /**
-   * Rendering host (extracted subset of GraphicsManager – may be a pass-through initially)
-   * @deprecated Use renderingContext instead. Will be removed in v3.0.0
-   */
-  renderingHost?: IRenderingHost;
+  renderingContext: RenderingContext;
   /** Optional physics engine capability (present only if a physics plugin is loaded) */
   physicsEngine?: IPhysicsEngine;
   /** Registered runtime loops (plugins may push new loops) */

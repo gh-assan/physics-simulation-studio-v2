@@ -12,6 +12,7 @@ import { GraphicsManager } from "@core/GraphicsManager";
 import type { ILogger } from "@interfaces/ILogger";
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { createRenderingContext } from "@rendering/createRenderingContext";
+import * as THREE from "three";
 
 // Mock logger
 const createMockLogger = (): ILogger => ({
@@ -62,8 +63,13 @@ describe("GraphicsManager Method Delegation - Phase 3.B.4", () => {
       const ctx = createRenderingContext({ logger: mockLogger });
       const gm = new GraphicsManager({ renderingContext: ctx });
 
-      // Add a mesh to select
-      gm.addMesh("test-mesh", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "cube");
+      // Add a mesh to select - use RenderingContext API
+      const geom = new THREE.SphereGeometry(1, 32, 32);
+      const material = ctx.materials.create({ kind: "lambert" }, { entityId: "test-mesh", policyName: "default" });
+      const mesh = new THREE.Mesh(geom, material);
+      mesh.position.set(0, 0, 0);
+      ctx.registry.create({ id: "test-mesh", object: mesh });
+      ctx.scene.add(mesh);
 
       // Spy on service method
       const selectSpy = jest.spyOn(ctx.selection, "select");
@@ -71,16 +77,6 @@ describe("GraphicsManager Method Delegation - Phase 3.B.4", () => {
       gm.highlightSelection("test-mesh");
 
       expect(selectSpy).toHaveBeenCalledWith("test-mesh");
-    });
-
-    it("should use legacy implementation when no RenderingContext", () => {
-      const gm = new GraphicsManager();
-
-      // Add a mesh to select
-      gm.addMesh("test-mesh", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "cube");
-
-      // Should not throw - uses internal implementation
-      expect(() => gm.highlightSelection("test-mesh")).not.toThrow();
     });
 
     it("should clear selection when null passed", () => {

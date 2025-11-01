@@ -50,6 +50,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   // Rendering feature flags/state
   private dynamicLightingEnabled = true;
   private dynamicLightingRenderer: DynamicLightingRenderer | null = null;
+  private solarSystemRenderer: SolarSystemRenderer | null = null;
 
   constructor(physicsEngine?: any, world?: any) {
     // Initialize physics adapter (parameters ignored - using ECS approach)
@@ -63,13 +64,16 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   /** Legacy register method (required by interface) */
   register(rapierWorld: RapierWorld, context: IStudio): void {
-    // Delegate to unified setup
+    // Legacy path: get RenderingContext from GraphicsManager
+    const graphics = (context as any).graphics;
+    const renderingContext = graphics?.getRenderingContext?.() || graphics;
+
     this.__internalSetup({
       world: context.world as any,
       eventBus: (context as any).eventBus,
       logger: context.logger,
       studio: context,
-      graphics: (context as any).graphics,
+      renderingContext,
       renderOrchestrator: (context as any).renderOrchestrator,
       controlPanelProviders: [],
     });
@@ -77,12 +81,16 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   /** Service-bag based registration (preferred path) */
   registerWithServices(bag: CoreServiceBag): void {
+    if (!bag.renderingContext) {
+      throw new Error("SolarSystemPlugin requires RenderingContext");
+    }
+
     this.__internalSetup({
       world: bag.world,
       eventBus: bag.eventBus,
       logger: bag.logger,
       studio: null,
-      graphics: (bag.studio as any)?.graphics || (bag.renderingHost as any), // Try studio.graphics first for full API
+      renderingContext: bag.renderingContext,
       renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
       controlPanelProviders: bag.controlPanelProviders,
     });
@@ -94,7 +102,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     eventBus: any;
     logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void };
     studio: IStudio | null;
-    graphics?: any;
+    renderingContext: any;
     renderOrchestrator?: any;
     controlPanelProviders?: any[];
   }): void {
@@ -104,14 +112,14 @@ export class SolarSystemPlugin implements ISimulationPlugin {
     this.__orchestratorRef = deps.renderOrchestrator;
 
     // Phase 31.D: Configure plugin-owned lighting (but keep global infrastructure for other plugins)
-    if (deps.graphics) {
+    if (deps.renderingContext) {
       try {
         // Keep infrastructure mode as studio-default to preserve basic lighting for other plugins
         // The Solar System plugin will manage its own additional lighting through LightingManager
         // but won't remove the foundational lighting that rigid-body and other plugins need
 
         // Ensure basic infrastructure is available
-        deps.graphics.ensureInfrastructure();
+        deps.renderingContext.infrastructure?.ensureInfrastructure?.();
 
         this.logger.info?.("SolarSystemPlugin: Preserving basic lighting infrastructure for compatibility with other plugins");
       } catch (error) {
@@ -139,7 +147,8 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
       // Register renderers with render orchestrator (Progress Marker 3.1)
       try {
-        const renderer = new SolarSystemRenderer(deps.graphics as any, deps.world as any);
+        const renderer = new SolarSystemRenderer(deps.renderingContext, deps.world as any);
+        this.solarSystemRenderer = renderer;
         deps.renderOrchestrator?.registerRenderer(renderer);
         this.logger.info?.("SolarSystemPlugin: SolarSystemRenderer registered via plugin");
       } catch {
@@ -148,7 +157,7 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
       // Register dynamic lighting renderer (Task 29A)
       try {
-        this.dynamicLightingRenderer = new DynamicLightingRenderer(deps.world as any, deps.graphics as any);
+        this.dynamicLightingRenderer = new DynamicLightingRenderer(deps.world as any, deps.renderingContext);
         if (this.dynamicLightingEnabled) {
           deps.renderOrchestrator?.registerRenderer(this.dynamicLightingRenderer);
           this.logger.info?.("SolarSystemPlugin: DynamicLightingRenderer registered via plugin");
@@ -295,6 +304,30 @@ export class SolarSystemPlugin implements ISimulationPlugin {
   // Legacy compatibility methods for tests
   public setActive(active: boolean): void {
     this.logger.info?.(`SolarSystemPlugin: setActive(${active}) called`);
+
+    if (!active) {
+      // Clear renderers when deactivated
+      try {
+        this.solarSystemRenderer?.clear();
+        this.dynamicLightingRenderer?.clear();
+        this.logger.info?.("SolarSystemPlugin: renderers cleared");
+      } catch (e) {
+        this.logger.warn?.("SolarSystemPlugin: error clearing renderers", e);
+      }
+
+      // Clear ECS world entities
+      try {
+        if (this.worldRef) {
+          const entities = this.worldRef.getEntities();
+          for (const entity of entities) {
+            this.worldRef.removeEntity(entity.id);
+          }
+          this.logger.info?.("SolarSystemPlugin: ECS world cleared");
+        }
+      } catch (e) {
+        this.logger.warn?.("SolarSystemPlugin: error clearing ECS world", e);
+      }
+    }
   }
 
   public getLastMeasuredPeriod(): number | undefined {

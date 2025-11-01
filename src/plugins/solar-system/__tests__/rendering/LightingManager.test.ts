@@ -97,9 +97,7 @@ describe("LightingManager", () => {
     updateLight: jest.fn(),
     removeLight: jest.fn(),
 
-    // Appearance policy (Phase 31.A)
-    setAppearancePolicy: jest.fn(),
-    getAppearancePolicy: jest.fn(),
+    // Infrastructure policy (Phase 31.A)
     setInfrastructureMode: jest.fn(),
     getInfrastructureMode: jest.fn(),
 

@@ -22,6 +22,7 @@ export class PhysicsEngineAdapter implements IPhysicsEngine<RapierWorld> {
 
     try {
       await RAPIER.init();
+      // Use object-based World constructor per Rapier's latest API
       this.world = new RAPIER.World(this.gravity);
       this.initialized = true;
       this.logger?.info("✅ PhysicsEngineAdapter: Rapier initialized successfully");

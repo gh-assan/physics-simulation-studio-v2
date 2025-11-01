@@ -64,15 +64,10 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
   });
 
   describe("plugin policy configuration", () => {
-    it("should keep global appearance policy as core-default", () => {
-      // Plugin should NOT change global appearance policy to avoid affecting other plugins
-      expect(graphicsManager.getAppearancePolicy()).toBe("core-default");
-      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("Preserving basic lighting infrastructure for compatibility with other plugins"));
-    });
-
     it("should preserve studio-default infrastructure mode for compatibility", () => {
-      // Changed behavior: keep studio-default to preserve basic lighting for other plugins like rigid-body
+      // Plugin should preserve studio-default to maintain basic lighting for other plugins like rigid-body
       expect(graphicsManager.getInfrastructureMode()).toBe("studio-default");
+      expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining("Preserving basic lighting infrastructure for compatibility with other plugins"));
 
       // Verify basic infrastructure is available
       const result = graphicsManager.ensureInfrastructure();
@@ -85,12 +80,10 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
   });
 
   describe("material enhancement approach", () => {
-    it("should create meshes with core-default palette colors initially", () => {
-      // Add a mesh through graphics manager - should get core-default palette color
-      graphicsManager.addMesh("test-body", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
+    it("should create physics objects with core-default palette colors initially", () => {
+      // Create physics object through graphics manager - should get core-default palette color
+      const mesh = graphicsManager.createPhysicsObject("test-body", "sphere", { x: 0, y: 0, z: 0 }, { radius: 1 });
 
-      // Get the mesh and verify it has a core-default palette color (not neutral gray)
-      const mesh = (graphicsManager as any).getMesh("test-body") as THREE.Mesh;
       expect(mesh).toBeDefined();
 
       const material = mesh.material as THREE.MeshLambertMaterial;
@@ -117,6 +110,9 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
 
   describe("lighting control", () => {
     it("should have basic core infrastructure lights for compatibility", () => {
+      // Ensure infrastructure is set up
+      graphicsManager.ensureInfrastructure();
+
       const scene = graphicsManager.getScene();
       const lights = scene.children.filter((child) => ["AmbientLight", "HemisphereLight", "DirectionalLight"].includes(child.type));
 
@@ -125,6 +121,9 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
     });
 
     it("should have grid helper for spatial reference", () => {
+      // Ensure infrastructure is set up
+      graphicsManager.ensureInfrastructure();
+
       const scene = graphicsManager.getScene();
       const grids = scene.children.filter((child) => child.type === "GridHelper");
 
@@ -133,6 +132,9 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
     });
 
     it("should allow plugin to add additional lights via formal API", () => {
+      // Ensure infrastructure is set up first
+      graphicsManager.ensureInfrastructure();
+
       // Plugin should be able to add lights in addition to basic infrastructure
       const lightConfig = {
         type: "directional" as const,
@@ -156,10 +158,8 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
 
   describe("highlight compatibility", () => {
     it("should preserve plugin materials during highlight cycle", () => {
-      // Add a mesh with neutral appearance
-      graphicsManager.addMesh("test-body", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
-
-      const mesh = (graphicsManager as any).getMesh("test-body") as THREE.Mesh;
+      // Create physics object
+      const mesh = graphicsManager.createPhysicsObject("test-body", "sphere", { x: 0, y: 0, z: 0 }, { radius: 1 });
 
       // Plugin overrides material (simulating MaterialManager enhancement)
       const pluginMaterial = new THREE.MeshLambertMaterial({ color: 0xff6600 }); // Orange like Mars
@@ -174,10 +174,9 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
     });
 
     it("should restore to core-default palette color for core-applied materials", () => {
-      // Add a mesh that gets core-default palette color
-      graphicsManager.addMesh("test-body", { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }, "sphere");
+      // Create physics object that gets core-default palette color
+      const mesh = graphicsManager.createPhysicsObject("test-body", "sphere", { x: 0, y: 0, z: 0 }, { radius: 1 });
 
-      const mesh = (graphicsManager as any).getMesh("test-body") as THREE.Mesh;
       const originalColor = (mesh.material as THREE.MeshLambertMaterial).color.getHex();
 
       // Should be a palette color, not neutral gray
@@ -215,14 +214,15 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
   describe("API availability handling", () => {
     it("should handle missing advanced APIs gracefully", () => {
       const pluginInstance = new SolarSystemPlugin();
+      const mockEnsureInfrastructure = jest.fn(() => ({ added: 3, total: 4 }));
       const mockStudioWithoutAPI = {
         ...mockStudio,
         graphics: {
-          // Graphics manager with basic APIs (current compatibility approach)
-          getScene: jest.fn(),
-          addMesh: jest.fn(),
-          ensureInfrastructure: jest.fn(() => ({ added: 3, total: 4 })), // Basic infrastructure
-          // Missing advanced APIs: registerMeshObserver, setAppearancePolicy, setInfrastructureMode
+          getRenderingContext: () => ({
+            infrastructure: {
+              ensureInfrastructure: mockEnsureInfrastructure,
+            },
+          }),
         },
       };
 
@@ -232,7 +232,7 @@ describe("SolarSystemPlugin Phase 31.D Integration", () => {
       }).not.toThrow();
 
       // Should successfully configure basic infrastructure
-      expect(mockStudioWithoutAPI.graphics.ensureInfrastructure).toHaveBeenCalled();
+      expect(mockEnsureInfrastructure).toHaveBeenCalled();
     });
   });
 });

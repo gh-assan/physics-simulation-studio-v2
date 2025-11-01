@@ -37,23 +37,15 @@ describe("RenderingHost", () => {
       },
     };
     const camera: any = {};
-    const addMesh = jest.fn();
-    const updateMesh = jest.fn();
-    const removeMesh = jest.fn();
     const graphicsStub = {
       getScene: () => scene,
       getCamera: () => camera,
       ensureInfrastructure: jest.fn(),
-      addMesh,
-      updateMesh,
-      removeMesh,
     };
     const host = new RenderingHost(graphicsStub as any);
-    host.addMesh("m1", { x: 1, y: 2, z: 3 }, { x: 0, y: 0, z: 0, w: 1 }, "cube");
-    expect(addMesh).toHaveBeenCalled();
-    host.updateMesh("m1", { x: 4, y: 5, z: 6 }, { x: 0, y: 0, z: 0, w: 1 });
-    expect(updateMesh).toHaveBeenCalled();
-    host.removeMesh("m1");
-    expect(removeMesh).toHaveBeenCalled();
+
+    // Verify host provides access to scene and camera
+    expect(host.getScene()).toBe(scene);
+    expect(host.getCamera()).toBe(camera);
   });
 });

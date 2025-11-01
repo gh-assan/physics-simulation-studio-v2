@@ -11,61 +11,40 @@ import { Position } from "../../components/Position";
 import { Rotation } from "../../components/Rotation";
 import { SolarSystemRenderer } from "../../SolarSystemRenderer";
 
-// Mock GraphicsManager with Phase 31.A light management API
-class MockGraphicsManager {
-  private meshes: Map<string, any> = new Map();
-  private lights: Map<string, any> = new Map();
-
-  addMesh(id: string, position: any, rotation: any, geometryType: string) {
-    const mockMesh = {
-      position: { set: jest.fn() },
-      quaternion: { set: jest.fn() },
-      material: new THREE.MeshLambertMaterial(),
-      userData: {},
-    };
-    this.meshes.set(id, mockMesh);
-  }
-
-  updateMesh(id: string, position: any, rotation: any) {
-    // Mock implementation
-  }
-
-  removeMesh(id: string) {
-    this.meshes.delete(id);
-  }
-
-  getMesh(id: string) {
-    return this.meshes.get(id) || null;
-  }
-
-  // Phase 31.A: Light management methods
-  addLight(id: string, config: any) {
-    this.lights.set(id, config);
-  }
-
-  updateLight(id: string, config: any) {
-    if (this.lights.has(id)) {
-      this.lights.set(id, config);
-    }
-  }
-
-  removeLight(id: string) {
-    this.lights.delete(id);
-  }
+// Create mock RenderingContext
+function createMockRenderingContext() {
+  const mockHandles = new Map();
+  return {
+    registry: {
+      create: jest.fn((opts: any) => {
+        const handle = { dispose: jest.fn(), object: opts.object };
+        mockHandles.set(opts.id, handle);
+        return handle;
+      }),
+      get: jest.fn((id: string) => mockHandles.get(id)?.object),
+    },
+    geometry: {
+      acquire: jest.fn(() => new THREE.SphereGeometry(1, 32, 32)),
+    },
+    materials: {
+      create: jest.fn(() => new THREE.MeshLambertMaterial()),
+    },
+    _mockHandles: mockHandles,
+  };
 }
 
 describe("Enhanced SolarSystemRenderer", () => {
   let renderer: SolarSystemRenderer;
   let world: ECSWorld;
-  let mockGraphicsManager: MockGraphicsManager;
+  let mockRenderingContext: any;
   let mockScene: THREE.Scene;
 
   beforeEach(() => {
     world = new ECSWorld();
-    mockGraphicsManager = new MockGraphicsManager();
+    mockRenderingContext = createMockRenderingContext();
     mockScene = new THREE.Scene();
 
-    renderer = new SolarSystemRenderer(mockGraphicsManager as any, world);
+    renderer = new SolarSystemRenderer(mockRenderingContext, world);
   });
 
   afterEach(() => {
@@ -85,16 +64,18 @@ describe("Enhanced SolarSystemRenderer", () => {
       entity.addComponent(rotation);
       world.addEntity(entity);
 
-      const addMeshSpy = jest.spyOn(mockGraphicsManager, "addMesh");
-
       renderer.update(mockScene, 16);
 
-      // Should create mesh via GraphicsManager
-      expect(addMeshSpy).toHaveBeenCalled();
+      // Should create mesh via registry
+      expect(mockRenderingContext.registry.create).toHaveBeenCalledWith(expect.objectContaining({ id: entity.id }));
 
-      // Should enhance mesh with material
-      const mesh = mockGraphicsManager.getMesh(entity.id);
-      expect(mesh).toBeDefined();
+      // Should create material using RenderingContext
+      expect(mockRenderingContext.materials.create).toHaveBeenCalled();
+
+      // Check that mesh has been registered
+      const handle = mockRenderingContext._mockHandles.get(entity.id);
+      expect(handle).toBeDefined();
+      const mesh = handle.object;
 
       // Check that mesh has been enhanced (should have userData properties)
       expect(mesh.userData.enhanced).toBe(true);
@@ -112,8 +93,8 @@ describe("Enhanced SolarSystemRenderer", () => {
       entity.addComponent(rotation);
       world.addEntity(entity);
 
-      // Mock getMesh to return null (simulating missing mesh)
-      jest.spyOn(mockGraphicsManager, "getMesh").mockReturnValue(null);
+      // Mock registry.get to return null (simulating missing mesh)
+      mockRenderingContext.registry.get.mockReturnValue(null);
 
       // Should not throw when mesh enhancement fails
       expect(() => {

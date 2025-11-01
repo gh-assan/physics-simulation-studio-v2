@@ -42,7 +42,7 @@ describe("Solar System Plugin - UI Integration", () => {
       },
       scheduler: mockScheduler,
       controlPanelProviders,
-      renderingHost: undefined,
+      renderingContext: { registry: {}, geometry: {}, infrastructure: {} } as any,
       studio: null,
     };
 

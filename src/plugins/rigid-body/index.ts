@@ -32,6 +32,9 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   private logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void } = {};
   // Physics runtime loop (Task25) – registered with RuntimeScheduler when service bag provides scheduler access
   private physicsRuntimeLoopRegistered = false;
+  // Renderer references for cleanup (Phase 5.6)
+  private rigidBodyRenderer: RigidBodyRenderer | undefined;
+  private velocityRenderer: VelocityVectorRenderer | undefined;
   constructor(
     private physicsEngine: IPhysicsEngine,
     private ecsWorld: ECSWorld
@@ -46,13 +49,16 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   }
 
   register(rapierWorld: RapierWorld, context: IStudio): void {
-    // Legacy path retained temporarily; internally delegate to unified setup
+    // Legacy path: get RenderingContext from GraphicsManager
+    const graphics = (context as any).graphics;
+    const renderingContext = graphics?.getRenderingContext?.() || graphics;
+
     this.__internalSetup({
       world: context.world as any,
       eventBus: (context as any).eventBus,
       logger: context.logger,
       studio: context,
-      graphics: (context as any).graphics,
+      renderingContext,
       renderOrchestrator: (context as any).renderOrchestrator,
       ui: (context as any).ui,
     });
@@ -64,12 +70,16 @@ export class RigidBodyPlugin implements ISimulationPlugin {
    * relying on concrete Rapier world types.
    */
   public registerWithServices(bag: CoreServiceBag): void {
+    if (!bag.renderingContext) {
+      throw new Error("RigidBodyPlugin requires RenderingContext");
+    }
+
     this.__internalSetup({
-      world: bag.world as any,
-      eventBus: bag.studio?.eventBus || (bag as any).eventBus,
+      world: bag.world,
+      eventBus: bag.eventBus,
       logger: bag.logger,
       studio: bag.studio,
-      graphics: (bag.renderingHost as any) || (bag.studio as any)?.graphics,
+      renderingContext: bag.renderingContext,
       renderOrchestrator: (bag.studio as any)?.renderOrchestrator,
       ui: (bag.studio as any)?.ui,
       scheduler: (bag as any).scheduler || (bag.studio as any)?.getRuntimeScheduler?.(),
@@ -82,7 +92,7 @@ export class RigidBodyPlugin implements ISimulationPlugin {
     eventBus: any;
     logger: { info?: (...a: any[]) => void; warn?: (...a: any[]) => void; error?: (...a: any[]) => void };
     studio: any;
-    graphics: any;
+    renderingContext: any;
     renderOrchestrator: any;
     ui: any;
     scheduler?: { register: (loop: any) => void };
@@ -106,7 +116,8 @@ export class RigidBodyPlugin implements ISimulationPlugin {
 
     // Register plugin-owned renderers with the studio's render orchestrator (architecture: visualization lives with plugin)
     try {
-      const rbRenderer = new RigidBodyRenderer(deps.graphics as any, deps.world as any);
+      const rbRenderer = new RigidBodyRenderer(deps.renderingContext, deps.world as any);
+      this.rigidBodyRenderer = rbRenderer;
       deps.renderOrchestrator?.registerRenderer(rbRenderer);
       deps.logger.info?.("RigidBodyPlugin: RigidBodyRenderer registered via plugin.");
     } catch {
@@ -115,19 +126,20 @@ export class RigidBodyPlugin implements ISimulationPlugin {
 
     // Register velocity vector renderer (moved out of Studio to avoid plugin-layer import in core/studio)
     try {
-      const velocityRenderer = new VelocityVectorRenderer(deps.graphics as any, deps.world as any);
+      const velocityRenderer = new VelocityVectorRenderer(deps.renderingContext, deps.world as any);
+      this.velocityRenderer = velocityRenderer;
       deps.renderOrchestrator?.registerRenderer(velocityRenderer);
       deps.logger.info?.("RigidBodyPlugin: VelocityVectorRenderer registered via plugin.");
     } catch {
       /* swallow velocity renderer issues */
     }
 
-    // Bind scene builder context lazily here (ensures UI/world/graphics available)
+    // Bind scene builder context lazily here (ensures UI/world/renderingContext available)
     try {
       __setRigidBodySceneBuilderContext({
         ui: deps.ui,
         world: deps.world,
-        graphics: deps.graphics,
+        renderingContext: deps.renderingContext,
         physicsEngine: this.physicsEngine,
       });
     } catch {
@@ -323,5 +335,35 @@ export class RigidBodyPlugin implements ISimulationPlugin {
   getSceneBuilder(): RigidBodySceneBuilder | undefined {
     if (!this.sceneBuilder) this.sceneBuilder = new RigidBodySceneBuilder();
     return this.sceneBuilder;
+  }
+
+  /**
+   * Phase 5.6: Plugin lifecycle management
+   * Called when plugin is activated/deactivated during scene switching
+   */
+  public setActive(active: boolean): void {
+    this.logger.info?.(`RigidBodyPlugin: setActive(${active}) called`);
+
+    if (!active) {
+      // Clear renderers when deactivated
+      try {
+        this.rigidBodyRenderer?.clear();
+        this.velocityRenderer?.clear();
+        this.logger.info?.("RigidBodyPlugin: renderers cleared");
+      } catch (e) {
+        this.logger.warn?.("RigidBodyPlugin: error clearing renderers", e);
+      }
+
+      // Clear ECS world entities
+      try {
+        const entities = this.ecsWorld.getEntities();
+        for (const entity of entities) {
+          this.ecsWorld.removeEntity(entity.id);
+        }
+        this.logger.info?.("RigidBodyPlugin: ECS world cleared");
+      } catch (e) {
+        this.logger.warn?.("RigidBodyPlugin: error clearing ECS world", e);
+      }
+    }
   }
 }

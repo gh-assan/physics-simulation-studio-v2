@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { IHighlighting } from "./IHighlighting";
-import { AppearancePolicy, InfrastructureMode, LightConfig, MeshObserver } from "./LightConfig";
+import { InfrastructureMode, LightConfig, MeshObserver } from "./LightConfig";
 
 export interface IGraphicsManager extends IHighlighting {
   getScene(): THREE.Scene;
@@ -12,9 +12,6 @@ export interface IGraphicsManager extends IHighlighting {
   stop(): void;
   addRenderCallback(callback: (deltaTime: number) => void): void;
   removeRenderCallback(callback: (deltaTime: number) => void): void;
-  addMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }, geometryType: "cube" | "sphere"): void;
-  removeMesh(id: string): void;
-  updateMesh(id: string, position: { x: number; y: number; z: number }, rotation: { x: number; y: number; z: number; w: number }): void;
 
   // Physics object management methods
   removeTestObjects(): void;
@@ -40,10 +37,6 @@ export interface IGraphicsManager extends IHighlighting {
   removeLight(id: string): void;
 
   // Phase 31.A: Appearance and infrastructure policy APIs
-  /** Set the appearance policy for mesh creation. */
-  setAppearancePolicy(policy: AppearancePolicy): void;
-  /** Get the current appearance policy. */
-  getAppearancePolicy(): AppearancePolicy;
   /** Set the infrastructure mode for core lights and grid. */
   setInfrastructureMode(mode: InfrastructureMode): void;
   /** Get the current infrastructure mode. */

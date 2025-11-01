@@ -15,10 +15,23 @@ interface TestableRigidBodyRenderer extends RigidBodyRenderer {
   __test_getColor(id: string): string | undefined;
 }
 
-class MockGraphicsManager {
-  addMesh(): void {}
-  updateMesh(): void {}
-  removeMesh(): void {}
+function createMockRenderingContext() {
+  const mockHandles = new Map();
+  return {
+    registry: {
+      create: jest.fn((opts: any) => {
+        mockHandles.set(opts.id, opts.object);
+        return opts.object;
+      }),
+      get: jest.fn((id: string) => mockHandles.get(id)),
+    },
+    geometry: {
+      acquire: jest.fn(() => ({ _mock: true })),
+    },
+    materials: {
+      create: jest.fn(() => ({ _mock: true })),
+    },
+  };
 }
 
 function makeEntity(mass: number): Entity {
@@ -34,10 +47,11 @@ describe("Task17: Mass Color Gradient Flag", () => {
 
   it("produces uniform color set when flag disabled", () => {
     const world = new World();
-    const gm = new MockGraphicsManager();
-    const renderer = new RigidBodyRenderer(gm as any, world);
+    const renderingContext = createMockRenderingContext();
+    const renderer = new RigidBodyRenderer(renderingContext as any, world);
     masses.forEach((m) => world.addEntity(makeEntity(m)));
-    renderer.update({} as any, 16);
+    const mockScene = { add: jest.fn() };
+    renderer.update(mockScene as any, 16);
     const testRenderer = renderer as TestableRigidBodyRenderer;
     const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "");
     const unique = new Set(colors.filter(Boolean));
@@ -47,10 +61,11 @@ describe("Task17: Mass Color Gradient Flag", () => {
   it("produces varied colors when RB_MASS_COLORING=1", () => {
     (process as any).env.RB_MASS_COLORING = "1";
     const world = new World();
-    const gm = new MockGraphicsManager();
-    const renderer = new RigidBodyRenderer(gm as any, world);
+    const renderingContext = createMockRenderingContext();
+    const renderer = new RigidBodyRenderer(renderingContext as any, world);
     masses.forEach((m) => world.addEntity(makeEntity(m)));
-    renderer.update({} as any, 16);
+    const mockScene = { add: jest.fn() };
+    renderer.update(mockScene as any, 16);
     const testRenderer = renderer as TestableRigidBodyRenderer;
     const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "");
     const unique = new Set(colors.filter(Boolean));

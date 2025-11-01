@@ -34,10 +34,7 @@ describe("RenderOrchestrator", () => {
       stop: jest.fn(),
       addRenderCallback: jest.fn(),
       removeRenderCallback: jest.fn(),
-      addMesh: jest.fn(),
-      removeMesh: jest.fn(),
-      updateMesh: jest.fn(),
-      // New physics object methods
+      // Physics object methods
       removeTestObjects: jest.fn(),
       createPhysicsObject: jest.fn(),
       removePhysicsObject: jest.fn(),
@@ -53,8 +50,6 @@ describe("RenderOrchestrator", () => {
       addLight: jest.fn(),
       updateLight: jest.fn(),
       removeLight: jest.fn(),
-      setAppearancePolicy: jest.fn(),
-      getAppearancePolicy: jest.fn().mockReturnValue("core-default"),
       setInfrastructureMode: jest.fn(),
       getInfrastructureMode: jest.fn().mockReturnValue("studio-default"),
       registerMeshObserver: jest.fn().mockReturnValue(() => {}),

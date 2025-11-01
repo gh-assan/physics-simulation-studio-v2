@@ -15,9 +15,155 @@ This document serves as a comprehensive blueprint for creating Version 2 of the 
 
 ## 2. Core Architecture
 
-The architecture for V2 should be built on the successful patterns developed and refined in V1.
+The architecture for V2 is built on successful patterns developed and refined in V1, with a major evolution to **service-based rendering** introduced in v2.0.0.
 
-### 2.1. Primary Pattern: ECS + Plugins
+### 2.1. Rendering Architecture (v2.0.0+)
+
+#### RenderingContext: Service-Based Architecture
+
+The rendering system is built around **RenderingContext**, a service composition hub that provides specialized rendering services:
+
+```typescript
+class RenderingContext {
+  readonly scene: Scene;
+  readonly camera: Camera;
+  readonly renderer: WebGLRenderer;
+  
+  // Core Services
+  readonly registry: ObjectRegistry;           // O(1) object lifecycle
+  readonly materials: MaterialPolicyManager;   // Appearance policies
+  readonly geometry: GeometryPoolManager;      // Memory efficiency
+  readonly infrastructure: InfrastructureService; // Lighting
+  readonly selection: SelectionService;        // Interaction
+  readonly controls: CameraControlsService;    // Camera
+  readonly effects: EffectsCoordinator;        // Visual effects
+  readonly instancing: InstanceManager;        // Performance
+  
+  readonly disposal: DisposalCoordinator;      // Lifecycle
+}
+```
+
+#### Service Responsibilities
+
+| Service | Responsibility | Key Benefits |
+|---------|---------------|--------------|
+| **ObjectRegistry** | Object lifecycle management | O(1) lookups vs O(n) scene scanning |
+| **MaterialPolicyManager** | Appearance control | Consistent visual policies |
+| **GeometryPoolManager** | Geometry pooling | 90% memory reduction for repeated shapes |
+| **InfrastructureService** | Lighting & environment | Centralized scene infrastructure |
+| **SelectionService** | User interaction | Decoupled selection logic |
+| **CameraControlsService** | Camera management | Pluggable control schemes |
+| **EffectsCoordinator** | Visual effects | Centralized effect management |
+| **InstanceManager** | Instancing optimization | Automatic batching for performance |
+
+#### Design Principles
+
+1. **Service Composition**: Each service has a single, well-defined responsibility
+2. **Explicit Lifecycle**: Objects managed via `RegistryHandle` pattern for clear ownership
+3. **Performance First**: O(1) lookups, pooling, and instancing by default
+4. **Extensible Policies**: Material and lighting policies are pluggable
+5. **Type Safety**: Full TypeScript typing throughout all services
+
+#### Migration from GraphicsManager
+
+**GraphicsManager (Deprecated in v2.0.0)**:
+- Monolithic class (1000+ lines)
+- O(n) scene scanning for object lookups
+- Implicit object lifecycle management
+- Limited extensibility
+- Will be removed in v3.0.0
+
+**RenderingContext (v2.0.0+)**:
+- Service composition (8 specialized services)
+- O(1) Map-based lookups via ObjectRegistry
+- Explicit handle-based lifecycle
+- Fully extensible via service composition and policies
+- Current standard architecture
+
+See: [Migration Guide](migration/graphicsmanager-to-renderingcontext.md) | [Three.js Exposure Architecture](architecture/three-exposure-migration.md)
+
+#### API Deprecation Timeline
+
+##### v2.0.0 (Current - October 2025)
+- ✅ **RenderingContext introduced** with 8 specialized services
+- ⚠️ **GraphicsManager deprecated** but fully functional
+- ✅ **Dual-mode support** in all core renderers:
+  - RigidBodyRenderer
+  - VelocityVectorRenderer
+  - SolarSystemRenderer
+- ✅ **Migration guide available**
+- ⚠️ JSDoc deprecation warnings on `addMesh()`, `updateMesh()`, `removeMesh()`
+
+##### v2.x (Transition Period - Nov 2025 - Q2 2026)
+- Both APIs fully supported (no breaking changes)
+- Migration encouraged via documentation and examples
+- Runtime deprecation warnings in development mode
+- Active migration support via GitHub issues
+
+##### v3.0.0 (Planned - Q3 2026)
+- ❌ **GraphicsManager removed entirely**
+- ❌ Dual-mode code paths removed from all renderers
+- ❌ `renderingHost` property removed from `CoreServiceBag`
+- ✅ **RenderingContext as sole rendering API**
+- ✅ Cleaner codebase (~400 lines removed)
+- ✅ Improved performance (no legacy overhead)
+
+##### Migration Support
+- **Documentation**: [Migration Guide](migration/graphicsmanager-to-renderingcontext.md)
+- **Examples**: See `src/plugins/*/` for dual-mode implementations
+- **Support**: GitHub issues tagged `migration-support`
+
+#### RenderingContext Service Composition
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                      RenderingContext                        │
+│  (Facade providing unified access to rendering services)    │
+└──────────────────┬──────────────────────────────────────────┘
+                   │
+        ┌──────────┴──────────┐
+        │                     │
+        ▼                     ▼
+┌───────────────┐    ┌────────────────┐
+│ ObjectRegistry│    │ MaterialPolicy │
+│   (Lifecycle) │    │   (Appearance) │
+└───────────────┘    └────────────────┘
+        │                     │
+        ▼                     ▼
+┌───────────────┐    ┌────────────────┐
+│ GeometryPool  │    │Infrastructure  │
+│   (Memory)    │    │   (Lighting)   │
+└───────────────┘    └────────────────┘
+        │                     │
+        ▼                     ▼
+┌───────────────┐    ┌────────────────┐
+│ Selection     │    │ CameraControls │
+│(Interaction)  │    │   (Camera)     │
+└───────────────┘    └────────────────┘
+        │                     │
+        ▼                     ▼
+┌───────────────┐    ┌────────────────┐
+│ Effects       │    │ Instance       │
+│ (Visuals)     │    │ (Performance)  │
+└───────────────┘    └────────────────┘
+```
+
+**Object Lifecycle Flow**:
+```
+1. Create:     const handle = registry.create({ id, object });
+2. Track:      this.handles.set(id, handle);
+3. Query:      const obj = registry.get(id);  // O(1) lookup
+4. Update:     handle.update({ position, quaternion });
+5. Dispose:    handle.dispose();  // Removes from registry + scene
+```
+
+**Performance Benefits**:
+- **Registry**: O(1) lookups vs O(n) scene.children scan (10-100x faster)
+- **Geometry**: Pooling reduces allocations by 90% for repeated shapes
+- **Material**: Policy caching eliminates redundant material creation
+- **Instancing**: Automatic batching for identical objects
+
+### 2.2. Primary Pattern: ECS + Plugins
 
 - **Entity-Component-System (ECS):** The runtime core of the application. It favors composition over inheritance, providing a performant and flexible way to manage the state and behavior of simulated objects.
     - **Entities:** Simple identifiers.

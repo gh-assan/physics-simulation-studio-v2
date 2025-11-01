@@ -31,9 +31,9 @@ describe("Integration: Transform Sync (Rapier -> ECS)", () => {
     window.dispatchEvent(new Event("studio-start-simulation"));
     expect(studio.isPaused()).toBe(false);
 
-    const gm: any = (studio as any).graphics;
-    const cbs = Array.isArray(gm.renderCallbacks) ? gm.renderCallbacks.slice() : [];
-    for (let i = 0; i < 180; i++) cbs.forEach((cb: any) => cb(1 / 60));
+    const fl: any = (studio as any).frameLoop;
+    const cbs = typeof fl.__testGetCallbacks === "function" ? fl.__testGetCallbacks() : [];
+    for (let i = 0; i < 180; i++) cbs.forEach((cb: any) => cb(1000 / 60, i * (1000 / 60)));
 
     const endY = pos.y;
     expect(endY).toBeLessThan(startY);

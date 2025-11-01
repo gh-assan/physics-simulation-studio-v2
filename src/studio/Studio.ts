@@ -3,7 +3,6 @@ import { CompositeEntityCreationService } from "@core/CompositeEntityCreationSer
 import { createGraphicsManagerWithServices } from "@core/createGraphicsManager";
 import { createDefaultSceneResetService } from "@core/createSceneResetService";
 import { InteractionSystem } from "@core/InteractionSystem";
-
 import { PluginRegistry } from "@core/PluginRegistry";
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
 import { RuntimeScheduler } from "@core/RuntimeScheduler"; // Task25 runtime abstraction
@@ -19,6 +18,8 @@ import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { SceneBuildParams, SceneBuildResult, SceneType } from "@interfaces/ISceneBuilder";
 import { ISceneResetService } from "@interfaces/ISceneResetService";
 import { IStudio } from "@interfaces/IStudio"; // Import IStudio
+import { FrameLoopManager } from "@rendering/FrameLoopManager";
+import type { FrameLoop } from "@rendering/FrameLoopTypes";
 import { bootstrapCore } from "./bootstrap";
 import { setupStudioEventBridges } from "./eventWiring";
 import { attachFrameLoop } from "./frameLoop";
@@ -36,6 +37,9 @@ export class Studio implements IStudio {
   public readonly ui: UIManager;
   public readonly world: World;
   public readonly renderOrchestrator: RenderOrchestrator;
+  // Phase 6A: Animation loop management (replaces graphics.start/stop/addRenderCallback)
+  // The default render loop created for Studio (60 FPS adaptive)
+  public readonly frameLoop: FrameLoop;
   // Runtime scheduler replaces direct physics stepping (Task25)
   private readonly runtimeScheduler: RuntimeScheduler = new RuntimeScheduler();
   public readonly visibilityOrchestrator: VisibilityOrchestrator;
@@ -78,6 +82,9 @@ export class Studio implements IStudio {
       /* ignore group inspection */
     }
     this.renderOrchestrator = new RenderOrchestrator(this.graphics);
+    // Phase 6A: Initialize FrameLoopManager and create default 60 FPS render loop
+    const frameLoopManager = new FrameLoopManager();
+    this.frameLoop = frameLoopManager.createLoop({ fpsHint: 60 });
     this.visibilityOrchestrator = new VisibilityOrchestrator(this.graphics, this.ui);
     // PluginRegistry will be initialized in start() after physics is ready
 

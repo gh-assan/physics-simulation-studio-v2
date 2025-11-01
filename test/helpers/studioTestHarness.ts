@@ -148,5 +148,6 @@ export async function createTestStudio(): Promise<TestStudioResult> {
   const studio = new Studio(physics as any, undefined, graphics as any, { performanceStatsIntervalMs: 200 });
   await studio.start();
   const renderOrchestrator: any = studio.renderOrchestrator;
+
   return { studio, graphics, renderOrchestrator };
 }

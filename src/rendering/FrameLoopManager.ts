@@ -121,6 +121,14 @@ class FrameLoopImpl implements FrameLoop {
   }
 
   /**
+   * TEST ONLY: Get registered callbacks for manual testing
+   * @internal
+   */
+  __testGetCallbacks?(): FrameCallback[] {
+    return Array.from(this._callbacks);
+  }
+
+  /**
    * Schedule next frame
    */
   private _scheduleFrame(): void {

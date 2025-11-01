@@ -17,15 +17,16 @@ interface Sample {
   vy: number | null;
 }
 
-function getRenderCallbacks(studio: Studio): Array<(dt: number) => void> {
-  const gm: any = (studio as any).graphics;
-  if (!gm || !Array.isArray(gm.renderCallbacks)) throw new Error("renderCallbacks missing");
-  return gm.renderCallbacks.slice();
+// Updated for Phase 6A: Use FrameLoop test hook
+function getFrameLoopCallbacks(studio: Studio): Array<(dtMs: number, elapsedMs: number) => void> {
+  const fl: any = (studio as any).frameLoop;
+  if (!fl || typeof fl.__testGetCallbacks !== "function") throw new Error("frameLoop callbacks missing");
+  return fl.__testGetCallbacks() || [];
 }
 
 function advance(studio: Studio, frames: number) {
-  const cbs = getRenderCallbacks(studio);
-  for (let i = 0; i < frames; i++) cbs.forEach((cb) => cb(1 / 60));
+  const cbs = getFrameLoopCallbacks(studio);
+  for (let i = 0; i < frames; i++) cbs.forEach((cb) => cb(1000 / 60, i * (1000 / 60)));
 }
 
 const TOTAL_FRAMES = 240; // ~4s

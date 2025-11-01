@@ -1,3 +1,33 @@
+// Mock FrameLoopManager for this test to capture callbacks
+jest.mock("@rendering/FrameLoopManager", () => ({
+  FrameLoopManager: jest.fn().mockImplementation(() => {
+    let callbacks: Array<(dt: number) => void> = [];
+    let isRunning = false;
+
+    const frameLoop: any = {
+      onFrame: jest.fn((cb: (dt: number) => void) => {
+        callbacks.push(cb);
+        frameLoop.__callbacks = callbacks;
+      }),
+      start: jest.fn(() => {
+        isRunning = true;
+      }),
+      stop: jest.fn(() => {
+        isRunning = false;
+      }),
+      pause: jest.fn(),
+      resume: jest.fn(),
+      isRunning: jest.fn(() => isRunning),
+      setTimeScale: jest.fn(),
+      __callbacks: callbacks,
+    };
+
+    return {
+      createLoop: jest.fn((_opts: any) => frameLoop),
+    };
+  }),
+}));
+
 import { Studio } from "@studio/Studio";
 import { createTestStudio } from "../helpers/studioTestHarness";
 
@@ -19,10 +49,9 @@ describe("Simulation Controls", () => {
     studio = harness.studio;
     orchestratorMock = harness.renderOrchestrator;
 
-    // Intercept addRenderCallback from graphics mock
-    const graphics: any = harness.graphics;
-    const addCb = graphics.addRenderCallback.mock.calls[0]?.[0];
-    renderCb = addCb;
+    // Get renderCb from mocked frameLoop's callbacks
+    const frameLoop: any = (studio as any).frameLoop;
+    renderCb = frameLoop?.__callbacks?.[0];
   });
 
   it("applies time scale to delta", () => {

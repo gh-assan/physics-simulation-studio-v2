@@ -40,13 +40,11 @@ describe("Integration: Simulation start triggers falling motion (Task 16)", () =
     window.dispatchEvent(new Event("studio-start-simulation"));
     expect(studio.isPaused()).toBe(false);
 
-    // Manually invoke frames; rely on existing render callback list
-    const gm: any = (studio as any).graphics;
-    const renderers = Array.isArray(gm.renderCallbacks) ? gm.renderCallbacks.slice() : [];
-
+    // Manually invoke frames via FrameLoop test hook (Phase 6A migration)
+    const fl: any = (studio as any).frameLoop;
+    const callbacks = typeof fl.__testGetCallbacks === "function" ? fl.__testGetCallbacks() : [];
     for (let i = 0; i < 180; i++) {
-      // simulate ~3 seconds at 60 FPS
-      renderers.forEach((cb: any) => cb(1 / 60));
+      callbacks.forEach((cb: any) => cb(1000 / 60, i * (1000 / 60)));
     }
 
     const finalY = pos.y;

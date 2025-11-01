@@ -270,6 +270,12 @@ export class GraphicsManager implements IGraphicsManager {
   private animationFrameId: number | null = null;
   private renderCallbacks: ((deltaTime: number) => void)[] = [];
 
+  /**
+   * @deprecated Phase 6A: Use Studio.frameLoop.start() instead.
+   * This method is deprecated and will be removed in Phase 6G.
+   * Animation loop management has been extracted to FrameLoopManager.
+   * @since Phase 6A
+   */
   public start(): void {
     if (this.animationFrameId !== null) {
       return; // Already running
@@ -292,6 +298,11 @@ export class GraphicsManager implements IGraphicsManager {
     animate();
   }
 
+  /**
+   * @deprecated Phase 6A: Use Studio.frameLoop.stop() instead.
+   * This method is deprecated and will be removed in Phase 6G.
+   * @since Phase 6A
+   */
   public stop(): void {
     if (this.animationFrameId !== null) {
       cancelAnimationFrame(this.animationFrameId);
@@ -300,10 +311,20 @@ export class GraphicsManager implements IGraphicsManager {
     this.cameraControls?.dispose();
   }
 
+  /**
+   * @deprecated Phase 6A: Use Studio.frameLoop.onFrame() instead.
+   * This method is deprecated and will be removed in Phase 6G.
+   * @since Phase 6A
+   */
   public addRenderCallback(callback: (deltaTime: number) => void): void {
     this.renderCallbacks.push(callback);
   }
 
+  /**
+   * @deprecated Phase 6A: Use the unsubscribe function returned by Studio.frameLoop.onFrame() instead.
+   * This method is deprecated and will be removed in Phase 6G.
+   * @since Phase 6A
+   */
   public removeRenderCallback(callback: (deltaTime: number) => void): void {
     this.renderCallbacks = this.renderCallbacks.filter((cb) => cb !== callback);
   }

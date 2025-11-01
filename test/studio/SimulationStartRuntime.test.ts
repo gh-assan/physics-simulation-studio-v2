@@ -43,26 +43,24 @@ describe("SimulationStartRuntime (Task 16 pre-fix failing test)", () => {
 
     window.dispatchEvent(new Event("studio-start-simulation"));
 
-    // Allow a short rAF cycle flush (simulated)
-    // We cannot await real rAF in jsdom; instead manually invoke stored callbacks if accessible
-    const gm: any = (studio as any).graphics;
-    if (Array.isArray(gm.renderCallbacks) && gm.renderCallbacks.length > 0) {
-      // Manually invoke one frame
-      gm.renderCallbacks.forEach((cb: any) => cb(1 / 60));
+    // Manually invoke one frame via FrameLoop test hook
+    const fl: any = (studio as any).frameLoop;
+    if (typeof fl.__testGetCallbacks === "function") {
+      fl.__testGetCallbacks()?.forEach((cb: any) => cb(1000 / 60, 1000 / 60));
     }
 
     expect(spy).toHaveBeenCalled(); // Should have stepped at least once
   });
 
   it("should not duplicate render callbacks when start event fired multiple times", () => {
-    const gm: any = (studio as any).graphics;
-    const initialCount = gm.renderCallbacks.length;
+    const fl: any = (studio as any).frameLoop;
+    const initialCount = typeof fl.__testGetCallbacks === "function" ? fl.__testGetCallbacks()?.length || 0 : 0;
 
     window.dispatchEvent(new Event("studio-start-simulation"));
     window.dispatchEvent(new Event("studio-start-simulation"));
     window.dispatchEvent(new Event("studio-start-simulation"));
 
-    // Render callback list should remain the same length (no duplication)
-    expect(gm.renderCallbacks.length).toBe(initialCount);
+    const after = typeof fl.__testGetCallbacks === "function" ? fl.__testGetCallbacks()?.length || 0 : 0;
+    expect(after).toBe(initialCount);
   });
 });

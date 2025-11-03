@@ -89,6 +89,53 @@ export function advanceFrames(tick: (dtMs: number, elapsedMs?: number) => void, 
 }
 
 /**
+ * advanceStudioFrames
+ * Convenience wrapper that extracts tick callback from Studio and advances frames.
+ * Prefer this over manually accessing __testGetCallbacks.
+ */
+export function advanceStudioFrames(studio: Studio, frames: number, dtMs: number = 1000 / 60): void {
+  const fl: any = (studio as any).frameLoop;
+  const callbacks = fl?.__testGetCallbacks?.() || [];
+  const tick = callbacks[0];
+
+  if (!tick) {
+    throw new Error("No frame loop callback found in Studio");
+  }
+
+  advanceFrames(tick, frames, dtMs);
+}
+
+/**
+ * getStudioTickCallback
+ * Extracts the tick callback from Studio's frame loop.
+ * Use this when you need to manually control individual frame advancement.
+ */
+export function getStudioTickCallback(studio: Studio): (dtMs: number, elapsedMs?: number) => void {
+  const fl: any = (studio as any).frameLoop;
+  const callbacks = fl?.__testGetCallbacks?.() || [];
+  const tick = callbacks[0];
+
+  if (!tick) {
+    throw new Error("No frame loop callback found in Studio");
+  }
+
+  return tick;
+}
+
+/**
+ * getFrameLoopCallbackCount
+ * Returns the number of registered frame loop callbacks.
+ * Useful for testing that callbacks aren't duplicated.
+ */
+export function getFrameLoopCallbackCount(studio: Studio): number {
+  const fl: any = (studio as any).frameLoop;
+  if (!fl || typeof fl.__testGetCallbacks !== "function") {
+    return 0;
+  }
+  return fl.__testGetCallbacks()?.length || 0;
+}
+
+/**
  * createTowerTestScene
  * Creates a tower scene for integration testing and returns the first dynamic entity
  */

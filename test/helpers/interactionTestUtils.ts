@@ -13,10 +13,17 @@ export interface InteractionEnv {
   simulatePointerDown: (x: number, y: number) => void;
   simulatePointerMove: (x: number, y: number) => void;
   simulatePointerUp: (x: number, y: number) => void;
+  /**
+   * Control what the raycast returns for the next pointer interaction.
+   * Set to meshes that should be hit, or empty array for no hits.
+   */
+  setRaycastResult: (meshes: any[]) => void;
 }
 
 export async function setupInteractionStudio(): Promise<InteractionEnv> {
   const sceneChildren: any[] = [];
+  let raycastResults: any[] = [];
+
   const findMesh = (id: string) => sceneChildren.find((c) => c.userData?.entityId === id);
   const renderingFactory = () => {
     const r: any = {
@@ -58,6 +65,16 @@ export async function setupInteractionStudio(): Promise<InteractionEnv> {
   const studio = new Fresh();
   await studio.start();
 
+  // Inject mock raycaster that returns our controlled results
+  const interactionSystem = (studio as any).interactionSystem;
+  if (interactionSystem) {
+    const mockRaycaster = {
+      setFromCamera: jest.fn(),
+      intersectObjects: jest.fn(() => raycastResults.map((mesh) => ({ object: mesh }))),
+    };
+    (interactionSystem as any).raycaster = mockRaycaster;
+  }
+
   function addTestMesh(id: string, opts: { selectable?: boolean } = {}) {
     const mesh = {
       type: "Mesh",
@@ -68,13 +85,30 @@ export async function setupInteractionStudio(): Promise<InteractionEnv> {
   }
 
   function simulatePointerDown(x: number, y: number) {
-    input.emit("pointerdown", { x, y });
+    studio.handlePointerDown({
+      clientX: x,
+      clientY: y,
+      target: {
+        getBoundingClientRect: () => ({
+          left: 0,
+          top: 0,
+          width: 800,
+          height: 600,
+        }),
+      },
+    });
   }
+
   function simulatePointerMove(x: number, y: number) {
     input.emit("pointermove", { x, y });
   }
+
   function simulatePointerUp(x: number, y: number) {
     input.emit("pointerup", { x, y });
+  }
+
+  function setRaycastResult(meshes: any[]) {
+    raycastResults = meshes;
   }
 
   // Retrieve the rendering instance from studio
@@ -88,5 +122,6 @@ export async function setupInteractionStudio(): Promise<InteractionEnv> {
     simulatePointerDown,
     simulatePointerMove,
     simulatePointerUp,
+    setRaycastResult,
   };
 }

@@ -1,8 +1,15 @@
 import { Position } from "@plugins/rigid-body/components/Position";
 import { Studio } from "@studio/Studio";
+import { advanceStudioFrames } from "../helpers/integrationHelpers";
 
-// TEMPORARILY SKIPPED (Task 15 incremental): Will be re-enabled once physics loop & body instantiation are wired.
-describe.skip("Rigid Body Runtime Integration Test (temporarily skipped during incremental system migration)", () => {
+/**
+ * Rigid Body Runtime Integration Test
+ * Validates that rigid bodies fall under gravity during simulation.
+ *
+ * PHASE 3 RE-ENABLEMENT (Task 37): Originally skipped due to assumed missing gravity implementation.
+ * Investigation revealed SimulationStart.e2e.test.ts passes with gravity, so re-enabling to verify.
+ */
+describe("Rigid Body Runtime Integration Test", () => {
   let studio: Studio;
 
   beforeEach(async () => {
@@ -28,15 +35,8 @@ describe.skip("Rigid Body Runtime Integration Test (temporarily skipped during i
 
     const initialPosition = cubeEntity!.getComponent(Position)!.y;
 
-    // 2. Advance the simulation by a number of frames
-    // Updated Phase 6A: Use FrameLoop test hook instead of deprecated GraphicsManager callbacks
-    const fl: any = (studio as any).frameLoop;
-    const tick = typeof fl.__testGetCallbacks === "function" ? fl.__testGetCallbacks()?.[0] : () => {};
-    const frames = 120;
-    for (let i = 0; i < frames; i++) {
-      // deltaTime of 1/60th of a second
-      tick(1000 / 60, i * (1000 / 60));
-    }
+    // 2. Advance the simulation by 120 frames (~2 seconds at 60 FPS)
+    advanceStudioFrames(studio, 120);
 
     // 3. Assert that the cube's y position has decreased
     const finalPosition = cubeEntity!.getComponent(Position)!.y;

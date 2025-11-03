@@ -63,6 +63,7 @@
    - ❌ Changing multiple components simultaneously
    - ❌ Assuming code is "old" or "legacy" without analysis
    - ❌ Skipping the pre-change safety check
+   - ❌ Duplicating test setup code - use `test/helpers/` instead
 
 4. **REQUIRED Actions:**
    - ✅ Read and understand existing code before changing it
@@ -70,10 +71,11 @@
    - ✅ Make one small change at a time
    - ✅ Validate each change immediately
    - ✅ Use rollback strategy if anything fails
-   - ✅ **Design Review**: Ensure changes follow good system design principles
-   - ✅ **Simplicity Check**: Verify solution is the simplest that meets requirements
-   - ✅ **Clean Code Review**: Confirm code meets clean code standards
-   - ✅ **Architecture Alignment**: Ensure changes align with existing architecture patterns
+   - ✅ Design Review: Ensure changes follow good system design principles
+   - ✅ Simplicity Check: Verify solution is the simplest that meets requirements
+   - ✅ Clean Code Review: Confirm code meets clean code standards
+   - ✅ Architecture Alignment: Ensure changes align with existing architecture patterns
+   - ✅ Test DRY: Extract repeated test patterns to helpers in `test/helpers/`
 
 ### **Emergency Protocols:**
 
@@ -156,3 +158,4 @@ Before any code submission, verify:
 3. **Cleanliness**: Code is readable and maintainable
 4. **Test Coverage**: All new code has comprehensive tests
 5. **Integration**: Changes integrate smoothly with existing system
+6. **Test Quality**: No duplication - use helpers from `test/helpers/integrationHelpers.ts`, `interactionTestUtils.ts`, or `studioTestHarness.ts`

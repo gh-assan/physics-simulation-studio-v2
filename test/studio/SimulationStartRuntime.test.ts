@@ -1,4 +1,5 @@
 import { Studio } from "@studio/Studio";
+import { advanceStudioFrames, getFrameLoopCallbackCount } from "../helpers/integrationHelpers";
 
 // This test targets Task 16: ensuring that dispatching the DOM event 'studio-start-simulation'
 // resumes the simulation (publishes runtime-resumed) and advances physics frames.
@@ -43,24 +44,20 @@ describe("SimulationStartRuntime (Task 16 pre-fix failing test)", () => {
 
     window.dispatchEvent(new Event("studio-start-simulation"));
 
-    // Manually invoke one frame via FrameLoop test hook
-    const fl: any = (studio as any).frameLoop;
-    if (typeof fl.__testGetCallbacks === "function") {
-      fl.__testGetCallbacks()?.forEach((cb: any) => cb(1000 / 60, 1000 / 60));
-    }
+    // Manually invoke one frame
+    advanceStudioFrames(studio, 1);
 
     expect(spy).toHaveBeenCalled(); // Should have stepped at least once
   });
 
   it("should not duplicate render callbacks when start event fired multiple times", () => {
-    const fl: any = (studio as any).frameLoop;
-    const initialCount = typeof fl.__testGetCallbacks === "function" ? fl.__testGetCallbacks()?.length || 0 : 0;
+    const initialCount = getFrameLoopCallbackCount(studio);
 
     window.dispatchEvent(new Event("studio-start-simulation"));
     window.dispatchEvent(new Event("studio-start-simulation"));
     window.dispatchEvent(new Event("studio-start-simulation"));
 
-    const after = typeof fl.__testGetCallbacks === "function" ? fl.__testGetCallbacks()?.length || 0 : 0;
+    const after = getFrameLoopCallbackCount(studio);
     expect(after).toBe(initialCount);
   });
 });

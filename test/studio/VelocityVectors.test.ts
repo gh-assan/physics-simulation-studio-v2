@@ -53,14 +53,14 @@ describe("Velocity Vector Visualization", () => {
       }
 
       // Inject ECS world reference into scene for mini velocity renderer (decoupled interface)
-      const sceneRef: any = (studio as any).graphics.getScene();
+      const sceneRef: any = studio.rendering.scene;
       sceneRef.__ecsWorldRef = studio.world;
 
       // Trigger renderer update to create line (two frames to allow creation + update)
       advancePhysicsFrames(studio, 1);
       advancePhysicsFrames(studio, 1);
 
-      const scene: any = (studio as any).graphics.getScene();
+      const scene: any = studio.rendering.scene;
       const vectorObj = scene.children.find((c: any) => c.userData && c.userData.__velocityVector === entity.id);
       expect(vectorObj).toBeDefined();
 

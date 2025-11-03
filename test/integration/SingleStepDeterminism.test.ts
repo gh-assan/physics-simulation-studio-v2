@@ -10,9 +10,12 @@ describe("Runtime Single-Step Determinism (Task 15)", () => {
     // Deterministic frame timing: stub performance.now sequence like SimulationControls test
     const nowSpy = jest.spyOn(performance, "now");
     nowSpy.mockReset();
+    // Provide many sequential values to cover studio.start() and subsequent tick calls
     nowSpy
-      .mockReturnValueOnce(1000) // start
-      .mockReturnValueOnce(1016) // first frame 16ms
+      .mockReturnValueOnce(1000) // studio initialization
+      .mockReturnValueOnce(1000) // frameLoop init lastFrameTime
+      .mockReturnValueOnce(1016) // first tick: currentTime
+      .mockReturnValueOnce(1016) // stepOnce
       .mockReturnValue(1032); // subsequent calls
 
     await withIntegrationStudio(async ({ studio, tick }) => {
@@ -26,10 +29,10 @@ describe("Runtime Single-Step Determinism (Task 15)", () => {
 
       studio.pause(); // ensure paused
       studio.stepOnce();
-      tick(1000 / 60); // simulate single frame
+      tick(0); // frameLoop ignores dt param, uses performance.now()
 
       // Expected displacement under constant acceleration after one fixed step: ~0.5*g*dt^2
-      const dt = 1 / 60; // default timestep
+      const dt = 1 / 60; // default timestep (16ms / 1000)
       const expectedDisplacement = 0.5 * -9.81 * dt * dt; // negative value
       const actualDisp = pos.y - startY;
 
@@ -37,7 +40,7 @@ describe("Runtime Single-Step Determinism (Task 15)", () => {
       expect(actualDisp).toBeCloseTo(expectedDisplacement, 2); // current code => 0 displacement -> RED
 
       // Additional ticks without another stepOnce (still paused) must not move further
-      tick(1000 / 60);
+      tick(0);
       expect(pos.y).toBeCloseTo(startY + actualDisp, 6);
     });
   });

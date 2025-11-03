@@ -13,8 +13,9 @@ describe.skip("Runtime Pause/Resume Behavior (Task 15 - temporarily skipped)", (
   beforeEach(async () => {
     studio = new Studio();
     await studio.start();
-    // Grab first registered render callback (Studio pushes one during start)
-    tick = (studio as any).graphics.renderCallbacks[0];
+    // Grab first registered frame loop callback via test hook (Phase 6A migration)
+    const fl: any = (studio as any).frameLoop;
+    tick = typeof fl.__testGetCallbacks === "function" ? fl.__testGetCallbacks()?.[0] : () => {};
   });
 
   afterEach(() => studio.pause());

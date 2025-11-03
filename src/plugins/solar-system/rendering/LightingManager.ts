@@ -54,8 +54,10 @@ export class LightingManager {
   /**
    * Enhance scene lighting by adding/updating lights based on celestial body positions
    * This works by providing light configurations to the graphics manager
+   *
+   * NOTE: This method signature is deprecated - needs refactoring to use RenderingContext
    */
-  enhanceSceneLighting(entityId: string, celestialBody: CelestialBody, position: { x: number; y: number; z: number }, graphicsManager: import("@interfaces/IGraphicsManager").IGraphicsManager): void {
+  enhanceSceneLighting(entityId: string, celestialBody: CelestialBody, position: { x: number; y: number; z: number }, graphicsManager: any): void {
     if (this.disposed) return;
 
     const config = this.getLightConfigFor(celestialBody.name, celestialBody);
@@ -123,8 +125,10 @@ export class LightingManager {
 
   /**
    * Dispose of all cached configurations and cleanup resources
+   *
+   * NOTE: Parameter type is deprecated - needs refactoring to use RenderingContext
    */
-  dispose(graphicsManager?: import("@interfaces/IGraphicsManager").IGraphicsManager): void {
+  dispose(graphicsManager?: any): void {
     if (this.disposed) return;
 
     // Phase 31.D: Clean up lights from graphics manager

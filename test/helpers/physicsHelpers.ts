@@ -28,7 +28,7 @@ export function runRenderCycle(studio: Studio, dt = 1 / 60): void {
   const ro: any = studio.renderOrchestrator as any;
   const renderers: any[] | undefined = ro.__renderers;
   if (!Array.isArray(renderers) || renderers.length === 0) return;
-  const scene = (studio.graphics as any).getScene?.();
+  const scene = studio.rendering.scene;
   for (const r of renderers) {
     try {
       r.update(scene, dt);

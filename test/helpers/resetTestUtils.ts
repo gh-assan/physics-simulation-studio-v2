@@ -4,7 +4,7 @@ import { createBaseTestEnvironment } from "./baseTestEnv";
 
 export interface InfrastructureTrackingMocks {
   studio: Studio;
-  graphics: any;
+  rendering: any; // RenderingContext mock
   sceneChildren: any[];
   ensureInfrastructure?: () => { added: number; total: number };
 }
@@ -57,41 +57,37 @@ export async function setupResetTestEnvironment(mode: "idempotency" | "safe"): P
     return mesh;
   };
 
-  const graphicsFactory = () => {
+  const renderingFactory = () => {
     if (mode === "safe") seedInfrastructureIfNeeded();
-    const base = {
-      addRenderCallback: jest.fn(),
-      start: jest.fn(),
-      stop: jest.fn(),
-      getScene: jest.fn(() => scene),
-      getCamera: jest.fn(() => ({})),
-      highlightSelection: jest.fn(),
-      flashCollision: jest.fn(),
-      attachVisualEffects: jest.fn(),
-    } as any;
-    if (mode === "idempotency") {
-      base.ensureInfrastructure = jest.fn(ensureInfra);
-      base.createPhysicsObject = jest.fn(createPhysicsObject);
-    }
-    return base;
+    return {
+      scene,
+      camera: {},
+      renderer: { render: jest.fn() },
+      selection: { select: jest.fn(), deselect: jest.fn() },
+      effects: { flashCollision: jest.fn(), update: jest.fn() },
+      registry: {
+        get: jest.fn(),
+        create: jest.fn((entry: any) => {
+          const mesh = createPhysicsObject(entry.id);
+          return { object: mesh, update: jest.fn(), setVisibility: jest.fn(), dispose: jest.fn() };
+        }),
+      },
+      infrastructure: mode === "idempotency" ? { ensureInfrastructure: jest.fn(ensureInfra) } : {},
+    };
   };
 
-  createBaseTestEnvironment({ graphicsFactory });
-
-  const _graphics = (await import("@core/GraphicsManager")).GraphicsManager as any; // not directly used outside return (underscore to satisfy linter)
+  createBaseTestEnvironment({ renderingFactory });
 
   const { Studio: Fresh } = await import("@studio/Studio");
   const studio = new Fresh();
   await studio.start();
 
-  const graphicsInstance: any = (studio as any).graphics ?? {
-    ensureInfrastructure: undefined,
-  };
+  const rendering: any = (studio as any).rendering;
   return {
     studio,
-    graphics: graphicsInstance,
+    rendering,
     sceneChildren,
-    ensureInfrastructure: graphicsInstance.ensureInfrastructure,
+    ensureInfrastructure: rendering.infrastructure.ensureInfrastructure,
   };
 }
 

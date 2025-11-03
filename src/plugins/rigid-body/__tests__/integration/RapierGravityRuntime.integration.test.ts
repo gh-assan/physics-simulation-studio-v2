@@ -13,10 +13,10 @@ import { Studio } from "@studio/Studio";
 describe("Rapier Gravity Runtime (Task16)", () => {
   let studio: Studio;
   function runFrames(frameCount: number) {
-    const gm: any = (studio as any).graphics;
-    const renderers = Array.isArray(gm.renderCallbacks) ? gm.renderCallbacks.slice() : [];
+    const fl: any = (studio as any).frameLoop;
+    const callbacks = typeof fl.__testGetCallbacks === "function" ? fl.__testGetCallbacks() : [];
     for (let i = 0; i < frameCount; i++) {
-      renderers.forEach((cb: any) => cb(1 / 60));
+      callbacks.forEach((cb: any) => cb(1000 / 60, i * (1000 / 60)));
     }
   }
 

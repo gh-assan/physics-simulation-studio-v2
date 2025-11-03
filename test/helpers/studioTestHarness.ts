@@ -5,7 +5,6 @@ import { createMockPhysicsEngine } from "./createMockPhysicsEngine";
  * Shared Studio test harness to reduce duplication across UI & simulation tests.
  * Provides:
  *  - createTestStudio(): creates & starts a Studio instance with common mocks
- *  - mockGraphics(): returns a standardized graphics mock shape
  *  - mockBasicEnvironment(): injects DOM scaffolding required by various tests
  *
  * Intent: Replace per-file copy/paste of jest.mock blocks and DOM setup.
@@ -14,16 +13,23 @@ import { createMockPhysicsEngine } from "./createMockPhysicsEngine";
  */
 
 // Centralized jest mocks (executed once when this module loads)
-jest.mock("@core/GraphicsManager", () => ({
-  GraphicsManager: jest.fn().mockImplementation(() => ({
-    addRenderCallback: jest.fn(),
-    start: jest.fn(),
-    stop: jest.fn(),
-    getCamera: jest.fn(() => ({})),
-    getScene: jest.fn(() => ({ children: [] })),
-    highlightSelection: jest.fn(),
-    flashCollision: jest.fn(),
-    attachVisualEffects: jest.fn(),
+jest.mock("@rendering/createRenderingContext", () => ({
+  createRenderingContext: jest.fn().mockImplementation(() => ({
+    scene: { children: [], add: jest.fn(), remove: jest.fn() },
+    camera: {},
+    renderer: { render: jest.fn() },
+    selection: { select: jest.fn(), deselect: jest.fn() },
+    effects: { flashCollision: jest.fn(), update: jest.fn() },
+    registry: {
+      get: jest.fn(),
+      create: jest.fn((entry: any) => ({
+        object: { userData: {}, type: "Mesh" },
+        update: jest.fn(),
+        setVisibility: jest.fn(),
+        dispose: jest.fn(),
+      })),
+    },
+    infrastructure: {},
   })),
 }));
 
@@ -100,11 +106,11 @@ jest.mock("@core/PluginRegistry", () => ({
 
 export interface TestStudioResult {
   studio: Studio;
-  graphics: any;
+  rendering: any; // RenderingContext mock
   renderOrchestrator: any;
 }
 
-export function mockGraphics(overrides: Partial<any> = {}) {
+export function mockRenderingContext(overrides: Partial<any> = {}) {
   const scene = {
     children: [] as any[],
     add(obj: any) {
@@ -120,17 +126,28 @@ export function mockGraphics(overrides: Partial<any> = {}) {
     },
   };
   return {
-    addRenderCallback: jest.fn(),
-    start: jest.fn(),
-    stop: jest.fn(),
-    getCamera: jest.fn(() => ({ position: { set: jest.fn() } })),
-    getScene: jest.fn(() => scene),
-    highlightSelection: jest.fn(),
-    flashCollision: jest.fn(),
-    attachVisualEffects: jest.fn(),
-    getMesh: jest.fn(() => ({ position: { set: jest.fn() } })),
+    scene,
+    camera: { position: { set: jest.fn() } },
+    renderer: { render: jest.fn() },
+    selection: { select: jest.fn(), deselect: jest.fn() },
+    effects: { flashCollision: jest.fn(), update: jest.fn() },
+    registry: {
+      get: jest.fn((id: string) => ({ position: { set: jest.fn() }, userData: {}, id })),
+      create: jest.fn((entry: any) => ({
+        object: { userData: {}, type: "Mesh", position: { set: jest.fn() } },
+        update: jest.fn(),
+        setVisibility: jest.fn(),
+        dispose: jest.fn(),
+      })),
+    },
+    infrastructure: {},
     ...overrides,
   };
+}
+
+// Deprecated - use mockRenderingContext
+export function mockGraphics(overrides: Partial<any> = {}) {
+  return mockRenderingContext(overrides);
 }
 
 export function mockBasicEnvironment() {
@@ -142,11 +159,12 @@ export function mockBasicEnvironment() {
 }
 
 export async function createTestStudio(): Promise<TestStudioResult> {
-  const graphics = mockGraphics();
+  const rendering = mockRenderingContext();
   const physics = createMockPhysicsEngine();
-  // Inject graphics & physics. Rely on Studio's default scene reset + graphics manager fallback patterns if needed.
-  const studio = new Studio(physics as any, undefined, graphics as any, { performanceStatsIntervalMs: 200 });
+  // Inject rendering context & physics
+  const studio = new Studio(physics as any, undefined, rendering as any, { performanceStatsIntervalMs: 200 });
   await studio.start();
   const renderOrchestrator: any = studio.renderOrchestrator;
-  return { studio, graphics, renderOrchestrator };
+
+  return { studio, rendering, renderOrchestrator };
 }

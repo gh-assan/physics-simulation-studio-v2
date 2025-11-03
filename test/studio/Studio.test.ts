@@ -1,8 +1,7 @@
 import { Studio } from "@studio/Studio";
 import { createMockPhysicsEngine } from "@test/helpers/createMockPhysicsEngine";
 
-// Mock the core modules to avoid initialization issues in tests (graphics only now)
-jest.mock("@core/GraphicsManager");
+// Phase 6: GraphicsManager removed, Studio now uses RenderingContext directly
 
 describe("Studio Basic", () => {
   it("starts without throwing and initializes physics", async () => {

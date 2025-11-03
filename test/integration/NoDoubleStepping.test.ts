@@ -6,6 +6,12 @@ import { advanceFrames, withIntegrationStudio } from "../helpers/integrationHelp
  */
 describe("No Double Physics Stepping (Task 15)", () => {
   it("invokes physics.step exactly once per frame including single-step mode", async () => {
+    // Mock performance.now for deterministic timing
+    const nowSpy = jest.spyOn(performance, "now");
+    nowSpy.mockReset();
+    let nowValue = 1000;
+    nowSpy.mockImplementation(() => (nowValue += 16.67)); // Increment by 16.67ms each call
+
     await withIntegrationStudio(async ({ studio, tick }) => {
       // Run 10 frames unpaused
       studio.resume();
@@ -21,7 +27,7 @@ describe("No Double Physics Stepping (Task 15)", () => {
       // Single-step 3 times
       for (let i = 0; i < 3; i++) {
         studio.stepOnce();
-        tick(1000 / 60);
+        tick(0); // frameLoop uses performance.now() internally
       }
       expect(stepSpy).toHaveBeenCalledTimes(13);
     });

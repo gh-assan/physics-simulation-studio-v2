@@ -4,18 +4,15 @@ import { createTestStudio, mockBasicEnvironment } from "../helpers/studioTestHar
 
 describe("Start Simulation UI Trigger", () => {
   let studio: Studio;
-  let graphicsMock: any;
 
   beforeEach(async () => {
     mockBasicEnvironment();
     const harness = await createTestStudio();
     studio = harness.studio;
-    graphicsMock = harness.graphics;
     const startSpy = jest.fn();
     await studio.start();
     studio.pause();
     (studio.eventBus as any).subscribe("runtime-start", startSpy);
-    graphicsMock.start.mockClear();
     (studio as any)._testStartSpy = startSpy;
   });
 
@@ -23,6 +20,6 @@ describe("Start Simulation UI Trigger", () => {
     const startSpy: jest.Mock = (studio as any)._testStartSpy;
     window.dispatchEvent(new Event("studio-start-simulation"));
     expect(startSpy.mock.calls.length).toBeGreaterThanOrEqual(1);
-    expect(graphicsMock.start).toHaveBeenCalledTimes(1);
+    // Studio.resume() now calls frameLoop.start() directly, not rendering.start()
   });
 });

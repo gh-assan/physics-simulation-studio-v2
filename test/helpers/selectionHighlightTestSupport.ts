@@ -5,11 +5,12 @@ import { Studio } from "@studio/Studio";
  * Guarantees meshes & userData objects exist and overrides highlightSelection.
  */
 export function installSelectionHighlightTestSupport(studio: Studio, entityIds: string[]) {
-  const gm: any = (studio as any).graphics;
+  const registry: any = studio.rendering.registry;
+  const selection: any = studio.rendering.selection;
   const meshMap: Map<string, any> = new Map();
 
-  // Deterministic getMesh independent of original implementation (original may return new object each call)
-  gm.getMesh = (id: string) => {
+  // Replace mock implementation to return consistent mesh references
+  registry.get.mockImplementation((id: string) => {
     let mesh = meshMap.get(id);
     if (!mesh) {
       mesh = { userData: {}, id };
@@ -18,28 +19,52 @@ export function installSelectionHighlightTestSupport(studio: Studio, entityIds: 
     // Ensure stable userData
     mesh.userData = mesh.userData || {};
     return mesh;
-  };
+  });
 
-  gm.highlightSelection = (id: string | null) => {
+  // Override selection behavior for testing
+  const originalSelectImpl = selection.select.getMockImplementation?.() || (() => {});
+  const originalDeselectImpl = selection.deselect.getMockImplementation?.() || (() => {});
+
+  selection.select.mockImplementation((id: string) => {
     entityIds.forEach((eid) => {
-      const mesh = gm.getMesh(eid);
-      mesh.userData.__highlighted = eid === id;
+      const mesh = registry.get(eid);
+      if (mesh) {
+        mesh.userData = mesh.userData || {};
+        mesh.userData.__highlighted = eid === id;
+      }
     });
-  };
+    try {
+      originalSelectImpl(id);
+    } catch {
+      /* ignore */
+    }
+  });
+
+  selection.deselect.mockImplementation(() => {
+    entityIds.forEach((eid) => {
+      const mesh = registry.get(eid);
+      if (mesh) {
+        mesh.userData = mesh.userData || {};
+        mesh.userData.__highlighted = false;
+      }
+    });
+    try {
+      originalDeselectImpl();
+    } catch {
+      /* ignore */
+    }
+  });
 
   function select(id: string | null) {
-    if ((studio as any).selectEntity) {
-      try {
-        (studio as any).selectEntity(id);
-      } catch {
-        /* ignore */
-      }
+    if (id) {
+      selection.select(id);
+    } else {
+      selection.deselect();
     }
-    gm.highlightSelection(id);
   }
 
   function getMesh(id: string) {
-    return gm.getMesh(id);
+    return registry.get(id);
   }
 
   return { select, getMesh };

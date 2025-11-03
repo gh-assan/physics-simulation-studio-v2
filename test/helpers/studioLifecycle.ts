@@ -7,7 +7,7 @@ import { createDeterministicEntityCreationService } from "./entityCreationServic
 import { createMiniVelocityVectorRenderer } from "./renderers/miniVelocityVectorRenderer";
 import { createTestStudio } from "./studioTestHarness";
 
-export type WithStartedStudioCallback<T> = (studio: Studio, ctx: { graphics: any; renderOrchestrator: any }) => Promise<T> | T;
+export type WithStartedStudioCallback<T> = (studio: Studio, ctx: { rendering: any; renderOrchestrator: any }) => Promise<T> | T;
 
 /**
  * withStartedStudio
@@ -16,7 +16,7 @@ export type WithStartedStudioCallback<T> = (studio: Studio, ctx: { graphics: any
  * No try/catch swallowing: surfaces underlying failures to preserve test clarity.
  */
 export async function withStartedStudio<T>(cb: WithStartedStudioCallback<T>): Promise<T> {
-  const { studio, graphics, renderOrchestrator } = await createTestStudio();
+  const { studio, rendering, renderOrchestrator } = await createTestStudio();
   // Ensure an entity creation service exists if test expects UI creation capability
   const svc = createDeterministicEntityCreationService();
   if ((studio.ui as any).setEntityCreationService) {
@@ -35,7 +35,7 @@ export async function withStartedStudio<T>(cb: WithStartedStudioCallback<T>): Pr
     /* ignore */
   }
   // NOTE: Removed automatic mini velocity renderer installation to keep this helper free of @plugins references.
-  const result = await cb(studio, { graphics, renderOrchestrator });
+  const result = await cb(studio, { rendering, renderOrchestrator });
   return result; // Nothing to dispose yet (mocks handle teardown via Jest reset between tests)
 }
 

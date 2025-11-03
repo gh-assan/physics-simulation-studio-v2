@@ -1,22 +1,21 @@
-import * as THREE from "three"; // Import THREE
 import { Pane } from "tweakpane"; // Import Pane
-import { IGraphicsManager } from "../interfaces/IGraphicsManager";
 import { IUIManager } from "../interfaces/IUIManager";
+import type { RenderingContext } from "../rendering/RenderingContext";
 
 export class VisibilityOrchestrator {
-  private graphicsManager: IGraphicsManager;
+  private rendering: RenderingContext;
   private uiManager: IUIManager;
   private uiElements: Map<string, Pane> = new Map(); // Map to store UI elements
 
-  constructor(graphicsManager: IGraphicsManager, uiManager: IUIManager) {
-    this.graphicsManager = graphicsManager;
+  constructor(rendering: RenderingContext, uiManager: IUIManager) {
+    this.rendering = rendering;
     this.uiManager = uiManager;
     // Register the main Tweakpane panel
     this.uiElements.set("main-ui", this.uiManager.getPane());
   }
 
   public hide(identifier: string): void {
-    const scene = this.graphicsManager.getScene();
+    const scene = this.rendering.scene;
     const object = scene.getObjectByName(identifier);
     if (object) {
       object.visible = false;
@@ -29,7 +28,7 @@ export class VisibilityOrchestrator {
   }
 
   public show(identifier: string): void {
-    const scene = this.graphicsManager.getScene();
+    const scene = this.rendering.scene;
     const object = scene.getObjectByName(identifier);
     if (object) {
       object.visible = true;

@@ -2,20 +2,6 @@
 
 High-level experimental platform for building and validating physics simulation plugins with a clean, deterministic architecture.
 
-## ⚠️ Important: API Changes in v2.0.0
-
-**GraphicsManager is deprecated** and will be removed in v3.0.0.
-
-All new code should use `RenderingContext` directly. Existing code using GraphicsManager will continue to work but should migrate to the new API for better performance and maintainability.
-
-📚 **Migration Guide**: [GraphicsManager → RenderingContext](docs/migration/graphicsmanager-to-renderingcontext.md)
-
-**Timeline**:
-- **v2.0.0+** (Current) → Both APIs available, GraphicsManager deprecated
-- **v3.0.0** (Planned Q3 2026) → GraphicsManager removed
-
----
-
 ## 🏗️ Architecture
 
 Physics Simulation Studio v2 uses a **service-based rendering architecture** centered around the `RenderingContext`:
@@ -39,7 +25,7 @@ RenderingContext (Rendering Hub)
 - **Consistency**: Material policies ensure visual coherence
 - **Flexibility**: Service composition enables extensibility
 
-See: [Migration Guide](docs/migration/graphicsmanager-to-renderingcontext.md) | [Architecture Docs](docs/architecture/three-exposure-migration.md)
+See: [Architecture Docs](docs/architecture/three-exposure-migration.md) | [Object Registry Extensions](docs/architecture/object-registry-extensions.md)
 
 ## Static Plugin Registration (Task 14)
 Plugins are now registered exclusively via a build-time generated static index. Dynamic discovery & manifest loader infrastructure has been fully removed.

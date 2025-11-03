@@ -1,8 +1,8 @@
 import * as THREE from "three";
 
 /**
- * Configuration interfaces for light management in the graphics system.
- * These are shared between core GraphicsManager and plugins for consistent lighting API.
+ * Light configuration types
+ * These are shared between RenderingContext infrastructure and plugins for consistent lighting API.
  */
 
 export interface Vec3 {

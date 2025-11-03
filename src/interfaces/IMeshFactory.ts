@@ -2,7 +2,7 @@ import type * as THREE from "three";
 
 /**
  * Factory interface for creating plugin-specific geometry and materials
- * Moves shape creation out of core GraphicsManager
+ * Used by RenderingContext ObjectRegistry for geometry creation.
  */
 export interface IMeshFactory {
   /**

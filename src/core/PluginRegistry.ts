@@ -19,9 +19,8 @@ export class PluginRegistry {
   }
 
   /**
-   * Build (or return cached) core service bag. Phase 5 implementation:
-   * - renderingContext populated from GraphicsManager - REQUIRED
-   * - renderingHost removed (deprecated in Phase 4, removed in Phase 5)
+   * Build (or return cached) core service bag. Phase 6 implementation:
+   * - renderingContext accessed directly from Studio.rendering - REQUIRED
    * - physicsEngine accessed via (studio as any).physics (opaque)
    */
   private getServiceBag(): CoreServiceBag {

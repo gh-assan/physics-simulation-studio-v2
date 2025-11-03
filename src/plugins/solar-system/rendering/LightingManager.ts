@@ -55,7 +55,8 @@ export class LightingManager {
    * Enhance scene lighting by adding/updating lights based on celestial body positions
    * This works by providing light configurations to the graphics manager
    *
-   * NOTE: This method signature is deprecated - needs refactoring to use RenderingContext
+   * @deprecated This method is not used in production code. Future implementations
+   * should use RenderingContext.infrastructure for light management.
    */
   enhanceSceneLighting(entityId: string, celestialBody: CelestialBody, position: { x: number; y: number; z: number }, graphicsManager: any): void {
     if (this.disposed) return;
@@ -126,7 +127,8 @@ export class LightingManager {
   /**
    * Dispose of all cached configurations and cleanup resources
    *
-   * NOTE: Parameter type is deprecated - needs refactoring to use RenderingContext
+   * @deprecated The graphicsManager parameter is deprecated. Future implementations
+   * should use RenderingContext.infrastructure for light management.
    */
   dispose(graphicsManager?: any): void {
     if (this.disposed) return;

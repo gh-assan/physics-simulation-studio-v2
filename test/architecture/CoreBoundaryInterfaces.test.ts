@@ -6,7 +6,6 @@
 import { IControlPanelProvider, IParameterGroupDescriptor } from "@interfaces/IControlPanelProvider";
 import { IGenericCreationParams } from "@interfaces/IGenericCreationParams";
 import { IMeshFactory } from "@interfaces/IMeshFactory";
-import { IRenderingHost } from "@interfaces/IRenderingHost";
 import { IRuntimeLoop } from "@interfaces/IRuntimeLoop";
 
 describe("Core Boundary Interfaces", () => {
@@ -129,34 +128,6 @@ describe("Core Boundary Interfaces", () => {
 
       expect(mockFactory.createMesh).toHaveBeenCalledWith("cube", params);
       expect(result).toBeDefined();
-    });
-  });
-
-  describe("IRenderingHost", () => {
-    it("should define rendering host contract", () => {
-      const mockHost: IRenderingHost = {
-        getScene: jest.fn().mockReturnValue({}),
-        getCamera: jest.fn().mockReturnValue({}),
-        addObject: jest.fn(),
-        removeObject: jest.fn(),
-        getObject: jest.fn().mockReturnValue(null),
-        setTransform: jest.fn(),
-        ensureInfrastructure: jest.fn(),
-        clearObjects: jest.fn(),
-        getObjectIds: jest.fn().mockReturnValue([]),
-        render: jest.fn(),
-      };
-
-      expect(typeof mockHost.getScene).toBe("function");
-      expect(typeof mockHost.getCamera).toBe("function");
-      expect(typeof mockHost.addObject).toBe("function");
-      expect(typeof mockHost.removeObject).toBe("function");
-      expect(typeof mockHost.getObject).toBe("function");
-      expect(typeof mockHost.setTransform).toBe("function");
-      expect(typeof mockHost.ensureInfrastructure).toBe("function");
-      expect(typeof mockHost.clearObjects).toBe("function");
-      expect(typeof mockHost.getObjectIds).toBe("function");
-      expect(typeof mockHost.render).toBe("function");
     });
   });
 

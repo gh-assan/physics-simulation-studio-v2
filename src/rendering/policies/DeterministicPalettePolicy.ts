@@ -1,15 +1,12 @@
 /**
  * @file DeterministicPalettePolicy.ts
- * @description Deterministic color assignment policy (ported from GraphicsManager)
+ * @description Deterministic color assignment policy
  *
  * This policy ensures that the same entity ID always receives the same color,
  * regardless of creation order or timing. Critical for test determinism and
  * visual consistency.
  *
- * Hash function and palette ported from:
- * src/core/GraphicsManager.ts (lines 236-260)
- *
- * Phase: 32 Task, Phase 2.A
+ * Phase: 32 Task, Phase 2.A - Migrated to service-based architecture
  */
 
 import * as THREE from "three";
@@ -17,7 +14,7 @@ import type { MaterialPolicy, MaterialRequest, PolicyContext } from "../Material
 
 /**
  * Palette of pleasant, varied colors for deterministic assignment.
- * Matches the original GraphicsManager palette for backwards compatibility.
+ * Maintains backwards compatibility with previous color assignments.
  */
 const PALETTE: readonly number[] = [
   0xff6b6b, // Red
@@ -39,10 +36,9 @@ const DEFAULT_COLOR = 0x808080; // Gray
  * Deterministic color assignment policy.
  *
  * Features:
- * - Same entity ID → same color (always)
+ * - Stable color assignment per entity ID
  * - Hash-based selection (no randomness)
  * - Palette cycling for variation across entities
- * - Backwards compatible with GraphicsManager
  *
  * @example
  * ```typescript
@@ -180,7 +176,7 @@ export class DeterministicPalettePolicy implements MaterialPolicy {
   /**
    * Get deterministic color for an entity ID.
    *
-   * Algorithm (ported from GraphicsManager):
+   * Algorithm:
    * 1. Hash entity ID using multiplicative hash (hash * 31 + charCode)
    * 2. Modulo by palette size to get index
    * 3. Return palette color at index
@@ -193,7 +189,7 @@ export class DeterministicPalettePolicy implements MaterialPolicy {
       return DEFAULT_COLOR;
     }
 
-    // Hash function (same as GraphicsManager for backwards compatibility)
+    // Hash function for deterministic color selection
     let hash = 0;
     for (let i = 0; i < entityId.length; i++) {
       hash = (hash * 31 + entityId.charCodeAt(i)) >>> 0;

@@ -1,9 +1,8 @@
 /**
  * TextureManager - Configuration provider for texture management in Solar System Plugin
  *
- * This class provides texture configurations and URLs for celestial bodies while working within
- * the constraints of the GraphicsManager API. It provides configuration data without creating
- * THREE.js objects directly.
+ * This class provides texture configurations and URLs for celestial bodies.
+ * It provides configuration data without creating THREE.js objects directly.
  *
  * Key features:
  * - Planet-specific texture URL registry

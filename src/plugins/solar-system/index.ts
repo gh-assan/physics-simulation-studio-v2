@@ -64,9 +64,8 @@ export class SolarSystemPlugin implements ISimulationPlugin {
 
   /** Legacy register method (required by interface) */
   register(rapierWorld: RapierWorld, context: IStudio): void {
-    // Legacy path: get RenderingContext from GraphicsManager
-    const graphics = (context as any).graphics;
-    const renderingContext = graphics?.getRenderingContext?.() || graphics;
+    // Legacy path: get RenderingContext from Studio.rendering
+    const renderingContext = (context as any).rendering;
 
     this.__internalSetup({
       world: context.world as any,

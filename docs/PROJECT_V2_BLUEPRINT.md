@@ -58,60 +58,23 @@ class RenderingContext {
 
 #### Design Principles
 
-1. **Service Composition**: Each service has a single, well-defined responsibility
-2. **Explicit Lifecycle**: Objects managed via `RegistryHandle` pattern for clear ownership
-3. **Performance First**: O(1) lookups, pooling, and instancing by default
-4. **Extensible Policies**: Material and lighting policies are pluggable
-5. **Type Safety**: Full TypeScript typing throughout all services
+#### RenderingContext Architecture (v2.0.0+)
 
-#### Migration from GraphicsManager
-
-**GraphicsManager (Deprecated in v2.0.0)**:
-- Monolithic class (1000+ lines)
-- O(n) scene scanning for object lookups
-- Implicit object lifecycle management
-- Limited extensibility
-- Will be removed in v3.0.0
-
-**RenderingContext (v2.0.0+)**:
+**RenderingContext** provides a service-based architecture for all rendering needs:
 - Service composition (8 specialized services)
 - O(1) Map-based lookups via ObjectRegistry
 - Explicit handle-based lifecycle
 - Fully extensible via service composition and policies
 - Current standard architecture
 
-See: [Migration Guide](migration/graphicsmanager-to-renderingcontext.md) | [Three.js Exposure Architecture](architecture/three-exposure-migration.md)
+**Key Benefits**:
+1. **Service Composition**: Each service has a single, well-defined responsibility
+2. **Explicit Lifecycle**: Objects managed via `RegistryHandle` pattern for clear ownership
+3. **Performance First**: O(1) lookups, pooling, and instancing by default
+4. **Extensible Policies**: Material and lighting policies are pluggable
+5. **Type Safety**: Full TypeScript typing throughout all services
 
-#### API Deprecation Timeline
-
-##### v2.0.0 (Current - October 2025)
-- ✅ **RenderingContext introduced** with 8 specialized services
-- ⚠️ **GraphicsManager deprecated** but fully functional
-- ✅ **Dual-mode support** in all core renderers:
-  - RigidBodyRenderer
-  - VelocityVectorRenderer
-  - SolarSystemRenderer
-- ✅ **Migration guide available**
-- ⚠️ JSDoc deprecation warnings on `addMesh()`, `updateMesh()`, `removeMesh()`
-
-##### v2.x (Transition Period - Nov 2025 - Q2 2026)
-- Both APIs fully supported (no breaking changes)
-- Migration encouraged via documentation and examples
-- Runtime deprecation warnings in development mode
-- Active migration support via GitHub issues
-
-##### v3.0.0 (Planned - Q3 2026)
-- ❌ **GraphicsManager removed entirely**
-- ❌ Dual-mode code paths removed from all renderers
-- ❌ `renderingHost` property removed from `CoreServiceBag`
-- ✅ **RenderingContext as sole rendering API**
-- ✅ Cleaner codebase (~400 lines removed)
-- ✅ Improved performance (no legacy overhead)
-
-##### Migration Support
-- **Documentation**: [Migration Guide](migration/graphicsmanager-to-renderingcontext.md)
-- **Examples**: See `src/plugins/*/` for dual-mode implementations
-- **Support**: GitHub issues tagged `migration-support`
+See: [Three.js Exposure Architecture](architecture/three-exposure-migration.md) | [Object Registry Extensions](architecture/object-registry-extensions.md)
 
 #### RenderingContext Service Composition
 

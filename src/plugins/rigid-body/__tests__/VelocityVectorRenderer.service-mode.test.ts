@@ -2,9 +2,10 @@
  * VelocityVectorRenderer - Service Mode Tests (Phase 4.4)
  *
  * Tests for RenderingContext-based velocity vector rendering
+ * Migrated to use EntityBuilder for cleaner entity creation (Task 38)
  */
 
-import { Entity } from "@core/Entity";
+import { EntityBuilder } from "@core/plugin-helpers/testing";
 import { World as ECSWorld } from "@core/World";
 import type { ILogger } from "@interfaces/ILogger";
 import { Position } from "@plugins/rigid-body/components/Position";
@@ -41,10 +42,11 @@ describe("VelocityVectorRenderer - Service Mode (Phase 4.4)", () => {
   });
 
   it("should create velocity vector lines using registry", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(1, 2, 3));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new Velocity(5, 0, 0)); // velocity in +X
+    const entity = EntityBuilder.create()
+      .with(Position, [1, 2, 3])
+      .with(Rotation, [0, 0, 0, 1])
+      .with(Velocity, [5, 0, 0]) // velocity in +X
+      .build(world);
     world.getEntities.mockReturnValue([entity]);
 
     renderer.update(ctx.scene, 16);
@@ -57,10 +59,7 @@ describe("VelocityVectorRenderer - Service Mode (Phase 4.4)", () => {
   });
 
   it("should create line with correct start and end points", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(0, 0, 0));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new Velocity(1, 0, 0));
+    const entity = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(Velocity, [1, 0, 0]).build(world);
     world.getEntities.mockReturnValue([entity]);
 
     renderer.update(ctx.scene, 16);
@@ -83,12 +82,9 @@ describe("VelocityVectorRenderer - Service Mode (Phase 4.4)", () => {
   });
 
   it("should update line when velocity changes", () => {
-    const entity = new Entity();
     const pos = new Position(0, 0, 0);
     const vel = new Velocity(1, 0, 0);
-    entity.addComponent(pos);
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(vel);
+    const entity = EntityBuilder.create().with(Position, pos).with(Rotation, [0, 0, 0, 1]).with(Velocity, vel).build(world);
     world.getEntities.mockReturnValue([entity]);
 
     // First update creates line
@@ -110,11 +106,8 @@ describe("VelocityVectorRenderer - Service Mode (Phase 4.4)", () => {
   });
 
   it("should remove line when entity loses velocity component", () => {
-    const entity = new Entity();
     const vel = new Velocity(1, 0, 0);
-    entity.addComponent(new Position(0, 0, 0));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(vel);
+    const entity = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(Velocity, vel).build(world);
     world.getEntities.mockReturnValue([entity]);
 
     // Create line
@@ -130,10 +123,7 @@ describe("VelocityVectorRenderer - Service Mode (Phase 4.4)", () => {
   });
 
   it("should remove line when entity is removed", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(0, 0, 0));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new Velocity(1, 0, 0));
+    const entity = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(Velocity, [1, 0, 0]).build(world);
     world.getEntities.mockReturnValue([entity]);
 
     // Create line
@@ -149,15 +139,9 @@ describe("VelocityVectorRenderer - Service Mode (Phase 4.4)", () => {
   });
 
   it("should clear all lines", () => {
-    const e1 = new Entity();
-    e1.addComponent(new Position(0, 0, 0));
-    e1.addComponent(new Rotation(0, 0, 0, 1));
-    e1.addComponent(new Velocity(1, 0, 0));
+    const e1 = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(Velocity, [1, 0, 0]).build(world);
 
-    const e2 = new Entity();
-    e2.addComponent(new Position(1, 0, 0));
-    e2.addComponent(new Rotation(0, 0, 0, 1));
-    e2.addComponent(new Velocity(0, 1, 0));
+    const e2 = EntityBuilder.create().with(Position, [1, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(Velocity, [0, 1, 0]).build(world);
 
     world.getEntities.mockReturnValue([e1, e2]);
 
@@ -171,10 +155,7 @@ describe("VelocityVectorRenderer - Service Mode (Phase 4.4)", () => {
   });
 
   it("should dispose cleanly", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(0, 0, 0));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new Velocity(1, 0, 0));
+    const entity = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(Velocity, [1, 0, 0]).build(world);
     world.getEntities.mockReturnValue([entity]);
 
     renderer.update(ctx.scene, 16);
@@ -185,14 +166,16 @@ describe("VelocityVectorRenderer - Service Mode (Phase 4.4)", () => {
   });
 
   it("should only render entities with all three components", () => {
-    const e1 = new Entity(); // Missing velocity
-    e1.addComponent(new Position(0, 0, 0));
-    e1.addComponent(new Rotation(0, 0, 0, 1));
+    const e1 = EntityBuilder.create() // Missing velocity
+      .with(Position, [0, 0, 0])
+      .with(Rotation, [0, 0, 0, 1])
+      .build(world);
 
-    const e2 = new Entity(); // Has all components
-    e2.addComponent(new Position(1, 0, 0));
-    e2.addComponent(new Rotation(0, 0, 0, 1));
-    e2.addComponent(new Velocity(1, 0, 0));
+    const e2 = EntityBuilder.create() // Has all components
+      .with(Position, [1, 0, 0])
+      .with(Rotation, [0, 0, 0, 1])
+      .with(Velocity, [1, 0, 0])
+      .build(world);
 
     world.getEntities.mockReturnValue([e1, e2]);
 

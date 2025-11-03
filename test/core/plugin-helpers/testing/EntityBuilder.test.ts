@@ -291,5 +291,40 @@ describe("EntityBuilder", () => {
       expect(comp?.required).toBe("test");
       expect(comp?.optional).toBeUndefined();
     });
+
+    it("uses existing component instances directly when passed", () => {
+      // Create component instances
+      const pos = new Position(1, 2, 3);
+      const vel = new Velocity(4, 5, 6);
+
+      const entity = EntityBuilder.create().with(Position, pos).with(Velocity, vel).build(world);
+
+      // Should use the exact same instances
+      const posComponent = entity.getComponent(Position as any) as Position;
+      const velComponent = entity.getComponent(Velocity as any) as Velocity;
+
+      expect(posComponent).toBe(pos); // Same reference
+      expect(velComponent).toBe(vel); // Same reference
+      expect(posComponent?.x).toBe(1);
+      expect(velComponent?.y).toBe(5);
+    });
+
+    it("allows mutation of passed component instances", () => {
+      // This test validates that when you pass an instance and later mutate it,
+      // the entity's component reflects the mutation
+      const vel = new Velocity(1, 0, 0);
+      const entity = EntityBuilder.create().with(Position, [0, 0, 0]).with(Velocity, vel).build(world);
+
+      const velComponent = entity.getComponent(Velocity as any) as Velocity;
+      expect(velComponent?.x).toBe(1);
+
+      // Mutate the original instance
+      vel.x = 10;
+      vel.y = 20;
+
+      // Entity should reflect the mutation (same reference)
+      expect(velComponent?.x).toBe(10);
+      expect(velComponent?.y).toBe(20);
+    });
   });
 });

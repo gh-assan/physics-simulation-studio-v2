@@ -122,6 +122,11 @@ export class EntityBuilder {
    * @internal
    */
   private createComponent<T>(ComponentClass: new (...args: any[]) => T, data: any): T {
+    // If data is already an instance of the component class, use it directly
+    if (data instanceof ComponentClass) {
+      return data;
+    }
+
     // If no data provided, call constructor with no args
     if (data === undefined || data === null || (typeof data === "object" && !Array.isArray(data) && Object.keys(data).length === 0)) {
       return new ComponentClass();

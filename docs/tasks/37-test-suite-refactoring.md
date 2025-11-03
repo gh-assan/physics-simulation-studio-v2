@@ -11,13 +11,13 @@
 |------|--------|-------|
 | Architectural tests | Strong | Lightweight guard tests (e.g. `StudioNoDirectSceneResetInstantiation`, `SafeSceneResetServiceNoThreeImport`) are fast and clear. Retain as-is. |
 | Plugin tests | Good with emerging patterns | Rigid body & solar system components covered; some determinism & runtime tests deferred until physics loop fully integrated. Placeholder removal strategy working. |
-| Integration tests | **Improved (cleanup complete)** | Removed 4 redundant simulation start tests. Three critical specs still skipped (`PauseResumeBehavior`, `RigidBodyRuntime.integration`) awaiting physics. |
-| Studio interaction tests | Improved via shared helper | `MousePicking` and `DragInteraction` now use `interactionTestUtils.ts`, reducing duplication. Still patch private internals (e.g. `handlePointerDown`). |
+| Integration tests | **Complete** | Removed 4 redundant simulation start tests. Previously skipped physics tests (`PauseResumeBehavior`, `RigidBodyRuntime.integration`) now re-enabled and passing. |
+| Studio interaction tests | Improved via shared helper | `MousePicking` and `DragInteraction` now use `interactionTestUtils.ts`, reducing duplication. No more monkey patching. |
 | E2E style tests | **Simplified** | Removed overlapping simulation start tests; kept one comprehensive test. |
 | Trivial/Placeholder tests | **Eliminated** | Removed 4 documentation-disguised-as-tests files with zero verification value. |
-| Duplication | Reduced but remaining | Multiple sites manually pulling frame loop callbacks (`__testGetCallbacks` pattern). Central helper exists (`integrationHelpers.ts`) but not uniformly adopted. |
+| Duplication | **Eliminated** | Frame loop access centralized in helpers. No direct `__testGetCallbacks` usage outside helper files. |
 
-**Cleanup Summary:** 8 test files removed (403 lines), test suite now 198 suites with 1102 passing tests.
+**Cleanup Summary:** 8 test files removed (403 lines), test suite now 200 active suites with 1104 passing tests.
 
 ## Detailed Findings (Case-by-Case)
 
@@ -32,10 +32,11 @@
 ### 3. Integration Tests (Skipped Specs)
 | File | Reason Skipped (from header) | Enable Criteria | Status |
 |------|------------------------------|-----------------|--------|
-| `PauseResumeBehavior.test.ts` | Physics stepping incomplete; gravity not applied | Physics system produces position delta over frames; event bus resume semantics stable | Kept (skipped) |
-| `RigidBodyRuntime.integration.test.ts` | Body instantiation + loop wiring pending | ECS creates rigid bodies and updates Position downward | Kept (skipped) |
+| ~~`PauseResumeBehavior.test.ts`~~ | Physics stepping incomplete; gravity not applied | Physics system produces position delta over frames; event bus resume semantics stable | **RE-ENABLED** - Phase 3 |
+| ~~`RigidBodyRuntime.integration.test.ts`~~ | Body instantiation + loop wiring pending | ECS creates rigid bodies and updates Position downward | **RE-ENABLED** - Phase 3 |
 | ~~`StudioLoadingScreenRemoval.test.ts`~~ | Known UI regression (loading element persists) | N/A | **Removed** - dead test for out-of-scope feature |
-**Action:** Track physics-dependent tests as separate subtasks with explicit readiness signals above. Do NOT mass-enable; guard behind feature flags if partial.
+
+**All physics-dependent tests are now enabled and passing. No remaining skipped integration tests related to this task.**
 
 **Performance Note:** `SimulationStart.e2e.test.ts` runs ~6 seconds (180 frame budget) and is marked as **optional** for fast test runs. The test validates full simulation startup with gravity over a realistic timespan. Consider this when implementing test filtering strategies (e.g., `npm run test:fast`).
 
@@ -78,8 +79,8 @@ Skipped specs currently hide RED phase for physics gravity. Instead of long-term
    - `test/integration/RigidBodyRuntime.integration.test.ts`
    - `test/integration/SimulationStart.e2e.test.ts`
    - `test/studio/SimulationStartRuntime.test.ts`
-3. ⏭️ **Migrate direct `buildScene("tower")` calls** - Deferred (low priority, helper exists)
-4. ⏭️ **Add conditional runner for skipped tests** - Deferred (awaiting physics implementation)
+3. ⏭️ **Migrate direct `buildScene("tower")` calls** - Deferred (low priority, direct calls acceptable for test clarity)
+4. ✅ **Conditional test enablement** - No longer needed (physics tests re-enabled in Phase 3)
 
 **Phase 1 Results:** Zero direct `__testGetCallbacks` access in test files. All frame loop logic centralized in helpers.
 

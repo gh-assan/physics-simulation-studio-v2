@@ -116,9 +116,15 @@ _Updated by automated review (Task 37). Future updates should append changelog s
 
 ### Changelog
 * 2025-11-03: Added case-by-case status table, refined action plan into 4 phases, introduced acceptance criteria & risks.
-* 2025-11-03 (Cleanup): **Removed 4 redundant/unnecessary test files** (345 lines total):
+* 2025-11-03 (Cleanup Round 1): **Removed 4 redundant/unnecessary test files** (345 lines total):
   - `test/integration/SimulationStartFalling.integration.test.ts` - Duplicate of SimulationStart.e2e.test.ts
   - `test/integration/SimulationStartHighDrop.e2e.test.ts` - Redundant gravity coverage
   - `test/studio/Studio.buildScene.tower.e2e.test.ts` - Minimal value, covered implicitly
   - `test/integration/StudioLoadingScreenRemoval.test.ts` - Fully skipped known regression
   - **Result:** Test suite still passes (1110 tests, 206→202 suites). Coverage preserved via SimulationStart.e2e.test.ts + plugin tests.
+* 2025-11-03 (Cleanup Round 2): **Removed 4 trivial placeholder tests** (58 lines total):
+  - `test/dummy.test.ts` - Meaningless `expect(true).toBe(true)` placeholder
+  - `test/integration/SolarSystemRendererSimple.test.ts` - Documentation disguised as tests (no real assertions)
+  - `test/integration/SolarSystemWhiteSunBug.test.ts` - Bug history documentation, zero verification value
+  - `test/studio/BuildTowerReadinessGuard.test.ts` - Legacy placeholder checking removed API
+  - **Result:** 1102 tests, 198 suites. **Total removed: 8 files, 403 lines of dead/redundant test code.**

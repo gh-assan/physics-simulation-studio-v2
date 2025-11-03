@@ -2,8 +2,14 @@ import { Position } from "@plugins/rigid-body/components/Position";
 import { Studio } from "@studio/Studio";
 import { advanceStudioFrames } from "../helpers/integrationHelpers";
 
-// TEMPORARILY SKIPPED (Task 15 incremental): Will be re-enabled once physics loop & body instantiation are wired.
-describe.skip("Rigid Body Runtime Integration Test (temporarily skipped during incremental system migration)", () => {
+/**
+ * Rigid Body Runtime Integration Test
+ * Validates that rigid bodies fall under gravity during simulation.
+ *
+ * PHASE 3 RE-ENABLEMENT (Task 37): Originally skipped due to assumed missing gravity implementation.
+ * Investigation revealed SimulationStart.e2e.test.ts passes with gravity, so re-enabling to verify.
+ */
+describe("Rigid Body Runtime Integration Test", () => {
   let studio: Studio;
 
   beforeEach(async () => {

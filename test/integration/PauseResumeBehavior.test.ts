@@ -3,11 +3,13 @@ import { Studio } from "@studio/Studio";
 import { advanceStudioFrames } from "../helpers/integrationHelpers";
 
 /**
- * Task 15 – Pause/Resume runtime behavior integration test (RED phase)
- * Current engine lacks Rapier body creation + system execution; object will not fall -> test FAILS now.
+ * Task 15 – Pause/Resume runtime behavior integration test
+ * Tests that physics simulation correctly freezes during pause and resumes on unpause.
+ *
+ * PHASE 3 RE-ENABLEMENT (Task 37): Originally skipped due to assumed missing gravity implementation.
+ * Investigation revealed SimulationStart.e2e.test.ts passes with gravity, so re-enabling to verify.
  */
-// TEMPORARILY SKIPPED (Task 15 incremental): Re-enable after physics stepping integrated into ECS loop.
-describe.skip("Runtime Pause/Resume Behavior (Task 15 - temporarily skipped)", () => {
+describe("Runtime Pause/Resume Behavior (Task 15)", () => {
   let studio: Studio;
 
   beforeEach(async () => {

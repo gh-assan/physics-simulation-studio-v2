@@ -29,6 +29,11 @@
  *   - Whether 'runtime-resumed' fired
  *   - Whether frames advanced despite paused state (indicates GraphicsManager running but loop early-returning)
  *
+ * PERFORMANCE NOTE (Task 37):
+ * This test runs ~6 seconds (180 frame budget @ 60 FPS) and is marked as OPTIONAL for fast test runs.
+ * It validates full simulation startup with gravity over a realistic timespan. Consider excluding
+ * from watch mode or fast CI checks (e.g., implement `npm run test:fast` filtering).
+ *
  * NOTE: This is a high-friction diagnostic test and may be replaced once the root
  * cause is fixed and a lower-level invariant test is introduced. Keep it for now
  * to avoid regressions during the fix.

@@ -4,7 +4,7 @@
  * Tests for RenderingContext-based rendering (clean architecture)
  */
 
-import { Entity } from "@core/Entity";
+import { EntityBuilder } from "@core/plugin-helpers/testing";
 import { World as ECSWorld } from "@core/World";
 import type { ILogger } from "@interfaces/ILogger";
 import { Position } from "@plugins/rigid-body/components/Position";
@@ -41,9 +41,7 @@ describe("RigidBodyRenderer - Service Mode (Phase 4.3)", () => {
   });
 
   it("should create meshes using registry.create()", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(1, 2, 3));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
+    const entity = EntityBuilder.create().with(Position, [1, 2, 3]).with(Rotation, [0, 0, 0, 1]).build(world);
     world.getEntities.mockReturnValue([entity]);
 
     renderer.update(ctx.scene, 16);
@@ -58,10 +56,11 @@ describe("RigidBodyRenderer - Service Mode (Phase 4.3)", () => {
   });
 
   it("should add sphere geometry when Shape.kind==='sphere'", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(0, 1, 0));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new Shape("sphere", { radius: 0.5 }));
+    const entity = EntityBuilder.create()
+      .with(Position, [0, 1, 0])
+      .with(Rotation, [0, 0, 0, 1])
+      .with(Shape, ["sphere", { radius: 0.5 }])
+      .build(world);
     world.getEntities.mockReturnValue([entity]);
 
     renderer.update(ctx.scene, 16);
@@ -73,9 +72,7 @@ describe("RigidBodyRenderer - Service Mode (Phase 4.3)", () => {
   });
 
   it("should add cube geometry by default", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(0, 0, 0));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
+    const entity = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).build(world);
     world.getEntities.mockReturnValue([entity]);
 
     renderer.update(ctx.scene, 16);
@@ -86,10 +83,8 @@ describe("RigidBodyRenderer - Service Mode (Phase 4.3)", () => {
   });
 
   it("should update existing mesh positions", () => {
-    const entity = new Entity();
     const pos = new Position(1, 2, 3);
-    entity.addComponent(pos);
-    entity.addComponent(new Rotation(0, 0, 0, 1));
+    const entity = EntityBuilder.create().with(Position, pos).with(Rotation, [0, 0, 0, 1]).build(world);
     world.getEntities.mockReturnValue([entity]);
 
     // First update creates mesh
@@ -109,12 +104,8 @@ describe("RigidBodyRenderer - Service Mode (Phase 4.3)", () => {
   });
 
   it("should clear all registered objects", () => {
-    const e1 = new Entity();
-    e1.addComponent(new Position(1, 0, 0));
-    e1.addComponent(new Rotation(0, 0, 0, 1));
-    const e2 = new Entity();
-    e2.addComponent(new Position(2, 0, 0));
-    e2.addComponent(new Rotation(0, 0, 0, 1));
+    const e1 = EntityBuilder.create().with(Position, [1, 0, 0]).with(Rotation, [0, 0, 0, 1]).build(world);
+    const e2 = EntityBuilder.create().with(Position, [2, 0, 0]).with(Rotation, [0, 0, 0, 1]).build(world);
     world.getEntities.mockReturnValue([e1, e2]);
 
     renderer.update(ctx.scene, 16);
@@ -127,9 +118,7 @@ describe("RigidBodyRenderer - Service Mode (Phase 4.3)", () => {
   });
 
   it("should dispose cleanly", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(1, 2, 3));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
+    const entity = EntityBuilder.create().with(Position, [1, 2, 3]).with(Rotation, [0, 0, 0, 1]).build(world);
     world.getEntities.mockReturnValue([entity]);
 
     renderer.update(ctx.scene, 16);
@@ -140,14 +129,12 @@ describe("RigidBodyRenderer - Service Mode (Phase 4.3)", () => {
   });
 
   it("should handle mixed shapes (cubes and spheres)", () => {
-    const cube = new Entity();
-    cube.addComponent(new Position(0, 0, 0));
-    cube.addComponent(new Rotation(0, 0, 0, 1));
-
-    const sphere = new Entity();
-    sphere.addComponent(new Position(1, 0, 0));
-    sphere.addComponent(new Rotation(0, 0, 0, 1));
-    sphere.addComponent(new Shape("sphere", { radius: 0.5 }));
+    const cube = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).build(world);
+    const sphere = EntityBuilder.create()
+      .with(Position, [1, 0, 0])
+      .with(Rotation, [0, 0, 0, 1])
+      .with(Shape, ["sphere", { radius: 0.5 }])
+      .build(world);
 
     world.getEntities.mockReturnValue([cube, sphere]);
     renderer.update(ctx.scene, 16);
@@ -161,14 +148,10 @@ describe("RigidBodyRenderer - Service Mode (Phase 4.3)", () => {
   });
 
   it("should skip ground entities (__rbGround flag)", () => {
-    const ground = new Entity();
-    ground.addComponent(new Position(0, 0, 0));
-    ground.addComponent(new Rotation(0, 0, 0, 1));
+    const ground = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).build(world);
     (ground as any).__rbGround = true;
 
-    const regular = new Entity();
-    regular.addComponent(new Position(1, 0, 0));
-    regular.addComponent(new Rotation(0, 0, 0, 1));
+    const regular = EntityBuilder.create().with(Position, [1, 0, 0]).with(Rotation, [0, 0, 0, 1]).build(world);
 
     world.getEntities.mockReturnValue([ground, regular]);
     renderer.update(ctx.scene, 16);

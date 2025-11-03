@@ -3,8 +3,8 @@
  * Tests RenderingContext-based rendering with ObjectRegistry
  */
 
-import { Entity } from "@core/Entity";
 import { Logger } from "@core/Logger";
+import { EntityBuilder } from "@core/plugin-helpers/testing";
 import { World } from "@core/World";
 import { RenderingContext } from "@rendering/RenderingContext";
 import { Scene } from "@rendering/three";
@@ -38,11 +38,7 @@ describe("SolarSystemRenderer - Service Mode (Phase 4.5)", () => {
   });
 
   it("should create sphere mesh via registry for celestial body", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(0, 0, 0));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new CelestialBody("Sun", 1.989e30, 696340000, "star"));
-    world.addEntity(entity);
+    const entity = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(CelestialBody, ["Sun", 1.989e30, 696340000, "star"]).build(world);
 
     renderer.update(scene, 0.016);
 
@@ -58,11 +54,11 @@ describe("SolarSystemRenderer - Service Mode (Phase 4.5)", () => {
     // 1 AU = 1.495978707e11 meters -> 5 scene units
     const AU_METERS = 1.495978707e11;
 
-    const entity = new Entity();
-    entity.addComponent(new Position(AU_METERS, 0, 0)); // 1 AU from origin
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new CelestialBody("Earth", 5.972e24, 6371000, "planet"));
-    world.addEntity(entity);
+    const entity = EntityBuilder.create()
+      .with(Position, [AU_METERS, 0, 0]) // 1 AU from origin
+      .with(Rotation, [0, 0, 0, 1])
+      .with(CelestialBody, ["Earth", 5.972e24, 6371000, "planet"])
+      .build(world);
 
     renderer.update(scene, 0.016);
 
@@ -75,12 +71,8 @@ describe("SolarSystemRenderer - Service Mode (Phase 4.5)", () => {
   });
 
   it("should update position when entity moves", () => {
-    const entity = new Entity();
     const pos = new Position(1e11, 0, 0);
-    entity.addComponent(pos);
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new CelestialBody("Mars", 6.39e23, 3389500, "planet"));
-    world.addEntity(entity);
+    const entity = EntityBuilder.create().with(Position, pos).with(Rotation, [0, 0, 0, 1]).with(CelestialBody, ["Mars", 6.39e23, 3389500, "planet"]).build(world);
 
     renderer.update(scene, 0.016);
     const obj1 = ctx.registry.get(entity.id);
@@ -95,11 +87,7 @@ describe("SolarSystemRenderer - Service Mode (Phase 4.5)", () => {
   });
 
   it("should handle stellar body (star) with emissive material", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(0, 0, 0));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new CelestialBody("Sun", 1.989e30, 696340000, "star"));
-    world.addEntity(entity);
+    const entity = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(CelestialBody, ["Sun", 1.989e30, 696340000, "star"]).build(world);
 
     renderer.update(scene, 0.016);
 
@@ -110,18 +98,9 @@ describe("SolarSystemRenderer - Service Mode (Phase 4.5)", () => {
   });
 
   it("should clear all meshes and dispose handles", () => {
-    const e1 = new Entity();
-    e1.addComponent(new Position(1e11, 0, 0));
-    e1.addComponent(new Rotation(0, 0, 0, 1));
-    e1.addComponent(new CelestialBody("Venus", 4.867e24, 6051800, "planet"));
+    const e1 = EntityBuilder.create().with(Position, [1e11, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(CelestialBody, ["Venus", 4.867e24, 6051800, "planet"]).build(world);
 
-    const e2 = new Entity();
-    e2.addComponent(new Position(2e11, 0, 0));
-    e2.addComponent(new Rotation(0, 0, 0, 1));
-    e2.addComponent(new CelestialBody("Mercury", 3.285e23, 2439700, "planet"));
-
-    world.addEntity(e1);
-    world.addEntity(e2);
+    const e2 = EntityBuilder.create().with(Position, [2e11, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(CelestialBody, ["Mercury", 3.285e23, 2439700, "planet"]).build(world);
 
     renderer.update(scene, 0.016);
     expect(ctx.registry.has(e1.id)).toBe(true);
@@ -133,11 +112,7 @@ describe("SolarSystemRenderer - Service Mode (Phase 4.5)", () => {
   });
 
   it("should dispose cleanly", () => {
-    const entity = new Entity();
-    entity.addComponent(new Position(7.78e11, 0, 0));
-    entity.addComponent(new Rotation(0, 0, 0, 1));
-    entity.addComponent(new CelestialBody("Jupiter", 1.898e27, 69911000, "planet"));
-    world.addEntity(entity);
+    const entity = EntityBuilder.create().with(Position, [7.78e11, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(CelestialBody, ["Jupiter", 1.898e27, 69911000, "planet"]).build(world);
 
     renderer.update(scene, 0.016);
     expect(ctx.registry.has(entity.id)).toBe(true);
@@ -147,23 +122,13 @@ describe("SolarSystemRenderer - Service Mode (Phase 4.5)", () => {
   });
 
   it("should only render entities with all three components", () => {
-    const e1 = new Entity();
-    e1.addComponent(new Position(0, 0, 0));
+    const e1 = EntityBuilder.create().with(Position, [0, 0, 0]).build(world);
     // Missing Rotation and CelestialBody
 
-    const e2 = new Entity();
-    e2.addComponent(new Position(0, 0, 0));
-    e2.addComponent(new Rotation(0, 0, 0, 1));
+    const e2 = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).build(world);
     // Missing CelestialBody
 
-    const e3 = new Entity();
-    e3.addComponent(new Position(0, 0, 0));
-    e3.addComponent(new Rotation(0, 0, 0, 1));
-    e3.addComponent(new CelestialBody("Pluto", 1.303e22, 1188300, "planet"));
-
-    world.addEntity(e1);
-    world.addEntity(e2);
-    world.addEntity(e3);
+    const e3 = EntityBuilder.create().with(Position, [0, 0, 0]).with(Rotation, [0, 0, 0, 1]).with(CelestialBody, ["Pluto", 1.303e22, 1188300, "planet"]).build(world);
 
     renderer.update(scene, 0.016);
 

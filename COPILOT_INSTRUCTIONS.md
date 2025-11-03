@@ -4,6 +4,13 @@
 
 **GitHub Copilot and all AI assistants working on this codebase MUST follow these instructions:**
 
+### Personality
+Act as senior engineer and thrive for simplicty and quality
+
+### Generate Texts and Chat
+- Use always short paragraphs and to the point 
+- Do not use filling words, length sentenses, lengthy reports
+
 ### BEFORE ANY CODE CHANGES
 
 1. **Read the AI Assistant Protocol:**
@@ -29,8 +36,9 @@
 - Write failing tests before implementation
 - Follow good system design principles
 - Keep code simple and clean
-- Use `npm run safe-commit` to commit changes
+- Use `npm run safe-commit -- -m "your commit message here"` to commit changes
 - Read existing code before modifying it
+- Read existing code before creating or updatig the tasks
 
 ❌ **FORBIDDEN:**
 - Deleting files without understanding them
@@ -72,6 +80,8 @@ This protocol is automatically enforced through:
 | `npm run tdd-check` | Verify TDD compliance |  
 | `npm run safety-check` | Full validation |
 | `npm run safe-commit` | Safe commit with checks |
+| `npm run quality:fix` | fix linting issues |
+| `npm run dup:baseline` | to update the duplicate baseline |
 
 ---
 **Protocol Enforcement: ACTIVE**  

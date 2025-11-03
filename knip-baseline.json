@@ -1,1 +1,1325 @@
-{"files":["src/core/Logger.test.ts","src/interfaces/ISerializableComponent.ts","src/rendering/createRenderingContext.ts","src/rendering/index.ts","src/core/plugin-helpers/testing/PluginTestHarness.ts","src/core/plugin-helpers/testing/index.ts","src/core/plugin-helpers/testing/integration.ts","src/core/plugin-helpers/testing/matchers.ts","src/core/plugin-helpers/testing/mockServices.ts"],"issues":[{"file":"package.json","dependencies":[{"name":"chart.js","line":91,"col":6,"pos":4105},{"name":"chartjs-adapter-date-fns","line":92,"col":6,"pos":4131},{"name":"date-fns","line":93,"col":6,"pos":4173}],"devDependencies":[{"name":"@tweakpane/core","line":65,"col":6,"pos":3353},{"name":"globals","line":73,"col":6,"pos":3603}],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[],"enumMembers":{},"duplicates":[]},{"file":"test/integration/ParameterPanelSwitching.integration.test.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[{"name":"@jest/globals","line":1,"col":10,"pos":8}],"binaries":[],"unresolved":[],"exports":[],"types":[],"enumMembers":{},"duplicates":[]},{"file":"test/rendering/NullRenderer.test.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[{"name":"@jest/globals","line":8,"col":10,"pos":200}],"binaries":[],"unresolved":[],"exports":[],"types":[],"enumMembers":{},"duplicates":[]},{"file":"test/rendering/RenderingContext.test.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[{"name":"@jest/globals","line":7,"col":10,"pos":164}],"binaries":[],"unresolved":[],"exports":[],"types":[],"enumMembers":{},"duplicates":[]},{"file":"test/rendering/three/shim.test.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[{"name":"@jest/globals","line":8,"col":10,"pos":203}],"binaries":[],"unresolved":[],"exports":[],"types":[],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/solar-system/__tests__/SolarSystemPlugin.parameters.test.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[{"name":"@jest/globals","line":2,"col":10,"pos":75}],"binaries":[],"unresolved":[],"exports":[],"types":[],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/studioTestHarness.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[{"name":"mockGraphics","line":107,"col":17,"pos":3562}],"types":[{"name":"TestStudioResult","line":101,"col":18,"pos":3462}],"enumMembers":{},"duplicates":[]},{"file":"src/rendering/three/index.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[{"name":"DirectionalLightHelper","line":31,"col":20,"pos":706},{"name":"Group","line":35,"col":14,"pos":768},{"name":"InstancedMesh","line":37,"col":19,"pos":796},{"name":"Light","line":39,"col":17,"pos":829},{"name":"LineSegments","line":45,"col":21,"pos":923},{"name":"Matrix4","line":47,"col":12,"pos":951},{"name":"MeshPhongMaterial","line":52,"col":23,"pos":1029},{"name":"PlaneGeometry","line":61,"col":21,"pos":1206},{"name":"REVISION","line":64,"col":14,"pos":1251},{"name":"SpotLight","line":69,"col":18,"pos":1326}],"types":[{"name":"BufferGeometryType","line":88,"col":20,"pos":1786},{"name":"MaterialType","line":90,"col":14,"pos":1844},{"name":"SceneType","line":91,"col":11,"pos":1869},{"name":"WebGLRendererType","line":92,"col":19,"pos":1899}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/physicsHelpers.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[{"name":"runRenderCycle","line":24,"col":17,"pos":843},{"name":"waitForStablePhysics","line":46,"col":17,"pos":1709}],"types":[],"enumMembers":{},"duplicates":[]},{"file":"src/core/runtimeEvents.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[{"name":"EVT_DOM_START_SIMULATION","line":34,"col":14,"pos":1824}],"types":[{"name":"RuntimeEvent","line":36,"col":13,"pos":1900}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/solar-system/data/solarSystemReferenceData.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[{"name":"calculateKeplerianPeriod","line":152,"col":17,"pos":4423}],"types":[{"name":"PlanetaryReferenceData","line":13,"col":18,"pos":440}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/slowTest.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[{"name":"maybeItSlow","line":9,"col":17,"pos":326},{"name":"maybeDescribeSlow","line":13,"col":17,"pos":472}],"types":[],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/solar-system/parameterSchema.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[{"name":"default","line":10,"col":8,"pos":617}],"types":[],"enumMembers":{},"duplicates":[[{"name":"solarSystemParameterSchema","line":4,"col":13,"pos":178},{"name":"default","line":10,"col":15,"pos":624}]]},{"file":"src/plugins/solar-system/data/solarSystemData.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[{"name":"AU","line":30,"col":14,"pos":1005},{"name":"MASS_MERCURY","line":32,"col":14,"pos":1083},{"name":"MASS_VENUS","line":33,"col":14,"pos":1122},{"name":"MASS_EARTH","line":34,"col":14,"pos":1159},{"name":"MASS_MOON","line":35,"col":14,"pos":1197},{"name":"MASS_MARS","line":36,"col":14,"pos":1232},{"name":"MASS_JUPITER","line":37,"col":14,"pos":1268},{"name":"MASS_SATURN","line":38,"col":14,"pos":1307},{"name":"MASS_URANUS","line":39,"col":14,"pos":1345},{"name":"MASS_NEPTUNE","line":40,"col":14,"pos":1382},{"name":"RADIUS_SUN","line":42,"col":14,"pos":1423},{"name":"RADIUS_MERCURY","line":43,"col":14,"pos":1458},{"name":"RADIUS_VENUS","line":44,"col":14,"pos":1498},{"name":"RADIUS_EARTH","line":45,"col":14,"pos":1536},{"name":"RADIUS_MOON","line":46,"col":14,"pos":1573},{"name":"RADIUS_MARS","line":47,"col":14,"pos":1610},{"name":"RADIUS_JUPITER","line":48,"col":14,"pos":1647},{"name":"RADIUS_SATURN","line":49,"col":14,"pos":1687},{"name":"RADIUS_URANUS","line":50,"col":14,"pos":1726},{"name":"RADIUS_NEPTUNE","line":51,"col":14,"pos":1765}],"types":[{"name":"BodyType","line":5,"col":13,"pos":258},{"name":"OrbitalElementsData","line":7,"col":18,"pos":328},{"name":"CelestialBodyData","line":16,"col":18,"pos":611}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/solar-system/physics/integrators/VelocityVerletIntegrator.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[{"name":"default","line":43,"col":8,"pos":1520}],"types":[],"enumMembers":{},"duplicates":[[{"name":"VelocityVerletIntegrator","line":5,"col":65,"pos":287},{"name":"default","line":43,"col":15,"pos":1527}]]},{"file":"src/interfaces/IControlPanelProvider.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"IParameterDefinition","line":25,"col":18,"pos":618},{"name":"IParameterAction","line":57,"col":18,"pos":1224}],"enumMembers":{},"duplicates":[]},{"file":"src/interfaces/ICoreServiceBag.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"ICoreServiceBag","line":24,"col":18,"pos":1074}],"enumMembers":{},"duplicates":[]},{"file":"src/interfaces/LightConfig.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"Vec3","line":8,"col":18,"pos":222},{"name":"AmbientLightConfig","line":34,"col":18,"pos":660}],"enumMembers":{},"duplicates":[]},{"file":"src/core/InteractionSystem.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"IInteractionSystemDeps","line":11,"col":18,"pos":504}],"enumMembers":{},"duplicates":[]},{"file":"src/studio/Studio.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"StudioOptions","line":28,"col":18,"pos":1709}],"enumMembers":{},"duplicates":[]},{"file":"src/interfaces/ISceneBuilder.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"ISceneBuilderContract","line":25,"col":31,"pos":680}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/solar-system/rendering/MaterialManager.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"MaterialConfig","line":18,"col":18,"pos":744}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/integrationHelpers.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"IntegrationTestContext","line":10,"col":18,"pos":301},{"name":"TowerConfig","line":15,"col":18,"pos":394}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/studioLifecycle.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"WithStartedStudioCallback","line":10,"col":13,"pos":541}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/interactionTestUtils.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"InteractionEnv","line":7,"col":18,"pos":326}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/baseTestEnv.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"BaseEnvDeps","line":2,"col":18,"pos":118}],"enumMembers":{},"duplicates":[]},{"file":"src/studio/PerformanceTracker.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"PerformanceSnapshot","line":5,"col":18,"pos":192},{"name":"PerformanceTrackerOptions","line":15,"col":18,"pos":387}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/resetTestUtils.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"InfrastructureTrackingMocks","line":5,"col":18,"pos":195}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/renderers/miniVelocityVectorRenderer.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"MiniVelocityRendererComponents","line":12,"col":18,"pos":511},{"name":"MiniVelocityRendererOptions","line":18,"col":18,"pos":615}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/performanceHelpers.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"MeasureStepsParams","line":5,"col":18,"pos":141}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/rigidBodyFactories.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"RigidBodyParams","line":7,"col":18,"pos":304},{"name":"BatchParams","line":29,"col":18,"pos":1115},{"name":"GridParams","line":44,"col":18,"pos":1519}],"enumMembers":{},"duplicates":[]},{"file":"test/helpers/schemaHelpers.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"GeneratedSchemaTestCase","line":11,"col":18,"pos":513},{"name":"GenerateSchemaTestCasesParams","line":19,"col":18,"pos":696}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/rigid-body/components/DebugFlags.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"DebugFlagInit","line":1,"col":18,"pos":17}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/rigid-body/components/ForcesQueue.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"Impulse","line":1,"col":18,"pos":17}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/rigid-body/systems/MetricsSamplerSystem.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"MetricsSamplerOptions","line":7,"col":18,"pos":278}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/rigid-body/physics/PhysicsQueryAdapter.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"ActiveBodySnapshot","line":6,"col":18,"pos":330},{"name":"CollisionSnapshot","line":12,"col":18,"pos":503}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/solar-system/rendering/TextureManager.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"TextureRegistry","line":24,"col":18,"pos":787}],"enumMembers":{},"duplicates":[]},{"file":"src/rendering/RenderingContextOptions.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"CameraType","line":24,"col":13,"pos":475}],"enumMembers":{},"duplicates":[]},{"file":"src/rendering/types.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"Size","line":14,"col":18,"pos":290},{"name":"Vector3Like","line":39,"col":18,"pos":678},{"name":"QuaternionLike","line":48,"col":18,"pos":785},{"name":"EulerLike","line":58,"col":18,"pos":910},{"name":"Transform","line":68,"col":18,"pos":1081},{"name":"Unsubscribe","line":76,"col":13,"pos":1227},{"name":"IRenderer","line":81,"col":18,"pos":1325},{"name":"RegistryEntry","line":102,"col":18,"pos":1904},{"name":"RegistryHandle","line":113,"col":18,"pos":2096},{"name":"RegistryQuery","line":125,"col":18,"pos":2348},{"name":"MaterialRequest","line":134,"col":18,"pos":2521},{"name":"MaterialContext","line":149,"col":18,"pos":2870},{"name":"MaterialPolicy","line":157,"col":18,"pos":2992},{"name":"FrameMetrics","line":167,"col":18,"pos":3241},{"name":"FrameLoopOptions","line":176,"col":18,"pos":3367},{"name":"FrameCallback","line":185,"col":13,"pos":3495},{"name":"GeometryPoolStats","line":190,"col":18,"pos":3606},{"name":"GeometryFactory","line":200,"col":13,"pos":3742},{"name":"DisposalTracker","line":205,"col":18,"pos":3864}],"enumMembers":{},"duplicates":[]},{"file":"src/studio/utils/panelUtils.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"PanelOptions","line":4,"col":18,"pos":102}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/solar-system/systems/SolarSystemMetricsSystem.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[{"name":"SolarSystemMetricsOptions","line":8,"col":18,"pos":388}],"enumMembers":{},"duplicates":[]},{"file":"src/plugins/solar-system/index.ts","dependencies":[],"devDependencies":[],"optionalPeerDependencies":[],"unlisted":[],"binaries":[],"unresolved":[],"exports":[],"types":[],"enumMembers":{},"duplicates":[[{"name":"SolarSystemPlugin","line":17,"col":102,"pos":1156},{"name":"default","line":356,"col":15,"pos":13601}]]}]}
+{
+  "files": [
+    "src/core/Logger.test.ts",
+    "src/interfaces/ISerializableComponent.ts",
+    "src/rendering/createRenderingContext.ts",
+    "src/rendering/index.ts",
+    "src/core/plugin-helpers/testing/PluginTestHarness.ts",
+    "src/core/plugin-helpers/testing/index.ts",
+    "src/core/plugin-helpers/testing/integration.ts",
+    "src/core/plugin-helpers/testing/matchers.ts",
+    "src/core/plugin-helpers/testing/mockServices.ts"
+  ],
+  "issues": [
+    {
+      "file": "package.json",
+      "dependencies": [
+        {
+          "name": "chart.js",
+          "line": 91,
+          "col": 6,
+          "pos": 4105
+        },
+        {
+          "name": "chartjs-adapter-date-fns",
+          "line": 92,
+          "col": 6,
+          "pos": 4131
+        },
+        {
+          "name": "date-fns",
+          "line": 93,
+          "col": 6,
+          "pos": 4173
+        }
+      ],
+      "devDependencies": [
+        {
+          "name": "@tweakpane/core",
+          "line": 65,
+          "col": 6,
+          "pos": 3353
+        },
+        {
+          "name": "globals",
+          "line": 73,
+          "col": 6,
+          "pos": 3603
+        }
+      ],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/integration/ParameterPanelSwitching.integration.test.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [
+        {
+          "name": "@jest/globals",
+          "line": 1,
+          "col": 10,
+          "pos": 8
+        }
+      ],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/rendering/NullRenderer.test.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [
+        {
+          "name": "@jest/globals",
+          "line": 8,
+          "col": 10,
+          "pos": 200
+        }
+      ],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/rendering/RenderingContext.test.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [
+        {
+          "name": "@jest/globals",
+          "line": 7,
+          "col": 10,
+          "pos": 164
+        }
+      ],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/rendering/three/shim.test.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [
+        {
+          "name": "@jest/globals",
+          "line": 8,
+          "col": 10,
+          "pos": 203
+        }
+      ],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/solar-system/__tests__/SolarSystemPlugin.parameters.test.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [
+        {
+          "name": "@jest/globals",
+          "line": 2,
+          "col": 10,
+          "pos": 75
+        }
+      ],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/studioTestHarness.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [
+        {
+          "name": "mockGraphics",
+          "line": 107,
+          "col": 17,
+          "pos": 3562
+        }
+      ],
+      "types": [
+        {
+          "name": "TestStudioResult",
+          "line": 101,
+          "col": 18,
+          "pos": 3462
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/rendering/three/index.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [
+        {
+          "name": "DirectionalLightHelper",
+          "line": 31,
+          "col": 20,
+          "pos": 706
+        },
+        {
+          "name": "Group",
+          "line": 35,
+          "col": 14,
+          "pos": 768
+        },
+        {
+          "name": "InstancedMesh",
+          "line": 37,
+          "col": 19,
+          "pos": 796
+        },
+        {
+          "name": "Light",
+          "line": 39,
+          "col": 17,
+          "pos": 829
+        },
+        {
+          "name": "LineSegments",
+          "line": 45,
+          "col": 21,
+          "pos": 923
+        },
+        {
+          "name": "Matrix4",
+          "line": 47,
+          "col": 12,
+          "pos": 951
+        },
+        {
+          "name": "MeshPhongMaterial",
+          "line": 52,
+          "col": 23,
+          "pos": 1029
+        },
+        {
+          "name": "PlaneGeometry",
+          "line": 61,
+          "col": 21,
+          "pos": 1206
+        },
+        {
+          "name": "REVISION",
+          "line": 64,
+          "col": 14,
+          "pos": 1251
+        },
+        {
+          "name": "SpotLight",
+          "line": 69,
+          "col": 18,
+          "pos": 1326
+        }
+      ],
+      "types": [
+        {
+          "name": "BufferGeometryType",
+          "line": 88,
+          "col": 20,
+          "pos": 1786
+        },
+        {
+          "name": "MaterialType",
+          "line": 90,
+          "col": 14,
+          "pos": 1844
+        },
+        {
+          "name": "SceneType",
+          "line": 91,
+          "col": 11,
+          "pos": 1869
+        },
+        {
+          "name": "WebGLRendererType",
+          "line": 92,
+          "col": 19,
+          "pos": 1899
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/physicsHelpers.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [
+        {
+          "name": "runRenderCycle",
+          "line": 24,
+          "col": 17,
+          "pos": 843
+        },
+        {
+          "name": "waitForStablePhysics",
+          "line": 46,
+          "col": 17,
+          "pos": 1709
+        }
+      ],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/core/runtimeEvents.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [
+        {
+          "name": "EVT_DOM_START_SIMULATION",
+          "line": 34,
+          "col": 14,
+          "pos": 1824
+        }
+      ],
+      "types": [
+        {
+          "name": "RuntimeEvent",
+          "line": 36,
+          "col": 13,
+          "pos": 1900
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/solar-system/data/solarSystemReferenceData.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [
+        {
+          "name": "calculateKeplerianPeriod",
+          "line": 152,
+          "col": 17,
+          "pos": 4423
+        }
+      ],
+      "types": [
+        {
+          "name": "PlanetaryReferenceData",
+          "line": 13,
+          "col": 18,
+          "pos": 440
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/slowTest.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [
+        {
+          "name": "maybeItSlow",
+          "line": 9,
+          "col": 17,
+          "pos": 326
+        },
+        {
+          "name": "maybeDescribeSlow",
+          "line": 13,
+          "col": 17,
+          "pos": 472
+        }
+      ],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/solar-system/parameterSchema.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [
+        {
+          "name": "default",
+          "line": 10,
+          "col": 8,
+          "pos": 617
+        }
+      ],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": [
+        [
+          {
+            "name": "solarSystemParameterSchema",
+            "line": 4,
+            "col": 13,
+            "pos": 178
+          },
+          {
+            "name": "default",
+            "line": 10,
+            "col": 15,
+            "pos": 624
+          }
+        ]
+      ]
+    },
+    {
+      "file": "src/plugins/solar-system/data/solarSystemData.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [
+        {
+          "name": "AU",
+          "line": 30,
+          "col": 14,
+          "pos": 1005
+        },
+        {
+          "name": "MASS_MERCURY",
+          "line": 32,
+          "col": 14,
+          "pos": 1083
+        },
+        {
+          "name": "MASS_VENUS",
+          "line": 33,
+          "col": 14,
+          "pos": 1122
+        },
+        {
+          "name": "MASS_EARTH",
+          "line": 34,
+          "col": 14,
+          "pos": 1159
+        },
+        {
+          "name": "MASS_MOON",
+          "line": 35,
+          "col": 14,
+          "pos": 1197
+        },
+        {
+          "name": "MASS_MARS",
+          "line": 36,
+          "col": 14,
+          "pos": 1232
+        },
+        {
+          "name": "MASS_JUPITER",
+          "line": 37,
+          "col": 14,
+          "pos": 1268
+        },
+        {
+          "name": "MASS_SATURN",
+          "line": 38,
+          "col": 14,
+          "pos": 1307
+        },
+        {
+          "name": "MASS_URANUS",
+          "line": 39,
+          "col": 14,
+          "pos": 1345
+        },
+        {
+          "name": "MASS_NEPTUNE",
+          "line": 40,
+          "col": 14,
+          "pos": 1382
+        },
+        {
+          "name": "RADIUS_SUN",
+          "line": 42,
+          "col": 14,
+          "pos": 1423
+        },
+        {
+          "name": "RADIUS_MERCURY",
+          "line": 43,
+          "col": 14,
+          "pos": 1458
+        },
+        {
+          "name": "RADIUS_VENUS",
+          "line": 44,
+          "col": 14,
+          "pos": 1498
+        },
+        {
+          "name": "RADIUS_EARTH",
+          "line": 45,
+          "col": 14,
+          "pos": 1536
+        },
+        {
+          "name": "RADIUS_MOON",
+          "line": 46,
+          "col": 14,
+          "pos": 1573
+        },
+        {
+          "name": "RADIUS_MARS",
+          "line": 47,
+          "col": 14,
+          "pos": 1610
+        },
+        {
+          "name": "RADIUS_JUPITER",
+          "line": 48,
+          "col": 14,
+          "pos": 1647
+        },
+        {
+          "name": "RADIUS_SATURN",
+          "line": 49,
+          "col": 14,
+          "pos": 1687
+        },
+        {
+          "name": "RADIUS_URANUS",
+          "line": 50,
+          "col": 14,
+          "pos": 1726
+        },
+        {
+          "name": "RADIUS_NEPTUNE",
+          "line": 51,
+          "col": 14,
+          "pos": 1765
+        }
+      ],
+      "types": [
+        {
+          "name": "BodyType",
+          "line": 5,
+          "col": 13,
+          "pos": 258
+        },
+        {
+          "name": "OrbitalElementsData",
+          "line": 7,
+          "col": 18,
+          "pos": 328
+        },
+        {
+          "name": "CelestialBodyData",
+          "line": 16,
+          "col": 18,
+          "pos": 611
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/solar-system/physics/integrators/VelocityVerletIntegrator.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [
+        {
+          "name": "default",
+          "line": 43,
+          "col": 8,
+          "pos": 1520
+        }
+      ],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": [
+        [
+          {
+            "name": "VelocityVerletIntegrator",
+            "line": 5,
+            "col": 65,
+            "pos": 287
+          },
+          {
+            "name": "default",
+            "line": 43,
+            "col": 15,
+            "pos": 1527
+          }
+        ]
+      ]
+    },
+    {
+      "file": "src/interfaces/IControlPanelProvider.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "IParameterDefinition",
+          "line": 25,
+          "col": 18,
+          "pos": 618
+        },
+        {
+          "name": "IParameterAction",
+          "line": 57,
+          "col": 18,
+          "pos": 1224
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/interfaces/ICoreServiceBag.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "ICoreServiceBag",
+          "line": 24,
+          "col": 18,
+          "pos": 1074
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/interfaces/LightConfig.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "Vec3",
+          "line": 8,
+          "col": 18,
+          "pos": 222
+        },
+        {
+          "name": "AmbientLightConfig",
+          "line": 34,
+          "col": 18,
+          "pos": 660
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/core/InteractionSystem.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "IInteractionSystemDeps",
+          "line": 11,
+          "col": 18,
+          "pos": 504
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/studio/Studio.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "StudioOptions",
+          "line": 28,
+          "col": 18,
+          "pos": 1709
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/interfaces/ISceneBuilder.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "ISceneBuilderContract",
+          "line": 25,
+          "col": 31,
+          "pos": 680
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/solar-system/rendering/MaterialManager.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "MaterialConfig",
+          "line": 18,
+          "col": 18,
+          "pos": 744
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/integrationHelpers.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "IntegrationTestContext",
+          "line": 10,
+          "col": 18,
+          "pos": 301
+        },
+        {
+          "name": "TowerConfig",
+          "line": 15,
+          "col": 18,
+          "pos": 394
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/studioLifecycle.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "WithStartedStudioCallback",
+          "line": 10,
+          "col": 13,
+          "pos": 541
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/interactionTestUtils.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "InteractionEnv",
+          "line": 7,
+          "col": 18,
+          "pos": 326
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/baseTestEnv.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "BaseEnvDeps",
+          "line": 2,
+          "col": 18,
+          "pos": 118
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/studio/PerformanceTracker.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "PerformanceSnapshot",
+          "line": 5,
+          "col": 18,
+          "pos": 192
+        },
+        {
+          "name": "PerformanceTrackerOptions",
+          "line": 15,
+          "col": 18,
+          "pos": 387
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/resetTestUtils.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "InfrastructureTrackingMocks",
+          "line": 5,
+          "col": 18,
+          "pos": 195
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/renderers/miniVelocityVectorRenderer.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "MiniVelocityRendererComponents",
+          "line": 12,
+          "col": 18,
+          "pos": 511
+        },
+        {
+          "name": "MiniVelocityRendererOptions",
+          "line": 18,
+          "col": 18,
+          "pos": 615
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/performanceHelpers.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "MeasureStepsParams",
+          "line": 5,
+          "col": 18,
+          "pos": 141
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/rigidBodyFactories.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "RigidBodyParams",
+          "line": 7,
+          "col": 18,
+          "pos": 304
+        },
+        {
+          "name": "BatchParams",
+          "line": 29,
+          "col": 18,
+          "pos": 1115
+        },
+        {
+          "name": "GridParams",
+          "line": 44,
+          "col": 18,
+          "pos": 1519
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "test/helpers/schemaHelpers.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "GeneratedSchemaTestCase",
+          "line": 11,
+          "col": 18,
+          "pos": 513
+        },
+        {
+          "name": "GenerateSchemaTestCasesParams",
+          "line": 19,
+          "col": 18,
+          "pos": 696
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/rigid-body/components/DebugFlags.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "DebugFlagInit",
+          "line": 1,
+          "col": 18,
+          "pos": 17
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/rigid-body/components/ForcesQueue.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "Impulse",
+          "line": 1,
+          "col": 18,
+          "pos": 17
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/rigid-body/systems/MetricsSamplerSystem.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "MetricsSamplerOptions",
+          "line": 7,
+          "col": 18,
+          "pos": 278
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/rigid-body/physics/PhysicsQueryAdapter.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "ActiveBodySnapshot",
+          "line": 6,
+          "col": 18,
+          "pos": 330
+        },
+        {
+          "name": "CollisionSnapshot",
+          "line": 12,
+          "col": 18,
+          "pos": 503
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/solar-system/rendering/TextureManager.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "TextureRegistry",
+          "line": 24,
+          "col": 18,
+          "pos": 787
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/rendering/RenderingContextOptions.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "CameraType",
+          "line": 24,
+          "col": 13,
+          "pos": 475
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/rendering/types.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "Size",
+          "line": 14,
+          "col": 18,
+          "pos": 290
+        },
+        {
+          "name": "Vector3Like",
+          "line": 39,
+          "col": 18,
+          "pos": 678
+        },
+        {
+          "name": "QuaternionLike",
+          "line": 48,
+          "col": 18,
+          "pos": 785
+        },
+        {
+          "name": "EulerLike",
+          "line": 58,
+          "col": 18,
+          "pos": 910
+        },
+        {
+          "name": "Transform",
+          "line": 68,
+          "col": 18,
+          "pos": 1081
+        },
+        {
+          "name": "Unsubscribe",
+          "line": 76,
+          "col": 13,
+          "pos": 1227
+        },
+        {
+          "name": "IRenderer",
+          "line": 81,
+          "col": 18,
+          "pos": 1325
+        },
+        {
+          "name": "RegistryEntry",
+          "line": 102,
+          "col": 18,
+          "pos": 1904
+        },
+        {
+          "name": "RegistryHandle",
+          "line": 113,
+          "col": 18,
+          "pos": 2096
+        },
+        {
+          "name": "RegistryQuery",
+          "line": 125,
+          "col": 18,
+          "pos": 2348
+        },
+        {
+          "name": "MaterialRequest",
+          "line": 134,
+          "col": 18,
+          "pos": 2521
+        },
+        {
+          "name": "MaterialContext",
+          "line": 149,
+          "col": 18,
+          "pos": 2870
+        },
+        {
+          "name": "MaterialPolicy",
+          "line": 157,
+          "col": 18,
+          "pos": 2992
+        },
+        {
+          "name": "FrameMetrics",
+          "line": 167,
+          "col": 18,
+          "pos": 3241
+        },
+        {
+          "name": "FrameLoopOptions",
+          "line": 176,
+          "col": 18,
+          "pos": 3367
+        },
+        {
+          "name": "FrameCallback",
+          "line": 185,
+          "col": 13,
+          "pos": 3495
+        },
+        {
+          "name": "GeometryPoolStats",
+          "line": 190,
+          "col": 18,
+          "pos": 3606
+        },
+        {
+          "name": "GeometryFactory",
+          "line": 200,
+          "col": 13,
+          "pos": 3742
+        },
+        {
+          "name": "DisposalTracker",
+          "line": 205,
+          "col": 18,
+          "pos": 3864
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/studio/utils/panelUtils.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "PanelOptions",
+          "line": 4,
+          "col": 18,
+          "pos": 102
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/solar-system/systems/SolarSystemMetricsSystem.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [
+        {
+          "name": "SolarSystemMetricsOptions",
+          "line": 8,
+          "col": 18,
+          "pos": 388
+        }
+      ],
+      "enumMembers": {},
+      "duplicates": []
+    },
+    {
+      "file": "src/plugins/solar-system/index.ts",
+      "dependencies": [],
+      "devDependencies": [],
+      "optionalPeerDependencies": [],
+      "unlisted": [],
+      "binaries": [],
+      "unresolved": [],
+      "exports": [],
+      "types": [],
+      "enumMembers": {},
+      "duplicates": [
+        [
+          {
+            "name": "SolarSystemPlugin",
+            "line": 17,
+            "col": 102,
+            "pos": 1156
+          },
+          {
+            "name": "default",
+            "line": 356,
+            "col": 15,
+            "pos": 13601
+          }
+        ]
+      ]
+    }
+  ]
+}

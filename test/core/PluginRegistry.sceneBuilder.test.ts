@@ -10,12 +10,10 @@ const createStudioMock = () => ({
   logger: { warn: jest.fn(), info: jest.fn(), error: jest.fn() },
   eventBus: {},
   world: {},
-  graphics: {
-    getRenderingContext: jest.fn().mockReturnValue({
-      registry: { create: jest.fn(), get: jest.fn() },
-      geometry: { acquire: jest.fn() },
-      materials: { create: jest.fn() },
-    }),
+  rendering: {
+    registry: { create: jest.fn(), get: jest.fn() },
+    geometry: { acquire: jest.fn() },
+    materials: { create: jest.fn() },
   },
 });
 

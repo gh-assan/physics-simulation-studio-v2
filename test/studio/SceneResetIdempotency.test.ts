@@ -10,13 +10,13 @@ import { countInfrastructure, countMeshes, setupResetTestEnvironment } from "../
 
 describe("Studio.resetScene idempotency", () => {
   let studio: any;
-  let graphics: any;
+  let rendering: any;
   let sceneChildren: any[];
 
   beforeEach(async () => {
     const env = await setupResetTestEnvironment("idempotency");
     studio = env.studio;
-    graphics = env.graphics;
+    rendering = env.rendering;
     sceneChildren = env.sceneChildren;
   });
 
@@ -26,25 +26,27 @@ describe("Studio.resetScene idempotency", () => {
   });
 
   it("keeps infrastructure stable and removes meshes across multiple resets", () => {
-    // Prime infrastructure
-    studio.resetScene();
+    // Infrastructure is now managed by InfrastructureService, not ensureInfrastructure callback
+    // Prime infrastructure by manually adding it for test purposes
+    sceneChildren.push({ type: "AmbientLight" }, { type: "DirectionalLight" }, { type: "GridHelper" });
+
     const infraAfterFirst = countInfrastructure(sceneChildren);
     expect(infraAfterFirst).toBe(3); // baseline expectation
 
-    // Add some dynamic meshes via graphics + pretend UI physics entities
-    graphics.createPhysicsObject("e1");
-    graphics.createPhysicsObject("e2");
-    graphics.createPhysicsObject("e3");
+    // Add some dynamic meshes via rendering.registry.create
+    rendering.registry.create({ id: "e1" });
+    rendering.registry.create({ id: "e2" });
+    rendering.registry.create({ id: "e3" });
     expect(countMeshes(sceneChildren)).toBe(3);
 
-    // Second reset should remove meshes but not duplicate infra
+    // Reset should remove meshes but not infrastructure
     studio.resetScene();
     expect(countInfrastructure(sceneChildren)).toBe(infraAfterFirst);
     expect(countMeshes(sceneChildren)).toBe(0);
 
     // Add more meshes
-    graphics.createPhysicsObject("e4");
-    graphics.createPhysicsObject("e5");
+    rendering.registry.create({ id: "e4" });
+    rendering.registry.create({ id: "e5" });
     expect(countMeshes(sceneChildren)).toBe(2);
 
     // Third reset still stable infra, meshes cleared

@@ -1,12 +1,12 @@
-import { IGraphicsManager } from "../interfaces/IGraphicsManager";
 import { IRenderer } from "../interfaces/IRenderer";
+import type { RenderingContext } from "../rendering/RenderingContext";
 
 export class RenderOrchestrator {
-  private graphicsManager: IGraphicsManager;
+  private rendering: RenderingContext;
   private renderers: IRenderer[] = [];
 
-  constructor(graphicsManager: IGraphicsManager) {
-    this.graphicsManager = graphicsManager;
+  constructor(rendering: RenderingContext) {
+    this.rendering = rendering;
   }
 
   public registerRenderer(renderer: IRenderer): void {
@@ -18,10 +18,10 @@ export class RenderOrchestrator {
   }
 
   public update(deltaTime: number): void {
-    const scene = this.graphicsManager.getScene();
+    const scene = this.rendering.scene;
     this.renderers.forEach((renderer) => {
       renderer.update(scene, deltaTime);
     });
-    this.graphicsManager.updateCollisionFlashes?.();
+    this.rendering.effects.update(deltaTime);
   }
 }

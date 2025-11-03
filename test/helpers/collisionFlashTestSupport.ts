@@ -7,15 +7,19 @@ import { advancePhysicsFrames } from "./physicsHelpers";
  * complex inline logic in each spec. Highlights meshes for ttlFrames after last collision event.
  */
 export function installCollisionFlashTestSupport(studio: Studio, { ttlFrames = 1 }: { ttlFrames?: number } = {}) {
-  const gm: any = (studio as any).graphics;
+  const registry: any = studio.rendering.registry;
+
   // Mesh registry fallback only (do not alter existing meshes if already present)
   const meshStore: Record<string, any> = {};
-  gm.getMesh = (id: string) => {
-    if (meshStore[id]) return meshStore[id];
-    const created = { userData: {}, id };
-    meshStore[id] = created;
-    return created;
-  };
+
+  // Replace the mock implementation to return consistent mesh references
+  registry.get.mockImplementation((id: string) => {
+    // Always return cached mesh if we've seen this ID before
+    if (!meshStore[id]) {
+      meshStore[id] = { userData: {}, id, position: { set: jest.fn() } };
+    }
+    return meshStore[id];
+  });
 
   // Track last collision frame for flash expiry
   const lastCollisionFrame: Record<string, number> = {};
@@ -23,9 +27,9 @@ export function installCollisionFlashTestSupport(studio: Studio, { ttlFrames = 1
   let frameCounter = 0;
 
   // Base flash operation sets flag and records frame
-  gm.flashCollision = (a: string, b: string) => {
-    const m1 = gm.getMesh(a);
-    const m2 = gm.getMesh(b);
+  const flashCollisionFn = (a: string, b: string) => {
+    const m1 = registry.get(a);
+    const m2 = registry.get(b);
     m1.userData = m1.userData || {};
     m2.userData = m2.userData || {};
     m1.userData.__collisionFlash = true;
@@ -46,7 +50,7 @@ export function installCollisionFlashTestSupport(studio: Studio, { ttlFrames = 1
   };
 
   // Subscribe to synthetic collision events
-  // We won't rely on async event dispatch for deterministic tests; simulateCollision calls gm.flashCollision directly.
+  // We won't rely on async event dispatch for deterministic tests; simulateCollision calls flashCollision directly.
 
   function step(frames: number) {
     for (let i = 0; i < frames; i++) {
@@ -54,7 +58,7 @@ export function installCollisionFlashTestSupport(studio: Studio, { ttlFrames = 1
       advancePhysicsFrames(studio, 1);
       // Sweep & clear expired flashes
       Object.keys(lastCollisionFrame).forEach((id) => {
-        const mesh = gm.getMesh(id);
+        const mesh = registry.get(id);
         if (!mesh || !mesh.userData.__collisionFlash) return;
         const last = lastCollisionFrame[id];
         const burst = collisionBurstCount[id] || 1;
@@ -69,11 +73,11 @@ export function installCollisionFlashTestSupport(studio: Studio, { ttlFrames = 1
   }
 
   function simulateCollision(a: string, b: string) {
-    gm.flashCollision(a, b);
+    flashCollisionFn(a, b);
   }
 
   function getMesh(id: string) {
-    return gm.getMesh(id);
+    return registry.get(id);
   }
 
   return { step, simulateCollision, getMesh };

@@ -1,12 +1,35 @@
 # Phase 6: Remove GraphicsManager - Complete Architecture Modernization
 
-**Status**: 📋 PLANNED  
+**Status**: � IN PROGRESS  
 **Branch**: `phase-6`  
 **Priority**: HIGH  
-**Estimated Effort**: 2-3 hours  
+**Estimated Effort (Revised)**: 2-3 hours refactor (≈0.5h planning/governance completed)  
 **Risk Level**: LOW  
+**Progress Approx**: 20% (analysis, governance artifacts, dependency audit done)
 
 ---
+
+## 🔄 Progress Update (2025-11-03)
+
+| Area | Status | Notes |
+|------|--------|-------|
+| Governance artifacts (scorecard, exit checklist, watchlist) | ✅ Done | Committed prior safe commit |
+| Deep analysis extension (R7–R10) | ✅ Done | Added instrumentation & risk recommendations |
+| Dependency enumeration (Studio, orchestrators, PluginRegistry) | ✅ Done | All remaining touch points mapped |
+| Deterministic color hashing baseline | ✅ Verified | Guard test passes; will re-point after wrapper removal |
+| Task document refinement | ✅ This update | Clarifying actionable micro-plan |
+| Failing test for new `Studio.rendering` API | ❌ Pending | Next action (RED) |
+| Interface migration (`IStudio`) | ❌ Pending | After RED test |
+| Source refactors (Studio / orchestrators / PluginRegistry) | ❌ Pending | Sequenced post-interface change |
+| Test migrations (≈15 updates, 5 deletions) | ❌ Pending | After core compilation succeeds |
+| Obsolete file deletions | ❌ Pending | Only after tests green |
+| Documentation updates | ❌ Pending | Final phase |
+| AI self-review & safety commit | ❌ Pending | Wrap-up |
+
+Immediate next 3 steps:
+1. Add failing test `test/studio/Studio.rendering-api-migration.test.ts` asserting `studio.rendering` exists and `studio.graphics` absent.
+2. Update `IStudio` interface (add `rendering: RenderingContext`, remove `graphics`).
+3. Refactor `Studio.ts` to instantiate `RenderingContext` directly, expose `rendering` property.
 
 ## 🎯 Objective
 
@@ -102,11 +125,26 @@ export class Studio {
 
 ---
 
-## 📋 Implementation Checklist
+## 📋 Implementation Checklist (Updated)
 
-### Phase 6.1: Update Core Infrastructure ✅
+### Phase 6.1: Update Core Infrastructure
 
-#### Task 6.1.1: Update IStudio Interface
+#### Task 6.1.1: Add Failing Test (NEW)
+Create `test/studio/Studio.rendering-api-migration.test.ts`:
+```typescript
+import { Studio } from "@studio/Studio";
+
+describe("Studio Rendering API Migration", () => {
+  it("exposes rendering context directly and removes legacy graphics wrapper", () => {
+    const studio = new Studio();
+    expect(studio.rendering).toBeDefined();
+    expect((studio as any).graphics).toBeUndefined();
+  });
+});
+```
+Expected: FAIL initially (drives interface & constructor changes).
+
+#### Task 6.1.2: Update IStudio Interface
 **File**: `src/interfaces/IStudio.ts`
 
 **Before**:
@@ -137,7 +175,7 @@ export interface IStudio {
 
 ---
 
-#### Task 6.1.2: Update Studio.ts Constructor
+#### Task 6.1.3: Update Studio.ts Constructor
 **File**: `src/studio/Studio.ts`
 
 **Changes**:
@@ -203,7 +241,7 @@ export class Studio implements IStudio {
 
 ---
 
-#### Task 6.1.3: Update RenderOrchestrator
+#### Task 6.1.4: Update RenderOrchestrator
 **File**: `src/core/RenderOrchestrator.ts`
 
 **Changes**:
@@ -250,7 +288,7 @@ export class RenderOrchestrator {
 
 ---
 
-#### Task 6.1.4: Update VisibilityOrchestrator
+#### Task 6.1.5: Update VisibilityOrchestrator
 **File**: `src/core/VisibilityOrchestrator.ts`
 
 **Changes**: Similar to RenderOrchestrator
@@ -260,14 +298,14 @@ export class RenderOrchestrator {
 
 ---
 
-#### Task 6.1.5: Update InteractionSystem (if needed)
+#### Task 6.1.6: Update InteractionSystem (if needed)
 **File**: `src/core/InteractionSystem.ts`
 
 Check if this class uses `IGraphicsManager` and update accordingly.
 
 ---
 
-### Phase 6.2: Update Plugin System ✅
+### Phase 6.2: Update Plugin System
 
 #### Task 6.2.1: Update PluginRegistry
 **File**: `src/core/PluginRegistry.ts`
@@ -313,7 +351,7 @@ activate(bag: CoreServiceBag) {
 
 ---
 
-### Phase 6.3: Update Test Files ✅
+### Phase 6.3: Update Test Files
 
 #### Test Migration Strategy
 
@@ -379,7 +417,7 @@ rendering.scene.add(handle.object);
 
 ---
 
-### Phase 6.4: Delete Obsolete Files ✅
+### Phase 6.4: Delete Obsolete Files
 
 #### Files to Delete (~1000+ lines total)
 
@@ -409,7 +447,7 @@ rendering.scene.add(handle.object);
 
 ---
 
-### Phase 6.5: Update Documentation ✅
+### Phase 6.5: Update Documentation
 
 #### Task 6.5.1: Update README.md
 **File**: `README.md`
@@ -501,28 +539,48 @@ npm run safety-check
 
 ---
 
-## 🎯 Implementation Order
+## 🎯 Implementation Order (Live Tracking)
 
 ### Recommended Sequence
 
 ```
-1. Create phase-6 branch ✅ DONE
-2. Write failing tests for new Studio API
-3. Update IStudio interface
-4. Update Studio.ts (core migration)
-5. Run tests → Fix compilation errors
-6. Update RenderOrchestrator
-7. Update VisibilityOrchestrator  
-8. Update PluginRegistry
-9. Run tests → Fix remaining errors
-10. Migrate test files (batch by category)
-11. Delete obsolete files (GraphicsManager, etc.)
-12. Run full test suite
-13. Update documentation
-14. Safety check validation
-15. Create AI self-review
-16. Commit with comprehensive message
+[x] 1. Create phase-6 branch
+[ ] 2. Add RED failing test for new Studio API
+[ ] 3. Update IStudio interface (add rendering, remove graphics)
+[ ] 4. Refactor Studio.ts to use RenderingContext directly
+[ ] 5. Run targeted studio tests & fix compile errors
+[ ] 6. Refactor RenderOrchestrator (accept RenderingContext)
+[ ] 7. Refactor VisibilityOrchestrator (accept RenderingContext)
+[ ] 8. Refactor InteractionSystem if referencing graphics
+[ ] 9. Refactor PluginRegistry (remove wrapper indirection)
+[ ] 10. Run targeted orchestrator + plugin tests
+[ ] 11. Migrate remaining tests (replace graphics usage)
+[ ] 12. Delete obsolete wrapper/interfaces/files
+[ ] 13. Full test suite run (expect all green)
+[ ] 14. Documentation updates & migration guide
+[ ] 15. AI self-review artifact
+[ ] 16. Safety validation (npm run safety-check)
+[ ] 17. Safe commit with comprehensive message
 ```
+
+### Micro-Tasks (Next Iterations)
+1. Create failing test file
+2. Modify `src/interfaces/IStudio.ts`
+3. Implement `rendering` property in `Studio.ts`
+4. Remove imports of GraphicsManager factory
+5. Replace `graphics.getScene()/getCamera()/getRenderer()` usages
+6. Adapt orchestrators & systems
+7. Adjust PluginRegistry service bag
+8. Update & delete tests referencing GraphicsManager
+9. Remove obsolete source files
+10. Doc sweep & migration guide
+11. Self-review & validation
+12. Safe commit
+
+### Guardrail Additions
+- Add test ensuring only one active animation loop via FrameLoopManager post-migration.
+- Update color determinism test to operate on `rendering.registry` objects.
+- Negative import test: dynamic import of GraphicsManager should reject.
 
 ---
 

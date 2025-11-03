@@ -1,6 +1,5 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { CompositeEntityCreationService } from "@core/CompositeEntityCreationService";
-import { createGraphicsManagerWithServices } from "@core/createGraphicsManager";
 import { createDefaultSceneResetService } from "@core/createSceneResetService";
 import { InteractionSystem } from "@core/InteractionSystem";
 import { PluginRegistry } from "@core/PluginRegistry";
@@ -12,14 +11,15 @@ import { UIManager } from "@core/UIManager";
 import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
 import { VisualEffectsSystem } from "@core/VisualEffectsSystem";
 import { World } from "@core/World";
-import { IGraphicsManager } from "@interfaces/IGraphicsManager";
 import { ILogger } from "@interfaces/ILogger";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { SceneBuildParams, SceneBuildResult, SceneType } from "@interfaces/ISceneBuilder";
 import { ISceneResetService } from "@interfaces/ISceneResetService";
 import { IStudio } from "@interfaces/IStudio"; // Import IStudio
+import { createRenderingContext } from "@rendering/createRenderingContext";
 import { FrameLoopManager } from "@rendering/FrameLoopManager";
 import type { FrameLoop } from "@rendering/FrameLoopTypes";
+import type { RenderingContext } from "@rendering/RenderingContext";
 import { bootstrapCore } from "./bootstrap";
 import { setupStudioEventBridges } from "./eventWiring";
 import { attachFrameLoop } from "./frameLoop";
@@ -32,7 +32,7 @@ export interface StudioOptions {
 
 export class Studio implements IStudio {
   public readonly eventBus: ApplicationEventBus;
-  public readonly graphics: IGraphicsManager;
+  public readonly rendering: RenderingContext;
   public physics?: IPhysicsEngine; // Optional - supplied by plugins
   public readonly ui: UIManager;
   public readonly world: World;
@@ -68,11 +68,11 @@ export class Studio implements IStudio {
   // When true, core will skip legacy physics settings panel (plugin-provided group supersedes it)
   private __externalPhysicsSettings = false;
 
-  constructor(physicsEngine?: IPhysicsEngine, sceneResetService: ISceneResetService = createDefaultSceneResetService(), graphicsManager?: IGraphicsManager, options: StudioOptions = {}) {
+  constructor(physicsEngine?: IPhysicsEngine, sceneResetService: ISceneResetService = createDefaultSceneResetService(), renderingContext?: RenderingContext, options: StudioOptions = {}) {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
-    // Use service mode by default, but allow custom GraphicsManager injection
-    this.graphics = graphicsManager ?? createGraphicsManagerWithServices(this.logger);
+    // Use service mode by default, but allow custom RenderingContext injection
+    this.rendering = renderingContext ?? createRenderingContext({ logger: this.logger, headless: true });
     this.physics = physicsEngine; // Optional - will be supplied by plugins if needed
     this.world = new World();
     this.ui = new UIManager();
@@ -81,11 +81,11 @@ export class Studio implements IStudio {
     } catch {
       /* ignore group inspection */
     }
-    this.renderOrchestrator = new RenderOrchestrator(this.graphics);
+    this.renderOrchestrator = new RenderOrchestrator(this.rendering);
     // Phase 6A: Initialize FrameLoopManager and create default 60 FPS render loop
     const frameLoopManager = new FrameLoopManager();
     this.frameLoop = frameLoopManager.createLoop({ fpsHint: 60 });
-    this.visibilityOrchestrator = new VisibilityOrchestrator(this.graphics, this.ui);
+    this.visibilityOrchestrator = new VisibilityOrchestrator(this.rendering, this.ui);
     // PluginRegistry will be initialized in start() after physics is ready
 
     this.performanceStatsIntervalMs = Math.max(100, options.performanceStatsIntervalMs ?? 500);
@@ -134,9 +134,8 @@ export class Studio implements IStudio {
     });
     await this.runtimeScheduler.initAll();
 
-    // Setup visual effects & attach frame loop via helper
-    this.visualEffectsSystem = new VisualEffectsSystem(this.graphics);
-    this.graphics.attachVisualEffects(this.visualEffectsSystem);
+    // Visual effects are now handled by RenderingContext.effects (VisualEffectsBus)
+    // No need for separate VisualEffectsSystem - effects bus is integrated
     attachFrameLoop(this);
 
     setupStudioEventBridges(this);
@@ -158,7 +157,18 @@ export class Studio implements IStudio {
     // Initialize interaction system (raycaster & pointer are encapsulated inside InteractionSystem; Studio should not construct THREE.Raycaster directly)
     try {
       this.interactionSystem = InteractionSystem.createWithThree({
-        graphics: this.graphics,
+        graphics: {
+          getScene: () => this.rendering.scene,
+          getCamera: () => this.rendering.camera,
+          highlightSelection: (id: string | null) => {
+            if (id) {
+              this.rendering.selection.select(id);
+            } else {
+              this.rendering.selection.deselect();
+            }
+          },
+          getMesh: (id: string) => this.rendering.registry.get(id),
+        },
         eventBus: this.eventBus,
       });
     } catch {
@@ -175,7 +185,7 @@ export class Studio implements IStudio {
 
   public pause(): void {
     this.isPausedState = true;
-    this.graphics.stop();
+    this.frameLoop.stop();
     this.logger.info("Studio: Application paused");
     this.eventBus.publish(EVT_RUNTIME_PAUSED, {});
     try {
@@ -187,7 +197,7 @@ export class Studio implements IStudio {
 
   public resume(): void {
     this.isPausedState = false;
-    this.graphics.start();
+    this.frameLoop.start();
     this.logger.info("Studio: Application resumed");
     this.eventBus.publish(EVT_RUNTIME_RESUMED, {});
     try {
@@ -235,7 +245,7 @@ export class Studio implements IStudio {
     if (this.interactionSystem) {
       this.interactionSystem.selectEntity(id);
     } else {
-      this.graphics.highlightSelection(id);
+      this.rendering.selection.select(id);
       this.eventBus.publish(EVT_RUNTIME_ENTITY_SELECTED, { id });
     }
   }
@@ -244,7 +254,7 @@ export class Studio implements IStudio {
     if (this.interactionSystem) {
       this.interactionSystem.clearSelection();
     } else {
-      this.graphics.highlightSelection(null);
+      this.rendering.selection.deselect();
     }
   }
 
@@ -296,8 +306,9 @@ export class Studio implements IStudio {
       this.logger.warn?.("Studio: resetScene world.clear() issue", err);
     }
     try {
-      const scene = this.graphics.getScene();
-      const summary = this.safeSceneReset.reset(scene, () => this.graphics.ensureInfrastructure());
+      const scene = this.rendering.scene;
+      // Infrastructure is now managed by InfrastructureService, no callback needed
+      const summary = this.safeSceneReset.reset(scene);
       this.logger.info?.("Studio: safe scene reset complete", summary);
     } catch (e) {
       this.logger.error?.("Studio: safe scene reset failed", e);

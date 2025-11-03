@@ -28,15 +28,15 @@ export class PluginRegistry {
     if (this.serviceBag) return this.serviceBag;
     const physicsEngine = (this.studio as any).physics; // optional
 
-    // Phase 5: Get RenderingContext from GraphicsManager - REQUIRED
+    // Phase 6: Get RenderingContext directly from Studio
     let renderingContext;
     try {
-      const graphics = (this.studio as any).graphics;
-      if (graphics && typeof graphics.getRenderingContext === "function") {
-        renderingContext = graphics.getRenderingContext();
+      const rendering = (this.studio as any).rendering;
+      if (rendering) {
+        renderingContext = rendering;
       }
       if (!renderingContext) {
-        throw new Error("RenderingContext is required but not available from GraphicsManager");
+        throw new Error("RenderingContext is required but not available from Studio");
       }
     } catch (e) {
       this.studio.logger.error?.("PluginRegistry: RenderingContext required", e);

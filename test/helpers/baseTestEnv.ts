@@ -1,6 +1,6 @@
 /** Base test environment factory to consolidate repeated jest.doMock boilerplate across helpers. */
 export interface BaseEnvDeps {
-  graphicsFactory?: () => any;
+  renderingFactory?: () => any;
   worldFactory?: () => any;
   uiFactory?: () => any;
   pluginRegistryFactory?: () => any;
@@ -8,18 +8,16 @@ export interface BaseEnvDeps {
 }
 
 export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
-  const graphics = deps.graphicsFactory
-    ? deps.graphicsFactory()
+  const rendering = deps.renderingFactory
+    ? deps.renderingFactory()
     : {
-        addRenderCallback: jest.fn(),
-        start: jest.fn(),
-        stop: jest.fn(),
-        getScene: jest.fn(() => ({ children: [] })),
-        getCamera: jest.fn(() => ({})),
-        highlightSelection: jest.fn(),
-        flashCollision: jest.fn(),
-        attachVisualEffects: jest.fn(),
-        getMesh: jest.fn(),
+        scene: { children: [] },
+        camera: {},
+        renderer: { render: jest.fn() },
+        selection: { select: jest.fn(), deselect: jest.fn() },
+        effects: { flashCollision: jest.fn(), update: jest.fn() },
+        registry: { get: jest.fn() },
+        infrastructure: {},
       };
 
   const world = deps.worldFactory ? deps.worldFactory() : { clear: jest.fn(), getEntities: jest.fn(() => []) };
@@ -43,8 +41,8 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
         getEntityCreationServices: jest.fn(() => []),
       };
 
-  jest.doMock("@core/GraphicsManager", () => ({
-    GraphicsManager: jest.fn().mockImplementation(() => graphics),
+  jest.doMock("@rendering/createRenderingContext", () => ({
+    createRenderingContext: jest.fn().mockReturnValue(rendering),
   }));
   jest.doMock("@core/UIManager", () => ({
     UIManager: jest.fn().mockImplementation(() => ui),
@@ -68,5 +66,5 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
 
   if (deps.extraMocks) deps.extraMocks();
 
-  return { graphics, world, ui, pluginRegistry };
+  return { rendering, world, ui, pluginRegistry };
 }

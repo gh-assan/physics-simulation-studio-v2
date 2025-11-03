@@ -6,7 +6,7 @@ import { createBaseTestEnvironment } from "./baseTestEnv";
 
 export interface InteractionEnv {
   studio: Studio;
-  graphics: any;
+  rendering: any;
   input: any;
   sceneChildren: any[];
   addTestMesh: (id: string, opts?: { selectable?: boolean }) => any;
@@ -18,22 +18,28 @@ export interface InteractionEnv {
 export async function setupInteractionStudio(): Promise<InteractionEnv> {
   const sceneChildren: any[] = [];
   const findMesh = (id: string) => sceneChildren.find((c) => c.userData?.entityId === id);
-  const graphicsFactory = () => {
-    const g: any = {
-      addRenderCallback: jest.fn(),
-      start: jest.fn(),
-      stop: jest.fn(),
-      getScene: jest.fn(() => ({
+  const renderingFactory = () => {
+    const r: any = {
+      scene: {
         children: sceneChildren,
         add: (o: any) => sceneChildren.push(o),
-      })),
-      getCamera: jest.fn(() => ({})),
-      highlightSelection: jest.fn(),
-      flashCollision: jest.fn(),
-      attachVisualEffects: jest.fn(),
-      getMesh: findMesh,
+      },
+      camera: {},
+      renderer: { render: jest.fn() },
+      selection: {
+        select: jest.fn(),
+        deselect: jest.fn(),
+      },
+      effects: {
+        flashCollision: jest.fn(),
+        update: jest.fn(),
+      },
+      registry: {
+        get: findMesh,
+      },
+      infrastructure: {},
     };
-    return g;
+    return r;
   };
 
   const inputEvents: any[] = [];
@@ -46,7 +52,7 @@ export async function setupInteractionStudio(): Promise<InteractionEnv> {
     },
   };
 
-  createBaseTestEnvironment({ graphicsFactory });
+  createBaseTestEnvironment({ renderingFactory });
 
   const { Studio: Fresh } = await import("@studio/Studio");
   const studio = new Fresh();
@@ -71,11 +77,11 @@ export async function setupInteractionStudio(): Promise<InteractionEnv> {
     input.emit("pointerup", { x, y });
   }
 
-  // Retrieve the graphics instance from studio if exposed, otherwise recreate (tests rely mostly on spy behavior already set)
-  const graphicsInstance: any = (studio as any).graphics || graphicsFactory();
+  // Retrieve the rendering instance from studio
+  const renderingInstance: any = studio.rendering || renderingFactory();
   return {
     studio,
-    graphics: graphicsInstance,
+    rendering: renderingInstance,
     input,
     sceneChildren,
     addTestMesh,

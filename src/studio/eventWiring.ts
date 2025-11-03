@@ -8,14 +8,14 @@ import { Studio } from "./Studio";
  */
 export function setupStudioEventBridges(studio: Studio) {
   const bus = studio.eventBus;
-  const graphics = studio.graphics;
+  const rendering = studio.rendering;
   const logger = studio.logger;
 
   const flashCollision = (payload: any) => {
     const ids: string[] = [];
     if (payload?.a) ids.push(payload.a);
     if (payload?.b) ids.push(payload.b);
-    graphics.flashCollision(ids);
+    rendering.effects.flashCollision(ids);
   };
 
   const publishResumed = () => {

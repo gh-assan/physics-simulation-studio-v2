@@ -1,59 +1,23 @@
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
-import { IGraphicsManager } from "@interfaces/IGraphicsManager";
 import { IRenderer } from "@interfaces/IRenderer";
+import type { RenderingContext } from "@rendering/RenderingContext";
 import * as THREE from "three";
 
-// Mock Rapier's World for testing purposes
-jest.mock("@dimforge/rapier3d-compat", () => ({
-  World: jest.fn(() => ({
-    step: jest.fn(),
-  })),
-}));
-
 describe("RenderOrchestrator", () => {
-  let mockGraphicsManager: IGraphicsManager;
+  let mockRenderingContext: RenderingContext;
   let renderOrchestrator: RenderOrchestrator;
-  // Removed physics world dependency from orchestrator; retained type import only for backward compatibility comment.
   let mockScene: THREE.Scene;
   let mockRenderer: IRenderer;
 
   beforeEach(() => {
-    mockScene = {
-      add: jest.fn(),
-      getObjectByName: jest.fn(),
-      remove: jest.fn(),
-    } as unknown as THREE.Scene;
-    // No physics world needed after refactor
+    mockScene = new THREE.Scene();
 
-    mockGraphicsManager = {
-      getScene: jest.fn().mockReturnValue(mockScene),
-      getCamera: jest.fn(),
-      getRenderer: jest.fn(),
-      getCameraControls: jest.fn(),
-      start: jest.fn(),
-      stop: jest.fn(),
-      addRenderCallback: jest.fn(),
-      removeRenderCallback: jest.fn(),
-      // Physics object methods
-      removeTestObjects: jest.fn(),
-      createPhysicsObject: jest.fn(),
-      removePhysicsObject: jest.fn(),
-      updateObjectTransform: jest.fn(),
-      getMesh: jest.fn(),
-      highlightSelection: jest.fn(),
-      flashCollision: jest.fn(),
-      updateCollisionFlashes: jest.fn(),
-      ensureInfrastructure: jest.fn().mockReturnValue({ added: 0, total: 0 }),
-      setBackgroundColor: jest.fn(),
-      attachVisualEffects: jest.fn(),
-      // Phase 31.A: New API mocks
-      addLight: jest.fn(),
-      updateLight: jest.fn(),
-      removeLight: jest.fn(),
-      setInfrastructureMode: jest.fn(),
-      getInfrastructureMode: jest.fn().mockReturnValue("studio-default"),
-      registerMeshObserver: jest.fn().mockReturnValue(() => {}),
-    };
+    mockRenderingContext = {
+      scene: mockScene,
+      effects: {
+        update: jest.fn(),
+      },
+    } as unknown as RenderingContext;
 
     mockRenderer = {
       update: jest.fn(),
@@ -61,7 +25,7 @@ describe("RenderOrchestrator", () => {
       dispose: jest.fn(),
     } as unknown as IRenderer;
 
-    renderOrchestrator = new RenderOrchestrator(mockGraphicsManager);
+    renderOrchestrator = new RenderOrchestrator(mockRenderingContext);
   });
 
   it("should be initialized", () => {
@@ -99,5 +63,11 @@ describe("RenderOrchestrator", () => {
 
     expect(mockRenderer1.update).toHaveBeenCalledWith(mockScene, deltaTime);
     expect(mockRenderer2.update).toHaveBeenCalledWith(mockScene, deltaTime);
+  });
+
+  it("should update visual effects", () => {
+    const deltaTime = 0.016;
+    renderOrchestrator.update(deltaTime);
+    expect(mockRenderingContext.effects.update).toHaveBeenCalledWith(deltaTime);
   });
 });

@@ -1,60 +1,55 @@
-import { GraphicsManager } from "@core/GraphicsManager";
+import { createRenderingContext } from "@rendering/createRenderingContext";
 import { Studio } from "@studio/Studio";
 
-// Mock the core modules to avoid initialization issues in tests
-jest.mock("@core/GraphicsManager");
+// Mock createRenderingContext to verify it's being used
+jest.mock("@rendering/createRenderingContext");
 
-describe("Studio Service Mode Integration", () => {
+describe("Studio Rendering Context Integration", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    (createRenderingContext as jest.Mock).mockReturnValue({
+      scene: { add: jest.fn(), remove: jest.fn(), background: null },
+      camera: {},
+      renderer: { render: jest.fn() },
+      effects: { update: jest.fn(), flashCollision: jest.fn() },
+      selection: { select: jest.fn(), deselect: jest.fn() },
+      registry: { get: jest.fn() },
+      infrastructure: {},
+    });
   });
 
-  it("uses service mode by default (createGraphicsManagerWithServices)", () => {
+  it("uses createRenderingContext by default", () => {
     new Studio();
 
-    // Verify GraphicsManager was instantiated
-    expect(GraphicsManager).toHaveBeenCalled();
+    // Verify createRenderingContext was called
+    expect(createRenderingContext).toHaveBeenCalled();
 
-    // In service mode, GraphicsManager should receive a RenderingContext
-    const constructorCalls = (GraphicsManager as jest.MockedClass<typeof GraphicsManager>).mock.calls;
-    expect(constructorCalls.length).toBeGreaterThan(0);
-
-    // First call should have an options object with renderingContext
-    const firstCallArgs = constructorCalls[0];
-
-    // If no argument, it's legacy mode (should fail)
-    // If argument exists, it should have renderingContext property
-    if (firstCallArgs.length > 0 && firstCallArgs[0]) {
-      expect(firstCallArgs[0]).toHaveProperty("renderingContext");
-    } else {
-      // No argument means legacy mode - should fail this test
-      throw new Error("GraphicsManager was created in legacy mode (no RenderingContext). Expected service mode.");
-    }
+    // Verify it was called with logger and headless mode
+    const callArgs = (createRenderingContext as jest.Mock).mock.calls[0][0];
+    expect(callArgs).toHaveProperty("logger");
+    expect(callArgs).toHaveProperty("headless");
   });
 
-  it("allows custom GraphicsManager injection (backward compatibility)", () => {
-    const customGraphics = new GraphicsManager(); // Legacy mode is fine for custom injection
-    const studio = new Studio(undefined, undefined, customGraphics);
+  it("allows custom RenderingContext injection", () => {
+    const customRendering = {
+      scene: { add: jest.fn() },
+      camera: {},
+      renderer: { render: jest.fn() },
+      effects: { update: jest.fn() },
+    } as any;
 
-    expect(studio.graphics).toBe(customGraphics);
+    const studio = new Studio(undefined, undefined, customRendering);
+
+    expect(studio.rendering).toBe(customRendering);
+    expect(createRenderingContext).not.toHaveBeenCalled();
   });
 
-  it("studio graphics should have a logger when using default constructor", () => {
+  it("studio has rendering context with required services", () => {
     const studio = new Studio();
 
-    // Studio should have logger
-    expect(studio.logger).toBeDefined();
-
-    // In service mode, the RenderingContext requires a logger
-    // This is an indirect test that service mode is active
-    const constructorCalls = (GraphicsManager as jest.MockedClass<typeof GraphicsManager>).mock.calls;
-    const firstCallArgs = constructorCalls[0];
-
-    if (firstCallArgs.length > 0 && firstCallArgs[0]?.renderingContext) {
-      // Success - service mode detected
-      expect(studio.graphics).toBeDefined();
-    } else {
-      throw new Error("Expected service mode with RenderingContext");
-    }
+    expect(studio.rendering).toBeDefined();
+    expect(studio.rendering.scene).toBeDefined();
+    expect(studio.rendering.camera).toBeDefined();
+    expect(studio.rendering.effects).toBeDefined();
   });
 });

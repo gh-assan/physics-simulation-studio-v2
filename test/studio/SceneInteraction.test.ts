@@ -9,7 +9,7 @@ import { createTestStudio } from "../helpers/studioTestHarness";
  */
 describe("Scene Interaction", () => {
   let studio: Studio;
-  let graphicsMock: any;
+  let renderingMock: any;
   let scene: any;
 
   beforeEach(async () => {
@@ -19,8 +19,8 @@ describe("Scene Interaction", () => {
     };
     const harness = await createTestStudio();
     studio = harness.studio;
-    graphicsMock = harness.graphics;
-    graphicsMock.getScene.mockReturnValue(scene);
+    renderingMock = harness.rendering;
+    renderingMock.scene = scene;
   });
 
   it("selects an entity and emits event", () => {

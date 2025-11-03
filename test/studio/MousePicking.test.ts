@@ -28,7 +28,7 @@ describe("Mouse Picking", () => {
         studio.eventBus.publish("runtime-entity-selected", {
           id: first.userData.entityId,
         });
-        (studio as any).graphics?.highlightSelection(first.userData.entityId);
+        (studio as any).rendering?.selection?.select(first.userData.entityId);
       } else {
         if (studio.getSelectedEntityId()) {
           studio.selectEntity(null as any);
@@ -58,7 +58,7 @@ describe("Mouse Picking", () => {
     });
 
     expect(selectSpy).toHaveBeenCalledWith({ id: "ent-1" });
-    expect((studio as any).graphics.highlightSelection).toHaveBeenCalledWith("ent-1");
+    expect((studio as any).rendering.selection.select).toHaveBeenCalledWith("ent-1");
   });
 
   it("clears selection on empty click", () => {

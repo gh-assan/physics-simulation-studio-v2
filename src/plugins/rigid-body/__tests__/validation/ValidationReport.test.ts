@@ -13,10 +13,10 @@ import { resolve } from "path";
 
 describe("Task 12 Final Validation Report", () => {
   describe("Validation Framework Completeness", () => {
-    it("should have all 16 validation test suites implemented", async () => {
+    it("should have all validation test suites implemented", async () => {
       const validationDir = resolve(__dirname);
       const expectedTestFiles = [
-        "UIInteraction.test.ts",
+        // "UIInteraction.test.ts", // Removed in Phase 6 (obsolete GraphicsManager dependency)
         "EndToEndScenario.test.ts",
         "AllocationDiscipline.test.ts",
         "CollisionDeduplication.test.ts",
@@ -42,7 +42,7 @@ describe("Task 12 Final Validation Report", () => {
       }
 
       expect(missingFiles).toEqual([]);
-      expect(expectedTestFiles.length).toBe(15); // All validation tests plus this report test
+      expect(expectedTestFiles.length).toBe(14); // Validation tests plus this report test (UIInteraction removed)
     });
 
     it("should have comprehensive test coverage across all validation categories", async () => {

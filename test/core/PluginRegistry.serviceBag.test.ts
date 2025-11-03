@@ -29,9 +29,7 @@ describe("PluginRegistry service bag integration", () => {
       logger: { warn: jest.fn(), info: jest.fn(), error: jest.fn() },
       world: { addSystem: jest.fn() },
       eventBus: {},
-      graphics: {
-        getRenderingContext: jest.fn().mockReturnValue(mockRenderingContext),
-      },
+      rendering: mockRenderingContext,
     } as any;
   }
 

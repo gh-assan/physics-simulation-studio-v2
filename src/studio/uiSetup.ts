@@ -1,3 +1,4 @@
+import { Color } from "@rendering/three";
 import { Studio } from "./Studio";
 
 /**
@@ -26,7 +27,7 @@ export function setupStudioUI(studio: Studio) {
   ui.setupApplicationSettings(defaultSettings, (settings: any) => {
     logger.info("Studio: Application settings changed", settings);
     if (settings.backgroundColor) {
-      studio.graphics.setBackgroundColor(settings.backgroundColor);
+      studio.rendering.scene.background = new Color(settings.backgroundColor);
     }
     eventBus.publish("settings-changed", settings);
   });

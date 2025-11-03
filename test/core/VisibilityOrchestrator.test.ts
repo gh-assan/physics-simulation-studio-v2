@@ -1,32 +1,41 @@
-import { GraphicsManager } from "@core/GraphicsManager"; // Import the actual GraphicsManager
 import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
 import { IUIManager } from "@interfaces/IUIManager";
+import type { RenderingContext } from "@rendering/RenderingContext";
+import * as THREE from "three";
 import { Pane } from "tweakpane";
 
 // Mock Tweakpane
 jest.mock("tweakpane", () => ({
   Pane: jest.fn(() => ({
-    hidden: false, // The 'hidden' property is required to test visibility state changes in the VisibilityOrchestrator
+    hidden: false,
   })),
 }));
 
 describe("VisibilityOrchestrator", () => {
-  let graphicsManager: GraphicsManager; // Use the actual GraphicsManager
+  let mockRenderingContext: RenderingContext;
   let mockUIManager: IUIManager;
   let visibilityOrchestrator: VisibilityOrchestrator;
-  let mockPane: Pane; // Reference to the mocked Pane instance
+  let mockPane: Pane;
+  let mockScene: THREE.Scene;
 
   beforeEach(() => {
-    graphicsManager = new GraphicsManager(); // Instantiate the mocked GraphicsManager
-    mockPane = new Pane(); // Create a new mocked Pane instance
+    mockScene = new THREE.Scene();
+    mockScene.getObjectByName = jest.fn();
+
+    mockRenderingContext = {
+      scene: mockScene,
+    } as unknown as RenderingContext;
+
+    mockPane = new Pane();
     mockUIManager = {
-      getPane: jest.fn(() => mockPane), // Return the mocked Pane instance
+      getPane: jest.fn(() => mockPane),
       setupPluginSelection: jest.fn(),
       setupApplicationSettings: jest.fn(),
       setupSimulationControls: jest.fn(),
       setupPhysicsSettings: jest.fn(),
     };
-    visibilityOrchestrator = new VisibilityOrchestrator(graphicsManager, mockUIManager);
+
+    visibilityOrchestrator = new VisibilityOrchestrator(mockRenderingContext, mockUIManager);
   });
 
   it("should be initialized", () => {
@@ -34,20 +43,19 @@ describe("VisibilityOrchestrator", () => {
   });
 
   it("should show and hide 3D objects", () => {
-    const mockObject = { visible: true }; // Mock the object with a visible property
-    (graphicsManager.getScene() as any).getObjectByName.mockReturnValue(mockObject); // Mock getObjectByName to return our mock object
+    const mockObject = { visible: true };
+    (mockScene.getObjectByName as jest.Mock).mockReturnValue(mockObject);
 
     visibilityOrchestrator.hide("testObject");
-    expect((graphicsManager.getScene() as any).getObjectByName).toHaveBeenCalledWith("testObject");
+    expect(mockScene.getObjectByName).toHaveBeenCalledWith("testObject");
     expect(mockObject.visible).toBe(false);
 
     visibilityOrchestrator.show("testObject");
-    expect((graphicsManager.getScene() as any).getObjectByName).toHaveBeenCalledWith("testObject");
+    expect(mockScene.getObjectByName).toHaveBeenCalledWith("testObject");
     expect(mockObject.visible).toBe(true);
   });
 
   it("should show and hide UI panels", () => {
-    // Assuming 'main-ui' is the identifier for the main Tweakpane panel
     visibilityOrchestrator.hide("main-ui");
     expect(mockPane.hidden).toBe(true);
 

@@ -81,9 +81,17 @@ Skipped specs currently hide RED phase for physics gravity. Instead of long-term
 
 **Phase 1 Results:** Zero direct `__testGetCallbacks` access in test files. All frame loop logic centralized in helpers.
 
-### Phase 2 (Medium) – Interaction & Start Tests Rationalization
-1. Create public interaction abstraction for pointer events (wrapper or adapter) and refactor `MousePicking` & `DragInteraction` tests to use it.
-2. Merge overlapping simulation start tests: keep `SimulationStartRuntime.test.ts`; deprecate others after extracting any unique assertions (e.g., duplicate render callback count).
+### Phase 2 (Medium) – Interaction & Start Tests Rationalization ✅ COMPLETE
+1. ✅ **Created public interaction abstraction** - Enhanced `interactionTestUtils.ts` with:
+   - `setRaycastResult(meshes)` - Control raycast behavior without monkey patching
+   - `simulatePointerDown(x, y)` - Now calls `Studio.handlePointerDown` directly
+   - Mock raycaster injection into InteractionSystem for clean testing
+2. ✅ **Refactored interaction tests** - Removed all private method monkey patching:
+   - `test/studio/MousePicking.test.ts` - No more `handlePointerDown` override
+   - `test/studio/DragInteraction.test.ts` - Uses public Studio drag API
+3. ⏭️ **Merge overlapping simulation start tests** - Already completed in cleanup rounds
+
+**Phase 2 Results:** Zero monkey patching in interaction tests. All tests use public Studio APIs and clean helper abstractions.
 
 ### Phase 3 (Physics Enablement)
 1. Convert gravity assertions from studio-level tests into plugin-level integration (`RigidBodyGravity.integration.test.ts`).
@@ -140,3 +148,8 @@ _Updated by automated review (Task 37). Future updates should append changelog s
   - Added `advanceStudioFrames`, `getStudioTickCallback`, `getFrameLoopCallbackCount` to `integrationHelpers.ts`
   - Refactored 4 test files to use helpers instead of direct `__testGetCallbacks` access
   - **Result:** Zero manual frame loop access outside helpers. Cleaner, more maintainable test code.
+* 2025-11-03 (Phase 2 Complete): **Eliminated interaction test monkey patching**:
+  - Enhanced `interactionTestUtils.ts` with `setRaycastResult` for clean raycast mocking
+  - Injected mock raycaster into InteractionSystem instead of overriding methods
+  - Refactored `MousePicking.test.ts` and `DragInteraction.test.ts` to use public APIs only
+  - **Result:** Zero private method overrides. All interaction tests use stable public interfaces.

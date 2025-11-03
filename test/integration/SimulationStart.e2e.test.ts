@@ -37,24 +37,7 @@
 import { PhysicsBody } from "@plugins/rigid-body/components/PhysicsBody";
 import { Position } from "@plugins/rigid-body/components/Position";
 import { Studio } from "@studio/Studio";
-
-// Updated for Phase 6A: Use FrameLoop test hook instead of deprecated GraphicsManager.renderCallbacks
-function getFrameLoopCallbacks(studio: Studio): Array<(dtMs: number, elapsedMs: number) => void> {
-  const fl: any = (studio as any).frameLoop;
-  if (!fl || typeof fl.__testGetCallbacks !== "function") {
-    throw new Error("FrameLoop test hook not available");
-  }
-  return fl.__testGetCallbacks() || [];
-}
-
-// Drive N frames manually (simulate requestAnimationFrame progression)
-// We pass a delta in milliseconds (FrameLoop uses ms internally). The Studio frame loop callback ignores params so value chosen is not critical.
-function advanceFrames(studio: Studio, frames: number): void {
-  const callbacks = getFrameLoopCallbacks(studio);
-  for (let i = 0; i < frames; i++) {
-    callbacks.forEach((cb) => cb(1000 / 60, i * (1000 / 60)));
-  }
-}
+import { advanceStudioFrames } from "../helpers/integrationHelpers";
 
 // Heuristic threshold: 180 frames (~3 seconds at 60 FPS) should show clear gravity drop.
 const FRAME_BUDGET = 180;
@@ -105,7 +88,7 @@ describe("E2E: Simulation Start Regression (Task16)", () => {
     expect(studio.isPaused()).toBe(false);
 
     // Advance frames via FrameLoop callbacks
-    advanceFrames(studio, FRAME_BUDGET);
+    advanceStudioFrames(studio, FRAME_BUDGET);
 
     const endY = pos.y;
 

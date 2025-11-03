@@ -62,6 +62,8 @@ describe("PhysicsEngineAdapter", () => {
     expect(physicsEngine).toBeDefined();
     expect(physicsEngine.isInitialized()).toBe(true);
     expect(mockRapier.init).toHaveBeenCalled();
+    // Verify World constructor was called (uses object-based API: { x, y, z })
+    expect(mockRapier.World).toHaveBeenCalled();
   });
 
   it("should set and get gravity", () => {

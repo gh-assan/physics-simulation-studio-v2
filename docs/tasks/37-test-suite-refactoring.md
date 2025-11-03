@@ -11,10 +11,13 @@
 |------|--------|-------|
 | Architectural tests | Strong | Lightweight guard tests (e.g. `StudioNoDirectSceneResetInstantiation`, `SafeSceneResetServiceNoThreeImport`) are fast and clear. Retain as-is. |
 | Plugin tests | Good with emerging patterns | Rigid body & solar system components covered; some determinism & runtime tests deferred until physics loop fully integrated. Placeholder removal strategy working. |
-| Integration tests | Mixed (some skipped, some overly broad) | Three critical specs skipped (`PauseResumeBehavior`, `RigidBodyRuntime.integration`, `StudioLoadingScreenRemoval`). Several simulation start tests partially overlapping. |
+| Integration tests | **Improved (cleanup complete)** | Removed 4 redundant simulation start tests. Three critical specs still skipped (`PauseResumeBehavior`, `RigidBodyRuntime.integration`) awaiting physics. |
 | Studio interaction tests | Improved via shared helper | `MousePicking` and `DragInteraction` now use `interactionTestUtils.ts`, reducing duplication. Still patch private internals (e.g. `handlePointerDown`). |
-| E2E style tests | Overly granular in places | `SimulationStart.e2e.test.ts`, `SimulationStartFalling.integration.test.ts`, `SimulationStartHighDrop.e2e.test.ts` overlap on frame loop & falling assertions. Consolidation recommended. |
+| E2E style tests | **Simplified** | Removed overlapping simulation start tests; kept one comprehensive test. |
+| Trivial/Placeholder tests | **Eliminated** | Removed 4 documentation-disguised-as-tests files with zero verification value. |
 | Duplication | Reduced but remaining | Multiple sites manually pulling frame loop callbacks (`__testGetCallbacks` pattern). Central helper exists (`integrationHelpers.ts`) but not uniformly adopted. |
+
+**Cleanup Summary:** 8 test files removed (403 lines), test suite now 198 suites with 1102 passing tests.
 
 ## Detailed Findings (Case-by-Case)
 

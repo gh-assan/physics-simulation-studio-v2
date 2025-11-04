@@ -2,7 +2,7 @@
  * Test helpers for DeterministicPalettePolicy tests
  */
 
-import type { MaterialRequest, PolicyContext } from "@rendering/MaterialPolicyTypes";
+import type { MaterialRequest } from "@rendering/MaterialPolicyTypes";
 import type { DeterministicPalettePolicy } from "@rendering/policies/DeterministicPalettePolicy";
 import * as THREE from "three";
 

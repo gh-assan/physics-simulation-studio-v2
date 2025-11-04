@@ -19,7 +19,6 @@ import {
   expectAllColorsInPalette,
   expectAssignedColorInUserData,
   expectBasicMaterial,
-  expectColorInPalette,
   expectColorToBe,
   expectEmissiveProperties,
   expectLambertMaterial,
@@ -32,7 +31,6 @@ import {
   expectTransparencyProperties,
   expectUniqueColorCount,
   getColors,
-  getUniqueColors,
   STANDARD_PALETTE,
 } from "@test/helpers/renderers/paletteHelpers";
 import * as THREE from "three";

@@ -1,121 +1,81 @@
 import { InstancingService } from "@rendering/InstancingService";
-import type { IInstancingService, InstanceBatch, InstanceBatchOptions } from "@rendering/InstancingServiceTypes";
-import * as THREE from "three";
+import type { IInstancingService, InstanceBatch } from "@rendering/InstancingServiceTypes";
+import { TestGeometries, TestMaterials } from "../fixtures";
+import { createTestBatch, expectBatchValid, expectInstanceTransform } from "../helpers/renderers";
 
 describe("InstancingService", () => {
   let service: IInstancingService;
-  let mockGeometry: THREE.BufferGeometry;
-  let mockMaterial: THREE.Material;
 
   beforeEach(() => {
     service = new InstancingService();
-    mockGeometry = new THREE.BoxGeometry(1, 1, 1);
-    mockMaterial = new THREE.MeshLambertMaterial({ color: 0xff0000 });
   });
 
   afterEach(() => {
     service.dispose();
-    mockGeometry.dispose();
-    mockMaterial.dispose();
   });
 
   describe("Batch Creation", () => {
     it("creates batch with specified capacity", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 100,
-      });
+      const batch = createTestBatch(service, { capacity: 100 });
 
-      expect(batch).toBeDefined();
-      expect(batch.id).toBeDefined();
-      expect(batch.mesh).toBeInstanceOf(THREE.InstancedMesh);
-      expect(batch.mesh.count).toBe(100);
+      expectBatchValid(batch, { capacity: 100 });
     });
 
     it("assigns unique IDs to batches", () => {
-      const batch1 = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
-      const batch2 = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch1 = createTestBatch(service, { capacity: 10 });
+      const batch2 = createTestBatch(service, { capacity: 10 });
 
       expect(batch1.id).not.toBe(batch2.id);
     });
 
     it("creates batch with custom ID", () => {
       const customId = "my-custom-batch";
-      const batch = service.createBatch({
-        id: customId,
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 50,
-      });
+      const batch = createTestBatch(service, { id: customId, capacity: 50 });
 
       expect(batch.id).toBe(customId);
     });
 
     it("applies shadow options to batch mesh", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
+      const batch = createTestBatch(service, {
         capacity: 10,
         castShadow: true,
         receiveShadow: true,
       });
 
-      expect(batch.mesh.castShadow).toBe(true);
-      expect(batch.mesh.receiveShadow).toBe(true);
+      expectBatchValid(batch, { capacity: 10, castShadow: true, receiveShadow: true });
     });
 
     it("applies frustum culling option", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
+      const batch = createTestBatch(service, {
         capacity: 10,
         frustumCulled: false,
       });
 
-      expect(batch.mesh.frustumCulled).toBe(false);
+      expectBatchValid(batch, { capacity: 10, frustumCulled: false });
     });
 
     it("throws on duplicate batch ID", () => {
       const id = "duplicate-test";
-      service.createBatch({
-        id,
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      createTestBatch(service, { id, capacity: 10 });
 
       expect(() => {
-        service.createBatch({
-          id,
-          geometry: mockGeometry,
-          material: mockMaterial,
-          capacity: 10,
-        });
+        createTestBatch(service, { id, capacity: 10 });
       }).toThrow(/already exists/i);
     });
 
     it("throws on zero or negative capacity", () => {
       expect(() => {
         service.createBatch({
-          geometry: mockGeometry,
-          material: mockMaterial,
+          geometry: TestGeometries.box(),
+          material: TestMaterials.basic(),
           capacity: 0,
         });
       }).toThrow(/capacity must be positive/i);
 
       expect(() => {
         service.createBatch({
-          geometry: mockGeometry,
-          material: mockMaterial,
+          geometry: TestGeometries.box(),
+          material: TestMaterials.basic(),
           capacity: -10,
         });
       }).toThrow(/capacity must be positive/i);
@@ -124,11 +84,7 @@ describe("InstancingService", () => {
 
   describe("Batch Retrieval", () => {
     it("retrieves batch by ID", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch = createTestBatch(service, { capacity: 10 });
 
       const retrieved = service.getBatch(batch.id);
       expect(retrieved).toBe(batch);
@@ -140,16 +96,8 @@ describe("InstancingService", () => {
     });
 
     it("lists all batch IDs", () => {
-      const batch1 = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
-      const batch2 = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch1 = createTestBatch(service, { capacity: 10 });
+      const batch2 = createTestBatch(service, { capacity: 10 });
 
       const ids = service.getBatchIds();
       expect(ids).toHaveLength(2);
@@ -160,11 +108,7 @@ describe("InstancingService", () => {
 
   describe("Batch Removal", () => {
     it("removes batch by ID", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch = createTestBatch(service, { capacity: 10 });
 
       service.removeBatch(batch.id);
 
@@ -173,11 +117,7 @@ describe("InstancingService", () => {
     });
 
     it("calls dispose on removed batch", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch = createTestBatch(service, { capacity: 10 });
       const disposeSpy = jest.spyOn(batch.mesh, "dispose");
 
       service.removeBatch(batch.id);
@@ -196,11 +136,7 @@ describe("InstancingService", () => {
     let batch: InstanceBatch;
 
     beforeEach(() => {
-      batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 100,
-      });
+      batch = createTestBatch(service, { capacity: 100 });
     });
 
     it("sets instance transform (position, rotation, scale)", () => {
@@ -210,20 +146,7 @@ describe("InstancingService", () => {
 
       batch.setTransform(0, position, rotation, scale);
 
-      const matrix = new THREE.Matrix4();
-      batch.mesh.getMatrixAt(0, matrix);
-
-      const extractedPos = new THREE.Vector3();
-      const extractedRot = new THREE.Quaternion();
-      const extractedScale = new THREE.Vector3();
-      matrix.decompose(extractedPos, extractedRot, extractedScale);
-
-      expect(extractedPos.x).toBeCloseTo(position.x);
-      expect(extractedPos.y).toBeCloseTo(position.y);
-      expect(extractedPos.z).toBeCloseTo(position.z);
-      expect(extractedScale.x).toBeCloseTo(scale.x);
-      expect(extractedScale.y).toBeCloseTo(scale.y);
-      expect(extractedScale.z).toBeCloseTo(scale.z);
+      expectInstanceTransform(batch, 0, { position, scale });
     });
 
     it("defaults scale to (1,1,1) when not provided", () => {
@@ -232,17 +155,7 @@ describe("InstancingService", () => {
 
       batch.setTransform(0, position, rotation);
 
-      const matrix = new THREE.Matrix4();
-      batch.mesh.getMatrixAt(0, matrix);
-
-      const extractedScale = new THREE.Vector3();
-      const extractedPos = new THREE.Vector3();
-      const extractedRot = new THREE.Quaternion();
-      matrix.decompose(extractedPos, extractedRot, extractedScale);
-
-      expect(extractedScale.x).toBeCloseTo(1);
-      expect(extractedScale.y).toBeCloseTo(1);
-      expect(extractedScale.z).toBeCloseTo(1);
+      expectInstanceTransform(batch, 0, { scale: { x: 1, y: 1, z: 1 } });
     });
 
     it("throws on invalid instance index", () => {
@@ -271,11 +184,7 @@ describe("InstancingService", () => {
     let batch: InstanceBatch;
 
     beforeEach(() => {
-      batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 100,
-      });
+      batch = createTestBatch(service, { capacity: 100 });
     });
 
     it("hides instance by setting scale to zero", () => {
@@ -287,18 +196,9 @@ describe("InstancingService", () => {
       batch.setVisibility(5, false);
       batch.commit();
 
-      const matrix = new THREE.Matrix4();
-      batch.mesh.getMatrixAt(5, matrix);
-
-      const scale = new THREE.Vector3();
-      const pos = new THREE.Vector3();
-      const rot = new THREE.Quaternion();
-      matrix.decompose(pos, rot, scale);
-
-      // Hidden instances should have near-zero scale
-      expect(scale.x).toBeLessThan(0.001);
-      expect(scale.y).toBeLessThan(0.001);
-      expect(scale.z).toBeLessThan(0.001);
+      expectInstanceTransform(batch, 5, {
+        scale: { x: 0, y: 0, z: 0 },
+      });
     });
 
     it("shows instance by restoring original scale", () => {
@@ -311,18 +211,9 @@ describe("InstancingService", () => {
       batch.setVisibility(5, true);
       batch.commit();
 
-      const matrix = new THREE.Matrix4();
-      batch.mesh.getMatrixAt(5, matrix);
-
-      const scale = new THREE.Vector3();
-      const pos = new THREE.Vector3();
-      const rot = new THREE.Quaternion();
-      matrix.decompose(pos, rot, scale);
-
-      // Should restore original scale
-      expect(scale.x).toBeCloseTo(2);
-      expect(scale.y).toBeCloseTo(3);
-      expect(scale.z).toBeCloseTo(4);
+      expectInstanceTransform(batch, 5, {
+        scale: { x: 2, y: 3, z: 4 },
+      });
     });
 
     it("throws on invalid instance index for visibility", () => {
@@ -340,11 +231,7 @@ describe("InstancingService", () => {
     let batch: InstanceBatch;
 
     beforeEach(() => {
-      batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 100,
-      });
+      batch = createTestBatch(service, { capacity: 100 });
     });
 
     it("sets instance color", () => {
@@ -394,19 +281,17 @@ describe("InstancingService", () => {
     let batch: InstanceBatch;
 
     beforeEach(() => {
-      batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
+      batch = createTestBatch(service, {
         capacity: 10,
       });
     });
 
     it("expands batch capacity", () => {
-      expect(batch.mesh.count).toBe(10);
+      expectBatchValid(batch, { capacity: 10 });
 
       batch.expand(20);
 
-      expect(batch.mesh.count).toBe(20);
+      expectBatchValid(batch, { capacity: 20 });
     });
 
     it("preserves existing instance data on expansion", () => {
@@ -419,23 +304,8 @@ describe("InstancingService", () => {
       batch.expand(20);
 
       // Verify preserved data
-      const matrix0 = new THREE.Matrix4();
-      batch.mesh.getMatrixAt(0, matrix0);
-      const pos0 = new THREE.Vector3();
-      matrix0.decompose(pos0, new THREE.Quaternion(), new THREE.Vector3());
-
-      expect(pos0.x).toBeCloseTo(1);
-      expect(pos0.y).toBeCloseTo(2);
-      expect(pos0.z).toBeCloseTo(3);
-
-      const matrix5 = new THREE.Matrix4();
-      batch.mesh.getMatrixAt(5, matrix5);
-      const pos5 = new THREE.Vector3();
-      matrix5.decompose(pos5, new THREE.Quaternion(), new THREE.Vector3());
-
-      expect(pos5.x).toBeCloseTo(4);
-      expect(pos5.y).toBeCloseTo(5);
-      expect(pos5.z).toBeCloseTo(6);
+      expectInstanceTransform(batch, 0, { position: { x: 1, y: 2, z: 3 } });
+      expectInstanceTransform(batch, 5, { position: { x: 4, y: 5, z: 6 } });
     });
 
     it("throws when expanding to smaller capacity", () => {
@@ -453,48 +323,24 @@ describe("InstancingService", () => {
 
   describe("Batch Statistics", () => {
     it("tracks total instance count", () => {
-      service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 100,
-      });
-      service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 200,
-      });
+      createTestBatch(service, { capacity: 100 });
+      createTestBatch(service, { capacity: 200 });
 
       const stats = service.getStats();
       expect(stats.totalInstances).toBe(300);
     });
 
     it("tracks batch count", () => {
-      service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 100,
-      });
-      service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 200,
-      });
+      createTestBatch(service, { capacity: 100 });
+      createTestBatch(service, { capacity: 200 });
 
       const stats = service.getStats();
       expect(stats.batchCount).toBe(2);
     });
 
     it("updates stats after batch removal", () => {
-      const batch1 = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 100,
-      });
-      service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 200,
-      });
+      const batch1 = createTestBatch(service, { capacity: 100 });
+      createTestBatch(service, { capacity: 200 });
 
       service.removeBatch(batch1.id);
 
@@ -506,16 +352,8 @@ describe("InstancingService", () => {
 
   describe("Disposal & Cleanup", () => {
     it("disposes all batches on service disposal", () => {
-      const batch1 = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
-      const batch2 = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch1 = createTestBatch(service, { capacity: 10 });
+      const batch2 = createTestBatch(service, { capacity: 10 });
 
       const disposeSpy1 = jest.spyOn(batch1.mesh, "dispose");
       const disposeSpy2 = jest.spyOn(batch2.mesh, "dispose");
@@ -532,20 +370,12 @@ describe("InstancingService", () => {
       service.dispose();
 
       expect(() => {
-        service.createBatch({
-          geometry: mockGeometry,
-          material: mockMaterial,
-          capacity: 10,
-        });
+        createTestBatch(service, { capacity: 10 });
       }).toThrow(/disposed/i);
     });
 
     it("throws when accessing batch after disposal", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch = createTestBatch(service, { capacity: 10 });
 
       service.dispose();
 
@@ -555,11 +385,7 @@ describe("InstancingService", () => {
     });
 
     it("throws when removing batch after disposal", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch = createTestBatch(service, { capacity: 10 });
 
       service.dispose();
 
@@ -569,11 +395,7 @@ describe("InstancingService", () => {
     });
 
     it("disposes batch on batch.dispose()", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch = createTestBatch(service, { capacity: 10 });
 
       const disposeSpy = jest.spyOn(batch.mesh, "dispose");
 
@@ -588,7 +410,7 @@ describe("InstancingService", () => {
       expect(() => {
         service.createBatch({
           geometry: null as any,
-          material: mockMaterial,
+          material: TestMaterials.basic(),
           capacity: 10,
         });
       }).toThrow(/geometry is required/i);
@@ -597,7 +419,7 @@ describe("InstancingService", () => {
     it("throws on null material", () => {
       expect(() => {
         service.createBatch({
-          geometry: mockGeometry,
+          geometry: TestGeometries.box(),
           material: null as any,
           capacity: 10,
         });
@@ -605,11 +427,7 @@ describe("InstancingService", () => {
     });
 
     it("throws on null transform parameters", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 10,
-      });
+      const batch = createTestBatch(service, { capacity: 10 });
 
       expect(() => {
         batch.setTransform(0, null as any, { x: 0, y: 0, z: 0, w: 1 });
@@ -623,11 +441,7 @@ describe("InstancingService", () => {
 
   describe("Performance - Large Batch", () => {
     it("handles 1000+ instances efficiently", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 1000,
-      });
+      const batch = createTestBatch(service, { capacity: 1000 });
 
       const startTime = performance.now();
 
@@ -645,15 +459,9 @@ describe("InstancingService", () => {
     });
 
     it("single draw call for 1000 instances", () => {
-      const batch = service.createBatch({
-        geometry: mockGeometry,
-        material: mockMaterial,
-        capacity: 1000,
-      });
+      const batch = createTestBatch(service, { capacity: 1000 });
 
-      // InstancedMesh uses single draw call regardless of instance count
-      expect(batch.mesh).toBeInstanceOf(THREE.InstancedMesh);
-      expect(batch.mesh.count).toBe(1000);
+      expectBatchValid(batch, { capacity: 1000 });
     });
   });
 });

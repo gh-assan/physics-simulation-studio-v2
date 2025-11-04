@@ -8,7 +8,8 @@
     "src/core/plugin-helpers/testing/index.ts",
     "src/core/plugin-helpers/testing/integration.ts",
     "src/core/plugin-helpers/testing/matchers.ts",
-    "src/core/plugin-helpers/testing/mockServices.ts"
+    "src/core/plugin-helpers/testing/mockServices.ts",
+    "test/helpers/rigid-body/index.ts"
   ],
   "issues": [
     {

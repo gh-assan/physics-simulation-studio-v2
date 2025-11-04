@@ -1,3 +1,5 @@
+import type { Entity } from "@core/Entity";
+import { PluginTestHarness } from "@core/plugin-helpers/testing";
 import { World } from "@core/World";
 import { SolarSystemPlugin } from "@plugins/solar-system";
 import { CelestialBody } from "@plugins/solar-system/components/CelestialBody";
@@ -7,15 +9,26 @@ import { Velocity } from "@plugins/solar-system/components/Velocity";
 import { SolarSystemPhysicsAdapter } from "@plugins/solar-system/physics/SolarSystemPhysicsAdapter";
 import { SolarSystemCreationService } from "@plugins/solar-system/services/SolarSystemCreationService";
 import { runSlow } from "@test/helpers/slowTest";
-import { setupSolarSystemPlugin } from "./testUtils";
+
+// Helper to find entity by name
+function findEntityByName(entities: Entity[], name: string): Entity | undefined {
+  return entities.find((e) => {
+    const celestial = e.getComponent(CelestialBody as any) as CelestialBody;
+    return celestial?.name === name;
+  });
+}
 
 describe("Solar System Phase 2 Integration Tests", () => {
+  let harness: ReturnType<typeof PluginTestHarness.for<SolarSystemPlugin>>;
   let plugin: SolarSystemPlugin;
   let world: World;
   let creationService: SolarSystemCreationService;
 
   beforeEach(() => {
-    ({ plugin, world, creationService } = setupSolarSystemPlugin());
+    harness = PluginTestHarness.for(SolarSystemPlugin);
+    plugin = harness.plugin as SolarSystemPlugin;
+    world = harness.world;
+    creationService = plugin.getEntityCreationService() as SolarSystemCreationService;
   });
 
   describe("2.1 - SolarSystemPhysicsSystem steps engine and syncs ECS", () => {
@@ -29,10 +42,7 @@ describe("Solar System Phase 2 Integration Tests", () => {
       }
 
       // Get initial positions
-      const earthEntity = entities.find((e) => {
-        const celestial = e.getComponent(CelestialBody as any) as CelestialBody;
-        return celestial.name === "earth";
-      });
+      const earthEntity = findEntityByName(entities, "earth");
       expect(earthEntity).toBeDefined();
 
       const initialPosition = earthEntity!.getComponent(Position as any) as Position;
@@ -168,10 +178,7 @@ describe("Solar System Phase 2 Integration Tests", () => {
       adapter.initializeFromEntities(entities);
 
       // Get initial Earth position
-      const earthEntity = entities.find((e) => {
-        const celestial = e.getComponent(CelestialBody as any) as CelestialBody;
-        return celestial.name === "earth";
-      });
+      const earthEntity = findEntityByName(entities, "earth");
       const earthPosition = earthEntity!.getComponent(Position as any) as Position;
       const initialX = earthPosition.x;
 

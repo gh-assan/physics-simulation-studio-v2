@@ -19,14 +19,20 @@
  * - Orbital mechanics accuracy verification
  */
 
+import { PluginTestHarness } from "@core/plugin-helpers/testing";
 import { World } from "@core/World";
 import { SolarSystemPlugin } from "@plugins/solar-system";
-import { CelestialBody } from "@plugins/solar-system/components/CelestialBody";
-import { getReferenceData, LUNA_REFERENCE_DATA, PLANETARY_REFERENCE_DATA, VALIDATION_TOLERANCES, validateOrbitalPeriod } from "@plugins/solar-system/data/solarSystemReferenceData";
+import { getReferenceData, LUNA_REFERENCE_DATA, validateOrbitalPeriod } from "@plugins/solar-system/data/solarSystemReferenceData";
 import { SolarSystemPhysicsAdapter } from "@plugins/solar-system/physics/SolarSystemPhysicsAdapter";
 import { SolarSystemCreationService } from "@plugins/solar-system/services/SolarSystemCreationService";
 import { runSlow } from "@test/helpers/slowTest";
-import { clearWorld, setupSolarSystemPlugin } from "./testUtils";
+
+/**
+ * Helper function to clear all entities from world
+ */
+function clearWorld(world: World): void {
+  world.getEntities().forEach((e) => world.removeEntity(e.id));
+}
 
 /**
  * Helper function to validate individual planet orbital periods
@@ -71,14 +77,15 @@ function setupSolarSystemForValidation(creationService: SolarSystemCreationServi
 }
 
 (runSlow ? describe : describe.skip)("Orbital Period Accuracy Validation", () => {
+  let harness: ReturnType<typeof PluginTestHarness.for<SolarSystemPlugin>>;
   let world: World;
   let creationService: SolarSystemCreationService;
   let physicsAdapter: SolarSystemPhysicsAdapter;
 
   beforeEach(() => {
-    const setup = setupSolarSystemPlugin();
-    world = setup.world;
-    creationService = setup.creationService;
+    harness = PluginTestHarness.for(SolarSystemPlugin);
+    world = harness.world;
+    creationService = (harness.plugin as SolarSystemPlugin).getEntityCreationService() as SolarSystemCreationService;
 
     // Create physics adapter with mutual gravity enabled for testing
     physicsAdapter = new SolarSystemPhysicsAdapter({ mutualGravity: true });
@@ -381,14 +388,16 @@ function setupSolarSystemForValidation(creationService: SolarSystemCreationServi
 
 // Fast smoke test that always runs to verify the orbital period infrastructure works
 describe("Orbital Period Infrastructure", () => {
+  let harness: ReturnType<typeof PluginTestHarness.for<SolarSystemPlugin>>;
   let world: World;
   let creationService: SolarSystemCreationService;
   let physicsAdapter: SolarSystemPhysicsAdapter;
 
   beforeEach(() => {
-    const setup = setupSolarSystemPlugin();
-    world = setup.world;
-    creationService = setup.creationService;
+    harness = PluginTestHarness.for(SolarSystemPlugin);
+    world = harness.world;
+    const plugin = harness.plugin as SolarSystemPlugin;
+    creationService = plugin.getEntityCreationService() as SolarSystemCreationService;
     physicsAdapter = new SolarSystemPhysicsAdapter({ mutualGravity: true });
   });
 

@@ -441,3 +441,6 @@ if (process.env.SHOW_TEST_LOGS !== "1") {
   // Allow opting-in to see generic console.log if needed with SHOW_TEST_LOGS
   console.log = noop;
 }
+
+// Import custom Jest matchers for enhanced assertions
+import "./helpers/customMatchers";

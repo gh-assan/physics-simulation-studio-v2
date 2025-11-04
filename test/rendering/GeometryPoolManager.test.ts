@@ -16,8 +16,8 @@
  */
 
 import { GeometryPoolManager } from "@rendering/GeometryPoolManager";
-import type { GeometryPoolOptions } from "@rendering/GeometryPoolTypes";
 import * as THREE from "three";
+import { acquireGeometry, createCustomFactory, createDisposalSpies, createTestPoolManager, expectPoolStats } from "../helpers/renderers/geometryPoolHelpers";
 
 describe("GeometryPoolManager", () => {
   let manager: GeometryPoolManager;
@@ -34,50 +34,23 @@ describe("GeometryPoolManager", () => {
   // 1. Basic Acquire & Release
   // ================================
   describe("Basic Acquire & Release", () => {
-    it("should acquire box geometry", () => {
-      const geometry = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-
-      expect(geometry).toBeInstanceOf(THREE.BufferGeometry);
-      expect(geometry).not.toBeNull();
-    });
-
-    it("should acquire sphere geometry", () => {
-      const geometry = manager.acquire("sphere", { radius: 0.5 });
-
-      expect(geometry).toBeInstanceOf(THREE.BufferGeometry);
-      expect(geometry).not.toBeNull();
-    });
-
-    it("should acquire cylinder geometry", () => {
-      const geometry = manager.acquire("cylinder", { radius: 0.5, height: 2 });
-
-      expect(geometry).toBeInstanceOf(THREE.BufferGeometry);
-      expect(geometry).not.toBeNull();
+    it("should acquire different geometry types", () => {
+      expect(acquireGeometry(manager, "box")).toBeInstanceOf(THREE.BufferGeometry);
+      expect(acquireGeometry(manager, "sphere")).toBeInstanceOf(THREE.BufferGeometry);
+      expect(acquireGeometry(manager, "cylinder")).toBeInstanceOf(THREE.BufferGeometry);
     });
 
     it("should release geometry back to pool", () => {
-      const geometry = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-
-      expect(() => {
-        manager.release(geometry);
-      }).not.toThrow();
+      const geometry = acquireGeometry(manager, "box");
+      expect(() => manager.release(geometry)).not.toThrow();
     });
 
-    it("should track acquired geometries as active", () => {
-      manager.acquire("box", { width: 1, height: 1, depth: 1 });
+    it("should track acquired and released geometries", () => {
+      const geometry = acquireGeometry(manager, "box");
+      expectPoolStats(manager, "box", { active: 1, pooled: 0 });
 
-      const stats = manager.getPoolStats();
-      expect(stats.box.active).toBe(1);
-      expect(stats.box.pooled).toBe(0);
-    });
-
-    it("should track released geometries as pooled", () => {
-      const geometry = manager.acquire("box", { width: 1, height: 1, depth: 1 });
       manager.release(geometry);
-
-      const stats = manager.getPoolStats();
-      expect(stats.box.active).toBe(0);
-      expect(stats.box.pooled).toBe(1);
+      expectPoolStats(manager, "box", { active: 0, pooled: 1 });
     });
   });
 
@@ -86,58 +59,54 @@ describe("GeometryPoolManager", () => {
   // ================================
   describe("Geometry Reuse (Pooling)", () => {
     it("should reuse geometry from pool instead of creating new", () => {
-      const geometry1 = manager.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geometry1 = acquireGeometry(manager, "box");
       manager.release(geometry1);
 
-      const geometry2 = manager.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geometry2 = acquireGeometry(manager, "box");
 
-      // Should be the same instance (reused from pool)
       expect(geometry2).toBe(geometry1);
     });
 
     it("should create new geometry when pool is empty", () => {
-      const geometry1 = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      const geometry2 = manager.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geometry1 = acquireGeometry(manager, "box");
+      const geometry2 = acquireGeometry(manager, "box");
 
-      // Different instances (pool was empty)
       expect(geometry2).not.toBe(geometry1);
     });
 
     it("should handle multiple geometry types independently", () => {
-      const box = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      const sphere = manager.acquire("sphere", { radius: 0.5 });
+      const box = acquireGeometry(manager, "box");
+      const sphere = acquireGeometry(manager, "sphere");
 
       manager.release(box);
       manager.release(sphere);
 
-      const stats = manager.getPoolStats();
-      expect(stats.box.pooled).toBe(1);
-      expect(stats.sphere.pooled).toBe(1);
+      expectPoolStats(manager, "box", { pooled: 1 });
+      expectPoolStats(manager, "sphere", { pooled: 1 });
     });
 
     it("should reuse correct geometry type", () => {
-      const box = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      const sphere = manager.acquire("sphere", { radius: 0.5 });
+      const box = acquireGeometry(manager, "box");
+      const sphere = acquireGeometry(manager, "sphere");
 
       manager.release(box);
       manager.release(sphere);
 
-      const reusedBox = manager.acquire("box", { width: 1, height: 1, depth: 1 });
+      const reusedBox = acquireGeometry(manager, "box");
 
       expect(reusedBox).toBe(box);
       expect(reusedBox).not.toBe(sphere);
     });
 
     it("should handle LIFO (last-in-first-out) pooling", () => {
-      const geom1 = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      const geom2 = manager.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geom1 = acquireGeometry(manager, "box");
+      const geom2 = acquireGeometry(manager, "box");
 
       manager.release(geom1);
       manager.release(geom2);
 
-      const reused = manager.acquire("box", { width: 1, height: 1, depth: 1 });
+      const reused = acquireGeometry(manager, "box");
 
-      // Should get the last released (geom2)
       expect(reused).toBe(geom2);
     });
   });
@@ -147,7 +116,7 @@ describe("GeometryPoolManager", () => {
   // ================================
   describe("Custom Factory Registration", () => {
     it("should register custom geometry factory", () => {
-      const customFactory = jest.fn(() => new THREE.BufferGeometry());
+      const customFactory = createCustomFactory();
 
       manager.registerFactory("custom", customFactory);
 
@@ -158,7 +127,7 @@ describe("GeometryPoolManager", () => {
     });
 
     it("should throw on duplicate factory registration", () => {
-      const factory = () => new THREE.BufferGeometry();
+      const factory = createCustomFactory();
 
       manager.registerFactory("duplicate", factory);
 
@@ -174,12 +143,8 @@ describe("GeometryPoolManager", () => {
     });
 
     it("should allow custom factory to override built-in types", () => {
-      const customBoxFactory = jest.fn(() => {
-        const geom = new THREE.BoxGeometry(2, 2, 2);
-        return geom;
-      });
+      const customBoxFactory = createCustomFactory(() => new THREE.BoxGeometry(2, 2, 2));
 
-      // Override box factory
       manager.registerFactory("box", customBoxFactory, { override: true });
 
       manager.acquire("box", { width: 1, height: 1, depth: 1 });
@@ -188,7 +153,7 @@ describe("GeometryPoolManager", () => {
     });
 
     it("should pass parameters to custom factory", () => {
-      const factory = jest.fn((params: any) => {
+      const factory = createCustomFactory((params: any) => {
         const geom = new THREE.BufferGeometry();
         (geom as any).customParam = params.customValue;
         return geom;
@@ -208,57 +173,38 @@ describe("GeometryPoolManager", () => {
   // ================================
   describe("Pool Size Limits", () => {
     it("should respect maxPoolSize option", () => {
-      const managerWithLimit = new GeometryPoolManager({ maxPoolSize: 2 });
+      const managerWithLimit = createTestPoolManager({ maxPoolSize: 2 });
 
-      const geom1 = managerWithLimit.acquire("box", { width: 1, height: 1, depth: 1 });
-      const geom2 = managerWithLimit.acquire("box", { width: 1, height: 1, depth: 1 });
-      const geom3 = managerWithLimit.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geoms = [acquireGeometry(managerWithLimit, "box"), acquireGeometry(managerWithLimit, "box"), acquireGeometry(managerWithLimit, "box")];
 
-      managerWithLimit.release(geom1);
-      managerWithLimit.release(geom2);
-      managerWithLimit.release(geom3);
+      geoms.forEach((g) => managerWithLimit.release(g));
 
-      const stats = managerWithLimit.getPoolStats();
-
-      // Only 2 should be pooled (maxPoolSize = 2), third should be disposed
-      expect(stats.box.pooled).toBe(2);
-
+      expectPoolStats(managerWithLimit, "box", { pooled: 2 });
       managerWithLimit.dispose();
     });
 
     it("should dispose geometry when pool is full", () => {
-      const managerWithLimit = new GeometryPoolManager({ maxPoolSize: 1 });
+      const managerWithLimit = createTestPoolManager({ maxPoolSize: 1 });
 
-      const geom1 = managerWithLimit.acquire("box", { width: 1, height: 1, depth: 1 });
-      const geom2 = managerWithLimit.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geom1 = acquireGeometry(managerWithLimit, "box");
+      const geom2 = acquireGeometry(managerWithLimit, "box");
 
-      const disposeSpy1 = jest.spyOn(geom1, "dispose");
-      const disposeSpy2 = jest.spyOn(geom2, "dispose");
+      const [spy1, spy2] = createDisposalSpies(geom1, geom2);
 
       managerWithLimit.release(geom1);
       managerWithLimit.release(geom2);
 
-      // geom2 should be disposed (pool full)
-      expect(disposeSpy2).toHaveBeenCalled();
-      expect(disposeSpy1).not.toHaveBeenCalled();
+      expect(spy2).toHaveBeenCalled();
+      expect(spy1).not.toHaveBeenCalled();
 
       managerWithLimit.dispose();
     });
 
     it("should allow unlimited pool size by default", () => {
-      const geometries: THREE.BufferGeometry[] = [];
+      const geometries = Array.from({ length: 100 }, () => acquireGeometry(manager, "box"));
+      geometries.forEach((g) => manager.release(g));
 
-      for (let i = 0; i < 100; i++) {
-        const geom = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-        geometries.push(geom);
-      }
-
-      for (const geom of geometries) {
-        manager.release(geom);
-      }
-
-      const stats = manager.getPoolStats();
-      expect(stats.box.pooled).toBe(100);
+      expectPoolStats(manager, "box", { pooled: 100 });
     });
   });
 
@@ -275,65 +221,51 @@ describe("GeometryPoolManager", () => {
     });
 
     it("should auto-dispose geometries after threshold", () => {
-      const managerWithAutoDispose = new GeometryPoolManager({
+      const managerWithAutoDispose = createTestPoolManager({
         autoDispose: true,
         disposeThresholdMs: 5000,
       });
 
-      const geometry = managerWithAutoDispose.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geometry = acquireGeometry(managerWithAutoDispose, "box");
       const disposeSpy = jest.spyOn(geometry, "dispose");
 
       managerWithAutoDispose.release(geometry);
-
-      // Not disposed immediately
       expect(disposeSpy).not.toHaveBeenCalled();
 
-      // Fast-forward past threshold
       jest.advanceTimersByTime(6000);
-
-      // Should be disposed now
       expect(disposeSpy).toHaveBeenCalled();
 
       managerWithAutoDispose.dispose();
     });
 
     it("should not auto-dispose if acquired before threshold", () => {
-      const managerWithAutoDispose = new GeometryPoolManager({
+      const managerWithAutoDispose = createTestPoolManager({
         autoDispose: true,
         disposeThresholdMs: 5000,
       });
 
-      const geometry = managerWithAutoDispose.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geometry = acquireGeometry(managerWithAutoDispose, "box");
       const disposeSpy = jest.spyOn(geometry, "dispose");
 
       managerWithAutoDispose.release(geometry);
-
-      // Fast-forward partway
       jest.advanceTimersByTime(3000);
 
-      // Re-acquire before threshold
-      const reacquired = managerWithAutoDispose.acquire("box", { width: 1, height: 1, depth: 1 });
+      const reacquired = acquireGeometry(managerWithAutoDispose, "box");
       expect(reacquired).toBe(geometry);
 
-      // Fast-forward past original threshold
       jest.advanceTimersByTime(3000);
-
-      // Should NOT be disposed (was reacquired)
       expect(disposeSpy).not.toHaveBeenCalled();
 
       managerWithAutoDispose.dispose();
     });
 
     it("should disable auto-disposal by default", () => {
-      const geometry = manager.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geometry = acquireGeometry(manager, "box");
       const disposeSpy = jest.spyOn(geometry, "dispose");
 
       manager.release(geometry);
-
-      // Fast-forward long time
       jest.advanceTimersByTime(100000);
 
-      // Should NOT be disposed (autoDispose not enabled)
       expect(disposeSpy).not.toHaveBeenCalled();
     });
   });
@@ -349,30 +281,24 @@ describe("GeometryPoolManager", () => {
     });
 
     it("should track active and pooled counts", () => {
-      const geom1 = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      const geom2 = manager.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geom1 = acquireGeometry(manager, "box");
+      const geom2 = acquireGeometry(manager, "box");
 
-      let stats = manager.getPoolStats();
-      expect(stats.box.active).toBe(2);
-      expect(stats.box.pooled).toBe(0);
+      expectPoolStats(manager, "box", { active: 2, pooled: 0 });
 
       manager.release(geom1);
 
-      stats = manager.getPoolStats();
-      expect(stats.box.active).toBe(1);
-      expect(stats.box.pooled).toBe(1);
+      expectPoolStats(manager, "box", { active: 1, pooled: 1 });
 
       manager.release(geom2);
 
-      stats = manager.getPoolStats();
-      expect(stats.box.active).toBe(0);
-      expect(stats.box.pooled).toBe(2);
+      expectPoolStats(manager, "box", { active: 0, pooled: 2 });
     });
 
     it("should track multiple geometry types", () => {
-      manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      manager.acquire("sphere", { radius: 0.5 });
-      manager.acquire("cylinder", { radius: 0.5, height: 2 });
+      acquireGeometry(manager, "box");
+      acquireGeometry(manager, "sphere");
+      acquireGeometry(manager, "cylinder");
 
       const stats = manager.getPoolStats();
 
@@ -382,7 +308,7 @@ describe("GeometryPoolManager", () => {
     });
 
     it("should not include custom types until first acquire", () => {
-      manager.registerFactory("custom", () => new THREE.BufferGeometry());
+      manager.registerFactory("custom", createCustomFactory());
 
       let stats = manager.getPoolStats();
       expect(stats.custom).toBeUndefined();
@@ -397,16 +323,14 @@ describe("GeometryPoolManager", () => {
     it("should return accurate total counts", () => {
       const geoms = [];
       for (let i = 0; i < 5; i++) {
-        geoms.push(manager.acquire("box", { width: 1, height: 1, depth: 1 }));
+        geoms.push(acquireGeometry(manager, "box"));
       }
 
       for (let i = 0; i < 3; i++) {
         manager.release(geoms[i]);
       }
 
-      const stats = manager.getPoolStats();
-      expect(stats.box.active).toBe(2);
-      expect(stats.box.pooled).toBe(3);
+      expectPoolStats(manager, "box", { active: 2, pooled: 3 });
     });
   });
 
@@ -415,32 +339,29 @@ describe("GeometryPoolManager", () => {
   // ================================
   describe("Disposal & Cleanup", () => {
     it("should dispose all geometries on manager dispose", () => {
-      const geom1 = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      const geom2 = manager.acquire("sphere", { radius: 0.5 });
-
-      const disposeSpy1 = jest.spyOn(geom1, "dispose");
-      const disposeSpy2 = jest.spyOn(geom2, "dispose");
+      const geom1 = acquireGeometry(manager, "box");
+      const geom2 = acquireGeometry(manager, "sphere");
+      const [spy1, spy2] = createDisposalSpies(geom1, geom2);
 
       manager.dispose();
 
-      expect(disposeSpy1).toHaveBeenCalled();
-      expect(disposeSpy2).toHaveBeenCalled();
+      expect(spy1).toHaveBeenCalled();
+      expect(spy2).toHaveBeenCalled();
     });
 
     it("should dispose pooled geometries", () => {
-      const geometry = manager.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geometry = acquireGeometry(manager, "box");
       manager.release(geometry);
 
       const disposeSpy = jest.spyOn(geometry, "dispose");
-
       manager.dispose();
 
       expect(disposeSpy).toHaveBeenCalled();
     });
 
     it("should clear all pools on dispose", () => {
-      manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      manager.acquire("sphere", { radius: 0.5 });
+      acquireGeometry(manager, "box");
+      acquireGeometry(manager, "sphere");
 
       manager.dispose();
 
@@ -452,43 +373,28 @@ describe("GeometryPoolManager", () => {
     });
 
     it("should be safe to call dispose multiple times", () => {
-      manager.acquire("box", { width: 1, height: 1, depth: 1 });
-
+      acquireGeometry(manager, "box");
       expect(() => {
         manager.dispose();
         manager.dispose();
       }).not.toThrow();
     });
 
-    it("should throw when acquiring after disposal", () => {
+    it("should throw when using disposed manager", () => {
+      const geometry = acquireGeometry(manager, "box");
       manager.dispose();
 
-      expect(() => {
-        manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      }).toThrow(/disposed/i);
-    });
-
-    it("should throw when releasing after disposal", () => {
-      const geometry = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      manager.dispose();
-
-      expect(() => {
-        manager.release(geometry);
-      }).toThrow(/disposed/i);
+      expect(() => acquireGeometry(manager, "box")).toThrow(/disposed/i);
+      expect(() => manager.release(geometry)).toThrow(/disposed/i);
     });
 
     it("should dispose all geometry types", () => {
-      const box = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-      const sphere = manager.acquire("sphere", { radius: 0.5 });
-      const cylinder = manager.acquire("cylinder", { radius: 0.5, height: 2 });
-
-      const spies = [jest.spyOn(box, "dispose"), jest.spyOn(sphere, "dispose"), jest.spyOn(cylinder, "dispose")];
+      const geometries = [acquireGeometry(manager, "box"), acquireGeometry(manager, "sphere"), acquireGeometry(manager, "cylinder")];
+      const spies = createDisposalSpies(...geometries);
 
       manager.dispose();
 
-      for (const spy of spies) {
-        expect(spy).toHaveBeenCalled();
-      }
+      spies.forEach((spy) => expect(spy).toHaveBeenCalled());
     });
   });
 
@@ -496,87 +402,51 @@ describe("GeometryPoolManager", () => {
   // 8. Error Handling & Edge Cases
   // ================================
   describe("Error Handling & Edge Cases", () => {
-    it("should handle null geometry parameters", () => {
-      expect(() => {
-        manager.acquire("box", null as any);
-      }).not.toThrow();
+    it("should handle null/undefined geometry parameters", () => {
+      expect(() => manager.acquire("box", null as any)).not.toThrow();
+      expect(() => manager.acquire("box", undefined as any)).not.toThrow();
     });
 
-    it("should handle undefined geometry parameters", () => {
-      expect(() => {
-        manager.acquire("box", undefined as any);
-      }).not.toThrow();
+    it("should handle releasing null/undefined geometry gracefully", () => {
+      expect(() => manager.release(null as any)).not.toThrow();
+      expect(() => manager.release(undefined as any)).not.toThrow();
     });
 
-    it("should handle releasing null geometry gracefully", () => {
-      expect(() => {
-        manager.release(null as any);
-      }).not.toThrow();
-    });
-
-    it("should handle releasing undefined geometry gracefully", () => {
-      expect(() => {
-        manager.release(undefined as any);
-      }).not.toThrow();
-    });
-
-    it("should handle releasing geometry not from pool", () => {
+    it("should handle releasing external or double-released geometry", () => {
       const externalGeometry = new THREE.BoxGeometry();
+      expect(() => manager.release(externalGeometry)).not.toThrow();
 
-      expect(() => {
-        manager.release(externalGeometry);
-      }).not.toThrow();
-    });
-
-    it("should handle double release gracefully", () => {
-      const geometry = manager.acquire("box", { width: 1, height: 1, depth: 1 });
-
+      const geometry = acquireGeometry(manager, "box");
       manager.release(geometry);
-
-      expect(() => {
-        manager.release(geometry);
-      }).not.toThrow();
+      expect(() => manager.release(geometry)).not.toThrow();
     });
 
     it("should handle factory throwing error", () => {
-      const errorFactory = () => {
+      const errorFactory = createCustomFactory(() => {
         throw new Error("Factory failed");
-      };
+      });
 
       manager.registerFactory("error", errorFactory);
-
-      expect(() => {
-        manager.acquire("error", {});
-      }).toThrow(/Factory failed/i);
+      expect(() => manager.acquire("error", {})).toThrow(/Factory failed/i);
     });
 
-    it("should handle negative maxPoolSize", () => {
-      expect(() => {
-        new GeometryPoolManager({ maxPoolSize: -1 });
-      }).toThrow(/maxPoolSize must be positive/i);
+    it("should validate configuration parameters", () => {
+      expect(() => createTestPoolManager({ maxPoolSize: -1 })).toThrow(/maxPoolSize must be positive/i);
+      expect(() => createTestPoolManager({ disposeThresholdMs: -1000 })).toThrow(/disposeThresholdMs must be positive/i);
     });
 
     it("should handle zero maxPoolSize (no pooling)", () => {
-      const managerNoPool = new GeometryPoolManager({ maxPoolSize: 0 });
+      const managerNoPool = createTestPoolManager({ maxPoolSize: 0 });
 
-      const geometry = managerNoPool.acquire("box", { width: 1, height: 1, depth: 1 });
+      const geometry = acquireGeometry(managerNoPool, "box");
       const disposeSpy = jest.spyOn(geometry, "dispose");
 
       managerNoPool.release(geometry);
 
-      // Should dispose immediately (no pooling)
       expect(disposeSpy).toHaveBeenCalled();
-
-      const stats = managerNoPool.getPoolStats();
-      expect(stats.box.pooled).toBe(0);
+      expectPoolStats(managerNoPool, "box", { pooled: 0 });
 
       managerNoPool.dispose();
-    });
-
-    it("should handle negative disposeThresholdMs", () => {
-      expect(() => {
-        new GeometryPoolManager({ disposeThresholdMs: -1000 });
-      }).toThrow(/disposeThresholdMs must be positive/i);
     });
   });
 });

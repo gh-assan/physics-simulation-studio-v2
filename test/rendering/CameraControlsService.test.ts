@@ -1,8 +1,19 @@
 import type { ILogger } from "@interfaces/ILogger";
 import { CameraControlsService } from "@rendering/CameraControlsService";
 import type { ICameraControlsService } from "@rendering/CameraControlsServiceTypes";
+import {
+  createMockDomElement,
+  createTestCamera,
+  expectControlsUpdated,
+  expectDisabled,
+  expectDistanceCloseTo,
+  expectEnabled,
+  expectMounted,
+  expectNotMounted,
+  expectTarget,
+  getCameraDistance,
+} from "@test/helpers/renderers/cameraControlsHelpers";
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 // Mock implementation matches OrbitControls API
 jest.mock("three/examples/jsm/controls/OrbitControls.js", () => {
@@ -34,8 +45,7 @@ describe("CameraControlsService", () => {
   let mockDomElement: HTMLElement;
 
   beforeEach(() => {
-    mockCamera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
-    mockCamera.position.set(10, 10, 10);
+    mockCamera = createTestCamera();
 
     mockLogger = {
       info: jest.fn(),
@@ -46,7 +56,7 @@ describe("CameraControlsService", () => {
       getLevel: jest.fn(),
     };
 
-    mockDomElement = document.createElement("div");
+    mockDomElement = createMockDomElement();
 
     service = new CameraControlsService(mockCamera, mockLogger);
   });
@@ -57,7 +67,7 @@ describe("CameraControlsService", () => {
 
   describe("Construction", () => {
     it("creates service in unmounted state", () => {
-      expect(service.isMounted()).toBe(false);
+      expectNotMounted(service);
     });
 
     it("creates service without DOM element", () => {
@@ -72,12 +82,12 @@ describe("CameraControlsService", () => {
   describe("Mounting", () => {
     it("mounts controls to DOM element", () => {
       service.mount(mockDomElement);
-      expect(service.isMounted()).toBe(true);
+      expectMounted(service);
     });
 
     it("enables controls after mounting", () => {
       service.mount(mockDomElement);
-      expect(service.isEnabled()).toBe(true);
+      expectEnabled(service);
     });
 
     it("throws error if mounting twice", () => {
@@ -99,14 +109,12 @@ describe("CameraControlsService", () => {
 
     it("enables damping by default", () => {
       service.mount(mockDomElement);
-      const controls = service.getControls();
-      expect(controls!.enableDamping).toBe(true);
+      expect(service.getControls()!.enableDamping).toBe(true);
     });
 
     it("sets default damping factor", () => {
       service.mount(mockDomElement);
-      const controls = service.getControls();
-      expect(controls!.dampingFactor).toBe(0.05);
+      expect(service.getControls()!.dampingFactor).toBe(0.05);
     });
   });
 
@@ -138,12 +146,12 @@ describe("CameraControlsService", () => {
     it("enables controls", () => {
       service.disable();
       service.enable();
-      expect(service.isEnabled()).toBe(true);
+      expectEnabled(service);
     });
 
     it("disables controls", () => {
       service.disable();
-      expect(service.isEnabled()).toBe(false);
+      expectDisabled(service);
     });
 
     it("toggles enabled state on controls", () => {
@@ -157,13 +165,13 @@ describe("CameraControlsService", () => {
     it("is idempotent when enabling already enabled", () => {
       service.enable();
       service.enable();
-      expect(service.isEnabled()).toBe(true);
+      expectEnabled(service);
     });
 
     it("is idempotent when disabling already disabled", () => {
       service.disable();
       service.disable();
-      expect(service.isEnabled()).toBe(false);
+      expectDisabled(service);
     });
 
     it("throws when enabling before mounting", () => {
@@ -184,25 +192,20 @@ describe("CameraControlsService", () => {
 
     it("sets target position", () => {
       service.setTarget(5, 10, 15);
-      const target = service.getTarget();
-      expect(target.x).toBe(5);
-      expect(target.y).toBe(10);
-      expect(target.z).toBe(15);
+      expectTarget(service, 5, 10, 15);
     });
 
     it("updates controls target", () => {
       service.setTarget(1, 2, 3);
       const controls = service.getControls()!;
-      expect(controls.target.x).toBe(1);
-      expect(controls.target.y).toBe(2);
-      expect(controls.target.z).toBe(3);
+      expectTarget({ getTarget: () => controls.target } as any, 1, 2, 3);
     });
 
     it("returns target copy", () => {
       service.setTarget(1, 2, 3);
       const target = service.getTarget();
       target.x = 999;
-      expect(service.getTarget().x).toBe(1);
+      expectTarget(service, 1, 2, 3);
     });
 
     it("throws when setting target before mounting", () => {
@@ -218,26 +221,23 @@ describe("CameraControlsService", () => {
 
     it("applies top preset", () => {
       service.setPreset("top");
-      const pos = mockCamera.position;
-      expect(pos.x).toBe(0);
-      expect(pos.y).toBeGreaterThan(0);
-      expect(pos.z).toBe(0);
+      expect(mockCamera.position.x).toBe(0);
+      expect(mockCamera.position.y).toBeGreaterThan(0);
+      expect(mockCamera.position.z).toBe(0);
     });
 
     it("applies front preset", () => {
       service.setPreset("front");
-      const pos = mockCamera.position;
-      expect(pos.x).toBe(0);
-      expect(pos.y).toBe(0);
-      expect(pos.z).toBeGreaterThan(0);
+      expect(mockCamera.position.x).toBe(0);
+      expect(mockCamera.position.y).toBe(0);
+      expect(mockCamera.position.z).toBeGreaterThan(0);
     });
 
     it("applies side preset", () => {
       service.setPreset("side");
-      const pos = mockCamera.position;
-      expect(pos.x).toBeGreaterThan(0);
-      expect(pos.y).toBe(0);
-      expect(pos.z).toBe(0);
+      expect(mockCamera.position.x).toBeGreaterThan(0);
+      expect(mockCamera.position.y).toBe(0);
+      expect(mockCamera.position.z).toBe(0);
     });
 
     it("applies isometric preset", () => {
@@ -251,21 +251,21 @@ describe("CameraControlsService", () => {
     it("maintains distance for all presets", () => {
       const distance = 20;
       service.setPreset("top", distance);
-      expect(mockCamera.position.length()).toBeCloseTo(distance, 1);
+      expectDistanceCloseTo(mockCamera, distance);
 
       service.setPreset("front", distance);
-      expect(mockCamera.position.length()).toBeCloseTo(distance, 1);
+      expectDistanceCloseTo(mockCamera, distance);
 
       service.setPreset("side", distance);
-      expect(mockCamera.position.length()).toBeCloseTo(distance, 1);
+      expectDistanceCloseTo(mockCamera, distance);
 
       service.setPreset("isometric", distance);
-      expect(mockCamera.position.length()).toBeCloseTo(distance, 1);
+      expectDistanceCloseTo(mockCamera, distance);
     });
 
     it("uses default distance when not specified", () => {
       service.setPreset("top");
-      expect(mockCamera.position.length()).toBeGreaterThan(0);
+      expect(getCameraDistance(mockCamera)).toBeGreaterThan(0);
     });
 
     it("throws error for unknown preset", () => {
@@ -294,7 +294,7 @@ describe("CameraControlsService", () => {
       const controls = service.getControls()!;
       const updateSpy = jest.spyOn(controls, "update");
       service.update();
-      expect(updateSpy).toHaveBeenCalledTimes(1);
+      expectControlsUpdated(updateSpy);
     });
 
     it("does nothing when not mounted", () => {
@@ -313,7 +313,7 @@ describe("CameraControlsService", () => {
       service.update();
       service.update();
       service.update();
-      expect(updateSpy).toHaveBeenCalledTimes(3);
+      expectControlsUpdated(updateSpy, 3);
     });
   });
 
@@ -409,7 +409,7 @@ describe("CameraControlsService", () => {
     it("marks as not mounted after disposal", () => {
       service.mount(mockDomElement);
       service.dispose();
-      expect(service.isMounted()).toBe(false);
+      expectNotMounted(service);
     });
 
     it("logs disposal", () => {

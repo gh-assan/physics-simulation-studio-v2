@@ -23,5 +23,8 @@ export class RenderOrchestrator {
       renderer.update(scene, deltaTime);
     });
     this.rendering.effects.update(deltaTime);
+
+    // Render the scene
+    this.rendering.renderer.render(this.rendering.scene, this.rendering.camera);
   }
 }

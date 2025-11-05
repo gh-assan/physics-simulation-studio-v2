@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-03T23:50:33.223Z",
+    "detectionDate": "2025-11-04T12:09:10.966Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -953,8 +953,8 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/SolarSystemPlugin.parameters.test.ts": {
-            "lines": 31,
-            "tokens": 368,
+            "lines": 27,
+            "tokens": 326,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1025,8 +1025,8 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/SolarSystemEngine.initialization.test.ts": {
-            "lines": 16,
-            "tokens": 234,
+            "lines": 15,
+            "tokens": 270,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1049,26 +1049,26 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/Phase2Integration.test.ts": {
-            "lines": 361,
-            "tokens": 3798,
+            "lines": 368,
+            "tokens": 3864,
             "sources": 1,
-            "clones": 23,
-            "duplicatedLines": 145,
-            "duplicatedTokens": 1561,
-            "percentage": 40.17,
-            "percentageTokens": 41.1,
+            "clones": 20,
+            "duplicatedLines": 126,
+            "duplicatedTokens": 1361,
+            "percentage": 34.24,
+            "percentageTokens": 35.22,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts": {
-            "lines": 443,
-            "tokens": 3312,
+            "lines": 452,
+            "tokens": 3410,
             "sources": 1,
             "clones": 8,
             "duplicatedLines": 66,
-            "duplicatedTokens": 566,
-            "percentage": 14.9,
-            "percentageTokens": 17.09,
+            "duplicatedTokens": 586,
+            "percentage": 14.6,
+            "percentageTokens": 17.18,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1088,11 +1088,11 @@
             "lines": 60,
             "tokens": 521,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 9,
-            "duplicatedTokens": 78,
-            "percentage": 15,
-            "percentageTokens": 14.97,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1769,8 +1769,8 @@
             "newClones": 0
           },
           "src/studio/main.ts": {
-            "lines": 19,
-            "tokens": 141,
+            "lines": 153,
+            "tokens": 1207,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1817,14 +1817,38 @@
             "newClones": 0
           },
           "src/studio/Studio.ts": {
-            "lines": 376,
-            "tokens": 3264,
+            "lines": 377,
+            "tokens": 3267,
             "sources": 1,
             "clones": 2,
             "duplicatedLines": 21,
             "duplicatedTokens": 138,
-            "percentage": 5.59,
-            "percentageTokens": 4.23,
+            "percentage": 5.57,
+            "percentageTokens": 4.22,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/studio/StartupHealthCheck.ts": {
+            "lines": 280,
+            "tokens": 1958,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 14,
+            "duplicatedTokens": 104,
+            "percentage": 5,
+            "percentageTokens": 5.31,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/studio/StartupErrorHandler.ts": {
+            "lines": 127,
+            "tokens": 591,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2549,8 +2573,8 @@
             "newClones": 0
           },
           "src/core/RenderOrchestrator.ts": {
-            "lines": 27,
-            "tokens": 245,
+            "lines": 30,
+            "tokens": 273,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2670,14 +2694,14 @@
           }
         },
         "total": {
-          "lines": 26859,
-          "tokens": 233383,
-          "sources": 222,
-          "clones": 202,
-          "duplicatedLines": 1623,
-          "duplicatedTokens": 16713,
-          "percentage": 6.04,
-          "percentageTokens": 7.16,
+          "lines": 27415,
+          "tokens": 237187,
+          "sources": 224,
+          "clones": 201,
+          "duplicatedLines": 1616,
+          "duplicatedTokens": 16636,
+          "percentage": 5.89,
+          "percentageTokens": 7.01,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2764,14 +2788,14 @@
       }
     },
     "total": {
-      "lines": 27326,
-      "tokens": 238229,
-      "sources": 226,
-      "clones": 202,
-      "duplicatedLines": 1623,
-      "duplicatedTokens": 16713,
-      "percentage": 5.94,
-      "percentageTokens": 7.02,
+      "lines": 27882,
+      "tokens": 242033,
+      "sources": 228,
+      "clones": 201,
+      "duplicatedLines": 1616,
+      "duplicatedTokens": 16636,
+      "percentage": 5.8,
+      "percentageTokens": 6.87,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -7932,17 +7956,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 2,
-        "end": 7,
+        "start": 4,
+        "end": 9,
         "startLoc": {
-          "line": 2,
+          "line": 4,
           "column": 24,
-          "position": 24
+          "position": 52
         },
         "endLoc": {
-          "line": 7,
+          "line": 9,
           "column": 26,
-          "position": 82
+          "position": 110
         }
       },
       "secondFile": {
@@ -7968,17 +7992,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 75,
-        "end": 80,
+        "start": 85,
+        "end": 90,
         "startLoc": {
-          "line": 75,
+          "line": 85,
           "column": 5,
-          "position": 747
+          "position": 856
         },
         "endLoc": {
-          "line": 80,
+          "line": 90,
           "column": 16,
-          "position": 833
+          "position": 942
         }
       },
       "secondFile": {
@@ -8004,17 +8028,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 82,
-        "end": 88,
+        "start": 92,
+        "end": 98,
         "startLoc": {
-          "line": 82,
+          "line": 92,
           "column": 46,
-          "position": 848
+          "position": 957
         },
         "endLoc": {
-          "line": 88,
+          "line": 98,
           "column": 27,
-          "position": 935
+          "position": 1044
         }
       },
       "secondFile": {
@@ -8040,17 +8064,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 88,
-        "end": 94,
+        "start": 98,
+        "end": 104,
         "startLoc": {
-          "line": 88,
+          "line": 98,
           "column": 27,
-          "position": 936
+          "position": 1045
         },
         "endLoc": {
-          "line": 94,
+          "line": 104,
           "column": 5,
-          "position": 1035
+          "position": 1144
         }
       },
       "secondFile": {
@@ -8076,17 +8100,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 96,
-        "end": 102,
+        "start": 106,
+        "end": 112,
         "startLoc": {
-          "line": 96,
+          "line": 106,
           "column": 5,
-          "position": 1069
+          "position": 1178
         },
         "endLoc": {
-          "line": 102,
+          "line": 112,
           "column": 53,
-          "position": 1123
+          "position": 1232
         }
       },
       "secondFile": {
@@ -8112,17 +8136,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 122,
-        "end": 133,
+        "start": 132,
+        "end": 143,
         "startLoc": {
-          "line": 122,
+          "line": 132,
           "column": 20,
-          "position": 1367
+          "position": 1476
         },
         "endLoc": {
-          "line": 133,
+          "line": 143,
           "column": 1,
-          "position": 1461
+          "position": 1570
         }
       },
       "secondFile": {
@@ -8148,17 +8172,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 133,
-        "end": 138,
+        "start": 143,
+        "end": 148,
         "startLoc": {
-          "line": 133,
+          "line": 143,
           "column": 47,
-          "position": 1464
+          "position": 1573
         },
         "endLoc": {
-          "line": 138,
+          "line": 148,
           "column": 18,
-          "position": 1550
+          "position": 1659
         }
       },
       "secondFile": {
@@ -8184,17 +8208,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 137,
-        "end": 143,
+        "start": 147,
+        "end": 153,
         "startLoc": {
-          "line": 137,
+          "line": 147,
           "column": 9,
-          "position": 1530
+          "position": 1639
         },
         "endLoc": {
-          "line": 143,
+          "line": 153,
           "column": 51,
-          "position": 1581
+          "position": 1690
         }
       },
       "secondFile": {
@@ -8215,73 +8239,37 @@
     },
     {
       "format": "typescript",
-      "lines": 6,
-      "fragment": "\n      const earthEntity = entities.find((e) => {\n        const celestial = e.getComponent(CelestialBody as any) as CelestialBody;\n        return celestial.name === \"earth\";\n      });\n      const",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 170,
-        "end": 175,
-        "startLoc": {
-          "line": 170,
-          "column": 30,
-          "position": 1823
-        },
-        "endLoc": {
-          "line": 175,
-          "column": 6,
-          "position": 1884
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 31,
-        "end": 36,
-        "startLoc": {
-          "line": 31,
-          "column": 25,
-          "position": 290
-        },
-        "endLoc": {
-          "line": 36,
-          "column": 7,
-          "position": 351
-        }
-      }
-    },
-    {
-      "format": "typescript",
       "lines": 7,
       "fragment": ", () => {\n      const adapter = new SolarSystemPhysicsAdapter();\n      const entities = creationService.getInternalService().createBasicSolarSystem();\n\n      adapter.initializeFromEntities(entities);\n\n      const",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 186,
-        "end": 192,
+        "start": 193,
+        "end": 199,
         "startLoc": {
-          "line": 186,
+          "line": 193,
           "column": 35,
-          "position": 1972
+          "position": 2038
         },
         "endLoc": {
-          "line": 192,
+          "line": 199,
           "column": 6,
-          "position": 2025
+          "position": 2091
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 164,
-        "end": 170,
+        "start": 174,
+        "end": 180,
         "startLoc": {
-          "line": 164,
+          "line": 174,
           "column": 60,
-          "position": 1769
+          "position": 1878
         },
         "endLoc": {
-          "line": 170,
+          "line": 180,
           "column": 30,
-          "position": 1822
+          "position": 1931
         }
       }
     },
@@ -8292,32 +8280,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 237,
-        "end": 242,
+        "start": 244,
+        "end": 249,
         "startLoc": {
-          "line": 237,
+          "line": 244,
           "column": 22,
-          "position": 2456
+          "position": 2522
         },
         "endLoc": {
-          "line": 242,
+          "line": 249,
           "column": 18,
-          "position": 2516
+          "position": 2582
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 223,
-        "end": 228,
+        "start": 230,
+        "end": 235,
         "startLoc": {
-          "line": 223,
+          "line": 230,
           "column": 44,
-          "position": 2314
+          "position": 2380
         },
         "endLoc": {
-          "line": 228,
+          "line": 235,
           "column": 7,
-          "position": 2374
+          "position": 2440
         }
       }
     },
@@ -8328,32 +8316,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 284,
-        "end": 290,
+        "start": 291,
+        "end": 297,
         "startLoc": {
-          "line": 284,
+          "line": 291,
           "column": 58,
-          "position": 2901
+          "position": 2967
         },
         "endLoc": {
-          "line": 290,
+          "line": 297,
           "column": 6,
-          "position": 2957
+          "position": 3023
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 231,
-        "end": 237,
+        "start": 238,
+        "end": 244,
         "startLoc": {
-          "line": 231,
+          "line": 238,
           "column": 48,
-          "position": 2399
+          "position": 2465
         },
         "endLoc": {
-          "line": 237,
+          "line": 244,
           "column": 22,
-          "position": 2455
+          "position": 2521
         }
       }
     },
@@ -8364,32 +8352,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 284,
-        "end": 293,
+        "start": 291,
+        "end": 300,
         "startLoc": {
-          "line": 284,
+          "line": 291,
           "column": 2,
-          "position": 2909
+          "position": 2975
         },
         "endLoc": {
-          "line": 293,
+          "line": 300,
           "column": 47,
-          "position": 3001
+          "position": 3067
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 258,
-        "end": 267,
+        "start": 265,
+        "end": 274,
         "startLoc": {
-          "line": 258,
+          "line": 265,
           "column": 1,
-          "position": 2655
+          "position": 2721
         },
         "endLoc": {
-          "line": 267,
+          "line": 274,
           "column": 37,
-          "position": 2747
+          "position": 2813
         }
       }
     },
@@ -8400,32 +8388,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 310,
-        "end": 316,
+        "start": 317,
+        "end": 323,
         "startLoc": {
-          "line": 310,
+          "line": 317,
           "column": 54,
-          "position": 3207
+          "position": 3273
         },
         "endLoc": {
-          "line": 316,
+          "line": 323,
           "column": 25,
-          "position": 3263
+          "position": 3329
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 231,
-        "end": 237,
+        "start": 238,
+        "end": 244,
         "startLoc": {
-          "line": 231,
+          "line": 238,
           "column": 48,
-          "position": 2399
+          "position": 2465
         },
         "endLoc": {
-          "line": 237,
+          "line": 244,
           "column": 22,
-          "position": 2455
+          "position": 2521
         }
       }
     },
@@ -8436,32 +8424,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 340,
-        "end": 346,
+        "start": 347,
+        "end": 353,
         "startLoc": {
-          "line": 340,
+          "line": 347,
           "column": 54,
-          "position": 3577
+          "position": 3643
         },
         "endLoc": {
-          "line": 346,
+          "line": 353,
           "column": 45,
-          "position": 3633
+          "position": 3699
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 231,
-        "end": 237,
+        "start": 238,
+        "end": 244,
         "startLoc": {
-          "line": 231,
+          "line": 238,
           "column": 48,
-          "position": 2399
+          "position": 2465
         },
         "endLoc": {
-          "line": 237,
+          "line": 244,
           "column": 22,
-          "position": 2455
+          "position": 2521
         }
       }
     },
@@ -8472,32 +8460,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 111,
-        "end": 119,
+        "start": 118,
+        "end": 126,
         "startLoc": {
-          "line": 111,
+          "line": 118,
           "column": 65,
-          "position": 730
+          "position": 787
         },
         "endLoc": {
-          "line": 119,
+          "line": 126,
           "column": 49,
-          "position": 798
+          "position": 855
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 92,
-        "end": 100,
+        "start": 99,
+        "end": 107,
         "startLoc": {
-          "line": 92,
+          "line": 99,
           "column": 67,
-          "position": 565
+          "position": 622
         },
         "endLoc": {
-          "line": 100,
+          "line": 107,
           "column": 71,
-          "position": 633
+          "position": 690
         }
       }
     },
@@ -8508,32 +8496,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 130,
-        "end": 138,
+        "start": 137,
+        "end": 145,
         "startLoc": {
-          "line": 130,
+          "line": 137,
           "column": 65,
-          "position": 893
+          "position": 950
         },
         "endLoc": {
-          "line": 138,
+          "line": 145,
           "column": 49,
-          "position": 961
+          "position": 1018
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 92,
-        "end": 100,
+        "start": 99,
+        "end": 107,
         "startLoc": {
-          "line": 92,
+          "line": 99,
           "column": 67,
-          "position": 565
+          "position": 622
         },
         "endLoc": {
-          "line": 100,
+          "line": 107,
           "column": 71,
-          "position": 633
+          "position": 690
         }
       }
     },
@@ -8544,104 +8532,68 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 149,
-        "end": 157,
+        "start": 156,
+        "end": 164,
         "startLoc": {
-          "line": 149,
+          "line": 156,
           "column": 63,
-          "position": 1056
+          "position": 1113
         },
         "endLoc": {
-          "line": 157,
+          "line": 164,
           "column": 65,
-          "position": 1124
+          "position": 1181
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 92,
-        "end": 100,
+        "start": 99,
+        "end": 107,
         "startLoc": {
-          "line": 92,
+          "line": 99,
           "column": 67,
-          "position": 565
+          "position": 622
         },
         "endLoc": {
-          "line": 100,
+          "line": 107,
           "column": 71,
-          "position": 633
+          "position": 690
         }
       }
     },
     {
       "format": "typescript",
       "lines": 10,
-      "fragment": ", () => {\n  let world: World;\n  let creationService: SolarSystemCreationService;\n  let physicsAdapter: SolarSystemPhysicsAdapter;\n\n  beforeEach(() => {\n    const setup = setupSolarSystemPlugin();\n    world = setup.world;\n    creationService = setup.creationService;\n    ",
+      "fragment": ", () => {\n  let harness: ReturnType<typeof PluginTestHarness.for<SolarSystemPlugin>>;\n  let world: World;\n  let creationService: SolarSystemCreationService;\n  let physicsAdapter: SolarSystemPhysicsAdapter;\n\n  beforeEach(() => {\n    harness = PluginTestHarness.for(SolarSystemPlugin);\n    world = harness.world;\n    const",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 383,
-        "end": 392,
+        "start": 390,
+        "end": 399,
         "startLoc": {
-          "line": 383,
+          "line": 390,
           "column": 32,
-          "position": 2708
+          "position": 2765
         },
         "endLoc": {
-          "line": 392,
-          "column": 5,
-          "position": 2787
+          "line": 399,
+          "column": 6,
+          "position": 2854
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/OrbitalPeriodAccuracy.test.ts",
-        "start": 73,
-        "end": 83,
+        "start": 79,
+        "end": 88,
         "startLoc": {
-          "line": 73,
+          "line": 79,
           "column": 37,
-          "position": 436
+          "position": 460
         },
         "endLoc": {
-          "line": 83,
-          "column": 1,
-          "position": 515
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": ", () => {\n  let plugin: SolarSystemPlugin;\n  let world: World;\n  let creationService: SolarSystemCreationService;\n\n  beforeEach(() => {\n    ({ plugin, world, creationService } = setupSolarSystemPlugin());\n  });\n\n  describe(\"Complete Solar System Creation\"",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/solar-system/__tests__/FullSolarSystemCreation.test.ts",
-        "start": 6,
-        "end": 15,
-        "startLoc": {
-          "line": 6,
-          "column": 29,
-          "position": 62
-        },
-        "endLoc": {
-          "line": 15,
-          "column": 33,
-          "position": 140
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/solar-system/__tests__/Phase2Integration.test.ts",
-        "start": 12,
-        "end": 21,
-        "startLoc": {
-          "line": 12,
-          "column": 41,
-          "position": 134
-        },
-        "endLoc": {
-          "line": 21,
-          "column": 60,
-          "position": 212
+          "line": 88,
+          "column": 16,
+          "position": 549
         }
       }
     },
@@ -9584,6 +9536,42 @@
     {
       "format": "typescript",
       "lines": 8,
+      "fragment": ",\n        success: true,\n        critical: false,\n        details: \"Available\",\n      });\n    } catch (error) {\n      this.results.push({\n        name: \"UI Manager\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/studio/StartupHealthCheck.ts",
+        "start": 266,
+        "end": 273,
+        "startLoc": {
+          "line": 266,
+          "column": 13,
+          "position": 1866
+        },
+        "endLoc": {
+          "line": 273,
+          "column": 13,
+          "position": 1918
+        }
+      },
+      "secondFile": {
+        "name": "src/studio/StartupHealthCheck.ts",
+        "start": 244,
+        "end": 251,
+        "startLoc": {
+          "line": 244,
+          "column": 20,
+          "position": 1709
+        },
+        "endLoc": {
+          "line": 251,
+          "column": 20,
+          "position": 1761
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
       "fragment": " {\n    this._checkDisposed();\n\n    if (!eventType || eventType.trim() === \"\") {\n      throw new Error(\"Event type must be a non-empty string\");\n    }\n\n    const",
       "tokens": 0,
       "firstFile": {
@@ -9999,17 +9987,17 @@
       },
       "secondFile": {
         "name": "src/studio/Studio.ts",
-        "start": 261,
-        "end": 274,
+        "start": 262,
+        "end": 275,
         "startLoc": {
-          "line": 261,
+          "line": 262,
           "column": 53,
-          "position": 2282
+          "position": 2285
         },
         "endLoc": {
-          "line": 274,
+          "line": 275,
           "column": 5,
-          "position": 2370
+          "position": 2373
         }
       }
     },
@@ -10035,17 +10023,17 @@
       },
       "secondFile": {
         "name": "src/studio/Studio.ts",
-        "start": 278,
-        "end": 286,
+        "start": 279,
+        "end": 287,
         "startLoc": {
-          "line": 278,
+          "line": 279,
           "column": 2,
-          "position": 2418
+          "position": 2421
         },
         "endLoc": {
-          "line": 286,
+          "line": 287,
           "column": 18,
-          "position": 2468
+          "position": 2471
         }
       }
     }

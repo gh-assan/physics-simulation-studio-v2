@@ -77,9 +77,9 @@ describe("Enhanced SolarSystemRenderer", () => {
       expect(handle).toBeDefined();
       const mesh = handle.object;
 
-      // Check that mesh has been enhanced (should have userData properties)
-      expect(mesh.userData.enhanced).toBe(true);
+      // Check that mesh has been enhanced with userData properties
       expect(mesh.userData.bodyType).toBe("star");
+      expect(mesh.userData.materialConfig).toBeDefined();
     });
 
     it("should handle missing meshes gracefully", () => {

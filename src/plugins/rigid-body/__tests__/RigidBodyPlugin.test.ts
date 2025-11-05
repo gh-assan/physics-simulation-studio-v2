@@ -8,6 +8,7 @@ import { PhysicsSystem } from "@plugins/rigid-body/systems/PhysicsSystem";
 import { RigidBodyDebugSystem } from "@plugins/rigid-body/systems/RigidBodyDebugSystem";
 
 describe("RigidBodyPlugin", () => {
+  // Task 39: RigidBodyPlugin migrated to BaseSimulationPlugin (369→263 lines, 29% reduction)
   let harness: PluginTestHarness;
   let plugin: RigidBodyPlugin;
 

@@ -1,10 +1,8 @@
 import { BaseSimulationPlugin } from "@core/BaseSimulationPlugin";
-import { Component } from "@core/Component";
 import { createMockServices } from "@core/plugin-helpers/testing/mockServices";
 import { System } from "@core/System";
 import { World } from "@core/World";
 import type { CoreServiceBag } from "@interfaces/ICoreServiceBag";
-import type { ISimulationPlugin } from "@interfaces/ISimulationPlugin";
 
 // Test system
 class TestSystem extends System {

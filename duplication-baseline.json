@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-04T12:09:10.966Z",
+    "detectionDate": "2025-11-05T13:38:58.089Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -941,8 +941,8 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/SolarSystemPlugin.test.ts": {
-            "lines": 18,
-            "tokens": 203,
+            "lines": 25,
+            "tokens": 205,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1601,14 +1601,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/index.ts": {
-            "lines": 388,
-            "tokens": 3313,
+            "lines": 205,
+            "tokens": 2061,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 9,
-            "duplicatedTokens": 74,
-            "percentage": 2.32,
-            "percentageTokens": 2.23,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1677,10 +1677,10 @@
             "tokens": 3911,
             "sources": 1,
             "clones": 1,
-            "duplicatedLines": 9,
-            "duplicatedTokens": 74,
-            "percentage": 2.44,
-            "percentageTokens": 1.89,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 51,
+            "percentage": 1.63,
+            "percentageTokens": 1.3,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1830,13 +1830,13 @@
           },
           "src/studio/StartupHealthCheck.ts": {
             "lines": 280,
-            "tokens": 1958,
+            "tokens": 1946,
             "sources": 1,
             "clones": 2,
             "duplicatedLines": 14,
             "duplicatedTokens": 104,
             "percentage": 5,
-            "percentageTokens": 5.31,
+            "percentageTokens": 5.34,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2237,8 +2237,8 @@
             "newClones": 0
           },
           "src/interfaces/ISimulationPlugin.ts": {
-            "lines": 22,
-            "tokens": 191,
+            "lines": 24,
+            "tokens": 208,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2441,8 +2441,8 @@
             "newClones": 0
           },
           "src/interfaces/IApplicationEventBus.ts": {
-            "lines": 38,
-            "tokens": 615,
+            "lines": 39,
+            "tokens": 623,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2680,6 +2680,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/core/BaseSimulationPlugin.ts": {
+            "lines": 239,
+            "tokens": 1442,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 6,
+            "duplicatedTokens": 51,
+            "percentage": 2.51,
+            "percentageTokens": 3.54,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/core/ApplicationEventBus.ts": {
             "lines": 42,
             "tokens": 565,
@@ -2694,14 +2706,14 @@
           }
         },
         "total": {
-          "lines": 27415,
-          "tokens": 237187,
-          "sources": 224,
+          "lines": 27481,
+          "tokens": 237392,
+          "sources": 225,
           "clones": 201,
-          "duplicatedLines": 1616,
-          "duplicatedTokens": 16636,
-          "percentage": 5.89,
-          "percentageTokens": 7.01,
+          "duplicatedLines": 1613,
+          "duplicatedTokens": 16613,
+          "percentage": 5.87,
+          "percentageTokens": 7,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2788,14 +2800,14 @@
       }
     },
     "total": {
-      "lines": 27882,
-      "tokens": 242033,
-      "sources": 228,
+      "lines": 27948,
+      "tokens": 242238,
+      "sources": 229,
       "clones": 201,
-      "duplicatedLines": 1616,
-      "duplicatedTokens": 16636,
-      "percentage": 5.8,
-      "percentageTokens": 6.87,
+      "duplicatedLines": 1613,
+      "duplicatedTokens": 16613,
+      "percentage": 5.77,
+      "percentageTokens": 6.86,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -9356,42 +9368,6 @@
     {
       "format": "typescript",
       "lines": 10,
-      "fragment": ";\n\n    this.__internalSetup({\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      renderingContext,\n      renderOrchestrator: (context as any).renderOrchestrator,\n      ui",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/index.ts",
-        "start": 54,
-        "end": 63,
-        "startLoc": {
-          "line": 54,
-          "column": 9,
-          "position": 645
-        },
-        "endLoc": {
-          "line": 63,
-          "column": 3,
-          "position": 719
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/solar-system/index.ts",
-        "start": 68,
-        "end": 77,
-        "startLoc": {
-          "line": 68,
-          "column": 10,
-          "position": 679
-        },
-        "endLoc": {
-          "line": 77,
-          "column": 22,
-          "position": 753
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
       "fragment": " !entity.getComponent(Velocity)) {\n          const handle = this.handles.get(id);\n          if (handle) {\n            handle.dispose();\n            this.handles.delete(id);\n          }\n          this.created.delete(id);\n        }\n      }\n",
       "tokens": 0,
       "firstFile": {
@@ -9545,12 +9521,12 @@
         "startLoc": {
           "line": 266,
           "column": 13,
-          "position": 1866
+          "position": 1854
         },
         "endLoc": {
           "line": 273,
           "column": 13,
-          "position": 1918
+          "position": 1906
         }
       },
       "secondFile": {
@@ -9560,12 +9536,12 @@
         "startLoc": {
           "line": 244,
           "column": 20,
-          "position": 1709
+          "position": 1697
         },
         "endLoc": {
           "line": 251,
           "column": 20,
-          "position": 1761
+          "position": 1749
         }
       }
     },
@@ -10034,6 +10010,42 @@
           "line": 287,
           "column": 18,
           "position": 2471
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "{\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      renderingContext,\n      scheduler",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/core/BaseSimulationPlugin.ts",
+        "start": 165,
+        "end": 171,
+        "startLoc": {
+          "line": 165,
+          "column": 2,
+          "position": 871
+        },
+        "endLoc": {
+          "line": 171,
+          "column": 10,
+          "position": 922
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/index.ts",
+        "start": 56,
+        "end": 62,
+        "startLoc": {
+          "line": 56,
+          "column": 2,
+          "position": 653
+        },
+        "endLoc": {
+          "line": 62,
+          "column": 19,
+          "position": 704
         }
       }
     }

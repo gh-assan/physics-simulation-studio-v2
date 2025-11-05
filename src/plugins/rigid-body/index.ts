@@ -26,6 +26,8 @@ export class RigidBodyPlugin extends BaseSimulationPlugin {
   private sceneBuilder: RigidBodySceneBuilder | undefined;
   private physicsRuntimeLoopRegistered = false;
   private controlPanelProvider: import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined;
+  private massColoringEnabled = false;
+  private rigidBodyRenderer: RigidBodyRenderer | undefined;
 
   constructor(
     private physicsEngine: IPhysicsEngine,
@@ -65,10 +67,10 @@ export class RigidBodyPlugin extends BaseSimulationPlugin {
   }
 
   protected createRenderers(): any[] {
-    const rbRenderer = new RigidBodyRenderer(this.renderingContext, this.world as any);
+    this.rigidBodyRenderer = new RigidBodyRenderer(this.renderingContext, this.world as any);
     const velocityRenderer = new VelocityVectorRenderer(this.renderingContext, this.world as any);
 
-    return [rbRenderer, velocityRenderer];
+    return [this.rigidBodyRenderer, velocityRenderer];
   }
 
   protected onSetupComplete(bag: CoreServiceBag): void {
@@ -102,20 +104,23 @@ export class RigidBodyPlugin extends BaseSimulationPlugin {
     return this.creationService;
   }
 
-  // Task24 incremental: expose control panel provider (gravity & timestep + spawn + tower)
+  // Task24 incremental: expose control panel provider (gravity & timestep + spawn + tower + visualization)
   public getControlPanelProvider(): import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined {
     if (this.controlPanelProvider) return this.controlPanelProvider;
 
     const physicsRef = this.physicsEngine;
     this.controlPanelProvider = {
       providerId: "rigid-body-provider",
-      getParameterGroups: () => [this.buildPhysicsSettingsGroup(), this.buildSpawnGroup(), this.buildTowerGroup()],
+      getParameterGroups: () => [this.buildPhysicsSettingsGroup(), this.buildSpawnGroup(), this.buildTowerGroup(), this.buildVisualizationGroup()],
       getCurrentParameters: () => ({
         physicsSettings: {
           gravityX: physicsRef.getGravity().x,
           gravityY: physicsRef.getGravity().y,
           gravityZ: physicsRef.getGravity().z,
           timestep: physicsRef.getTimestep(),
+        },
+        visualization: {
+          massColoring: this.massColoringEnabled,
         },
       }),
       updateParameter: (groupId: string, parameterId: string, value: unknown) => this.updatePhysicsParameter(groupId, parameterId, value),
@@ -187,6 +192,15 @@ export class RigidBodyPlugin extends BaseSimulationPlugin {
     };
   }
 
+  private buildVisualizationGroup(): any {
+    return {
+      id: "visualization",
+      title: "Visualization",
+      schema: [{ id: "massColoring", label: "Mass Color Gradient", type: "boolean", defaultValue: false }],
+      actions: [],
+    };
+  }
+
   private handleSpawn(state: Record<string, unknown>): void {
     (this.creationService as any)?.createFromUIState?.(
       {
@@ -215,6 +229,17 @@ export class RigidBodyPlugin extends BaseSimulationPlugin {
   }
 
   private updatePhysicsParameter(groupId: string, parameterId: string, value: unknown): void {
+    if (groupId === "visualization") {
+      if (parameterId === "massColoring") {
+        this.massColoringEnabled = Boolean(value);
+        // Update renderer if it exists
+        if (this.rigidBodyRenderer && "setMassColoringEnabled" in this.rigidBodyRenderer) {
+          (this.rigidBodyRenderer as any).setMassColoringEnabled(this.massColoringEnabled);
+        }
+        this.eventBus?.publish?.("runtime-config-changed", { groupId, parameterId, value });
+      }
+      return;
+    }
     if (groupId !== "physicsSettings") return;
     try {
       const g = this.physicsEngine.getGravity();

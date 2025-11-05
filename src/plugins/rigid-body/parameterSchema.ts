@@ -114,4 +114,10 @@ export const rigidBodyParameterSchema = {
     default: 0.05,
     group: "Tower",
   },
+  massColoring: {
+    type: "boolean",
+    label: "Mass Color Gradient",
+    default: false,
+    group: "Visualization",
+  },
 };

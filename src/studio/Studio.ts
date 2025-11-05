@@ -77,11 +77,6 @@ export class Studio implements IStudio {
     this.physics = physicsEngine; // Optional - will be supplied by plugins if needed
     this.world = new World();
     this.ui = new UIManager();
-    try {
-      this.ui.setWorld(this.world);
-    } catch {
-      /* ignore group inspection */
-    }
     this.renderOrchestrator = new RenderOrchestrator(this.rendering);
     // Phase 6A: Initialize FrameLoopManager and create default 60 FPS render loop
     const frameLoopManager = new FrameLoopManager();
@@ -363,7 +358,7 @@ export class Studio implements IStudio {
     }
     try {
       const result = await builder.buildScene(scene, params);
-      if (result.success && (scene === SceneType.TOWER || scene === "tower")) {
+      if (result.success) {
         this.eventBus.publish(EVT_RUNTIME_SCENE_BUILT, { total: result.entityCount });
       }
       return result;

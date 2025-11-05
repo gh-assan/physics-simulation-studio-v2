@@ -11,7 +11,6 @@ const buildFallbackUI = () => ({
     this._svc = svc;
   }),
   setupPluginSelection: jest.fn(),
-  setupApplicationSettings: jest.fn(),
   setupSimulationControls: jest.fn(),
   setupPhysicsSettings: jest.fn(),
   createPhysicsObject: jest.fn(function (this: any, params: any) {

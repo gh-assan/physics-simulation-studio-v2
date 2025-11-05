@@ -26,7 +26,6 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
     : {
         setEntityCreationService: jest.fn(),
         setupPluginSelection: jest.fn(),
-        setupApplicationSettings: jest.fn(),
         setupSimulationControls: jest.fn(),
         setupPhysicsSettings: jest.fn(),
         createPhysicsObject: jest.fn((opts: any) => ({

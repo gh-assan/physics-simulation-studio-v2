@@ -85,18 +85,22 @@ export async function setupInteractionStudio(): Promise<InteractionEnv> {
   }
 
   function simulatePointerDown(x: number, y: number) {
-    studio.handlePointerDown({
-      clientX: x,
-      clientY: y,
-      target: {
-        getBoundingClientRect: () => ({
-          left: 0,
-          top: 0,
-          width: 800,
-          height: 600,
-        }),
-      },
-    });
+    // Call InteractionSystem directly since Studio.handlePointerDown was removed
+    const interactionSystem = (studio as any).interactionSystem;
+    if (interactionSystem) {
+      interactionSystem.handlePointerDown({
+        clientX: x,
+        clientY: y,
+        target: {
+          getBoundingClientRect: () => ({
+            left: 0,
+            top: 0,
+            width: 800,
+            height: 600,
+          }),
+        },
+      });
+    }
   }
 
   function simulatePointerMove(x: number, y: number) {

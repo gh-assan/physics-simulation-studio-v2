@@ -9,7 +9,6 @@ import { EVT_RUNTIME_ENTITY_SELECTED, EVT_RUNTIME_PAUSED, EVT_RUNTIME_RESUMED, E
 import { getLogger } from "@core/SharedLogger";
 import { UIManager } from "@core/UIManager";
 import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
-import { VisualEffectsSystem } from "@core/VisualEffectsSystem";
 import { World } from "@core/World";
 import { ILogger } from "@interfaces/ILogger";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
@@ -59,9 +58,6 @@ export class Studio implements IStudio {
   private singleStepRequested = false;
   private perf: PerformanceTracker; // encapsulates performance metrics & panel
   private interactionSystem: InteractionSystem | null = null;
-  private visualEffectsSystem?: VisualEffectsSystem;
-  // Demo scene state
-  private demoSceneBuilt = false;
   // Drag state now handled by InteractionSystem
 
   private performanceStatsIntervalMs: number; // retained for backward compatibility; delegated to PerformanceTracker
@@ -244,30 +240,6 @@ export class Studio implements IStudio {
       this.rendering.selection.select(id);
       this.eventBus.publish(EVT_RUNTIME_ENTITY_SELECTED, { id });
     }
-  }
-
-  private clearSelection(): void {
-    if (this.interactionSystem) {
-      this.interactionSystem.clearSelection();
-    } else {
-      this.rendering.selection.deselect();
-    }
-  }
-
-  // Pointer interaction (invoked by UI layer / tests)
-  public handlePointerDown(evt: {
-    clientX: number;
-    clientY: number;
-    target: {
-      getBoundingClientRect: () => {
-        left: number;
-        top: number;
-        width: number;
-        height: number;
-      };
-    };
-  }): void {
-    this.interactionSystem?.handlePointerDown(evt);
   }
 
   public getSelectedEntityId(): string | null {

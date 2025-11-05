@@ -1,6 +1,6 @@
 /**
  * Task 17 - Mass Color Gradient Flag Tests (RED FIRST)
- * Verifies that when RB_MASS_COLORING is enabled, renderer produces different
+ * Verifies that when mass coloring is enabled, renderer produces different
  * colors for entities with distinct masses, and when disabled all colors are identical.
  */
 import { Entity } from "@core/Entity";
@@ -13,6 +13,7 @@ import { RigidBodyRenderer } from "../../RigidBodyRenderer";
 // Augment type locally for test hook instead of using @ts-ignore
 interface TestableRigidBodyRenderer extends RigidBodyRenderer {
   __test_getColor(id: string): string | undefined;
+  setMassColoringEnabled(enabled: boolean): void;
 }
 
 function createMockRenderingContext() {
@@ -48,28 +49,25 @@ describe("Task17: Mass Color Gradient Flag", () => {
   it("produces uniform color set when flag disabled", () => {
     const world = new World();
     const renderingContext = createMockRenderingContext();
-    const renderer = new RigidBodyRenderer(renderingContext as any, world);
+    const renderer = new RigidBodyRenderer(renderingContext as any, world) as TestableRigidBodyRenderer;
     masses.forEach((m) => world.addEntity(makeEntity(m)));
     const mockScene = { add: jest.fn() };
     renderer.update(mockScene as any, 16);
-    const testRenderer = renderer as TestableRigidBodyRenderer;
-    const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "");
+    const colors: string[] = masses.map((_, i) => renderer.__test_getColor(world.getEntities()[i].id) || "");
     const unique = new Set(colors.filter(Boolean));
     expect(unique.size).toBe(1); // all same when disabled
   });
 
-  it("produces varied colors when RB_MASS_COLORING=1", () => {
-    (process as any).env.RB_MASS_COLORING = "1";
+  it("produces varied colors when mass coloring enabled", () => {
     const world = new World();
     const renderingContext = createMockRenderingContext();
-    const renderer = new RigidBodyRenderer(renderingContext as any, world);
+    const renderer = new RigidBodyRenderer(renderingContext as any, world) as TestableRigidBodyRenderer;
+    renderer.setMassColoringEnabled(true);
     masses.forEach((m) => world.addEntity(makeEntity(m)));
     const mockScene = { add: jest.fn() };
     renderer.update(mockScene as any, 16);
-    const testRenderer = renderer as TestableRigidBodyRenderer;
-    const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || "");
+    const colors: string[] = masses.map((_, i) => renderer.__test_getColor(world.getEntities()[i].id) || "");
     const unique = new Set(colors.filter(Boolean));
     expect(unique.size).toBeGreaterThan(2); // at least 3 distinct buckets
-    delete (process as any).env.RB_MASS_COLORING;
   });
 });

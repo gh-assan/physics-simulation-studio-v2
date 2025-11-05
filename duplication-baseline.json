@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-05T13:38:58.089Z",
+    "detectionDate": "2025-11-05T15:11:19.451Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -78,13 +78,13 @@
           },
           "src/plugins/solar-system/__tests__/rendering/EnhancedSolarSystemRenderer.test.ts": {
             "lines": 112,
-            "tokens": 1025,
+            "tokens": 1024,
             "sources": 1,
             "clones": 4,
             "duplicatedLines": 58,
             "duplicatedTokens": 552,
             "percentage": 51.79,
-            "percentageTokens": 53.85,
+            "percentageTokens": 53.91,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -152,11 +152,11 @@
             "lines": 652,
             "tokens": 6792,
             "sources": 1,
-            "clones": 13,
-            "duplicatedLines": 70,
-            "duplicatedTokens": 790,
-            "percentage": 10.74,
-            "percentageTokens": 11.63,
+            "clones": 14,
+            "duplicatedLines": 75,
+            "duplicatedTokens": 864,
+            "percentage": 11.5,
+            "percentageTokens": 12.72,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -473,14 +473,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/improvements/MassColorGradientFlag.test.ts": {
-            "lines": 75,
-            "tokens": 930,
+            "lines": 73,
+            "tokens": 898,
             "sources": 1,
-            "clones": 7,
-            "duplicatedLines": 68,
-            "duplicatedTokens": 852,
-            "percentage": 90.67,
-            "percentageTokens": 91.61,
+            "clones": 6,
+            "duplicatedLines": 55,
+            "duplicatedTokens": 673,
+            "percentage": 75.34,
+            "percentageTokens": 74.94,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -512,11 +512,11 @@
             "lines": 51,
             "tokens": 514,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 26,
-            "duplicatedTokens": 249,
-            "percentage": 50.98,
-            "percentageTokens": 48.44,
+            "clones": 1,
+            "duplicatedLines": 21,
+            "duplicatedTokens": 192,
+            "percentage": 41.18,
+            "percentageTokens": 37.35,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1110,7 +1110,7 @@
           },
           "src/plugins/solar-system/__tests__/DynamicLightingToggle.test.ts": {
             "lines": 42,
-            "tokens": 393,
+            "tokens": 395,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1385,8 +1385,8 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/__tests__/RigidBodyPlugin.test.ts": {
-            "lines": 47,
-            "tokens": 535,
+            "lines": 48,
+            "tokens": 538,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1540,6 +1540,54 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/core/plugin-helpers/renderers/transforms.ts": {
+            "lines": 108,
+            "tokens": 380,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/core/plugin-helpers/renderers/index.ts": {
+            "lines": 75,
+            "tokens": 86,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/core/plugin-helpers/renderers/RendererRegistry.ts": {
+            "lines": 122,
+            "tokens": 324,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/core/plugin-helpers/renderers/BaseRenderer.ts": {
+            "lines": 210,
+            "tokens": 910,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/studio/utils/panelUtils.ts": {
             "lines": 57,
             "tokens": 432,
@@ -1625,14 +1673,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/SolarSystemRenderer.ts": {
-            "lines": 154,
-            "tokens": 1779,
+            "lines": 133,
+            "tokens": 1574,
             "sources": 1,
             "clones": 1,
-            "duplicatedLines": 12,
-            "duplicatedTokens": 71,
-            "percentage": 7.79,
-            "percentageTokens": 3.99,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 74,
+            "percentage": 3.76,
+            "percentageTokens": 4.7,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1661,8 +1709,8 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/parameterSchema.ts": {
-            "lines": 117,
-            "tokens": 809,
+            "lines": 123,
+            "tokens": 847,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1673,14 +1721,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/index.ts": {
-            "lines": 369,
-            "tokens": 3911,
+            "lines": 288,
+            "tokens": 3245,
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 6,
-            "duplicatedTokens": 51,
-            "percentage": 1.63,
-            "percentageTokens": 1.3,
+            "duplicatedTokens": 50,
+            "percentage": 2.08,
+            "percentageTokens": 1.54,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1688,11 +1736,11 @@
             "lines": 107,
             "tokens": 1145,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 30,
-            "duplicatedTokens": 223,
-            "percentage": 28.04,
-            "percentageTokens": 19.48,
+            "clones": 2,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 152,
+            "percentage": 16.82,
+            "percentageTokens": 13.28,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1709,14 +1757,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/RigidBodyRenderer.ts": {
-            "lines": 167,
-            "tokens": 2176,
+            "lines": 135,
+            "tokens": 1624,
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 5,
             "duplicatedTokens": 58,
-            "percentage": 2.99,
-            "percentageTokens": 2.67,
+            "percentage": 3.7,
+            "percentageTokens": 3.57,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2686,9 +2734,9 @@
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 6,
-            "duplicatedTokens": 51,
+            "duplicatedTokens": 50,
             "percentage": 2.51,
-            "percentageTokens": 3.54,
+            "percentageTokens": 3.47,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2706,14 +2754,14 @@
           }
         },
         "total": {
-          "lines": 27481,
-          "tokens": 237392,
-          "sources": 225,
-          "clones": 201,
-          "duplicatedLines": 1613,
-          "duplicatedTokens": 16613,
-          "percentage": 5.87,
-          "percentageTokens": 7,
+          "lines": 27867,
+          "tokens": 237679,
+          "sources": 229,
+          "clones": 200,
+          "duplicatedLines": 1597,
+          "duplicatedTokens": 16497,
+          "percentage": 5.73,
+          "percentageTokens": 6.94,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2800,14 +2848,14 @@
       }
     },
     "total": {
-      "lines": 27948,
-      "tokens": 242238,
-      "sources": 229,
-      "clones": 201,
-      "duplicatedLines": 1613,
-      "duplicatedTokens": 16613,
-      "percentage": 5.77,
-      "percentageTokens": 6.86,
+      "lines": 28334,
+      "tokens": 242525,
+      "sources": 233,
+      "clones": 200,
+      "duplicatedLines": 1597,
+      "duplicatedTokens": 16497,
+      "percentage": 5.64,
+      "percentageTokens": 6.8,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -3113,12 +3161,12 @@
         "startLoc": {
           "line": 87,
           "column": 9,
-          "position": 822
+          "position": 821
         },
         "endLoc": {
           "line": 96,
           "column": 62,
-          "position": 909
+          "position": 908
         }
       },
       "secondFile": {
@@ -6384,17 +6432,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/improvements/MassColorGradientFlag.test.ts",
-        "start": 17,
-        "end": 23,
+        "start": 18,
+        "end": 24,
         "startLoc": {
-          "line": 17,
+          "line": 18,
           "column": 1,
-          "position": 112
+          "position": 125
         },
         "endLoc": {
-          "line": 23,
+          "line": 24,
           "column": 12,
-          "position": 166
+          "position": 179
         }
       },
       "secondFile": {
@@ -6415,37 +6463,37 @@
     },
     {
       "format": "typescript",
-      "lines": 11,
-      "fragment": "\n    const world = new World();\n    const renderingContext = createMockRenderingContext();\n    const renderer = new RigidBodyRenderer(renderingContext as any, world);\n    masses.forEach((m) => world.addEntity(makeEntity(m)));\n    const mockScene = { add: jest.fn() };\n    renderer.update(mockScene as any, 16);\n    const testRenderer = renderer as TestableRigidBodyRenderer;\n    const colors: string[] = masses.map((_, i) => testRenderer.__test_getColor(world.getEntities()[i].id) || \"\");\n    const unique = new Set(colors.filter(Boolean));\n    expect(unique.size).toBeGreaterThan",
+      "lines": 7,
+      "fragment": ";\n    masses.forEach((m) => world.addEntity(makeEntity(m)));\n    const mockScene = { add: jest.fn() };\n    renderer.update(mockScene as any, 16);\n    const colors: string[] = masses.map((_, i) => renderer.__test_getColor(world.getEntities()[i].id) || \"\");\n    const unique = new Set(colors.filter(Boolean));\n    expect(unique.size).toBeGreaterThan",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/__tests__/improvements/MassColorGradientFlag.test.ts",
-        "start": 62,
-        "end": 72,
+        "start": 65,
+        "end": 71,
         "startLoc": {
-          "line": 62,
+          "line": 65,
           "column": 2,
-          "position": 700
+          "position": 745
         },
         "endLoc": {
-          "line": 72,
+          "line": 71,
           "column": 16,
-          "position": 898
+          "position": 882
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/improvements/MassColorGradientFlag.test.ts",
-        "start": 48,
+        "start": 52,
         "end": 58,
         "startLoc": {
-          "line": 48,
-          "column": 2,
-          "position": 458
+          "line": 52,
+          "column": 26,
+          "position": 522
         },
         "endLoc": {
           "line": 58,
           "column": 5,
-          "position": 656
+          "position": 659
         }
       }
     },
@@ -6507,53 +6555,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/improvements/MassColorGradientFlag.test.ts",
-        "start": 16,
-        "end": 37,
+        "start": 17,
+        "end": 38,
         "startLoc": {
-          "line": 16,
+          "line": 17,
           "column": 2,
-          "position": 111
+          "position": 124
         },
         "endLoc": {
-          "line": 37,
+          "line": 38,
           "column": 9,
-          "position": 303
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": ", () => {\n    const world = new World();\n    const renderingContext = createMockRenderingContext();\n    const renderer = new RigidBodyRenderer(renderingContext as any, world);\n\n",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/__tests__/improvements/DuplicateMeshPrevention.test.ts",
-        "start": 31,
-        "end": 36,
-        "startLoc": {
-          "line": 31,
-          "column": 57,
-          "position": 274
-        },
-        "endLoc": {
-          "line": 36,
-          "column": 1,
-          "position": 331
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/__tests__/improvements/MassColorGradientFlag.test.ts",
-        "start": 48,
-        "end": 52,
-        "startLoc": {
-          "line": 48,
-          "column": 48,
-          "position": 450
-        },
-        "endLoc": {
-          "line": 52,
-          "column": 5,
-          "position": 507
+          "position": 316
         }
       }
     },
@@ -6651,17 +6663,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/__tests__/improvements/MassColorGradientFlag.test.ts",
-        "start": 26,
-        "end": 35,
+        "start": 27,
+        "end": 36,
         "startLoc": {
-          "line": 26,
+          "line": 27,
           "column": 2,
-          "position": 217
+          "position": 230
         },
         "endLoc": {
-          "line": 35,
+          "line": 36,
           "column": 2,
-          "position": 300
+          "position": 313
         }
       }
     },
@@ -9367,6 +9379,42 @@
     },
     {
       "format": "typescript",
+      "lines": 6,
+      "fragment": " {\n    const position = entity.getComponent(Position as any) as Position;\n    const rotation = entity.getComponent(Rotation as any) as Rotation;\n    const celestialBody = entity.getComponent(CelestialBody as any) as CelestialBody;\n\n    // Update position with astronomical scaling",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
+        "start": 78,
+        "end": 83,
+        "startLoc": {
+          "line": 78,
+          "column": 5,
+          "position": 905
+        },
+        "endLoc": {
+          "line": 83,
+          "column": 45,
+          "position": 979
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/rigid-body/__tests__/validation/StatePersistence.test.ts",
+        "start": 27,
+        "end": 40,
+        "startLoc": {
+          "line": 27,
+          "column": 20,
+          "position": 123
+        },
+        "endLoc": {
+          "line": 40,
+          "column": 47,
+          "position": 485
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 10,
       "fragment": " !entity.getComponent(Velocity)) {\n          const handle = this.handles.get(id);\n          if (handle) {\n            handle.dispose();\n            this.handles.delete(id);\n          }\n          this.created.delete(id);\n        }\n      }\n",
       "tokens": 0,
@@ -9398,42 +9446,6 @@
           "line": 80,
           "column": 2,
           "position": 922
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 13,
-      "fragment": ");\n        }\n      }\n    }\n  }\n\n  clear(): void {\n    // Dispose handles\n    for (const handle of this.handles.values()) {\n      handle.dispose();\n    }\n    this.handles.clear();\n    ",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/VelocityVectorRenderer.ts",
-        "start": 89,
-        "end": 101,
-        "startLoc": {
-          "line": 89,
-          "column": 3,
-          "position": 1038
-        },
-        "endLoc": {
-          "line": 101,
-          "column": 5,
-          "position": 1109
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/solar-system/SolarSystemRenderer.ts",
-        "start": 127,
-        "end": 140,
-        "startLoc": {
-          "line": 127,
-          "column": 29,
-          "position": 1598
-        },
-        "endLoc": {
-          "line": 140,
-          "column": 1,
-          "position": 1669
         }
       }
     },
@@ -9495,17 +9507,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/RigidBodyRenderer.ts",
-        "start": 5,
-        "end": 10,
+        "start": 3,
+        "end": 8,
         "startLoc": {
-          "line": 5,
+          "line": 3,
           "column": 19,
-          "position": 76
+          "position": 43
         },
         "endLoc": {
-          "line": 10,
+          "line": 8,
           "column": 20,
-          "position": 134
+          "position": 101
         }
       }
     },
@@ -10016,7 +10028,7 @@
     {
       "format": "typescript",
       "lines": 7,
-      "fragment": "{\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      renderingContext,\n      scheduler",
+      "fragment": "{\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      renderingContext,\n      ",
       "tokens": 0,
       "firstFile": {
         "name": "src/core/BaseSimulationPlugin.ts",
@@ -10029,23 +10041,23 @@
         },
         "endLoc": {
           "line": 171,
-          "column": 10,
-          "position": 922
+          "column": 7,
+          "position": 921
         }
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/index.ts",
-        "start": 56,
-        "end": 62,
+        "start": 48,
+        "end": 54,
         "startLoc": {
-          "line": 56,
+          "line": 48,
           "column": 2,
-          "position": 653
+          "position": 532
         },
         "endLoc": {
-          "line": 62,
-          "column": 19,
-          "position": 704
+          "line": 54,
+          "column": 5,
+          "position": 582
         }
       }
     }

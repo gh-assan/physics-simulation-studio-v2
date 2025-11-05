@@ -1,7 +1,5 @@
-import { World as ECSWorld } from "@core/World"; // Renamed to avoid conflict with Rapier's World
-import { IRenderer } from "@interfaces/IRenderer";
-import type { RegistryHandle } from "@rendering/ObjectRegistryTypes";
-import type { RenderingContext } from "@rendering/RenderingContext";
+import { Entity } from "@core/Entity";
+import { BaseRenderer, syncMeshToTransform } from "@core/plugin-helpers/renderers";
 import { Mesh, Scene } from "@rendering/three";
 import { PhysicsBody } from "./components/PhysicsBody";
 import { Position } from "./components/Position";
@@ -9,159 +7,129 @@ import { Rotation } from "./components/Rotation";
 import { Shape } from "./components/Shape";
 import { resolveGeometryType } from "./shapeSupport";
 
-export class RigidBodyRenderer implements IRenderer {
-  private handles: Map<string, RegistryHandle> = new Map(); // Phase 4.3: registry handles
-  private warned: Set<string> = new Set(); // avoid spamming logs (if logger provided later)
-  private colors: Map<string, string> = new Map(); // Task17: mass-based coloring cache
+const DEFAULT_COLOR = "#aaaaaa";
+const MASS_GRADIENT = {
+  LOW_R: 128,
+  HIGH_R: 255,
+  LOW_G: 170,
+  HIGH_G: 120,
+  LOW_B: 255,
+  HIGH_B: 60,
+} as const;
 
-  // Test hook (added by Task 17). Returns hex color string if present.
+export class RigidBodyRenderer extends BaseRenderer {
+  private colors: Map<string, string> = new Map();
+  private massColoringEnabled = false;
+
+  public setMassColoringEnabled(enabled: boolean): void {
+    if (this.massColoringEnabled === enabled) return;
+    this.massColoringEnabled = enabled;
+    this.updateMassBasedColors();
+  }
+
   public __test_getColor = (id: string): string | undefined => this.colors.get(id);
 
-  constructor(
-    private readonly renderingContext: RenderingContext,
-    private world: ECSWorld
-  ) {}
+  protected shouldRenderEntity(entity: Entity): boolean {
+    const hasComponents = entity.hasComponent(Position) && entity.hasComponent(Rotation);
+    const isGround = (entity as any).__rbGround;
+    return hasComponents && !isGround;
+  }
+
+  protected createMeshForEntity(entity: Entity): Mesh {
+    const position = entity.getComponent(Position)!;
+    const rotation = entity.getComponent(Rotation)!;
+    const shape = (entity as any).getComponent?.(Shape as any) as Shape | undefined;
+
+    const geometryType: "cube" | "sphere" = resolveGeometryType(shape);
+
+    const geom =
+      geometryType === "sphere"
+        ? this.ctx.geometry.acquire("sphere", { radius: shape?.radius ?? 0.5 })
+        : this.ctx.geometry.acquire("box", {
+            width: shape?.size?.x ?? 1,
+            height: shape?.size?.y ?? 1,
+            depth: shape?.size?.z ?? 1,
+          });
+
+    const material = this.ctx.materials.create({ kind: "lambert" }, { entityId: entity.id, policyName: "default" });
+
+    const mesh = new Mesh(geom, material);
+    mesh.position.set(position.x, position.y, position.z);
+    mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+
+    return mesh;
+  }
+
+  protected updateMesh(entity: Entity, mesh: Mesh): void {
+    const position = entity.getComponent(Position)!;
+    const rotation = entity.getComponent(Rotation)!;
+    syncMeshToTransform(mesh, position, rotation);
+  }
+
+  protected onBeforeCreateMesh(entity: Entity): void {
+    this.ensureEntityColor(entity);
+  }
 
   update(scene: Scene, deltaTime: number): void {
+    if (this.massColoringEnabled) {
+      this.updateMassBasedColors();
+    } else {
+      this.ensureAllDefaultColors();
+    }
+
+    super.update(scene, deltaTime);
+  }
+
+  private updateMassBasedColors(): void {
     const entities = this.world.getEntities();
-    const { registry, geometry, materials } = this.renderingContext;
-
-    // Fallback: ensure any entities missing meshes are created
-    for (const entity of entities) {
-      if (this.handles.has(entity.id)) continue;
-      const position = entity.getComponent(Position);
-      const rotation = entity.getComponent(Rotation);
-      const shape = entity.getComponent?.(Shape as any) as Shape | undefined;
-      if (!position || !rotation) continue;
-      if ((entity as any).__rbGround) continue;
-
-      // Create mesh using registry + geometry + material services
-      const geometryType: "cube" | "sphere" = resolveGeometryType(shape);
-      const geom = geometryType === "sphere" ? geometry.acquire("sphere", { radius: 0.5 }) : geometry.acquire("box", { width: 1, height: 1, depth: 1 });
-
-      // Create material using MaterialPolicyManager (Phase 5.6: Fix 2D rendering)
-      const material = materials.create(
-        { kind: "lambert" }, // Lambert material responds to lighting
-        { entityId: entity.id, policyName: "default" }
-      );
-
-      const mesh = new Mesh(geom, material);
-      mesh.position.set(position.x, position.y, position.z);
-      mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-
-      // Register and add to scene
-      const handle = registry.create({ id: entity.id, object: mesh });
-      this.handles.set(entity.id, handle);
-      scene.add(mesh);
-    }
-
-    // Task17: Mass-based color gradient (flag RB_MASS_COLORING)
-    let massColoring = false;
-    if (typeof process !== "undefined" && process?.env?.RB_MASS_COLORING === "1") {
-      massColoring = true;
-    }
-    let minMass = Infinity,
-      maxMass = -Infinity;
-    if (massColoring) {
-      for (const e of entities) {
-        const pb: any = e.getComponent?.(PhysicsBody as any);
-        if (pb && typeof pb.mass === "number" && isFinite(pb.mass) && pb.mass !== Infinity) {
-          if (pb.mass < minMass) minMass = pb.mass;
-          if (pb.mass > maxMass) maxMass = pb.mass;
-        }
-      }
-      if (!(maxMass > minMass)) {
-        massColoring = false;
-      }
-    }
-
-    const baseColor = "#aaaaaa";
-    function lerp(a: number, b: number, t: number) {
-      return a + (b - a) * t;
-    }
-    function toHex(v: number) {
-      return v.toString(16).padStart(2, "0");
-    }
-    function gradient(t: number) {
-      const r = Math.round(lerp(128, 255, t));
-      const g = Math.round(lerp(170, 120, t));
-      const b = Math.round(lerp(255, 60, t));
-      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-    }
+    let minMass = Infinity;
+    let maxMass = -Infinity;
+    const masses: Array<{ entity: Entity; mass: number }> = [];
 
     for (const entity of entities) {
-      const position = entity.getComponent(Position);
-      const rotation = entity.getComponent(Rotation);
-      if (!position || !rotation) continue;
-      if ((entity as any).__rbGround) continue;
-
-      // Derive color
-      if (massColoring) {
-        const pb: any = (entity as any).getComponent?.(PhysicsBody as any);
-        if (pb && typeof pb.mass === "number" && isFinite(pb.mass) && pb.mass !== Infinity) {
-          const norm = (pb.mass - minMass) / (maxMass - minMass);
-          this.colors.set(entity.id, gradient(Math.min(1, Math.max(0, norm))));
-        } else {
-          this.colors.set(entity.id, baseColor);
-        }
-      } else if (!this.colors.has(entity.id)) {
-        this.colors.set(entity.id, baseColor);
-      }
-
-      if (!this.handles.has(entity.id)) {
-        // Create new mesh
-        const shape = entity.getComponent?.(Shape as any) as Shape | undefined;
-        const geometryType: "cube" | "sphere" = resolveGeometryType(shape);
-        const geom = geometryType === "sphere" ? geometry.acquire("sphere", { radius: 0.5 }) : geometry.acquire("box", { width: 1, height: 1, depth: 1 });
-
-        // Create material using MaterialPolicyManager (Phase 5.6: Fix 2D rendering)
-        const material = materials.create(
-          { kind: "lambert" }, // Lambert material responds to lighting
-          { entityId: entity.id, policyName: "default" }
-        );
-
-        const mesh = new Mesh(geom, material);
-        mesh.position.set(position.x, position.y, position.z);
-        mesh.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-
-        const handle = registry.create({ id: entity.id, object: mesh });
-        this.handles.set(entity.id, handle);
-        scene.add(mesh);
+      const pb = entity.getComponent(PhysicsBody);
+      if (pb && typeof pb.mass === "number" && isFinite(pb.mass) && pb.mass !== Infinity) {
+        masses.push({ entity, mass: pb.mass });
+        if (pb.mass < minMass) minMass = pb.mass;
+        if (pb.mass > maxMass) maxMass = pb.mass;
       } else {
-        // Update existing mesh
-        const obj = registry.get(entity.id);
-        if (obj) {
-          obj.position.set(position.x, position.y, position.z);
-          obj.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
-        }
+        this.colors.set(entity.id, DEFAULT_COLOR);
       }
     }
 
-    // Invariant check (test mode)
-    if (typeof process !== "undefined" && process?.env?.NODE_ENV === "test") {
-      const entityIds = new Set(entities.map((e) => e.id));
-      for (const id of this.handles.keys()) {
-        if (!entityIds.has(id) && !this.warned.has(id)) {
-          this.warned.add(id);
-          throw new Error(`RigidBodyRenderer invariant: mesh id ${id} no longer mapped to entity`);
-        }
+    if (maxMass > minMass) {
+      for (const { entity, mass } of masses) {
+        const norm = (mass - minMass) / (maxMass - minMass);
+        this.colors.set(entity.id, this.gradient(Math.min(1, Math.max(0, norm))));
       }
+    } else {
+      this.ensureAllDefaultColors();
     }
   }
 
-  clear(): void {
-    // Dispose all handles
-    for (const handle of this.handles.values()) {
-      handle.dispose();
+  private ensureAllDefaultColors(): void {
+    const entities = this.world.getEntities();
+    for (const entity of entities) {
+      this.ensureEntityColor(entity);
     }
-    this.handles.clear();
   }
 
-  dispose(): void {
-    this.clear();
+  private ensureEntityColor(entity: Entity): void {
+    if (!this.colors.has(entity.id)) {
+      this.colors.set(entity.id, DEFAULT_COLOR);
+    }
+  }
+
+  private gradient(t: number): string {
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const toHex = (v: number) => v.toString(16).padStart(2, "0");
+
+    const r = Math.round(lerp(MASS_GRADIENT.LOW_R, MASS_GRADIENT.HIGH_R, t));
+    const g = Math.round(lerp(MASS_GRADIENT.LOW_G, MASS_GRADIENT.HIGH_G, t));
+    const b = Math.round(lerp(MASS_GRADIENT.LOW_B, MASS_GRADIENT.HIGH_B, t));
+
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
   }
 }

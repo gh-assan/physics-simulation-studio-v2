@@ -19,4 +19,6 @@ export interface ISimulationPlugin {
   registerWithServices?(bag: import("./ICoreServiceBag").CoreServiceBag): void;
   /** Optional Task24: control panel provider exposing grouped parameters & actions */
   getControlPanelProvider?(): import("./IControlPanelProvider").IControlPanelProvider | undefined;
+  /** Optional Task39: lifecycle management for activation/deactivation */
+  setActive?(active: boolean): void;
 }

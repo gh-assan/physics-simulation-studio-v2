@@ -274,26 +274,6 @@ export class Studio implements IStudio {
     return this.interactionSystem?.getSelectedEntityId() ?? null;
   }
 
-  public getDragState(): {
-    entityId: string;
-    screenX: number;
-    screenY: number;
-  } | null {
-    return this.interactionSystem?.getDragState() || null;
-  }
-
-  public startDrag(entityId: string, screenX: number, screenY: number): void {
-    this.interactionSystem?.startDrag(entityId, screenX, screenY);
-  }
-
-  public updateDrag(screenX: number, screenY: number): void {
-    this.interactionSystem?.updateDrag(screenX, screenY);
-  }
-
-  public endDrag(): void {
-    this.interactionSystem?.endDrag();
-  }
-
   public resetScene(): void {
     // Use explicit world clear API
     try {
@@ -367,6 +347,4 @@ export class Studio implements IStudio {
       return { success: false, entityCount: 0, error: (e as Error).message };
     }
   }
-
-  // Performance metrics logic moved to PerformanceTracker
 }

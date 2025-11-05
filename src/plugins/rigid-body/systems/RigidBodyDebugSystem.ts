@@ -1,6 +1,7 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { BaseSystem } from "@core/plugin-helpers/systems";
 import { EVT_PHYSICS_DEBUG } from "@core/runtimeEvents";
-import { System } from "@core/System";
 import { World } from "@core/World";
 import { DebugFlags } from "../components/DebugFlags";
 import { PhysicsBody } from "../components/PhysicsBody";
@@ -8,49 +9,49 @@ import { Position } from "../components/Position";
 
 // Simple debug system: counts potential overlay primitives (e.g., velocity arrows) for entities.
 // Does not create real Three.js objects (keeps plugin isolated and allocation-light).
-export class RigidBodyDebugSystem extends System {
+export class RigidBodyDebugSystem extends BaseSystem {
   public lastOverlayCount = 0; // Exposed for tests
   private previousActive = false;
 
   constructor(
-    private world: World,
+    world: World,
     private eventBus: ApplicationEventBus
   ) {
-    super();
+    super(world);
     // Self-subscribe so diagnostics snapshot lists this event even if no external listeners.
     this.eventBus.subscribe(EVT_PHYSICS_DEBUG as any, () => {});
   }
 
-  // Task 15 migration: instance-owned execute() enabling unified system loop contract
-  execute = (_entities: any[], _delta: number): void => {
-    const entities = this.world.getEntities();
-    if (!entities || entities.length === 0) {
+  protected shouldProcessEntity(entity: Entity): boolean {
+    const flags = entity.getComponent(DebugFlags as any) as DebugFlags | undefined;
+    if (!flags || !flags.showVelocity) {
+      return false;
+    }
+    const pb = entity.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
+    const pos = entity.getComponent(Position as any) as Position | undefined;
+    return pb !== undefined && pos !== undefined;
+  }
+
+  protected onBeforeProcess(_dtSeconds: number): void {
+    // Check if any entities will be processed
+    const allEntities = this.world.getEntities();
+    if (!allEntities || allEntities.length === 0) {
       this.handleDeactivation();
       return;
     }
-    let overlayCount = 0;
-    let anyFlagsActive = false;
-    for (const e of entities) {
-      const flags = e.getComponent(DebugFlags as any) as DebugFlags | undefined;
-      if (!flags) continue;
-      if (flags.showVelocity) {
-        anyFlagsActive = true;
-        const pb = e.getComponent(PhysicsBody as any) as PhysicsBody | undefined;
-        const pos = e.getComponent(Position as any) as Position | undefined;
-        if (pb && pos) {
-          overlayCount += 1; // One overlay per velocity flag
-        }
-      }
-    }
-    if (!anyFlagsActive) {
+
+    const hasActive = allEntities.some((e) => this.shouldProcessEntity(e));
+    if (!hasActive) {
       this.handleDeactivation();
-      return;
     }
+  }
+
+  protected processEntities(entities: Entity[], _dtSeconds: number): void {
     this.previousActive = true;
-    this.lastOverlayCount = overlayCount;
-    const payload = { overlays: overlayCount };
+    this.lastOverlayCount = entities.length; // One overlay per entity
+    const payload = { overlays: entities.length };
     this.eventBus.publish(EVT_PHYSICS_DEBUG, payload as any);
-  };
+  }
 
   private handleDeactivation() {
     if (this.previousActive) {

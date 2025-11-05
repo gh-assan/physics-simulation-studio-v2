@@ -1,6 +1,7 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { BaseSystem } from "@core/plugin-helpers/systems";
 import { EVT_PHYSICS_DEBUG } from "@core/runtimeEvents";
-import { System } from "@core/System";
 import { World } from "@core/World";
 import { CelestialBody, Position, Velocity } from "@plugins/solar-system/components";
 
@@ -15,15 +16,15 @@ import { CelestialBody, Position, Velocity } from "@plugins/solar-system/compone
  * - Emit debug events for visualization
  * - Monitor orbital paths and trajectories
  */
-export class CelestialDebugSystem extends System {
+export class CelestialDebugSystem extends BaseSystem {
   public lastOverlayCount = 0; // Exposed for tests
   private previousActive = false;
 
   constructor(
-    private world: World,
+    world: World,
     private eventBus: ApplicationEventBus
   ) {
-    super();
+    super(world);
     // Self-subscribe to debug events (if eventBus supports it)
     if (this.eventBus && typeof this.eventBus.subscribe === "function") {
       this.eventBus.subscribe(EVT_PHYSICS_DEBUG as any, () => {
@@ -32,50 +33,48 @@ export class CelestialDebugSystem extends System {
     }
   }
 
-  /**
-   * System execution - called each frame
-   */
-  execute = (_entities: any[], _delta: number): void => {
-    const entities = this.world.getEntities();
-    if (!entities || entities.length === 0) {
+  protected shouldProcessEntity(entity: Entity): boolean {
+    return entity.hasComponent?.(CelestialBody as any) && entity.hasComponent?.(Position as any) && entity.hasComponent?.(Velocity as any);
+  }
+
+  protected onBeforeProcess(_dtSeconds: number): void {
+    // Check if any entities will be processed
+    const allEntities = this.world.getEntities();
+    if (!allEntities || allEntities.length === 0) {
       this.handleDeactivation();
       return;
     }
 
-    let overlayCount = 0;
-    let anyDebugActive = false;
-
-    // Count entities that could show debug overlays
-    for (const entity of entities) {
-      if (this.hasCelestialComponents(entity)) {
-        anyDebugActive = true;
-        overlayCount++;
-
-        // TODO Phase 4: Add actual debug visualization logic
-        // - Velocity vectors
-        // - Orbital paths
-        // - Gravitational field indicators
-        // - Energy/momentum displays
-      }
-    }
-
-    this.lastOverlayCount = overlayCount;
-
-    // Handle debug state changes
-    if (anyDebugActive && !this.previousActive) {
-      this.handleActivation();
-    } else if (!anyDebugActive && this.previousActive) {
+    const hasActive = allEntities.some((e) => this.shouldProcessEntity(e));
+    if (!hasActive) {
       this.handleDeactivation();
     }
+  }
 
-    this.previousActive = anyDebugActive;
-  };
+  protected processEntities(entities: Entity[], _dtSeconds: number): void {
+    const overlayCount = entities.length;
+    this.lastOverlayCount = overlayCount;
+
+    // Handle activation if this is first frame with entities
+    if (!this.previousActive) {
+      this.handleActivation();
+    }
+
+    this.previousActive = true;
+
+    // TODO Phase 4: Add actual debug visualization logic
+    // - Velocity vectors
+    // - Orbital paths
+    // - Gravitational field indicators
+    // - Energy/momentum displays
+  }
 
   /**
    * Check if entity has celestial components for debugging
+   * (kept for backwards compatibility with getDebugInfo)
    */
   private hasCelestialComponents(entity: any): boolean {
-    return entity.hasComponent?.(CelestialBody as any) && entity.hasComponent?.(Position as any) && entity.hasComponent?.(Velocity as any);
+    return this.shouldProcessEntity(entity);
   }
 
   /**
@@ -89,8 +88,11 @@ export class CelestialDebugSystem extends System {
    * Handle debug system deactivation
    */
   private handleDeactivation(): void {
-    this.lastOverlayCount = 0;
-    // TODO Phase 4: Clean up debug visualization
+    if (this.previousActive) {
+      this.lastOverlayCount = 0;
+      this.previousActive = false;
+      // TODO Phase 4: Clean up debug visualization
+    }
   }
 
   /**

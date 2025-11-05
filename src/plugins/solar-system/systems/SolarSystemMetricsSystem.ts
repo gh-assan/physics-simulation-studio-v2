@@ -1,6 +1,7 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
+import { Entity } from "@core/Entity";
+import { BaseSystem } from "@core/plugin-helpers/systems";
 import { EVT_RUNTIME_PERF_STATS } from "@core/runtimeEvents";
-import { System } from "@core/System";
 import { World } from "@core/World";
 import { CelestialBody } from "@plugins/solar-system/components";
 import { SolarSystemPhysicsAdapter } from "@plugins/solar-system/physics/SolarSystemPhysicsAdapter";
@@ -21,7 +22,7 @@ export interface SolarSystemMetricsOptions {
  * - Track simulation stability
  * - Enrich runtime performance events with solar system data
  */
-export class SolarSystemMetricsSystem extends System {
+export class SolarSystemMetricsSystem extends BaseSystem {
   private frameCounter = 0;
   private readonly sampleEvery: number;
   private pendingEnrich = false;
@@ -29,25 +30,31 @@ export class SolarSystemMetricsSystem extends System {
   private lastMetrics: any = null;
 
   constructor(
-    private world: World,
+    world: World,
     private eventBus: ApplicationEventBus,
     private physicsAdapter: SolarSystemPhysicsAdapter,
     options: SolarSystemMetricsOptions = {}
   ) {
-    super();
+    super(world);
     this.sampleEvery = options.sampleEvery ?? 30; // Sample every 30 frames (~0.5s at 60fps)
   }
 
-  /**
-   * System execution - called each frame
-   */
-  execute = (_entities: any[], _delta: number): void => {
+  protected shouldProcessEntity(entity: Entity): boolean {
+    return entity.hasComponent?.(CelestialBody as any);
+  }
+
+  protected onBeforeProcess(_dtSeconds: number): void {
     this.frameCounter++;
     if (this.frameCounter >= this.sampleEvery) {
       this.frameCounter = 0;
       this.prepareEnrichment();
     }
-  };
+  }
+
+  protected processEntities(entities: Entity[], _dtSeconds: number): void {
+    // Entities are counted during enrichment, no per-frame processing needed
+    // The actual enrichment happens when the event is published
+  }
 
   /**
    * Prepare to enrich the next runtime performance event
@@ -76,7 +83,7 @@ export class SolarSystemMetricsSystem extends System {
    */
   private sampleMetrics() {
     const entities = this.world.getEntities();
-    const celestialBodies = entities.filter((e) => e.hasComponent?.(CelestialBody as any));
+    const celestialBodies = entities.filter((e) => this.shouldProcessEntity(e));
 
     // Count bodies by type
     const bodyCounts = {

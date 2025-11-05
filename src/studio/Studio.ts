@@ -72,7 +72,8 @@ export class Studio implements IStudio {
     this.logger = getLogger(); // Use shared singleton logger
     this.eventBus = new ApplicationEventBus();
     // Use service mode by default, but allow custom RenderingContext injection
-    this.rendering = renderingContext ?? createRenderingContext({ logger: this.logger, headless: true });
+    // Note: headless: false allows mounting to DOM for visual output
+    this.rendering = renderingContext ?? createRenderingContext({ logger: this.logger, headless: false });
     this.physics = physicsEngine; // Optional - will be supplied by plugins if needed
     this.world = new World();
     this.ui = new UIManager();

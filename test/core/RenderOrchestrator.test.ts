@@ -8,12 +8,20 @@ describe("RenderOrchestrator", () => {
   let renderOrchestrator: RenderOrchestrator;
   let mockScene: THREE.Scene;
   let mockRenderer: IRenderer;
+  let mockCamera: THREE.Camera;
+  let mockWebGLRenderer: { render: jest.Mock };
 
   beforeEach(() => {
     mockScene = new THREE.Scene();
+    mockCamera = new THREE.PerspectiveCamera();
+    mockWebGLRenderer = {
+      render: jest.fn(),
+    };
 
     mockRenderingContext = {
       scene: mockScene,
+      camera: mockCamera,
+      renderer: mockWebGLRenderer,
       effects: {
         update: jest.fn(),
       },

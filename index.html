@@ -29,6 +29,133 @@
             height: 100vh;
             font-size: 18px;
         }
+
+        /* Startup Error Handling Styles */
+        .startup-error {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #2a2a2a;
+            border-radius: 8px;
+            border-left: 4px solid #ff4444;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .error-icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .startup-error h2 {
+            color: #ff6666;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+
+        .error-message {
+            font-size: 18px;
+            color: #ff6666;
+            margin: 15px 0;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 4px;
+        }
+
+        .error-phase {
+            color: #999;
+            font-size: 14px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        .error-details {
+            margin: 20px 0;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 4px;
+        }
+
+        .error-details summary {
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #4CAF50;
+        }
+
+        .error-details summary:hover {
+            color: #66bb6a;
+        }
+
+        .error-details ul {
+            margin: 10px 0 0 20px;
+            color: #ccc;
+        }
+
+        .error-details li {
+            margin: 5px 0;
+        }
+
+        .error-stack {
+            margin: 20px 0;
+        }
+
+        .error-stack summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #ff9800;
+        }
+
+        .error-stack summary:hover {
+            color: #ffb74d;
+        }
+
+        .error-stack pre {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            color: #f44336;
+            border: 1px solid #444;
+            margin-top: 10px;
+        }
+
+        .retry-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: background 0.3s;
+        }
+
+        .retry-btn:hover {
+            background: #45a049;
+        }
+
+        .error-help {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .error-help ul {
+            margin: 10px 0 0 20px;
+        }
+
+        .error-help li {
+            margin: 5px 0;
+        }
     </style>
 </head>
 

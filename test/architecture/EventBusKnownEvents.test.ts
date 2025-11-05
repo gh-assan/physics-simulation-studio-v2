@@ -25,11 +25,24 @@ function extractAllowedEvents(): string[] {
   }
   if (endIdx === -1) throw new Error("IStudioEventMap closing brace not found");
   const body = content.slice(braceStart + 1, endIdx);
-  const keyRegex = /['"]([a-zA-Z0-9_-]+)['"]\s*:/g;
+  // Match event keys at the top level (quoted or unquoted, followed by : { or : any)
+  // Split by lines and extract only top-level keys (those not nested in braces)
+  const lines = body.split("\n");
   const keys: string[] = [];
-  let km: RegExpExecArray | null;
-  while ((km = keyRegex.exec(body)) !== null) {
-    keys.push(km[1]);
+  let nestedDepth = 0;
+  for (const line of lines) {
+    // Track nesting depth
+    for (const char of line) {
+      if (char === "{") nestedDepth++;
+      if (char === "}") nestedDepth--;
+    }
+    // Only process lines at depth 0 (top-level)
+    if (nestedDepth === 0) {
+      const match = line.match(/^\s*(?:['"]([a-zA-Z0-9_-]+)['"]|([a-zA-Z0-9_-]+))\s*:/);
+      if (match) {
+        keys.push(match[1] || match[2]);
+      }
+    }
   }
   if (keys.length === 0) throw new Error("No events extracted from IStudioEventMap");
   return keys;

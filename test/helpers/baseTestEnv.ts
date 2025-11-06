@@ -52,15 +52,8 @@ export function createBaseTestEnvironment(deps: BaseEnvDeps = {}) {
   jest.doMock("@core/RenderOrchestrator", () => ({
     RenderOrchestrator: jest.fn().mockImplementation(() => ({ update: jest.fn() })),
   }));
-  jest.doMock("@core/VisibilityOrchestrator");
   jest.doMock("@core/PluginRegistry", () => ({
     PluginRegistry: jest.fn().mockImplementation(() => pluginRegistry),
-  }));
-  jest.doMock("@core/VisualEffectsSystem", () => ({
-    VisualEffectsSystem: jest.fn().mockImplementation(() => ({
-      update: jest.fn(),
-      flashCollision: jest.fn(),
-    })),
   }));
 
   if (deps.extraMocks) deps.extraMocks();

@@ -400,6 +400,11 @@ const suppressedPatterns: {
     test: (m) => m.includes("@typescript-eslint/typescript-estree") && m.includes("not officially supported"),
     full: true,
   },
+  // Suppress "No physics engine available" warning in test bootstrap (expected in unit tests)
+  {
+    test: (m) => m.includes("No physics engine available - creating minimal plugin registry"),
+    full: true,
+  },
 ];
 
 console.warn = (...args: any[]) => {

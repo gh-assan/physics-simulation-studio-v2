@@ -4,16 +4,7 @@ import path from "path";
 describe("Architecture: any-cast usage guard", () => {
   // Core files we want to scan
   const targetDir = path.resolve(__dirname, "../../src/core");
-  const includedFiles = [
-    "ApplicationEventBus.ts",
-    "GraphicsManager.ts",
-    "RenderOrchestrator.ts",
-    "VisibilityOrchestrator.ts",
-    "InteractionSystem.ts",
-    "PropertyInspectorSystem.ts",
-    "World.ts",
-    "UIManager.ts",
-  ];
+  const includedFiles = ["ApplicationEventBus.ts", "GraphicsManager.ts", "RenderOrchestrator.ts", "InteractionSystem.ts", "PropertyInspectorSystem.ts", "World.ts", "UIManager.ts"];
 
   // Allowlist rationale:
   // Some external library interop (Three.js dynamic property or material restoration) may still require a narrow any-cast.

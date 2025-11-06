@@ -1,14 +1,12 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { CompositeEntityCreationService } from "@core/CompositeEntityCreationService";
 import { createDefaultSceneResetService } from "@core/createSceneResetService";
-import { InteractionSystem } from "@core/InteractionSystem";
 import { PluginRegistry } from "@core/PluginRegistry";
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
 import { RuntimeScheduler } from "@core/RuntimeScheduler"; // Task25 runtime abstraction
-import { EVT_RUNTIME_ENTITY_SELECTED, EVT_RUNTIME_PAUSED, EVT_RUNTIME_RESUMED, EVT_RUNTIME_SCENE_BUILT, EVT_RUNTIME_SCENE_RESET, EVT_RUNTIME_STEP, EVT_RUNTIME_TIMESCALE } from "@core/runtimeEvents";
+import { EVT_RUNTIME_PAUSED, EVT_RUNTIME_RESUMED, EVT_RUNTIME_SCENE_BUILT, EVT_RUNTIME_SCENE_RESET, EVT_RUNTIME_STEP, EVT_RUNTIME_TIMESCALE } from "@core/runtimeEvents";
 import { getLogger } from "@core/SharedLogger";
 import { UIManager } from "@core/UIManager";
-import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
 import { World } from "@core/World";
 import { ILogger } from "@interfaces/ILogger";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
@@ -41,7 +39,6 @@ export class Studio implements IStudio {
   public readonly frameLoop: FrameLoop;
   // Runtime scheduler replaces direct physics stepping (Task25)
   private readonly runtimeScheduler: RuntimeScheduler = new RuntimeScheduler();
-  public readonly visibilityOrchestrator: VisibilityOrchestrator;
   public readonly logger: ILogger; // Declare the logger
 
   // Exposed composite entity creation service (Task23 test expectation). Assigned during start() once plugins register.
@@ -52,14 +49,9 @@ export class Studio implements IStudio {
 
   // Application loop state
   private isPausedState = false;
-  private lastFrameTime = 0;
-  private currentDeltaTime: number = 1 / 60; // Default to 60 FPS initially
   private timeScale = 1;
   private singleStepRequested = false;
   private perf: PerformanceTracker; // encapsulates performance metrics & panel
-  private interactionSystem: InteractionSystem | null = null;
-  // Drag state now handled by InteractionSystem
-
   private performanceStatsIntervalMs: number; // retained for backward compatibility; delegated to PerformanceTracker
   // When true, core will skip legacy physics settings panel (plugin-provided group supersedes it)
   private __externalPhysicsSettings = false;
@@ -77,7 +69,6 @@ export class Studio implements IStudio {
     // Phase 6A: Initialize FrameLoopManager and create default 60 FPS render loop
     const frameLoopManager = new FrameLoopManager();
     this.frameLoop = frameLoopManager.createLoop({ fpsHint: 60 });
-    this.visibilityOrchestrator = new VisibilityOrchestrator(this.rendering, this.ui);
     // PluginRegistry will be initialized in start() after physics is ready
 
     this.performanceStatsIntervalMs = Math.max(100, options.performanceStatsIntervalMs ?? 500);
@@ -145,36 +136,11 @@ export class Studio implements IStudio {
     } catch {
       /* ignore debug exposure errors */
     }
-
-    // Initialize interaction system (raycaster & pointer are encapsulated inside InteractionSystem; Studio should not construct THREE.Raycaster directly)
-    try {
-      this.interactionSystem = InteractionSystem.createWithThree({
-        graphics: {
-          getScene: () => this.rendering.scene,
-          getCamera: () => this.rendering.camera,
-          highlightSelection: (id: string | null) => {
-            if (id) {
-              this.rendering.selection.select(id);
-            } else {
-              this.rendering.selection.deselect();
-            }
-          },
-          getMesh: (id: string) => this.rendering.registry.get(id),
-        },
-        eventBus: this.eventBus,
-      });
-    } catch {
-      /* ignore if three mock missing */
-    }
   }
 
   // setupUI moved to uiSetup.ts helper (setupStudioUI)
 
   // Enhanced application loop methods
-  public getDeltaTime(): number {
-    return this.currentDeltaTime;
-  }
-
   public pause(): void {
     this.isPausedState = true;
     this.frameLoop.stop();
@@ -230,20 +196,6 @@ export class Studio implements IStudio {
   // Enable a lightweight performance stats panel appended to body or provided container
   public enablePerformanceStatsPanel(container?: HTMLElement) {
     return this.perf.enablePanel(container);
-  }
-
-  // Scene interaction methods
-  public selectEntity(id: string): void {
-    if (this.interactionSystem) {
-      this.interactionSystem.selectEntity(id);
-    } else {
-      this.rendering.selection.select(id);
-      this.eventBus.publish(EVT_RUNTIME_ENTITY_SELECTED, { id });
-    }
-  }
-
-  public getSelectedEntityId(): string | null {
-    return this.interactionSystem?.getSelectedEntityId() ?? null;
   }
 
   public resetScene(): void {

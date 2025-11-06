@@ -52,37 +52,6 @@ export class LightingManager {
   }
 
   /**
-   * Enhance scene lighting by adding/updating lights based on celestial body positions
-   * This works by providing light configurations to the graphics manager
-   *
-   * @deprecated This method is not used in production code. Future implementations
-   * should use RenderingContext.infrastructure for light management.
-   */
-  enhanceSceneLighting(entityId: string, celestialBody: CelestialBody, position: { x: number; y: number; z: number }, graphicsManager: any): void {
-    if (this.disposed) return;
-
-    const config = this.getLightConfigFor(celestialBody.name, celestialBody);
-    if (!config || celestialBody.bodyType !== "star" || config.type !== "directional") return;
-
-    const lightId = `${entityId}-light`;
-    const lightConfig: DirectionalLightConfig = {
-      ...config,
-      position: position,
-      target: { x: 0, y: 0, z: 0 }, // Point towards origin (center of solar system)
-    };
-
-    // Add or update light in graphics manager
-    if (this.activeLights.has(lightId)) {
-      // Update existing light
-      graphicsManager.updateLight(lightId, lightConfig);
-    } else {
-      // Add new light
-      graphicsManager.addLight(lightId, lightConfig);
-      this.activeLights.add(lightId);
-    }
-  }
-
-  /**
    * Create stellar light configuration (Sun, stars) with directional properties
    */
   private createStellarLightConfig(bodyName: string, celestialBody: CelestialBody): DirectionalLightConfig {
@@ -126,23 +95,9 @@ export class LightingManager {
 
   /**
    * Dispose of all cached configurations and cleanup resources
-   *
-   * @deprecated The graphicsManager parameter is deprecated. Future implementations
-   * should use RenderingContext.infrastructure for light management.
    */
-  dispose(graphicsManager?: any): void {
+  dispose(): void {
     if (this.disposed) return;
-
-    // Phase 31.D: Clean up lights from graphics manager
-    if (graphicsManager) {
-      for (const lightId of this.activeLights) {
-        try {
-          graphicsManager.removeLight(lightId);
-        } catch (_error) {
-          // Ignore cleanup errors
-        }
-      }
-    }
 
     this.configCache.clear();
     this.activeLights.clear();

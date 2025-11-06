@@ -4,7 +4,7 @@ import { createDefaultSceneResetService } from "@core/createSceneResetService";
 import { PluginRegistry } from "@core/PluginRegistry";
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
 import { RuntimeScheduler } from "@core/RuntimeScheduler"; // Task25 runtime abstraction
-import { EVT_RUNTIME_ENTITY_SELECTED, EVT_RUNTIME_PAUSED, EVT_RUNTIME_RESUMED, EVT_RUNTIME_SCENE_BUILT, EVT_RUNTIME_SCENE_RESET, EVT_RUNTIME_STEP, EVT_RUNTIME_TIMESCALE } from "@core/runtimeEvents";
+import { EVT_RUNTIME_PAUSED, EVT_RUNTIME_RESUMED, EVT_RUNTIME_SCENE_BUILT, EVT_RUNTIME_SCENE_RESET, EVT_RUNTIME_STEP, EVT_RUNTIME_TIMESCALE } from "@core/runtimeEvents";
 import { getLogger } from "@core/SharedLogger";
 import { UIManager } from "@core/UIManager";
 import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
@@ -51,8 +51,6 @@ export class Studio implements IStudio {
 
   // Application loop state
   private isPausedState = false;
-  private lastFrameTime = 0;
-  private currentDeltaTime: number = 1 / 60; // Default to 60 FPS initially
   private timeScale = 1;
   private singleStepRequested = false;
   private perf: PerformanceTracker; // encapsulates performance metrics & panel
@@ -146,10 +144,6 @@ export class Studio implements IStudio {
   // setupUI moved to uiSetup.ts helper (setupStudioUI)
 
   // Enhanced application loop methods
-  public getDeltaTime(): number {
-    return this.currentDeltaTime;
-  }
-
   public pause(): void {
     this.isPausedState = true;
     this.frameLoop.stop();

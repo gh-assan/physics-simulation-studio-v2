@@ -1,5 +1,4 @@
 import { Entity } from "./Entity";
-import { getLogger } from "./SharedLogger";
 import { System } from "./System";
 
 export class World {

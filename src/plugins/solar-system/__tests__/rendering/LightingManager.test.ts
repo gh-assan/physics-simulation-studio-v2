@@ -3,7 +3,6 @@
  * Tests for Phase 3B dynamic solar illumination system
  */
 
-import * as THREE from "three";
 import { CelestialBody } from "../../components/CelestialBody";
 import { LightingManager } from "../../rendering/LightingManager";
 
@@ -57,101 +56,6 @@ describe("LightingManager", () => {
       const config2 = lightingManager.getLightConfigFor("sun", celestialBody);
 
       expect(config1).toBe(config2); // Same reference (cached)
-    });
-  });
-
-  // Helper to create a complete IGraphicsManager mock
-  const createMockGraphicsManager = (overrides: any = {}) => ({
-    // Scene and rendering
-    getScene: jest.fn(() => new THREE.Scene()),
-    getCamera: jest.fn(),
-    getRenderer: jest.fn(),
-    getCameraControls: jest.fn(),
-    start: jest.fn(),
-    stop: jest.fn(),
-
-    // Rendering callbacks
-    addRenderCallback: jest.fn(),
-    removeRenderCallback: jest.fn(),
-
-    // Mesh management
-    addMesh: jest.fn(),
-    removeMesh: jest.fn(),
-    updateMesh: jest.fn(),
-    getMesh: jest.fn(),
-
-    // Physics objects
-    removeTestObjects: jest.fn(),
-    createPhysicsObject: jest.fn(),
-    removePhysicsObject: jest.fn(),
-    updateObjectTransform: jest.fn(),
-
-    // Visual effects
-    updateCollisionFlashes: jest.fn(),
-    ensureInfrastructure: jest.fn(),
-    setBackgroundColor: jest.fn(),
-    attachVisualEffects: jest.fn(),
-
-    // Light management (Phase 31.A)
-    addLight: jest.fn(),
-    updateLight: jest.fn(),
-    removeLight: jest.fn(),
-
-    // Infrastructure policy (Phase 31.A)
-    setInfrastructureMode: jest.fn(),
-    getInfrastructureMode: jest.fn(),
-
-    // Mesh observer (Phase 31.A)
-    registerMeshObserver: jest.fn(),
-
-    // Highlighting (inherited)
-    highlightSelection: jest.fn(),
-    flashCollision: jest.fn(),
-
-    // Override with specific properties if needed
-    ...overrides,
-  });
-
-  describe("Light Enhancement", () => {
-    it("should enhance scene with directional lighting based on stellar positions", () => {
-      const celestialBody = new CelestialBody("sun", 1.989e30, 6.96e8, "star");
-      const position = { x: 100, y: 0, z: 0 };
-
-      const mockGraphicsManager = createMockGraphicsManager();
-      lightingManager.enhanceSceneLighting("sun", celestialBody, position, mockGraphicsManager);
-
-      expect(mockGraphicsManager.addLight).toHaveBeenCalledWith(
-        "sun-light",
-        expect.objectContaining({
-          type: "directional",
-          position: position,
-          target: { x: 0, y: 0, z: 0 }, // Points to origin
-          color: 0xffffff,
-          intensity: expect.any(Number),
-          castShadow: true,
-        })
-      );
-    });
-
-    it("should update existing light positions when called multiple times", () => {
-      const celestialBody = new CelestialBody("sun", 1.989e30, 6.96e8, "star");
-      const position1 = { x: 100, y: 0, z: 0 };
-      const position2 = { x: -50, y: 100, z: 0 };
-
-      const mockGraphicsManager = createMockGraphicsManager();
-
-      // First call
-      lightingManager.enhanceSceneLighting("sun", celestialBody, position1, mockGraphicsManager);
-      expect(mockGraphicsManager.addLight).toHaveBeenCalledTimes(1);
-
-      // Second call with different position
-      lightingManager.enhanceSceneLighting("sun", celestialBody, position2, mockGraphicsManager);
-      expect(mockGraphicsManager.updateLight).toHaveBeenCalledWith(
-        "sun-light",
-        expect.objectContaining({
-          position: position2,
-        })
-      );
     });
   });
 

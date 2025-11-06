@@ -8,7 +8,6 @@ import { Studio } from "./Studio";
  */
 export function attachFrameLoop(studio: Studio) {
   const frameLoop = studio.frameLoop;
-  const effects = (studio as any).visualEffectsSystem;
 
   // initialize last frame timestamp
   (studio as any).lastFrameTime = performance.now();
@@ -52,11 +51,6 @@ export function attachFrameLoop(studio: Studio) {
       (studio as any).renderOrchestrator.update((studio as any).currentDeltaTime);
     } catch {
       /* ignore render errors */
-    }
-    try {
-      effects?.update();
-    } catch {
-      /* ignore effects errors */
     }
 
     if (wasSingleStep && (studio as any).isPausedState) {

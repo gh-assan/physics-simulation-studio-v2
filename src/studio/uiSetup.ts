@@ -1,4 +1,3 @@
-import { Color } from "@rendering/three";
 import { Studio } from "./Studio";
 
 /**
@@ -18,19 +17,6 @@ export function setupStudioUI(studio: Studio) {
       eventBus.publish("plugin-changed", { pluginName });
     });
   }
-
-  // Application settings
-  const defaultSettings = {
-    theme: "dark",
-    backgroundColor: "#2c2c2c",
-  };
-  ui.setupApplicationSettings(defaultSettings, (settings: any) => {
-    logger.info("Studio: Application settings changed", settings);
-    if (settings.backgroundColor) {
-      studio.rendering.scene.background = new Color(settings.backgroundColor);
-    }
-    eventBus.publish("settings-changed", settings);
-  });
 
   // Simulation controls
   ui.setupSimulationControls({

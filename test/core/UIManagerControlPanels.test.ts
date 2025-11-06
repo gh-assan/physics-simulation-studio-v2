@@ -1,11 +1,9 @@
 import { UIManager } from "@core/UIManager";
-import { World } from "@core/World";
 import { IControlPanelProvider, IParameterGroupDescriptor } from "@interfaces/IControlPanelProvider";
 
 describe("UIManager control panel provider integration", () => {
   it("renders provider parameter groups and updates state on change", () => {
     const ui = new UIManager();
-    ui.setWorld(new World());
 
     const groups: IParameterGroupDescriptor[] = [
       {

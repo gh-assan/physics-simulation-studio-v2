@@ -1,5 +1,4 @@
 import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
-import { IUIManager } from "@interfaces/IUIManager";
 import type { RenderingContext } from "@rendering/RenderingContext";
 import * as THREE from "three";
 import { Pane } from "tweakpane";
@@ -13,7 +12,6 @@ jest.mock("tweakpane", () => ({
 
 describe("VisibilityOrchestrator", () => {
   let mockRenderingContext: RenderingContext;
-  let mockUIManager: IUIManager;
   let visibilityOrchestrator: VisibilityOrchestrator;
   let mockPane: Pane;
   let mockScene: THREE.Scene;
@@ -27,13 +25,12 @@ describe("VisibilityOrchestrator", () => {
     } as unknown as RenderingContext;
 
     mockPane = new Pane();
-    mockUIManager = {
+    const mockUIManager = {
       getPane: jest.fn(() => mockPane),
       setupPluginSelection: jest.fn(),
-      setupApplicationSettings: jest.fn(),
       setupSimulationControls: jest.fn(),
       setupPhysicsSettings: jest.fn(),
-    };
+    } as any;
 
     visibilityOrchestrator = new VisibilityOrchestrator(mockRenderingContext, mockUIManager);
   });

@@ -36,17 +36,4 @@ describe("UIManager", () => {
     // Should not throw when setting up plugin selection
     expect(() => uiManager.setupPluginSelection(mockPlugins, jest.fn())).not.toThrow();
   });
-
-  it("should setup application settings", () => {
-    const mockSettings = {
-      theme: "dark",
-      backgroundColor: "#000000",
-    };
-
-    // Test that setupApplicationSettings method exists
-    expect(typeof uiManager.setupApplicationSettings).toBe("function");
-
-    // Should not throw when setting up application settings
-    expect(() => uiManager.setupApplicationSettings(mockSettings, jest.fn())).not.toThrow();
-  });
 });

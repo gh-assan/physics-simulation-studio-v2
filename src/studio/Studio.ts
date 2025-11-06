@@ -9,7 +9,6 @@ import { EVT_RUNTIME_ENTITY_SELECTED, EVT_RUNTIME_PAUSED, EVT_RUNTIME_RESUMED, E
 import { getLogger } from "@core/SharedLogger";
 import { UIManager } from "@core/UIManager";
 import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
-import { VisualEffectsSystem } from "@core/VisualEffectsSystem";
 import { World } from "@core/World";
 import { ILogger } from "@interfaces/ILogger";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
@@ -59,9 +58,6 @@ export class Studio implements IStudio {
   private singleStepRequested = false;
   private perf: PerformanceTracker; // encapsulates performance metrics & panel
   private interactionSystem: InteractionSystem | null = null;
-  private visualEffectsSystem?: VisualEffectsSystem;
-  // Demo scene state
-  private demoSceneBuilt = false;
   // Drag state now handled by InteractionSystem
 
   private performanceStatsIntervalMs: number; // retained for backward compatibility; delegated to PerformanceTracker
@@ -77,11 +73,6 @@ export class Studio implements IStudio {
     this.physics = physicsEngine; // Optional - will be supplied by plugins if needed
     this.world = new World();
     this.ui = new UIManager();
-    try {
-      this.ui.setWorld(this.world);
-    } catch {
-      /* ignore group inspection */
-    }
     this.renderOrchestrator = new RenderOrchestrator(this.rendering);
     // Phase 6A: Initialize FrameLoopManager and create default 60 FPS render loop
     const frameLoopManager = new FrameLoopManager();
@@ -251,52 +242,8 @@ export class Studio implements IStudio {
     }
   }
 
-  private clearSelection(): void {
-    if (this.interactionSystem) {
-      this.interactionSystem.clearSelection();
-    } else {
-      this.rendering.selection.deselect();
-    }
-  }
-
-  // Pointer interaction (invoked by UI layer / tests)
-  public handlePointerDown(evt: {
-    clientX: number;
-    clientY: number;
-    target: {
-      getBoundingClientRect: () => {
-        left: number;
-        top: number;
-        width: number;
-        height: number;
-      };
-    };
-  }): void {
-    this.interactionSystem?.handlePointerDown(evt);
-  }
-
   public getSelectedEntityId(): string | null {
     return this.interactionSystem?.getSelectedEntityId() ?? null;
-  }
-
-  public getDragState(): {
-    entityId: string;
-    screenX: number;
-    screenY: number;
-  } | null {
-    return this.interactionSystem?.getDragState() || null;
-  }
-
-  public startDrag(entityId: string, screenX: number, screenY: number): void {
-    this.interactionSystem?.startDrag(entityId, screenX, screenY);
-  }
-
-  public updateDrag(screenX: number, screenY: number): void {
-    this.interactionSystem?.updateDrag(screenX, screenY);
-  }
-
-  public endDrag(): void {
-    this.interactionSystem?.endDrag();
   }
 
   public resetScene(): void {
@@ -363,7 +310,7 @@ export class Studio implements IStudio {
     }
     try {
       const result = await builder.buildScene(scene, params);
-      if (result.success && (scene === SceneType.TOWER || scene === "tower")) {
+      if (result.success) {
         this.eventBus.publish(EVT_RUNTIME_SCENE_BUILT, { total: result.entityCount });
       }
       return result;
@@ -372,6 +319,4 @@ export class Studio implements IStudio {
       return { success: false, entityCount: 0, error: (e as Error).message };
     }
   }
-
-  // Performance metrics logic moved to PerformanceTracker
 }

@@ -45,8 +45,8 @@ jest.mock("@core/UIManager", () => ({
       return this.__creation.createPhysicsObject(params);
     }),
     // tweakpane folder API placeholders
+    getPane: jest.fn(() => ({})),
     setupPluginSelection: jest.fn(),
-    setupApplicationSettings: jest.fn(),
     setupSimulationControls: jest.fn(),
     setupPhysicsSettings: jest.fn(),
     setupControlPanelsAggregated: jest.fn(), // Missing method that was causing the bootstrap error

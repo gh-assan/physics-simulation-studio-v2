@@ -1,4 +1,5 @@
 import { BaseSimulationPlugin } from "@core/BaseSimulationPlugin";
+import { getLogger } from "@core/SharedLogger";
 import type { System } from "@core/System";
 import { World as ECSWorld } from "@core/World";
 import { World as RapierWorld } from "@dimforge/rapier3d-compat";
@@ -8,6 +9,7 @@ import type { IParameterSchema } from "@interfaces/IParameterSchema";
 import type { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import type { IStudio } from "@interfaces/IStudio";
 import { maintainGround } from "./improvements/ground";
+import { PhysicsEngineAdapter } from "./PhysicsEngineAdapter";
 import { rigidBodyParameterSchema } from "./parameterSchema";
 import { PhysicsQueryAdapter } from "./physics/PhysicsQueryAdapter";
 import { RigidBodyCreationService } from "./RigidBodyCreationService";
@@ -21,6 +23,7 @@ import { RigidBodyDebugSystem } from "./systems/RigidBodyDebugSystem";
 import { VelocityVectorRenderer } from "./VelocityVectorRenderer";
 
 export class RigidBodyPlugin extends BaseSimulationPlugin {
+  private physicsEngine: IPhysicsEngine;
   private creationService: IEntityCreationService;
   private adapter: PhysicsQueryAdapter | undefined;
   private sceneBuilder: RigidBodySceneBuilder | undefined;
@@ -28,13 +31,20 @@ export class RigidBodyPlugin extends BaseSimulationPlugin {
   private controlPanelProvider: import("@interfaces/IControlPanelProvider").IControlPanelProvider | undefined;
   private massColoringEnabled = false;
   private rigidBodyRenderer: RigidBodyRenderer | undefined;
+  private ownsPhysicsEngine = false;
 
   constructor(
-    private physicsEngine: IPhysicsEngine,
+    physicsEngine: IPhysicsEngine | undefined,
     private ecsWorld: ECSWorld
   ) {
     super();
-    this.creationService = new RigidBodyCreationService(physicsEngine);
+    // If no physics engine provided, create our own
+    if (!physicsEngine) {
+      physicsEngine = new PhysicsEngineAdapter(getLogger());
+      this.ownsPhysicsEngine = true;
+    }
+    this.physicsEngine = physicsEngine;
+    this.creationService = new RigidBodyCreationService(this.physicsEngine);
   }
 
   getName(): string {

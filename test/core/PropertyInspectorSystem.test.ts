@@ -47,7 +47,6 @@ describe("PropertyInspectorSystem", () => {
     mockUIManager = {
       getPane: jest.fn(() => mockPane),
       setupPluginSelection: jest.fn(),
-      setupApplicationSettings: jest.fn(),
       setupSimulationControls: jest.fn(),
       setupPhysicsSettings: jest.fn(),
     };

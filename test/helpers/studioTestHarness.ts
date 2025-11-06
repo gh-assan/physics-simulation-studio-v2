@@ -86,8 +86,6 @@ jest.mock("@core/RenderOrchestrator", () => ({
   })),
 }));
 
-jest.mock("@core/VisibilityOrchestrator");
-
 jest.mock("@core/PluginRegistry", () => ({
   PluginRegistry: jest.fn().mockImplementation(() => {
     const services: any[] = [];

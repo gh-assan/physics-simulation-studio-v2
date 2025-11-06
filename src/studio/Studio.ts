@@ -7,7 +7,6 @@ import { RuntimeScheduler } from "@core/RuntimeScheduler"; // Task25 runtime abs
 import { EVT_RUNTIME_PAUSED, EVT_RUNTIME_RESUMED, EVT_RUNTIME_SCENE_BUILT, EVT_RUNTIME_SCENE_RESET, EVT_RUNTIME_STEP, EVT_RUNTIME_TIMESCALE } from "@core/runtimeEvents";
 import { getLogger } from "@core/SharedLogger";
 import { UIManager } from "@core/UIManager";
-import { VisibilityOrchestrator } from "@core/VisibilityOrchestrator";
 import { World } from "@core/World";
 import { ILogger } from "@interfaces/ILogger";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
@@ -40,7 +39,6 @@ export class Studio implements IStudio {
   public readonly frameLoop: FrameLoop;
   // Runtime scheduler replaces direct physics stepping (Task25)
   private readonly runtimeScheduler: RuntimeScheduler = new RuntimeScheduler();
-  public readonly visibilityOrchestrator: VisibilityOrchestrator;
   public readonly logger: ILogger; // Declare the logger
 
   // Exposed composite entity creation service (Task23 test expectation). Assigned during start() once plugins register.
@@ -71,7 +69,6 @@ export class Studio implements IStudio {
     // Phase 6A: Initialize FrameLoopManager and create default 60 FPS render loop
     const frameLoopManager = new FrameLoopManager();
     this.frameLoop = frameLoopManager.createLoop({ fpsHint: 60 });
-    this.visibilityOrchestrator = new VisibilityOrchestrator(this.rendering, this.ui);
     // PluginRegistry will be initialized in start() after physics is ready
 
     this.performanceStatsIntervalMs = Math.max(100, options.performanceStatsIntervalMs ?? 500);

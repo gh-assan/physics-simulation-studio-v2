@@ -19,20 +19,6 @@ export async function bootstrapCore(studio: Studio) {
 
   const logger = studio.logger;
 
-  // Auto-load physics adapter if no physics engine was provided
-  if (!studio.physics) {
-    try {
-      const mod = await import("@plugins/rigid-body/PhysicsEngineAdapter");
-      if (mod?.PhysicsEngineAdapter) {
-        logger.info("Studio: Auto-loading PhysicsEngineAdapter (bootstrap)");
-        const adapter: IPhysicsEngine = new mod.PhysicsEngineAdapter(logger);
-        (studio as any).physics = adapter;
-      }
-    } catch (e) {
-      logger.warn?.("Studio: Auto-load PhysicsEngineAdapter failed (bootstrap)", e);
-    }
-  }
-
   try {
     if (studio.physics) {
       await studio.physics.init();
@@ -54,6 +40,22 @@ export async function bootstrapCore(studio: Studio) {
     if (reg?.registerGenerated) {
       reg.registerGenerated(GENERATED_PLUGINS);
       logger.info(`Studio: Registered ${GENERATED_PLUGINS.length} static plugins (bootstrap).`);
+
+      // After plugin registration, check if any plugin provides physics that needs initialization
+      if (!studio.physics) {
+        const plugins = reg.getPlugins?.() || [];
+        for (const plugin of plugins) {
+          const pluginPhysics = (plugin as any).physicsEngine;
+          if (pluginPhysics && typeof pluginPhysics.init === "function") {
+            logger.info("Studio: Adopting physics engine from plugin");
+            (studio as any).physics = pluginPhysics;
+            // Initialize the physics engine
+            await pluginPhysics.init();
+            logger.info("Studio: Plugin-provided physics engine initialized");
+            break;
+          }
+        }
+      }
     }
   } catch (e) {
     logger.error("Studio: Static plugin registration failed (bootstrap)", e);

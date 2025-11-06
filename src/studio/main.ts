@@ -22,7 +22,7 @@ async function main() {
       }, STARTUP_TIMEOUT_MS);
     });
 
-    // Create studio instance
+    // Create studio instance - plugins provide their own physics if needed
     const studio = new Studio();
 
     // Update loading status

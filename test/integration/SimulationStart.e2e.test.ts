@@ -74,9 +74,9 @@ describe("E2E: Simulation Start Regression (Task16)", () => {
     }
   });
 
-  it("after dispatching studio-start-simulation the physics should advance and Position should change (currently failing)", () => {
+  it("after dispatching studio-start-simulation the physics should advance and Position should change (currently failing)", async () => {
     // Arrange: build minimal dynamic scene
-    (studio as any).buildScene("tower", {
+    await (studio as any).buildScene("tower", {
       rows: 1,
       blocksPerRow: 1,
       spacing: 1,

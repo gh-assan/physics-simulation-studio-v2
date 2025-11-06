@@ -1,7 +1,6 @@
 import { ApplicationEventBus } from "@core/ApplicationEventBus";
 import { CompositeEntityCreationService } from "@core/CompositeEntityCreationService";
 import { createDefaultSceneResetService } from "@core/createSceneResetService";
-import { InteractionSystem } from "@core/InteractionSystem";
 import { PluginRegistry } from "@core/PluginRegistry";
 import { RenderOrchestrator } from "@core/RenderOrchestrator";
 import { RuntimeScheduler } from "@core/RuntimeScheduler"; // Task25 runtime abstraction
@@ -57,9 +56,6 @@ export class Studio implements IStudio {
   private timeScale = 1;
   private singleStepRequested = false;
   private perf: PerformanceTracker; // encapsulates performance metrics & panel
-  private interactionSystem: InteractionSystem | null = null;
-  // Drag state now handled by InteractionSystem
-
   private performanceStatsIntervalMs: number; // retained for backward compatibility; delegated to PerformanceTracker
   // When true, core will skip legacy physics settings panel (plugin-provided group supersedes it)
   private __externalPhysicsSettings = false;
@@ -145,27 +141,6 @@ export class Studio implements IStudio {
     } catch {
       /* ignore debug exposure errors */
     }
-
-    // Initialize interaction system (raycaster & pointer are encapsulated inside InteractionSystem; Studio should not construct THREE.Raycaster directly)
-    try {
-      this.interactionSystem = InteractionSystem.createWithThree({
-        graphics: {
-          getScene: () => this.rendering.scene,
-          getCamera: () => this.rendering.camera,
-          highlightSelection: (id: string | null) => {
-            if (id) {
-              this.rendering.selection.select(id);
-            } else {
-              this.rendering.selection.deselect();
-            }
-          },
-          getMesh: (id: string) => this.rendering.registry.get(id),
-        },
-        eventBus: this.eventBus,
-      });
-    } catch {
-      /* ignore if three mock missing */
-    }
   }
 
   // setupUI moved to uiSetup.ts helper (setupStudioUI)
@@ -230,20 +205,6 @@ export class Studio implements IStudio {
   // Enable a lightweight performance stats panel appended to body or provided container
   public enablePerformanceStatsPanel(container?: HTMLElement) {
     return this.perf.enablePanel(container);
-  }
-
-  // Scene interaction methods
-  public selectEntity(id: string): void {
-    if (this.interactionSystem) {
-      this.interactionSystem.selectEntity(id);
-    } else {
-      this.rendering.selection.select(id);
-      this.eventBus.publish(EVT_RUNTIME_ENTITY_SELECTED, { id });
-    }
-  }
-
-  public getSelectedEntityId(): string | null {
-    return this.interactionSystem?.getSelectedEntityId() ?? null;
   }
 
   public resetScene(): void {

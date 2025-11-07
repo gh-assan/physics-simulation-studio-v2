@@ -3,7 +3,10 @@ import type { System } from "@core/System";
 import type { IParameterSchema } from "@interfaces/IParameterSchema";
 import { flagSimulationParameterSchema } from "./parameterSchema";
 import { ColorAssignmentService } from "./services/ColorAssignmentService";
+import { FlagConstraintSolverSystem } from "./systems/FlagConstraintSolverSystem";
+import { FlagForceApplicationSystem } from "./systems/FlagForceApplicationSystem";
 import { FlagInitializationSystem } from "./systems/FlagInitializationSystem";
+import { FlagIntegrationSystem } from "./systems/FlagIntegrationSystem";
 
 export class FlagSimulationPlugin extends BaseSimulationPlugin {
   constructor(_physicsEngine?: any, _world?: any) {
@@ -16,7 +19,12 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
   }
 
   protected createSystems(): System[] {
-    return [new FlagInitializationSystem(this.world, this)];
+    return [
+      new FlagInitializationSystem(this.world, this),
+      new FlagForceApplicationSystem(this.world, this),
+      new FlagConstraintSolverSystem(this.world, this),
+      new FlagIntegrationSystem(this.world, this),
+    ];
   }
 
   protected createRenderers(): any[] {

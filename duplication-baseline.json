@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-07T14:58:01.509Z",
+    "detectionDate": "2025-11-07T15:12:13.578Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1468,15 +1468,51 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/plugins/flag-simulation/systems/FlagInitializationSystem.ts": {
-            "lines": 110,
-            "tokens": 913,
+          "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts": {
+            "lines": 92,
+            "tokens": 816,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 4,
+            "duplicatedLines": 42,
+            "duplicatedTokens": 246,
+            "percentage": 45.65,
+            "percentageTokens": 30.15,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/systems/FlagInitializationSystem.ts": {
+            "lines": 114,
+            "tokens": 934,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 19,
+            "duplicatedTokens": 101,
+            "percentage": 16.67,
+            "percentageTokens": 10.81,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts": {
+            "lines": 79,
+            "tokens": 597,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 22,
+            "duplicatedTokens": 121,
+            "percentage": 27.85,
+            "percentageTokens": 20.27,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/systems/FlagConstraintSolverSystem.ts": {
+            "lines": 114,
+            "tokens": 892,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 21,
+            "duplicatedTokens": 126,
+            "percentage": 18.42,
+            "percentageTokens": 14.13,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1504,6 +1540,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts": {
+            "lines": 162,
+            "tokens": 1600,
+            "sources": 1,
+            "clones": 12,
+            "duplicatedLines": 103,
+            "duplicatedTokens": 988,
+            "percentage": 63.58,
+            "percentageTokens": 61.75,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/flag-simulation/__tests__/FlagInitialization.test.ts": {
             "lines": 28,
             "tokens": 296,
@@ -1513,6 +1561,30 @@
             "duplicatedTokens": 0,
             "percentage": 0,
             "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagForceApplication.test.ts": {
+            "lines": 112,
+            "tokens": 1010,
+            "sources": 1,
+            "clones": 5,
+            "duplicatedLines": 47,
+            "duplicatedTokens": 479,
+            "percentage": 41.96,
+            "percentageTokens": 47.43,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagConstraintSolver.test.ts": {
+            "lines": 149,
+            "tokens": 1568,
+            "sources": 1,
+            "clones": 5,
+            "duplicatedLines": 34,
+            "duplicatedTokens": 345,
+            "percentage": 22.82,
+            "percentageTokens": 22,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1901,8 +1973,8 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/index.ts": {
-            "lines": 39,
-            "tokens": 306,
+            "lines": 47,
+            "tokens": 392,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2814,14 +2886,14 @@
           }
         },
         "total": {
-          "lines": 27946,
-          "tokens": 235963,
-          "sources": 234,
-          "clones": 203,
-          "duplicatedLines": 1635,
-          "duplicatedTokens": 16968,
-          "percentage": 5.85,
-          "percentageTokens": 7.19,
+          "lines": 28666,
+          "tokens": 242553,
+          "sources": 240,
+          "clones": 219,
+          "duplicatedLines": 1779,
+          "duplicatedTokens": 18171,
+          "percentage": 6.21,
+          "percentageTokens": 7.49,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2932,14 +3004,14 @@
       }
     },
     "total": {
-      "lines": 28423,
-      "tokens": 240855,
-      "sources": 240,
-      "clones": 203,
-      "duplicatedLines": 1635,
-      "duplicatedTokens": 16968,
-      "percentage": 5.75,
-      "percentageTokens": 7.04,
+      "lines": 29143,
+      "tokens": 247445,
+      "sources": 246,
+      "clones": 219,
+      "duplicatedLines": 1779,
+      "duplicatedTokens": 18171,
+      "percentage": 6.1,
+      "percentageTokens": 7.34,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -9499,6 +9571,186 @@
     },
     {
       "format": "typescript",
+      "lines": 10,
+      "fragment": "\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagInitializationSystem\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagInitializationSystem.ts",
+        "start": 34,
+        "end": 43,
+        "startLoc": {
+          "line": 34,
+          "column": 1,
+          "position": 255
+        },
+        "endLoc": {
+          "line": 43,
+          "column": 27,
+          "position": 305
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
+        "start": 17,
+        "end": 26,
+        "startLoc": {
+          "line": 17,
+          "column": 2,
+          "position": 42
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 24,
+          "position": 92
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "\n\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagForceApplicationSystem\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts",
+        "start": 15,
+        "end": 25,
+        "startLoc": {
+          "line": 15,
+          "column": 37,
+          "position": 54
+        },
+        "endLoc": {
+          "line": 25,
+          "column": 29,
+          "position": 105
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagInitializationSystem.ts",
+        "start": 33,
+        "end": 26,
+        "startLoc": {
+          "line": 33,
+          "column": 2,
+          "position": 254
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 24,
+          "position": 92
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 13,
+      "fragment": ";\n  }\n\n  /**\n   * Arrow function property for conformity with test expectations.\n   * Ensures execute() is own property (hasOwnProperty check passes).\n   */\n  execute = (_entities: any[], _delta: number): void => {\n    const meta = this.plugin.__internalClothMeta;\n    if (!meta) return; // Cloth not initialized yet\n\n    // Parameters (defaults, TODO: read from schema)\n    const windSpeed",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts",
+        "start": 25,
+        "end": 37,
+        "startLoc": {
+          "line": 25,
+          "column": 29,
+          "position": 106
+        },
+        "endLoc": {
+          "line": 37,
+          "column": 10,
+          "position": 176
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
+        "start": 26,
+        "end": 38,
+        "startLoc": {
+          "line": 26,
+          "column": 24,
+          "position": 93
+        },
+        "endLoc": {
+          "line": 38,
+          "column": 8,
+          "position": 163
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": " extends System {\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagConstraintSolverSystem\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagConstraintSolverSystem.ts",
+        "start": 20,
+        "end": 29,
+        "startLoc": {
+          "line": 20,
+          "column": 27,
+          "position": 36
+        },
+        "endLoc": {
+          "line": 29,
+          "column": 29,
+          "position": 92
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
+        "start": 17,
+        "end": 26,
+        "startLoc": {
+          "line": 17,
+          "column": 22,
+          "position": 36
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 24,
+          "position": 92
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 13,
+      "fragment": ";\n  }\n\n  /**\n   * Arrow function property for conformity with test expectations.\n   * Ensures execute() is own property (hasOwnProperty check passes).\n   */\n  execute = (_entities: any[], _delta: number): void => {\n    const meta = this.plugin.__internalClothMeta;\n    if (!meta) return; // Cloth not initialized yet\n\n    // Parameters (defaults, TODO: read from schema)\n    const iterations",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagConstraintSolverSystem.ts",
+        "start": 29,
+        "end": 41,
+        "startLoc": {
+          "line": 29,
+          "column": 29,
+          "position": 93
+        },
+        "endLoc": {
+          "line": 41,
+          "column": 11,
+          "position": 163
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
+        "start": 26,
+        "end": 38,
+        "startLoc": {
+          "line": 26,
+          "column": 24,
+          "position": 93
+        },
+        "endLoc": {
+          "line": 38,
+          "column": 8,
+          "position": 163
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 6,
       "fragment": "(segmentsX: number, segmentsY: number): Float32Array {\n    const vertexCount = (segmentsX + 1) * (segmentsY + 1);\n    const colors = new Float32Array(vertexCount * 3);\n\n    for (let y = 0; y <= segmentsY; y++) {\n      const",
       "tokens": 0,
@@ -9592,16 +9844,16 @@
       "secondFile": {
         "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
         "start": 35,
-        "end": 71,
+        "end": 75,
         "startLoc": {
           "line": 35,
           "column": 20,
           "position": 264
         },
         "endLoc": {
-          "line": 71,
+          "line": 75,
           "column": 4,
-          "position": 595
+          "position": 615
         }
       }
     },
@@ -9674,6 +9926,402 @@
           "line": 61,
           "column": 2,
           "position": 600
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "\n    let testIdx = -1;\n    for (let i = 0; i < meta.vertexCount; i++) {\n      if (!meta.pinnedIndices.includes(i)) {\n        testIdx = i;\n        break;\n      }\n    }\n\n    // Set a high initial velocity",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 64,
+        "end": 73,
+        "startLoc": {
+          "line": 64,
+          "column": 39,
+          "position": 583
+        },
+        "endLoc": {
+          "line": 73,
+          "column": 31,
+          "position": 660
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 22,
+        "end": 31,
+        "startLoc": {
+          "line": 22,
+          "column": 48,
+          "position": 129
+        },
+        "endLoc": {
+          "line": 31,
+          "column": 7,
+          "position": 206
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n    const meta = plugin.__internalClothMeta;\n\n    // Get a pinned vertex",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 103,
+        "end": 110,
+        "startLoc": {
+          "line": 103,
+          "column": 45,
+          "position": 955
+        },
+        "endLoc": {
+          "line": 110,
+          "column": 23,
+          "position": 1023
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 57,
+        "end": 64,
+        "startLoc": {
+          "line": 57,
+          "column": 37,
+          "position": 514
+        },
+        "endLoc": {
+          "line": 64,
+          "column": 39,
+          "position": 582
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize cloth\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    expect(meta).toBeDefined();\n\n    // Find a non-pinned vertex and save position",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagForceApplication.test.ts",
+        "start": 13,
+        "end": 23,
+        "startLoc": {
+          "line": 13,
+          "column": 55,
+          "position": 45
+        },
+        "endLoc": {
+          "line": 23,
+          "column": 46,
+          "position": 128
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 12,
+        "end": 22,
+        "startLoc": {
+          "line": 12,
+          "column": 40,
+          "position": 45
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 48,
+          "position": 128
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 16,
+      "fragment": "\n    let testIdx = -1;\n    for (let i = 0; i < meta.vertexCount; i++) {\n      if (!meta.pinnedIndices.includes(i)) {\n        testIdx = i;\n        break;\n      }\n    }\n\n    expect(testIdx).toBeGreaterThanOrEqual(0);\n\n    const initX = meta.positions[testIdx * 3];\n    const initY = meta.positions[testIdx * 3 + 1];\n    const initZ = meta.positions[testIdx * 3 + 2];\n\n    // Tick with forces applied (force application, then integration)",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagForceApplication.test.ts",
+        "start": 23,
+        "end": 38,
+        "startLoc": {
+          "line": 23,
+          "column": 46,
+          "position": 129
+        },
+        "endLoc": {
+          "line": 38,
+          "column": 66,
+          "position": 285
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 22,
+        "end": 37,
+        "startLoc": {
+          "line": 22,
+          "column": 48,
+          "position": 129
+        },
+        "endLoc": {
+          "line": 37,
+          "column": 43,
+          "position": 285
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "\n    const finalX = meta.positions[testIdx * 3];\n    const finalY = meta.positions[testIdx * 3 + 1];\n    const finalZ = meta.positions[testIdx * 3 + 2];\n\n    // Unpinned vertex should have moved (forces applied and integrated)",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagForceApplication.test.ts",
+        "start": 40,
+        "end": 45,
+        "startLoc": {
+          "line": 40,
+          "column": 1,
+          "position": 298
+        },
+        "endLoc": {
+          "line": 45,
+          "column": 69,
+          "position": 366
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 42,
+        "end": 47,
+        "startLoc": {
+          "line": 42,
+          "column": 65,
+          "position": 330
+        },
+        "endLoc": {
+          "line": 47,
+          "column": 6,
+          "position": 398
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "\n    const dx = finalX - initX;\n    const dy = finalY - initY;\n    const dz = finalZ - initZ;\n    const displacement = Math.sqrt(dx * dx + dy * dy + dz * dz);\n\n    expect",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagForceApplication.test.ts",
+        "start": 45,
+        "end": 51,
+        "startLoc": {
+          "line": 45,
+          "column": 69,
+          "position": 367
+        },
+        "endLoc": {
+          "line": 51,
+          "column": 7,
+          "position": 447
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 46,
+        "end": 52,
+        "startLoc": {
+          "line": 46,
+          "column": 1,
+          "position": 396
+        },
+        "endLoc": {
+          "line": 52,
+          "column": 45,
+          "position": 476
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 12,
+      "fragment": "\n    let testIdx = -1;\n    for (let i = 0; i < meta.vertexCount; i++) {\n      if (!meta.pinnedIndices.includes(i)) {\n        testIdx = i;\n        break;\n      }\n    }\n\n    expect(testIdx).toBeGreaterThanOrEqual(0);\n\n    const initY",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagForceApplication.test.ts",
+        "start": 91,
+        "end": 102,
+        "startLoc": {
+          "line": 91,
+          "column": 83,
+          "position": 835
+        },
+        "endLoc": {
+          "line": 102,
+          "column": 6,
+          "position": 927
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 22,
+        "end": 33,
+        "startLoc": {
+          "line": 22,
+          "column": 48,
+          "position": 129
+        },
+        "endLoc": {
+          "line": 33,
+          "column": 6,
+          "position": 221
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize cloth\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    expect(meta).toBeDefined();\n\n    // Tick several times to apply forces, constraints, and integration",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagConstraintSolver.test.ts",
+        "start": 12,
+        "end": 22,
+        "startLoc": {
+          "line": 12,
+          "column": 53,
+          "position": 45
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 68,
+          "position": 128
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 12,
+        "end": 22,
+        "startLoc": {
+          "line": 12,
+          "column": 40,
+          "position": 45
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 48,
+          "position": 128
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n    const meta = plugin.__internalClothMeta;\n\n    // Get a constraint that's not pinned at both ends",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagConstraintSolver.test.ts",
+        "start": 50,
+        "end": 57,
+        "startLoc": {
+          "line": 50,
+          "column": 51,
+          "position": 447
+        },
+        "endLoc": {
+          "line": 57,
+          "column": 51,
+          "position": 515
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 57,
+        "end": 64,
+        "startLoc": {
+          "line": 57,
+          "column": 37,
+          "position": 514
+        },
+        "endLoc": {
+          "line": 64,
+          "column": 39,
+          "position": 582
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n    const meta = plugin.__internalClothMeta;\n\n    // Find a constraint where one endpoint is pinned",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagConstraintSolver.test.ts",
+        "start": 108,
+        "end": 115,
+        "startLoc": {
+          "line": 108,
+          "column": 52,
+          "position": 1131
+        },
+        "endLoc": {
+          "line": 115,
+          "column": 50,
+          "position": 1199
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 57,
+        "end": 64,
+        "startLoc": {
+          "line": 57,
+          "column": 37,
+          "position": 514
+        },
+        "endLoc": {
+          "line": 64,
+          "column": 39,
+          "position": 582
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": " = null;\n    for (const constraint of meta.structuralConstraints) {\n      const v1Pinned = meta.pinnedIndices.includes(constraint.v1);\n      const v2Pinned = meta.pinnedIndices.includes(constraint.v2);\n\n      if",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagConstraintSolver.test.ts",
+        "start": 116,
+        "end": 121,
+        "startLoc": {
+          "line": 116,
+          "column": 17,
+          "position": 1205
+        },
+        "endLoc": {
+          "line": 121,
+          "column": 3,
+          "position": 1268
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagConstraintSolver.test.ts",
+        "start": 58,
+        "end": 63,
+        "startLoc": {
+          "line": 58,
+          "column": 15,
+          "position": 521
+        },
+        "endLoc": {
+          "line": 63,
+          "column": 23,
+          "position": 584
         }
       }
     },

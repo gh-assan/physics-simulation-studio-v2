@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-07T15:29:46.321Z",
+    "detectionDate": "2025-11-07T15:41:04.084Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1624,6 +1624,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts": {
+            "lines": 186,
+            "tokens": 2098,
+            "sources": 1,
+            "clones": 8,
+            "duplicatedLines": 48,
+            "duplicatedTokens": 456,
+            "percentage": 25.81,
+            "percentageTokens": 21.73,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/flag-simulation/__tests__/FlagConstraintSolver.test.ts": {
             "lines": 149,
             "tokens": 1568,
@@ -1904,11 +1916,11 @@
             "lines": 78,
             "tokens": 834,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 1,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 53,
+            "percentage": 6.41,
+            "percentageTokens": 6.35,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2021,14 +2033,26 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/index.ts": {
-            "lines": 50,
-            "tokens": 435,
+            "lines": 96,
+            "tokens": 845,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
             "duplicatedTokens": 0,
             "percentage": 0,
             "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/FlagControlPanelProvider.ts": {
+            "lines": 205,
+            "tokens": 1365,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 53,
+            "percentage": 2.44,
+            "percentageTokens": 3.88,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2934,12 +2958,12 @@
           }
         },
         "total": {
-          "lines": 29158,
-          "tokens": 246752,
-          "sources": 244,
-          "clones": 225,
-          "duplicatedLines": 1822,
-          "duplicatedTokens": 18617,
+          "lines": 29595,
+          "tokens": 250625,
+          "sources": 246,
+          "clones": 230,
+          "duplicatedLines": 1851,
+          "duplicatedTokens": 18898,
           "percentage": 6.25,
           "percentageTokens": 7.54,
           "newDuplicatedLines": 0,
@@ -3052,13 +3076,13 @@
       }
     },
     "total": {
-      "lines": 29635,
-      "tokens": 251644,
-      "sources": 250,
-      "clones": 225,
-      "duplicatedLines": 1822,
-      "duplicatedTokens": 18617,
-      "percentage": 6.15,
+      "lines": 30072,
+      "tokens": 255517,
+      "sources": 252,
+      "clones": 230,
+      "duplicatedLines": 1851,
+      "duplicatedTokens": 18898,
+      "percentage": 6.16,
       "percentageTokens": 7.4,
       "newDuplicatedLines": 0,
       "newClones": 0
@@ -10447,6 +10471,150 @@
     },
     {
       "format": "typescript",
+      "lines": 7,
+      "fragment": ", () => {\n    const provider = createFlagControlPanelProvider(\n      () => undefined,\n      () => undefined\n    );\n    const groups = provider.getParameterGroups();\n    const materialGroup",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 75,
+        "end": 81,
+        "startLoc": {
+          "line": 75,
+          "column": 44,
+          "position": 766
+        },
+        "endLoc": {
+          "line": 81,
+          "column": 14,
+          "position": 823
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 51,
+        "end": 57,
+        "startLoc": {
+          "line": 51,
+          "column": 65,
+          "position": 450
+        },
+        "endLoc": {
+          "line": 57,
+          "column": 13,
+          "position": 507
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", () => {\n    const provider = createFlagControlPanelProvider(\n      () => undefined,\n      () => undefined\n    );\n    const groups = provider.getParameterGroups();\n    const constraintsGroup",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 89,
+        "end": 95,
+        "startLoc": {
+          "line": 89,
+          "column": 64,
+          "position": 927
+        },
+        "endLoc": {
+          "line": 95,
+          "column": 17,
+          "position": 984
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 51,
+        "end": 57,
+        "startLoc": {
+          "line": 51,
+          "column": 65,
+          "position": 450
+        },
+        "endLoc": {
+          "line": 57,
+          "column": 13,
+          "position": 507
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", () => {\n    const provider = createFlagControlPanelProvider(\n      () => undefined,\n      () => undefined\n    );\n    const groups = provider.getParameterGroups();\n    const windGroup",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 107,
+        "end": 113,
+        "startLoc": {
+          "line": 107,
+          "column": 58,
+          "position": 1126
+        },
+        "endLoc": {
+          "line": 113,
+          "column": 10,
+          "position": 1183
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 51,
+        "end": 57,
+        "startLoc": {
+          "line": 51,
+          "column": 65,
+          "position": 450
+        },
+        "endLoc": {
+          "line": 57,
+          "column": 13,
+          "position": 507
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", () => {\n    const provider = createFlagControlPanelProvider(\n      () => undefined,\n      () => undefined\n    );\n    const groups = provider.getParameterGroups();\n    const visualGroup",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 123,
+        "end": 129,
+        "startLoc": {
+          "line": 123,
+          "column": 75,
+          "position": 1301
+        },
+        "endLoc": {
+          "line": 129,
+          "column": 12,
+          "position": 1358
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 51,
+        "end": 57,
+        "startLoc": {
+          "line": 51,
+          "column": 65,
+          "position": 450
+        },
+        "endLoc": {
+          "line": 57,
+          "column": 13,
+          "position": 507
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 11,
       "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize cloth\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    expect(meta).toBeDefined();\n\n    // Tick several times to apply forces, constraints, and integration",
       "tokens": 0,
@@ -10730,6 +10898,42 @@
           "line": 8,
           "column": 20,
           "position": 101
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "},\n    }),\n    updateParameter: (groupId: string, parameterId: string, value: unknown) => updateParameter(groupId, parameterId, value),\n  } as any;\n\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/FlagControlPanelProvider.ts",
+        "start": 35,
+        "end": 40,
+        "startLoc": {
+          "line": 35,
+          "column": 7,
+          "position": 272
+        },
+        "endLoc": {
+          "line": 40,
+          "column": 1,
+          "position": 325
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemControlPanelProvider.ts",
+        "start": 17,
+        "end": 21,
+        "startLoc": {
+          "line": 17,
+          "column": 2,
+          "position": 218
+        },
+        "endLoc": {
+          "line": 21,
+          "column": 3,
+          "position": 271
         }
       }
     },

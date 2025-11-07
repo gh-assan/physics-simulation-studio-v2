@@ -1,5 +1,6 @@
 import { BaseSimulationPlugin } from "@core/BaseSimulationPlugin";
 import type { System } from "@core/System";
+import type { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import type { IParameterSchema } from "@interfaces/IParameterSchema";
 import { createFlagControlPanelProvider } from "./FlagControlPanelProvider";
 import { flagSimulationParameterSchema } from "./parameterSchema";
@@ -28,13 +29,31 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
       new FlagForceApplicationSystem(this.world, this),
       new FlagConstraintSolverSystem(this.world, this),
       new FlagIntegrationSystem(this.world, this),
-      new FlagRendererUpdateSystem(this.world, this, this.__renderer),
+      new FlagRendererUpdateSystem(this.world, this),
     ];
   }
 
   protected createRenderers(): any[] {
     // TODO: implement FlagClothRenderer registration
     return [];
+  }
+
+  /**
+   * Hook called after all services are wired.
+   * Initialize cloth and set up rendering context.
+   */
+  protected onSetupComplete(bag: CoreServiceBag): void {
+    // Initialize cloth metadata and renderer immediately
+    this.logger?.info?.("FlagSimulationPlugin: Initializing cloth on plugin setup");
+    this.createFlagSimulation();
+  }
+
+  /**
+   * Provide rendering context to FlagRendererUpdateSystem.
+   * Called when system needs to access the renderer.
+   */
+  public getRenderingContext(): any {
+    return this.renderingContext;
   }
 
   getParameterSchema(): IParameterSchema | null {
@@ -58,14 +77,18 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
 
   /**
    * Create flag simulation instance.
-   * Called by Start Simulation button in control panel.
+   * Called on plugin setup and by Start Simulation button in control panel.
+   * Can be called multiple times to reinitialize.
    */
   private createFlagSimulation(): void {
     try {
-      // Initialize cloth metadata via FlagInitializationSystem
+      // Reset initialization flag to allow reinit
       const sys = (this as any).getSystems?.().find((s: any) => s.getName?.() === "FlagInitializationSystem") as any;
-      if (sys && sys.execute) {
-        sys.execute([], 0);
+      if (sys) {
+        (sys as any).initialized = false;
+        if (sys.execute) {
+          sys.execute([], 0);
+        }
       }
       this.logger?.info?.("FlagSimulationPlugin: Flag simulation created");
     } catch (err) {

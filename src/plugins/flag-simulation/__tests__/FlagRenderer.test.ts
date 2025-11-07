@@ -70,8 +70,9 @@ describe("FlagClothRenderer and FlagRendererUpdateSystem", () => {
 
     // Create renderer and update system
     const renderer = new FlagClothRenderer(ctx, harness.world, plugin);
+    plugin.__renderer = renderer; // Set renderer so system can access it
     renderer.update(ctx.scene, 16);
-    const updateSystem = new FlagRendererUpdateSystem(harness.world, plugin, renderer);
+    const updateSystem = new FlagRendererUpdateSystem(harness.world, plugin);
 
     // Save initial positions from geometry
     const geometry = (renderer as any).geometry;
@@ -112,8 +113,9 @@ describe("FlagClothRenderer and FlagRendererUpdateSystem", () => {
 
     // Create renderer
     const renderer = new FlagClothRenderer(ctx, harness.world, plugin);
+    plugin.__renderer = renderer; // Set renderer so system can access it
     renderer.update(ctx.scene, 16);
-    const updateSystem = new FlagRendererUpdateSystem(harness.world, plugin, renderer);
+    const updateSystem = new FlagRendererUpdateSystem(harness.world, plugin);
 
     const geometry = (renderer as any).geometry;
     const colorAttr = geometry.attributes.color;

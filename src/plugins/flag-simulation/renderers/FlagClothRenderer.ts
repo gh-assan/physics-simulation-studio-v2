@@ -51,14 +51,13 @@ export class FlagClothRenderer {
     colorAttr.needsUpdate = true;
     this.geometry.setAttribute("color", colorAttr);
 
-    // Indices for triangles (cloth grid: 10x6 = 60 vertices)
-    // Build triangle indices for grid mesh
+    // Indices for triangles
+    // Build triangle indices for grid mesh based on actual cloth dimensions
     const indices: number[] = [];
-    const width = 11; // 10 segments = 11 vertices wide
-    const height = 7; // 6 segments = 7 vertices tall
+    const width = meta.segmentsX + 1;
 
-    for (let y = 0; y < height - 1; y++) {
-      for (let x = 0; x < width - 1; x++) {
+    for (let y = 0; y < meta.segmentsY; y++) {
+      for (let x = 0; x < meta.segmentsX; x++) {
         const a = y * width + x;
         const b = y * width + (x + 1);
         const c = (y + 1) * width + x;

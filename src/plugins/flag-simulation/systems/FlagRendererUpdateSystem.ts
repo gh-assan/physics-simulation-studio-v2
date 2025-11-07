@@ -1,6 +1,5 @@
 import { System } from "@core/System";
 import type { World } from "@core/World";
-import type { FlagClothRenderer } from "../renderers/FlagClothRenderer";
 
 /**
  * FlagRendererUpdateSystem
@@ -13,8 +12,7 @@ import type { FlagClothRenderer } from "../renderers/FlagClothRenderer";
 export class FlagRendererUpdateSystem extends System {
   constructor(
     private world: World,
-    private plugin: any,
-    private renderer: FlagClothRenderer
+    private plugin: any
   ) {
     super();
   }
@@ -28,10 +26,11 @@ export class FlagRendererUpdateSystem extends System {
    */
   execute = (_entities: any[], _delta: number): void => {
     const meta = this.plugin.__internalClothMeta;
-    if (!meta || !this.renderer) return;
+    const renderer = this.plugin.__renderer;
+    if (!meta || !renderer) return;
 
     // Update position buffer from cloth metadata
-    const geometry = (this.renderer as any).geometry;
+    const geometry = (renderer as any).geometry;
     if (geometry && geometry.attributes.position) {
       const posAttr = geometry.attributes.position;
       const positions = posAttr.array as Float32Array;

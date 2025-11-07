@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-07T15:54:49.862Z",
+    "detectionDate": "2025-11-07T16:03:42.674Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1469,14 +1469,14 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/systems/FlagRendererUpdateSystem.ts": {
-            "lines": 50,
-            "tokens": 337,
+            "lines": 49,
+            "tokens": 323,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 3,
+            "duplicatedLines": 27,
+            "duplicatedTokens": 162,
+            "percentage": 55.1,
+            "percentageTokens": 50.15,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1484,11 +1484,11 @@
             "lines": 92,
             "tokens": 824,
             "sources": 1,
-            "clones": 4,
-            "duplicatedLines": 41,
-            "duplicatedTokens": 241,
-            "percentage": 44.57,
-            "percentageTokens": 29.25,
+            "clones": 3,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 191,
+            "percentage": 34.78,
+            "percentageTokens": 23.18,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1553,8 +1553,8 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/renderers/FlagClothRenderer.ts": {
-            "lines": 102,
-            "tokens": 860,
+            "lines": 101,
+            "tokens": 848,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1577,14 +1577,14 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/__tests__/FlagRenderer.test.ts": {
-            "lines": 162,
-            "tokens": 1394,
+            "lines": 164,
+            "tokens": 1412,
             "sources": 1,
             "clones": 2,
-            "duplicatedLines": 10,
-            "duplicatedTokens": 126,
-            "percentage": 6.17,
-            "percentageTokens": 9.04,
+            "duplicatedLines": 12,
+            "duplicatedTokens": 144,
+            "percentage": 7.32,
+            "percentageTokens": 10.2,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2045,8 +2045,8 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/index.ts": {
-            "lines": 134,
-            "tokens": 1224,
+            "lines": 157,
+            "tokens": 1333,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2982,14 +2982,14 @@
           }
         },
         "total": {
-          "lines": 30079,
-          "tokens": 254747,
+          "lines": 30102,
+          "tokens": 254848,
           "sources": 248,
-          "clones": 233,
-          "duplicatedLines": 1870,
-          "duplicatedTokens": 19052,
-          "percentage": 6.22,
-          "percentageTokens": 7.48,
+          "clones": 234,
+          "duplicatedLines": 1880,
+          "duplicatedTokens": 19117,
+          "percentage": 6.25,
+          "percentageTokens": 7.5,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -3100,14 +3100,14 @@
       }
     },
     "total": {
-      "lines": 30556,
-      "tokens": 259639,
+      "lines": 30579,
+      "tokens": 259740,
       "sources": 254,
-      "clones": 233,
-      "duplicatedLines": 1870,
-      "duplicatedTokens": 19052,
-      "percentage": 6.12,
-      "percentageTokens": 7.34,
+      "clones": 234,
+      "duplicatedLines": 1880,
+      "duplicatedTokens": 19117,
+      "percentage": 6.15,
+      "percentageTokens": 7.36,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -9668,6 +9668,42 @@
     {
       "format": "typescript",
       "lines": 10,
+      "fragment": " extends System {\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagIntegrationSystem\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
+        "start": 17,
+        "end": 26,
+        "startLoc": {
+          "line": 17,
+          "column": 22,
+          "position": 36
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 24,
+          "position": 92
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagRendererUpdateSystem.ts",
+        "start": 12,
+        "end": 21,
+        "startLoc": {
+          "line": 12,
+          "column": 25,
+          "position": 36
+        },
+        "endLoc": {
+          "line": 21,
+          "column": 27,
+          "position": 92
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
       "fragment": "\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagInitializationSystem\"",
       "tokens": 0,
       "firstFile": {
@@ -9686,17 +9722,17 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
-        "start": 17,
-        "end": 26,
+        "name": "src/plugins/flag-simulation/systems/FlagRendererUpdateSystem.ts",
+        "start": 12,
+        "end": 21,
         "startLoc": {
-          "line": 17,
+          "line": 12,
           "column": 2,
           "position": 42
         },
         "endLoc": {
-          "line": 26,
-          "column": 24,
+          "line": 21,
+          "column": 27,
           "position": 92
         }
       }
@@ -9724,15 +9760,15 @@
       "secondFile": {
         "name": "src/plugins/flag-simulation/systems/FlagInitializationSystem.ts",
         "start": 47,
-        "end": 26,
+        "end": 21,
         "startLoc": {
           "line": 47,
           "column": 2,
           "position": 341
         },
         "endLoc": {
-          "line": 26,
-          "column": 24,
+          "line": 21,
+          "column": 27,
           "position": 92
         }
       }
@@ -9794,17 +9830,17 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
-        "start": 17,
-        "end": 26,
+        "name": "src/plugins/flag-simulation/systems/FlagRendererUpdateSystem.ts",
+        "start": 12,
+        "end": 21,
         "startLoc": {
-          "line": 17,
-          "column": 22,
+          "line": 12,
+          "column": 25,
           "position": 36
         },
         "endLoc": {
-          "line": 26,
-          "column": 24,
+          "line": 21,
+          "column": 27,
           "position": 92
         }
       }
@@ -10063,37 +10099,37 @@
     },
     {
       "format": "typescript",
-      "lines": 6,
-      "fragment": "\n    const renderer = new FlagClothRenderer(ctx, harness.world, plugin);\n    renderer.update(ctx.scene, 16);\n    const updateSystem = new FlagRendererUpdateSystem(harness.world, plugin, renderer);\n\n    const",
+      "lines": 7,
+      "fragment": "\n    const renderer = new FlagClothRenderer(ctx, harness.world, plugin);\n    plugin.__renderer = renderer; // Set renderer so system can access it\n    renderer.update(ctx.scene, 16);\n    const updateSystem = new FlagRendererUpdateSystem(harness.world, plugin);\n\n    const",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagRenderer.test.ts",
-        "start": 113,
-        "end": 118,
+        "start": 114,
+        "end": 120,
         "startLoc": {
-          "line": 113,
+          "line": 114,
           "column": 19,
-          "position": 982
+          "position": 991
         },
         "endLoc": {
-          "line": 118,
+          "line": 120,
           "column": 6,
-          "position": 1045
+          "position": 1063
         }
       },
       "secondFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagRenderer.test.ts",
         "start": 71,
-        "end": 76,
+        "end": 77,
         "startLoc": {
           "line": 71,
           "column": 37,
           "position": 602
         },
         "endLoc": {
-          "line": 76,
+          "line": 77,
           "column": 40,
-          "position": 665
+          "position": 674
         }
       }
     },

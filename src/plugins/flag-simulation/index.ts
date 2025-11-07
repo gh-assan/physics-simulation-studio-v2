@@ -34,18 +34,39 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
   }
 
   protected createRenderers(): any[] {
-    // TODO: implement FlagClothRenderer registration
+    // Renderer will be created after cloth metadata is initialized
+    // FlagInitializationSystem will populate __renderer when it runs
     return [];
   }
 
   /**
    * Hook called after all services are wired.
-   * Initialize cloth and set up rendering context.
+   * Initialize cloth metadata and renderer immediately after setup.
    */
   protected onSetupComplete(bag: CoreServiceBag): void {
-    // Initialize cloth metadata and renderer immediately
     this.logger?.info?.("FlagSimulationPlugin: Initializing cloth on plugin setup");
+
+    // Initialize cloth metadata first
     this.createFlagSimulation();
+
+    // Now create and register the renderer with the cloth metadata available
+    if (this.renderingContext && this.__internalClothMeta) {
+      try {
+        const { FlagClothRenderer } = require("./renderers/FlagClothRenderer");
+        this.__renderer = new FlagClothRenderer(this.renderingContext, this.world, this);
+
+        // Register with render orchestrator if available
+        const renderOrchestrator = (this as any).renderOrchestrator || (bag.studio as any)?.renderOrchestrator;
+        if (renderOrchestrator) {
+          renderOrchestrator.registerRenderer(this.__renderer);
+          this.logger?.info?.("FlagSimulationPlugin: Renderer created and registered");
+        } else {
+          this.logger?.warn?.("FlagSimulationPlugin: Renderer created but no orchestrator available");
+        }
+      } catch (err) {
+        this.logger?.error?.(`FlagSimulationPlugin: Failed to create renderer: ${err}`);
+      }
+    }
   }
 
   /**

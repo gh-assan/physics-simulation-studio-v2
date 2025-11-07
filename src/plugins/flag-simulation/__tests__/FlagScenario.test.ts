@@ -1,4 +1,4 @@
-import { createFlagScenarioProvider, type IFlagScenario } from "../FlagScenarioProvider";
+import { createFlagScenarioProvider } from "../FlagScenarioProvider";
 
 describe("Flag Simulation Scenarios", () => {
   describe("Scenario provider structure", () => {

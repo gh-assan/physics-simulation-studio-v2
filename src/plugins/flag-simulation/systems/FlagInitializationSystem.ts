@@ -1,6 +1,5 @@
 import { System } from "@core/System";
 import type { World } from "@core/World";
-import { FlagClothRenderer } from "../renderers/FlagClothRenderer";
 import { ClothConstraintGraph } from "../services/ClothConstraintGraph";
 import { ColorAssignmentService } from "../services/ColorAssignmentService";
 
@@ -157,17 +156,7 @@ export class FlagInitializationSystem extends System {
 
     this.plugin.__internalClothMeta = meta;
 
-    // Create renderer if rendering context is available
-    if (this.plugin.getRenderingContext) {
-      try {
-        const ctx = this.plugin.getRenderingContext();
-        if (ctx) {
-          this.plugin.__renderer = new FlagClothRenderer(ctx, this.world, this.plugin);
-        }
-      } catch (_e) {
-        // Rendering context not available (test environment)
-        // Renderer will be created manually by tests
-      }
-    }
+    // Renderer will be created by plugin in onSetupComplete
+    // after cloth metadata is initialized
   };
 }

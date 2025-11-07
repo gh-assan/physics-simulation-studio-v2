@@ -1,0 +1,4 @@
+{
+  "name": "Flag Simulation Plugin",
+  "main": "index.ts"
+}

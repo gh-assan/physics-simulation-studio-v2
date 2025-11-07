@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-05T15:11:19.451Z",
+    "detectionDate": "2025-11-07T14:58:01.509Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -53,14 +53,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/__tests__/rendering/LightingManager.test.ts": {
-            "lines": 224,
-            "tokens": 2108,
+            "lines": 128,
+            "tokens": 1268,
             "sources": 1,
             "clones": 4,
             "duplicatedLines": 20,
             "duplicatedTokens": 244,
-            "percentage": 8.93,
-            "percentageTokens": 11.57,
+            "percentage": 15.63,
+            "percentageTokens": 19.24,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -629,26 +629,26 @@
             "newClones": 0
           },
           "src/plugins/solar-system/systems/SolarSystemMetricsSystem.ts": {
-            "lines": 183,
-            "tokens": 1192,
+            "lines": 190,
+            "tokens": 1254,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 14,
-            "duplicatedTokens": 130,
-            "percentage": 7.65,
-            "percentageTokens": 10.91,
+            "clones": 3,
+            "duplicatedLines": 26,
+            "duplicatedTokens": 226,
+            "percentage": 13.68,
+            "percentageTokens": 18.02,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/solar-system/systems/CelestialDebugSystem.ts": {
-            "lines": 131,
-            "tokens": 954,
+            "lines": 133,
+            "tokens": 991,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 16,
-            "duplicatedTokens": 142,
-            "percentage": 12.21,
-            "percentageTokens": 14.88,
+            "clones": 3,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 284,
+            "percentage": 24.06,
+            "percentageTokens": 28.66,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -701,14 +701,14 @@
             "newClones": 0
           },
           "src/plugins/solar-system/rendering/LightingManager.ts": {
-            "lines": 159,
-            "tokens": 1149,
+            "lines": 114,
+            "tokens": 813,
             "sources": 1,
             "clones": 2,
             "duplicatedLines": 17,
             "duplicatedTokens": 115,
-            "percentage": 10.69,
-            "percentageTokens": 10.01,
+            "percentage": 14.91,
+            "percentageTokens": 14.15,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1121,14 +1121,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/systems/RigidBodyDebugSystem.ts": {
-            "lines": 62,
-            "tokens": 588,
+            "lines": 63,
+            "tokens": 612,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 16,
-            "duplicatedTokens": 142,
-            "percentage": 25.81,
-            "percentageTokens": 24.15,
+            "clones": 3,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 284,
+            "percentage": 50.79,
+            "percentageTokens": 46.41,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1145,14 +1145,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/systems/MetricsSamplerSystem.ts": {
-            "lines": 57,
-            "tokens": 517,
+            "lines": 66,
+            "tokens": 570,
             "sources": 1,
             "clones": 3,
-            "duplicatedLines": 19,
-            "duplicatedTokens": 180,
-            "percentage": 33.33,
-            "percentageTokens": 34.82,
+            "duplicatedLines": 26,
+            "duplicatedTokens": 226,
+            "percentage": 39.39,
+            "percentageTokens": 39.65,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1160,17 +1160,17 @@
             "lines": 39,
             "tokens": 364,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 50,
-            "percentage": 12.82,
-            "percentageTokens": 13.74,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/rigid-body/systems/ForceApplicationSystem.ts": {
-            "lines": 45,
-            "tokens": 601,
+            "lines": 56,
+            "tokens": 651,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1468,6 +1468,78 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/flag-simulation/systems/FlagInitializationSystem.ts": {
+            "lines": 110,
+            "tokens": 913,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/services/ColorAssignmentService.ts": {
+            "lines": 120,
+            "tokens": 1349,
+            "sources": 1,
+            "clones": 10,
+            "duplicatedLines": 86,
+            "duplicatedTokens": 944,
+            "percentage": 71.67,
+            "percentageTokens": 69.98,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/services/ClothConstraintGraph.ts": {
+            "lines": 110,
+            "tokens": 807,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagInitialization.test.ts": {
+            "lines": 28,
+            "tokens": 296,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagConstraintCounts.test.ts": {
+            "lines": 35,
+            "tokens": 344,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagColorDeterminism.test.ts": {
+            "lines": 38,
+            "tokens": 388,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/core/plugin-helpers/testing/mockServices.ts": {
             "lines": 175,
             "tokens": 1227,
@@ -1531,6 +1603,30 @@
           "src/core/plugin-helpers/testing/EntityBuilder.ts": {
             "lines": 170,
             "tokens": 752,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/core/plugin-helpers/systems/index.ts": {
+            "lines": 69,
+            "tokens": 15,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/core/plugin-helpers/systems/BaseSystem.ts": {
+            "lines": 170,
+            "tokens": 405,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1721,14 +1817,14 @@
             "newClones": 0
           },
           "src/plugins/rigid-body/index.ts": {
-            "lines": 288,
-            "tokens": 3245,
+            "lines": 298,
+            "tokens": 3345,
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 6,
             "duplicatedTokens": 50,
-            "percentage": 2.08,
-            "percentageTokens": 1.54,
+            "percentage": 2.01,
+            "percentageTokens": 1.49,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1792,9 +1888,33 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/flag-simulation/parameterSchema.ts": {
+            "lines": 156,
+            "tokens": 972,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/index.ts": {
+            "lines": 39,
+            "tokens": 306,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/__generated__/plugin-descriptors.ts": {
-            "lines": 24,
-            "tokens": 181,
+            "lines": 32,
+            "tokens": 255,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1805,8 +1925,8 @@
             "newClones": 0
           },
           "src/studio/uiSetup.ts": {
-            "lines": 45,
-            "tokens": 416,
+            "lines": 31,
+            "tokens": 289,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1829,8 +1949,8 @@
             "newClones": 0
           },
           "src/studio/frameLoop.ts": {
-            "lines": 68,
-            "tokens": 605,
+            "lines": 62,
+            "tokens": 560,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1853,8 +1973,8 @@
             "newClones": 0
           },
           "src/studio/bootstrap.ts": {
-            "lines": 111,
-            "tokens": 1041,
+            "lines": 113,
+            "tokens": 1065,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1865,14 +1985,14 @@
             "newClones": 0
           },
           "src/studio/Studio.ts": {
-            "lines": 377,
-            "tokens": 3267,
+            "lines": 274,
+            "tokens": 2390,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 21,
-            "duplicatedTokens": 138,
-            "percentage": 5.57,
-            "percentageTokens": 4.22,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2248,27 +2368,15 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/interfaces/IVisualEffectsSystem.ts": {
-            "lines": 11,
-            "tokens": 41,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
           "src/interfaces/IUIManager.ts": {
-            "lines": 14,
-            "tokens": 277,
+            "lines": 13,
+            "tokens": 236,
             "sources": 1,
             "clones": 1,
             "duplicatedLines": 5,
             "duplicatedTokens": 95,
-            "percentage": 35.71,
-            "percentageTokens": 34.3,
+            "percentage": 38.46,
+            "percentageTokens": 40.25,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2287,18 +2395,6 @@
           "src/interfaces/ISimulationPlugin.ts": {
             "lines": 24,
             "tokens": 208,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/interfaces/ISerializableComponent.ts": {
-            "lines": 15,
-            "tokens": 91,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2525,32 +2621,8 @@
             "newClones": 0
           },
           "src/core/World.ts": {
-            "lines": 107,
-            "tokens": 1031,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/core/VisualEffectsSystem.ts": {
-            "lines": 56,
-            "tokens": 533,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/core/VisibilityOrchestrator.ts": {
-            "lines": 42,
-            "tokens": 382,
+            "lines": 39,
+            "tokens": 318,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2561,20 +2633,32 @@
             "newClones": 0
           },
           "src/core/UIManager.ts": {
-            "lines": 486,
-            "tokens": 4981,
+            "lines": 319,
+            "tokens": 3265,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 19,
-            "duplicatedTokens": 197,
-            "percentage": 3.91,
-            "percentageTokens": 3.96,
+            "clones": 1,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 95,
+            "percentage": 1.57,
+            "percentageTokens": 2.91,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/core/System.ts": {
             "lines": 8,
             "tokens": 54,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/core/SimulationStatusBadge.ts": {
+            "lines": 46,
+            "tokens": 376,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2632,18 +2716,6 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/core/PropertyInspectorSystem.ts": {
-            "lines": 72,
-            "tokens": 665,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
           "src/core/PluginRegistry.ts": {
             "lines": 144,
             "tokens": 1392,
@@ -2677,18 +2749,6 @@
             "duplicatedTokens": 0,
             "percentage": 0,
             "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/core/InteractionSystem.ts": {
-            "lines": 196,
-            "tokens": 1904,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 21,
-            "duplicatedTokens": 138,
-            "percentage": 10.71,
-            "percentageTokens": 7.25,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2754,14 +2814,14 @@
           }
         },
         "total": {
-          "lines": 27867,
-          "tokens": 237679,
-          "sources": 229,
-          "clones": 200,
-          "duplicatedLines": 1597,
-          "duplicatedTokens": 16497,
-          "percentage": 5.73,
-          "percentageTokens": 6.94,
+          "lines": 27946,
+          "tokens": 235963,
+          "sources": 234,
+          "clones": 203,
+          "duplicatedLines": 1635,
+          "duplicatedTokens": 16968,
+          "percentage": 5.85,
+          "percentageTokens": 7.19,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -2831,12 +2891,36 @@
             "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
+          },
+          "src/plugins/flag-simulation/plugin.json": {
+            "lines": 4,
+            "tokens": 16,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/manifest.json": {
+            "lines": 6,
+            "tokens": 30,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
           }
         },
         "total": {
-          "lines": 12,
-          "tokens": 60,
-          "sources": 2,
+          "lines": 22,
+          "tokens": 106,
+          "sources": 4,
           "clones": 0,
           "duplicatedLines": 0,
           "duplicatedTokens": 0,
@@ -2848,14 +2932,14 @@
       }
     },
     "total": {
-      "lines": 28334,
-      "tokens": 242525,
-      "sources": 233,
-      "clones": 200,
-      "duplicatedLines": 1597,
-      "duplicatedTokens": 16497,
-      "percentage": 5.64,
-      "percentageTokens": 6.8,
+      "lines": 28423,
+      "tokens": 240855,
+      "sources": 240,
+      "clones": 203,
+      "duplicatedLines": 1635,
+      "duplicatedTokens": 16968,
+      "percentage": 5.75,
+      "percentageTokens": 7.04,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -2868,32 +2952,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/rendering/LightingManager.test.ts",
-        "start": 159,
-        "end": 164,
+        "start": 63,
+        "end": 68,
         "startLoc": {
-          "line": 159,
+          "line": 63,
           "column": 56,
-          "position": 1394
+          "position": 554
         },
         "endLoc": {
-          "line": 164,
+          "line": 68,
           "column": 3,
-          "position": 1448
+          "position": 608
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/rendering/LightingManager.test.ts",
-        "start": 22,
-        "end": 27,
+        "start": 21,
+        "end": 26,
         "startLoc": {
-          "line": 22,
+          "line": 21,
           "column": 54,
-          "position": 134
+          "position": 121
         },
         "endLoc": {
-          "line": 27,
+          "line": 26,
           "column": 7,
-          "position": 188
+          "position": 175
         }
       }
     },
@@ -2904,32 +2988,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/__tests__/rendering/LightingManager.test.ts",
-        "start": 172,
-        "end": 177,
+        "start": 76,
+        "end": 81,
         "startLoc": {
-          "line": 172,
+          "line": 76,
           "column": 52,
-          "position": 1538
+          "position": 698
         },
         "endLoc": {
-          "line": 177,
+          "line": 81,
           "column": 2,
-          "position": 1606
+          "position": 766
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/__tests__/rendering/LightingManager.test.ts",
-        "start": 22,
-        "end": 164,
+        "start": 21,
+        "end": 68,
         "startLoc": {
-          "line": 22,
+          "line": 21,
           "column": 54,
-          "position": 134
+          "position": 121
         },
         "endLoc": {
-          "line": 164,
+          "line": 68,
           "column": 2,
-          "position": 1462
+          "position": 622
         }
       }
     },
@@ -6612,17 +6696,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/solar-system/rendering/LightingManager.ts",
-        "start": 152,
-        "end": 160,
+        "start": 107,
+        "end": 115,
         "startLoc": {
-          "line": 152,
+          "line": 107,
           "column": 53,
-          "position": 1098
+          "position": 762
         },
         "endLoc": {
-          "line": 160,
+          "line": 115,
           "column": 1,
-          "position": 1149
+          "position": 813
         }
       },
       "secondFile": {
@@ -8623,181 +8707,217 @@
     },
     {
       "format": "typescript",
-      "lines": 10,
-      "fragment": " extends System {\n  public lastOverlayCount = 0; // Exposed for tests\n  private previousActive = false;\n\n  constructor(\n    private world: World,\n    private eventBus: ApplicationEventBus\n  ) {\n    super();\n    // Self-subscribe so diagnostics snapshot lists this event even if no external listeners.",
+      "lines": 6,
+      "fragment": "import { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { BaseSystem } from \"@core/plugin-helpers/systems\";\nimport { EVT_PHYSICS_DEBUG } from \"@core/runtimeEvents\";\nimport { World } from \"@core/World\";\nimport { DebugFlags",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/systems/RigidBodyDebugSystem.ts",
-        "start": 11,
-        "end": 20,
+        "start": 1,
+        "end": 6,
         "startLoc": {
-          "line": 11,
-          "column": 21,
-          "position": 101
+          "line": 1,
+          "column": 1,
+          "position": 0
         },
         "endLoc": {
-          "line": 20,
-          "column": 90,
-          "position": 164
+          "line": 6,
+          "column": 11,
+          "position": 69
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/systems/CelestialDebugSystem.ts",
-        "start": 18,
-        "end": 27,
+        "start": 1,
+        "end": 6,
         "startLoc": {
-          "line": 18,
-          "column": 21,
-          "position": 79
+          "line": 1,
+          "column": 1,
+          "position": 0
         },
         "endLoc": {
-          "line": 27,
-          "column": 60,
-          "position": 142
+          "line": 6,
+          "column": 14,
+          "position": 69
         }
       }
     },
     {
       "format": "typescript",
-      "lines": 8,
-      "fragment": "\n  execute = (_entities: any[], _delta: number): void => {\n    const entities = this.world.getEntities();\n    if (!entities || entities.length === 0) {\n      this.handleDeactivation();\n      return;\n    }\n    ",
+      "lines": 10,
+      "fragment": " extends BaseSystem {\n  public lastOverlayCount = 0; // Exposed for tests\n  private previousActive = false;\n\n  constructor(\n    world: World,\n    private eventBus: ApplicationEventBus\n  ) {\n    super(world);\n    // Self-subscribe so diagnostics snapshot lists this event even if no external listeners.",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/systems/RigidBodyDebugSystem.ts",
-        "start": 24,
-        "end": 31,
+        "start": 12,
+        "end": 21,
         "startLoc": {
-          "line": 24,
-          "column": 85,
-          "position": 196
+          "line": 12,
+          "column": 21,
+          "position": 114
         },
         "endLoc": {
-          "line": 31,
+          "line": 21,
+          "column": 90,
+          "position": 176
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/systems/CelestialDebugSystem.ts",
+        "start": 19,
+        "end": 28,
+        "startLoc": {
+          "line": 19,
+          "column": 21,
+          "position": 92
+        },
+        "endLoc": {
+          "line": 28,
+          "column": 60,
+          "position": 154
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 19,
+      "fragment": ";\n  }\n\n  protected onBeforeProcess(_dtSeconds: number): void {\n    // Check if any entities will be processed\n    const allEntities = this.world.getEntities();\n    if (!allEntities || allEntities.length === 0) {\n      this.handleDeactivation();\n      return;\n    }\n\n    const hasActive = allEntities.some((e) => this.shouldProcessEntity(e));\n    if (!hasActive) {\n      this.handleDeactivation();\n    }\n  }\n\n  protected processEntities(entities: Entity[], _dtSeconds: number): void {\n    this",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/systems/RigidBodyDebugSystem.ts",
+        "start": 32,
+        "end": 50,
+        "startLoc": {
+          "line": 32,
+          "column": 10,
+          "position": 345
+        },
+        "endLoc": {
+          "line": 50,
           "column": 5,
-          "position": 275
+          "position": 498
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/systems/CelestialDebugSystem.ts",
         "start": 37,
-        "end": 45,
+        "end": 55,
         "startLoc": {
           "line": 37,
-          "column": 6,
-          "position": 207
+          "column": 2,
+          "position": 278
         },
         "endLoc": {
-          "line": 45,
-          "column": 1,
-          "position": 286
+          "line": 55,
+          "column": 6,
+          "position": 431
         }
       }
     },
     {
       "format": "typescript",
       "lines": 6,
-      "fragment": " extends System {\n  private frameCounter = 0;\n  private readonly sampleEvery: number;\n  private pendingEnrich = false;\n  private subscribed = false;\n  private lastStepMs",
+      "fragment": "import { ApplicationEventBus } from \"@core/ApplicationEventBus\";\nimport { Entity } from \"@core/Entity\";\nimport { BaseSystem } from \"@core/plugin-helpers/systems\";\nimport { EVT_RUNTIME_PERF_STATS } from \"@core/runtimeEvents\";\nimport { World } from \"@core/World\";\nimport { PhysicsBody",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/systems/MetricsSamplerSystem.ts",
-        "start": 14,
-        "end": 19,
+        "start": 1,
+        "end": 6,
         "startLoc": {
-          "line": 14,
-          "column": 21,
-          "position": 96
+          "line": 1,
+          "column": 1,
+          "position": 0
         },
         "endLoc": {
-          "line": 19,
-          "column": 11,
-          "position": 147
+          "line": 6,
+          "column": 12,
+          "position": 69
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/systems/SolarSystemMetricsSystem.ts",
-        "start": 24,
-        "end": 29,
+        "start": 1,
+        "end": 6,
         "startLoc": {
-          "line": 24,
-          "column": 25,
-          "position": 105
+          "line": 1,
+          "column": 1,
+          "position": 0
         },
         "endLoc": {
-          "line": 29,
-          "column": 12,
-          "position": 156
+          "line": 6,
+          "column": 14,
+          "position": 69
         }
       }
     },
     {
       "format": "typescript",
-      "lines": 10,
-      "fragment": "\n  execute = (_entities: any[], _delta: number): void => {\n    this.frameCounter++;\n    if (this.frameCounter >= this.sampleEvery) {\n      this.frameCounter = 0;\n      this.prepareEnrichment();\n    }\n  };\n\n  private",
+      "lines": 6,
+      "fragment": " extends BaseSystem {\n  private frameCounter = 0;\n  private readonly sampleEvery: number;\n  private pendingEnrich = false;\n  private subscribed = false;\n  private lastStepMs",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/rigid-body/systems/MetricsSamplerSystem.ts",
-        "start": 30,
-        "end": 39,
+        "start": 15,
+        "end": 20,
         "startLoc": {
-          "line": 30,
-          "column": 71,
-          "position": 226
+          "line": 15,
+          "column": 21,
+          "position": 109
         },
         "endLoc": {
-          "line": 39,
+          "line": 20,
+          "column": 11,
+          "position": 160
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/systems/SolarSystemMetricsSystem.ts",
+        "start": 25,
+        "end": 30,
+        "startLoc": {
+          "line": 25,
+          "column": 25,
+          "position": 118
+        },
+        "endLoc": {
+          "line": 30,
+          "column": 12,
+          "position": 169
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 17,
+      "fragment": ";\n  }\n\n  protected onBeforeProcess(_dtSeconds: number): void {\n    this.frameCounter++;\n    if (this.frameCounter >= this.sampleEvery) {\n      this.frameCounter = 0;\n      this.prepareEnrichment();\n    }\n  }\n\n  protected processEntities(entities: Entity[], _dtSeconds: number): void {\n    // Entities are counted during enrichment, no per-frame processing needed\n    // The actual enrichment happens when the event is published\n  }\n\n  private",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/rigid-body/systems/MetricsSamplerSystem.ts",
+        "start": 32,
+        "end": 48,
+        "startLoc": {
+          "line": 32,
+          "column": 10,
+          "position": 269
+        },
+        "endLoc": {
+          "line": 48,
           "column": 8,
-          "position": 305
+          "position": 375
         }
       },
       "secondFile": {
         "name": "src/plugins/solar-system/systems/SolarSystemMetricsSystem.ts",
         "start": 43,
-        "end": 54,
+        "end": 61,
         "startLoc": {
           "line": 43,
-          "column": 6,
-          "position": 245
+          "column": 2,
+          "position": 286
         },
         "endLoc": {
-          "line": 54,
+          "line": 61,
           "column": 6,
-          "position": 324
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 6,
-      "fragment": " } from \"@core/runtimeEvents\";\nimport { System } from \"@core/System\";\nimport { World } from \"@core/World\";\nimport { PhysicsBody } from \"../components/PhysicsBody\";\n\nexport class",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/rigid-body/systems/InputSystem.ts",
-        "start": 2,
-        "end": 7,
-        "startLoc": {
-          "line": 2,
-          "column": 26,
-          "position": 18
-        },
-        "endLoc": {
-          "line": 7,
-          "column": 6,
-          "position": 68
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/rigid-body/systems/MetricsSamplerSystem.ts",
-        "start": 2,
-        "end": 7,
-        "startLoc": {
-          "line": 2,
-          "column": 23,
-          "position": 18
-        },
-        "endLoc": {
-          "line": 7,
-          "column": 10,
-          "position": 68
+          "position": 392
         }
       }
     },
@@ -9380,6 +9500,186 @@
     {
       "format": "typescript",
       "lines": 6,
+      "fragment": "(segmentsX: number, segmentsY: number): Float32Array {\n    const vertexCount = (segmentsX + 1) * (segmentsY + 1);\n    const colors = new Float32Array(vertexCount * 3);\n\n    for (let y = 0; y <= segmentsY; y++) {\n      const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 56,
+        "end": 61,
+        "startLoc": {
+          "line": 56,
+          "column": 26,
+          "position": 507
+        },
+        "endLoc": {
+          "line": 61,
+          "column": 6,
+          "position": 598
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 35,
+        "end": 40,
+        "startLoc": {
+          "line": 35,
+          "column": 20,
+          "position": 264
+        },
+        "endLoc": {
+          "line": 40,
+          "column": 4,
+          "position": 355
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 14,
+      "fragment": ";\n        colors[idx * 3] = r;\n        colors[idx * 3 + 1] = g;\n        colors[idx * 3 + 2] = b;\n      }\n    }\n\n    return colors;\n  }\n\n  /**\n   * Generate vertical stripes (deterministic).\n   * Each vertical column (fixed x) gets same color.\n   */",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 63,
+        "end": 76,
+        "startLoc": {
+          "line": 63,
+          "column": 2,
+          "position": 673
+        },
+        "endLoc": {
+          "line": 76,
+          "column": 6,
+          "position": 746
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 42,
+        "end": 55,
+        "startLoc": {
+          "line": 42,
+          "column": 2,
+          "position": 428
+        },
+        "endLoc": {
+          "line": 55,
+          "column": 6,
+          "position": 501
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "(segmentsX: number, segmentsY: number): Float32Array {\n    const vertexCount = (segmentsX + 1) * (segmentsY + 1);\n    const colors = new Float32Array(vertexCount * 3);\n\n    for (let y = 0; y <= segmentsY; y++) {\n      for (let x = 0; x <= segmentsX; x++) {\n        const [",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 77,
+        "end": 83,
+        "startLoc": {
+          "line": 77,
+          "column": 24,
+          "position": 752
+        },
+        "endLoc": {
+          "line": 83,
+          "column": 2,
+          "position": 871
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 35,
+        "end": 71,
+        "startLoc": {
+          "line": 35,
+          "column": 20,
+          "position": 264
+        },
+        "endLoc": {
+          "line": 71,
+          "column": 4,
+          "position": 595
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 15,
+      "fragment": "\n        const idx = y * (segmentsX + 1) + x;\n        colors[idx * 3] = r;\n        colors[idx * 3 + 1] = g;\n        colors[idx * 3 + 2] = b;\n      }\n    }\n\n    return colors;\n  }\n\n  /**\n   * Generate gradient colors (deterministic).\n   * Color interpolates from top to bottom via y-based hash.\n   */",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 83,
+        "end": 97,
+        "startLoc": {
+          "line": 83,
+          "column": 20,
+          "position": 895
+        },
+        "endLoc": {
+          "line": 97,
+          "column": 6,
+          "position": 991
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 62,
+        "end": 55,
+        "startLoc": {
+          "line": 62,
+          "column": 2,
+          "position": 650
+        },
+        "endLoc": {
+          "line": 55,
+          "column": 6,
+          "position": 501
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "(segmentsX: number, segmentsY: number): Float32Array {\n    const vertexCount = (segmentsX + 1) * (segmentsY + 1);\n    const colors = new Float32Array(vertexCount * 3);\n\n    for (let y = 0; y <= segmentsY; y++) {\n      const t",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 98,
+        "end": 103,
+        "startLoc": {
+          "line": 98,
+          "column": 17,
+          "position": 997
+        },
+        "endLoc": {
+          "line": 103,
+          "column": 2,
+          "position": 1090
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
+        "start": 35,
+        "end": 61,
+        "startLoc": {
+          "line": 35,
+          "column": 20,
+          "position": 264
+        },
+        "endLoc": {
+          "line": 61,
+          "column": 2,
+          "position": 600
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
       "fragment": " {\n    const position = entity.getComponent(Position as any) as Position;\n    const rotation = entity.getComponent(Rotation as any) as Rotation;\n    const celestialBody = entity.getComponent(CelestialBody as any) as CelestialBody;\n\n    // Update position with astronomical scaling",
       "tokens": 0,
       "firstFile": {
@@ -9852,68 +10152,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/core/UIManager.ts",
-        "start": 397,
-        "end": 402,
+        "start": 299,
+        "end": 304,
         "startLoc": {
-          "line": 397,
+          "line": 299,
           "column": 2,
-          "position": 4110
+          "position": 3076
         },
         "endLoc": {
-          "line": 402,
+          "line": 304,
           "column": 2,
-          "position": 4205
+          "position": 3171
         }
       },
       "secondFile": {
         "name": "src/interfaces/IUIManager.ts",
-        "start": 8,
-        "end": 13,
+        "start": 7,
+        "end": 12,
         "startLoc": {
-          "line": 8,
+          "line": 7,
           "column": 3,
-          "position": 179
+          "position": 138
         },
         "endLoc": {
-          "line": 13,
+          "line": 12,
           "column": 2,
-          "position": 274
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 8,
-      "fragment": ",\n        min: -50,\n        max: 50,\n        step: 0.1,\n      })\n      .on(\"change\", updateGravity);\n    this.physicsFolder\n      .addBinding(state, \"gz\"",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/core/UIManager.ts",
-        "start": 425,
-        "end": 432,
-        "startLoc": {
-          "line": 425,
-          "column": 12,
-          "position": 4421
-        },
-        "endLoc": {
-          "line": 432,
-          "column": 5,
-          "position": 4472
-        }
-      },
-      "secondFile": {
-        "name": "src/core/UIManager.ts",
-        "start": 417,
-        "end": 424,
-        "startLoc": {
-          "line": 417,
-          "column": 12,
-          "position": 4360
-        },
-        "endLoc": {
-          "line": 424,
-          "column": 5,
-          "position": 4411
+          "position": 233
         }
       }
     },
@@ -9955,78 +10219,6 @@
     },
     {
       "format": "typescript",
-      "lines": 14,
-      "fragment": "\n  public handlePointerDown(evt: {\n    clientX: number;\n    clientY: number;\n    target: {\n      getBoundingClientRect: () => {\n        left: number;\n        top: number;\n        width: number;\n        height: number;\n      };\n    };\n  }): void {\n    const",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/core/InteractionSystem.ts",
-        "start": 109,
-        "end": 122,
-        "startLoc": {
-          "line": 109,
-          "column": 1,
-          "position": 1008
-        },
-        "endLoc": {
-          "line": 122,
-          "column": 6,
-          "position": 1096
-        }
-      },
-      "secondFile": {
-        "name": "src/studio/Studio.ts",
-        "start": 262,
-        "end": 275,
-        "startLoc": {
-          "line": 262,
-          "column": 53,
-          "position": 2285
-        },
-        "endLoc": {
-          "line": 275,
-          "column": 5,
-          "position": 2373
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 9,
-      "fragment": "\n  }\n\n  public getDragState(): {\n    entityId: string;\n    screenX: number;\n    screenY: number;\n  } | null {\n    return this.dragState",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/core/InteractionSystem.ts",
-        "start": 186,
-        "end": 194,
-        "startLoc": {
-          "line": 186,
-          "column": 2,
-          "position": 1832
-        },
-        "endLoc": {
-          "line": 194,
-          "column": 10,
-          "position": 1882
-        }
-      },
-      "secondFile": {
-        "name": "src/studio/Studio.ts",
-        "start": 279,
-        "end": 287,
-        "startLoc": {
-          "line": 279,
-          "column": 2,
-          "position": 2421
-        },
-        "endLoc": {
-          "line": 287,
-          "column": 18,
-          "position": 2471
-        }
-      }
-    },
-    {
-      "format": "typescript",
       "lines": 7,
       "fragment": "{\n      world: context.world as any,\n      eventBus: (context as any).eventBus,\n      logger: context.logger,\n      studio: context,\n      renderingContext,\n      ",
       "tokens": 0,
@@ -10047,17 +10239,17 @@
       },
       "secondFile": {
         "name": "src/plugins/rigid-body/index.ts",
-        "start": 48,
-        "end": 54,
+        "start": 58,
+        "end": 64,
         "startLoc": {
-          "line": 48,
+          "line": 58,
           "column": 2,
-          "position": 532
+          "position": 632
         },
         "endLoc": {
-          "line": 54,
+          "line": 64,
           "column": 5,
-          "position": 582
+          "position": 682
         }
       }
     }

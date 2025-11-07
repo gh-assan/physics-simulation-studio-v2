@@ -1,0 +1,6 @@
+{
+  "id": "flag-simulation",
+  "main": "./src/plugins/flag-simulation/index.ts",
+  "exportName": "FlagSimulationPlugin",
+  "displayName": "Flag Simulation (Cloth + Pole)"
+}

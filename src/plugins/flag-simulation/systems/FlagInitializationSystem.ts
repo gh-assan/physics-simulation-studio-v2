@@ -1,5 +1,6 @@
 import { System } from "@core/System";
 import type { World } from "@core/World";
+import { FlagClothRenderer } from "../renderers/FlagClothRenderer";
 import { ClothConstraintGraph } from "../services/ClothConstraintGraph";
 import { ColorAssignmentService } from "../services/ColorAssignmentService";
 
@@ -10,6 +11,7 @@ import { ColorAssignmentService } from "../services/ColorAssignmentService";
  * - Vertex count, positions, velocities, masses, pinned indices
  * - Constraint arrays (structural, shear, bend)
  * - Color buffer
+ * - Renderer (FlagClothRenderer)
  *
  * Stores metadata in plugin.__internalClothMeta for access by other systems + tests.
  */
@@ -110,5 +112,18 @@ export class FlagInitializationSystem extends System {
     };
 
     this.plugin.__internalClothMeta = meta;
+
+    // Create renderer if rendering context is available
+    if (this.plugin.getRenderingContext) {
+      try {
+        const ctx = this.plugin.getRenderingContext();
+        if (ctx) {
+          this.plugin.__renderer = new FlagClothRenderer(ctx, this.world, this.plugin);
+        }
+      } catch (_e) {
+        // Rendering context not available (test environment)
+        // Renderer will be created manually by tests
+      }
+    }
   };
 }

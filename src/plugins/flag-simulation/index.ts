@@ -7,6 +7,7 @@ import { FlagConstraintSolverSystem } from "./systems/FlagConstraintSolverSystem
 import { FlagForceApplicationSystem } from "./systems/FlagForceApplicationSystem";
 import { FlagInitializationSystem } from "./systems/FlagInitializationSystem";
 import { FlagIntegrationSystem } from "./systems/FlagIntegrationSystem";
+import { FlagRendererUpdateSystem } from "./systems/FlagRendererUpdateSystem";
 
 export class FlagSimulationPlugin extends BaseSimulationPlugin {
   constructor(_physicsEngine?: any, _world?: any) {
@@ -24,11 +25,12 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
       new FlagForceApplicationSystem(this.world, this),
       new FlagConstraintSolverSystem(this.world, this),
       new FlagIntegrationSystem(this.world, this),
+      new FlagRendererUpdateSystem(this.world, this, this.__renderer),
     ];
   }
 
   protected createRenderers(): any[] {
-    // TODO: implement FlagClothRenderer
+    // TODO: implement FlagClothRenderer registration
     return [];
   }
 
@@ -42,6 +44,7 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
   }
 
   public __internalClothMeta: any; // populated by FlagInitializationSystem
+  public __renderer: any; // populated by initialization
 }
 
 export default FlagSimulationPlugin;

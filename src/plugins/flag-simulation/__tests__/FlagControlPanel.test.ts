@@ -11,7 +11,7 @@ describe("FlagControlPanelProvider", () => {
     expect(provider.providerId).toBe("flag-simulation-provider");
 
     const groups = provider.getParameterGroups();
-    expect(groups).toHaveLength(6);
+    expect(groups).toHaveLength(7);
 
     // Verify group IDs
     const groupIds = groups.map((g: any) => g.id);
@@ -20,6 +20,7 @@ describe("FlagControlPanelProvider", () => {
     expect(groupIds).toContain("constraints");
     expect(groupIds).toContain("wind");
     expect(groupIds).toContain("visualization");
+    expect(groupIds).toContain("scenarios");
     expect(groupIds).toContain("activation");
   });
 
@@ -143,6 +144,61 @@ describe("FlagControlPanelProvider", () => {
     expect(stripOpts.map((o: any) => o.value)).toContain("horizontal");
     expect(stripOpts.map((o: any) => o.value)).toContain("vertical");
     expect(stripOpts.map((o: any) => o.value)).toContain("gradient");
+  });
+
+  it("includes scenarios group with preset select and apply action", () => {
+    const provider = createFlagControlPanelProvider(
+      () => undefined,
+      () => undefined
+    );
+
+    const groups = provider.getParameterGroups();
+    const scenarioGroup = groups.find((g: any) => g.id === "scenarios");
+
+    expect(scenarioGroup).toBeDefined();
+    expect(scenarioGroup!.title).toBe("Scenarios");
+
+    // Check schema has preset select
+    expect(scenarioGroup!.schema).toHaveLength(1);
+    const presetParam = scenarioGroup!.schema[0];
+    expect(presetParam.id).toBe("preset");
+    expect(presetParam.type).toBe("select");
+    expect(presetParam.defaultValue).toBe("calm-breeze");
+
+    // Check options include all scenarios
+    const opts = (presetParam as any)?.options ?? [];
+    expect(opts.length).toBeGreaterThanOrEqual(4);
+    expect(opts.map((o: any) => o.value)).toContain("calm-breeze");
+    expect(opts.map((o: any) => o.value)).toContain("strong-wind");
+    expect(opts.map((o: any) => o.value)).toContain("heavy-fabric");
+    expect(opts.map((o: any) => o.value)).toContain("delicate-ripple");
+
+    // Check apply action exists
+    expect(scenarioGroup!.actions).toHaveLength(1);
+    const applyAction = scenarioGroup!.actions[0];
+    expect(applyAction.id).toBe("applyScenario");
+    expect(applyAction.label).toBe("Apply Scenario");
+  });
+
+  it("calls applyScenario callback when scenario action triggered", () => {
+    const scenarioCalls: string[] = [];
+
+    const provider = createFlagControlPanelProvider(
+      () => undefined,
+      () => undefined,
+      (scenarioId: string) => {
+        scenarioCalls.push(scenarioId);
+      }
+    );
+
+    const groups = provider.getParameterGroups();
+    const scenarioGroup = groups.find((g: any) => g.id === "scenarios");
+    const applyAction = scenarioGroup!.actions[0];
+
+    // Trigger with strong-wind scenario
+    applyAction.handler({ preset: "strong-wind" });
+    expect(scenarioCalls).toHaveLength(1);
+    expect(scenarioCalls[0]).toBe("strong-wind");
   });
 
   it("calls updateParameter callback when parameter changes", () => {

@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-07T15:41:04.084Z",
+    "detectionDate": "2025-11-07T15:54:49.862Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1564,6 +1564,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/flag-simulation/__tests__/FlagScenario.test.ts": {
+            "lines": 188,
+            "tokens": 1888,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 10,
+            "duplicatedTokens": 100,
+            "percentage": 5.32,
+            "percentageTokens": 5.3,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/flag-simulation/__tests__/FlagRenderer.test.ts": {
             "lines": 162,
             "tokens": 1394,
@@ -1625,14 +1637,14 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts": {
-            "lines": 186,
-            "tokens": 2098,
+            "lines": 242,
+            "tokens": 2727,
             "sources": 1,
-            "clones": 8,
-            "duplicatedLines": 48,
-            "duplicatedTokens": 456,
-            "percentage": 25.81,
-            "percentageTokens": 21.73,
+            "clones": 10,
+            "duplicatedLines": 58,
+            "duplicatedTokens": 556,
+            "percentage": 23.97,
+            "percentageTokens": 20.39,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1916,11 +1928,11 @@
             "lines": 78,
             "tokens": 834,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 53,
-            "percentage": 6.41,
-            "percentageTokens": 6.35,
+            "clones": 2,
+            "duplicatedLines": 14,
+            "duplicatedTokens": 107,
+            "percentage": 17.95,
+            "percentageTokens": 12.83,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2033,8 +2045,20 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/index.ts": {
-            "lines": 96,
-            "tokens": 845,
+            "lines": 134,
+            "tokens": 1224,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/FlagScenarioProvider.ts": {
+            "lines": 157,
+            "tokens": 895,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2045,14 +2069,14 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/FlagControlPanelProvider.ts": {
-            "lines": 205,
-            "tokens": 1365,
+            "lines": 250,
+            "tokens": 1696,
             "sources": 1,
-            "clones": 1,
-            "duplicatedLines": 5,
-            "duplicatedTokens": 53,
-            "percentage": 2.44,
-            "percentageTokens": 3.88,
+            "clones": 2,
+            "duplicatedLines": 14,
+            "duplicatedTokens": 107,
+            "percentage": 5.6,
+            "percentageTokens": 6.31,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2958,14 +2982,14 @@
           }
         },
         "total": {
-          "lines": 29595,
-          "tokens": 250625,
-          "sources": 246,
-          "clones": 230,
-          "duplicatedLines": 1851,
-          "duplicatedTokens": 18898,
-          "percentage": 6.25,
-          "percentageTokens": 7.54,
+          "lines": 30079,
+          "tokens": 254747,
+          "sources": 248,
+          "clones": 233,
+          "duplicatedLines": 1870,
+          "duplicatedTokens": 19052,
+          "percentage": 6.22,
+          "percentageTokens": 7.48,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -3076,14 +3100,14 @@
       }
     },
     "total": {
-      "lines": 30072,
-      "tokens": 255517,
-      "sources": 252,
-      "clones": 230,
-      "duplicatedLines": 1851,
-      "duplicatedTokens": 18898,
-      "percentage": 6.16,
-      "percentageTokens": 7.4,
+      "lines": 30556,
+      "tokens": 259639,
+      "sources": 254,
+      "clones": 233,
+      "duplicatedLines": 1870,
+      "duplicatedTokens": 19052,
+      "percentage": 6.12,
+      "percentageTokens": 7.34,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -10004,6 +10028,42 @@
     {
       "format": "typescript",
       "lines": 6,
+      "fragment": ", () => {\n      const provider = createFlagScenarioProvider();\n      const scenarios = provider.getAvailableScenarios();\n\n      scenarios.forEach((scenario) => {\n        const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagScenario.test.ts",
+        "start": 88,
+        "end": 93,
+        "startLoc": {
+          "line": 88,
+          "column": 50,
+          "position": 926
+        },
+        "endLoc": {
+          "line": 93,
+          "column": 6,
+          "position": 976
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagScenario.test.ts",
+        "start": 24,
+        "end": 29,
+        "startLoc": {
+          "line": 24,
+          "column": 63,
+          "position": 283
+        },
+        "endLoc": {
+          "line": 29,
+          "column": 7,
+          "position": 333
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
       "fragment": "\n    const renderer = new FlagClothRenderer(ctx, harness.world, plugin);\n    renderer.update(ctx.scene, 16);\n    const updateSystem = new FlagRendererUpdateSystem(harness.world, plugin, renderer);\n\n    const",
       "tokens": 0,
       "firstFile": {
@@ -10476,32 +10536,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
-        "start": 75,
-        "end": 81,
+        "start": 76,
+        "end": 82,
         "startLoc": {
-          "line": 75,
+          "line": 76,
           "column": 44,
-          "position": 766
+          "position": 778
         },
         "endLoc": {
-          "line": 81,
+          "line": 82,
           "column": 14,
-          "position": 823
+          "position": 835
         }
       },
       "secondFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
-        "start": 51,
-        "end": 57,
+        "start": 52,
+        "end": 58,
         "startLoc": {
-          "line": 51,
+          "line": 52,
           "column": 65,
-          "position": 450
+          "position": 462
         },
         "endLoc": {
-          "line": 57,
+          "line": 58,
           "column": 13,
-          "position": 507
+          "position": 519
         }
       }
     },
@@ -10512,32 +10572,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
-        "start": 89,
-        "end": 95,
+        "start": 90,
+        "end": 96,
         "startLoc": {
-          "line": 89,
+          "line": 90,
           "column": 64,
-          "position": 927
+          "position": 939
         },
         "endLoc": {
-          "line": 95,
+          "line": 96,
           "column": 17,
-          "position": 984
+          "position": 996
         }
       },
       "secondFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
-        "start": 51,
-        "end": 57,
+        "start": 52,
+        "end": 58,
         "startLoc": {
-          "line": 51,
+          "line": 52,
           "column": 65,
-          "position": 450
+          "position": 462
         },
         "endLoc": {
-          "line": 57,
+          "line": 58,
           "column": 13,
-          "position": 507
+          "position": 519
         }
       }
     },
@@ -10548,32 +10608,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
-        "start": 107,
-        "end": 113,
+        "start": 108,
+        "end": 114,
         "startLoc": {
-          "line": 107,
+          "line": 108,
           "column": 58,
-          "position": 1126
+          "position": 1138
         },
         "endLoc": {
-          "line": 113,
+          "line": 114,
           "column": 10,
-          "position": 1183
+          "position": 1195
         }
       },
       "secondFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
-        "start": 51,
-        "end": 57,
+        "start": 52,
+        "end": 58,
         "startLoc": {
-          "line": 51,
+          "line": 52,
           "column": 65,
-          "position": 450
+          "position": 462
         },
         "endLoc": {
-          "line": 57,
+          "line": 58,
           "column": 13,
-          "position": 507
+          "position": 519
         }
       }
     },
@@ -10584,32 +10644,68 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
-        "start": 123,
-        "end": 129,
+        "start": 124,
+        "end": 130,
         "startLoc": {
-          "line": 123,
+          "line": 124,
           "column": 75,
-          "position": 1301
+          "position": 1313
         },
         "endLoc": {
-          "line": 129,
+          "line": 130,
           "column": 12,
-          "position": 1358
+          "position": 1370
         }
       },
       "secondFile": {
         "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
-        "start": 51,
-        "end": 57,
+        "start": 52,
+        "end": 58,
         "startLoc": {
-          "line": 51,
+          "line": 52,
           "column": 65,
-          "position": 450
+          "position": 462
         },
         "endLoc": {
-          "line": 57,
+          "line": 58,
           "column": 13,
-          "position": 507
+          "position": 519
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "\n    );\n\n    const groups = provider.getParameterGroups();\n    const scenarioGroup = groups.find((g: any) => g.id === \"scenarios\");\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 191,
+        "end": 196,
+        "startLoc": {
+          "line": 191,
+          "column": 2,
+          "position": 2151
+        },
+        "endLoc": {
+          "line": 196,
+          "column": 5,
+          "position": 2201
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanel.test.ts",
+        "start": 152,
+        "end": 158,
+        "startLoc": {
+          "line": 152,
+          "column": 10,
+          "position": 1692
+        },
+        "endLoc": {
+          "line": 158,
+          "column": 1,
+          "position": 1742
         }
       }
     },
@@ -10908,17 +11004,17 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/FlagControlPanelProvider.ts",
-        "start": 35,
-        "end": 40,
+        "start": 45,
+        "end": 50,
         "startLoc": {
-          "line": 35,
+          "line": 45,
           "column": 7,
-          "position": 272
+          "position": 327
         },
         "endLoc": {
-          "line": 40,
+          "line": 50,
           "column": 1,
-          "position": 325
+          "position": 380
         }
       },
       "secondFile": {
@@ -10934,6 +11030,42 @@
           "line": 21,
           "column": 3,
           "position": 271
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "\n  return {\n    id: \"scenarios\",\n    title: \"Scenarios\",\n    schema: [\n      {\n        id: \"preset\",\n        label: \"Preset\",\n        type: \"select\",\n        defaultValue: defaultScenario",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/FlagControlPanelProvider.ts",
+        "start": 206,
+        "end": 215,
+        "startLoc": {
+          "line": 206,
+          "column": 1,
+          "position": 1385
+        },
+        "endLoc": {
+          "line": 215,
+          "column": 16,
+          "position": 1439
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/solar-system/SolarSystemControlPanelProvider.ts",
+        "start": 60,
+        "end": 69,
+        "startLoc": {
+          "line": 60,
+          "column": 2,
+          "position": 658
+        },
+        "endLoc": {
+          "line": 69,
+          "column": 16,
+          "position": 712
         }
       }
     },

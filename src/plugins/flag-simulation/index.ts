@@ -49,7 +49,8 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
 
     this.controlPanelProvider = createFlagControlPanelProvider(
       (groupId: string, parameterId: string, value: unknown) => this.updateParameter(groupId, parameterId, value),
-      () => this.createFlagSimulation()
+      () => this.createFlagSimulation(),
+      (scenarioId: string) => this.applyScenario(scenarioId)
     );
 
     return this.controlPanelProvider;
@@ -86,6 +87,39 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
     this.eventBus?.publish?.("runtime-config-changed", { groupId, parameterId, value });
 
     this.logger?.info?.(`FlagSimulationPlugin: Updated ${groupId}.${parameterId} = ${value}`);
+  }
+
+  /**
+   * Apply a preset scenario by updating all related parameters.
+   * Called by "Apply Scenario" button in control panel.
+   */
+  private applyScenario(scenarioId: string): void {
+    try {
+      const { createFlagScenarioProvider } = require("./FlagScenarioProvider");
+      const provider = createFlagScenarioProvider();
+      const params = provider.getScenarioParameters(scenarioId);
+
+      if (!params) {
+        this.logger?.warn?.(`FlagSimulationPlugin: Unknown scenario: ${scenarioId}`);
+        return;
+      }
+
+      // Apply all scenario parameters
+      Object.entries(params).forEach(([parameterId, value]) => {
+        // Determine group based on parameter name
+        let groupId = "physics"; // default
+        if (["damping", "mass"].includes(parameterId)) groupId = "material";
+        else if (["stiffnessStructural", "stiffnessShear", "stiffnessBend", "iterations"].includes(parameterId)) groupId = "constraints";
+        else if (["windSpeed", "windVariation"].includes(parameterId)) groupId = "wind";
+        else if (["stripeMode", "normalRecompute"].includes(parameterId)) groupId = "visualization";
+
+        this.updateParameter(groupId, parameterId, value);
+      });
+
+      this.logger?.info?.(`FlagSimulationPlugin: Applied scenario: ${scenarioId}`);
+    } catch (err) {
+      this.logger?.error?.(`FlagSimulationPlugin: Failed to apply scenario: ${err}`);
+    }
   }
 
   // Debug helpers expected by tests

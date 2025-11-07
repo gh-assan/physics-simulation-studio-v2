@@ -1,16 +1,26 @@
 import { IControlPanelProvider } from "@interfaces/IControlPanelProvider";
+import { createFlagScenarioProvider } from "./FlagScenarioProvider";
 
 type UpdateFn = (groupId: string, parameterId: string, value: unknown) => void;
+type ApplyScenarioFn = (scenarioId: string) => void;
 
 /**
  * FlagControlPanelProvider
  * Exposes control panel for flag simulation plugin with parameter groups and Start Simulation button.
  * Similar to RigidBodyPlugin and SolarSystemPlugin patterns.
  */
-export function createFlagControlPanelProvider(updateParameter: UpdateFn, createSimulation: () => void): IControlPanelProvider {
+export function createFlagControlPanelProvider(updateParameter: UpdateFn, createSimulation: () => void, applyScenario?: ApplyScenarioFn): IControlPanelProvider {
   const provider: IControlPanelProvider = {
     providerId: "flag-simulation-provider",
-    getParameterGroups: () => [buildPhysicsGroup(), buildMaterialGroup(), buildConstraintsGroup(), buildWindGroup(), buildVisualizationGroup(), buildActivationGroup(createSimulation)],
+    getParameterGroups: () => [
+      buildPhysicsGroup(),
+      buildMaterialGroup(),
+      buildConstraintsGroup(),
+      buildWindGroup(),
+      buildVisualizationGroup(),
+      buildScenariosGroup(applyScenario),
+      buildActivationGroup(createSimulation),
+    ],
     getCurrentParameters: () => ({
       physics: {
         gravityScale: 1,
@@ -186,6 +196,41 @@ function buildVisualizationGroup(): any {
       },
     ],
     actions: [],
+  };
+}
+
+function buildScenariosGroup(applyScenario?: ApplyScenarioFn): any {
+  const scenarioProvider = createFlagScenarioProvider();
+  const scenarios = scenarioProvider.getAvailableScenarios();
+  const defaultScenario = scenarioProvider.getDefaultScenario?.() || "calm-breeze";
+
+  return {
+    id: "scenarios",
+    title: "Scenarios",
+    schema: [
+      {
+        id: "preset",
+        label: "Preset",
+        type: "select",
+        defaultValue: defaultScenario,
+        options: scenarios.map((s) => ({
+          label: s.name,
+          value: s.id,
+        })),
+      },
+    ],
+    actions: [
+      {
+        id: "applyScenario",
+        label: "Apply Scenario",
+        handler: (state: Record<string, unknown>) => {
+          if (applyScenario) {
+            const scenarioId = String((state as any)?.preset || defaultScenario);
+            applyScenario(scenarioId);
+          }
+        },
+      },
+    ],
   };
 }
 

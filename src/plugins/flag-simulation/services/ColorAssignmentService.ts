@@ -117,4 +117,20 @@ export class ColorAssignmentService {
 
     return colors;
   }
+
+  /**
+   * Generate colors based on stripe mode parameter.
+   * Mode can be: "horizontal", "vertical", or "gradient"
+   */
+  static generateByMode(segmentsX: number, segmentsY: number, mode: string): Float32Array {
+    switch (mode) {
+      case "vertical":
+        return this.generateVerticalStripes(segmentsX, segmentsY);
+      case "gradient":
+        return this.generateGradient(segmentsX, segmentsY);
+      case "horizontal":
+      default:
+        return this.generateHorizontalStripes(segmentsX, segmentsY);
+    }
+  }
 }

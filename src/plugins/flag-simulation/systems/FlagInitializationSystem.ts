@@ -29,6 +29,18 @@ export interface ClothMetadata {
   shearConstraints: Array<{ v1: number; v2: number; restLength: number }>;
   bendConstraints: Array<{ v1: number; v2: number; restLength: number }>;
   colors: Float32Array; // 3 * vertexCount
+
+  // Parameterized values from schema
+  damping: number;
+  gravityScale: number;
+  integrator: string;
+  stiffnessStructural: number;
+  stiffnessShear: number;
+  stiffnessBend: number;
+  constraintIterations: number;
+  stripeMode: string;
+  windSpeed: number;
+  windVariation: number;
 }
 
 export class FlagInitializationSystem extends System {
@@ -53,12 +65,33 @@ export class FlagInitializationSystem extends System {
     if (this.initialized) return; // run only once
     this.initialized = true;
 
-    // Extract parameters from plugin or use defaults
-    const segmentsX = 10; // TODO: read from parameter schema
-    const segmentsY = 6;
-    const clothWidth = 5;
-    const clothHeight = 3;
-    const vertexMass = 0.1;
+    // Extract parameters from plugin.parameterValues or use schema defaults
+    const paramValues = this.plugin.parameterValues || {};
+
+    // Geometry parameters (from schema with defaults)
+    const segmentsX = paramValues.segmentsX ?? 10;
+    const segmentsY = paramValues.segmentsY ?? 6;
+    const clothWidth = paramValues.width ?? 5;
+    const clothHeight = paramValues.height ?? 3;
+    const vertexMass = paramValues.mass ?? 0.1;
+
+    // Physics parameters (from schema with defaults)
+    const damping = paramValues.damping ?? 0.02;
+    const gravityScale = paramValues.gravityScale ?? 1;
+    const integrator = paramValues.integrator ?? "semi-implicit";
+
+    // Constraint parameters (from schema with defaults)
+    const stiffnessStructural = paramValues.stiffnessStructural ?? 800;
+    const stiffnessShear = paramValues.stiffnessShear ?? 600;
+    const stiffnessBend = paramValues.stiffnessBend ?? 300;
+    const constraintIterations = paramValues.iterations ?? 8;
+
+    // Wind parameters (from schema with defaults)
+    const windSpeed = paramValues.windSpeed ?? 5;
+    const windVariation = paramValues.windVariation ?? 0.3;
+
+    // Visualization parameters (from schema with defaults)
+    const stripeMode = paramValues.stripeMode ?? "horizontal";
 
     // Compute vertex count
     const vertexCount = (segmentsX + 1) * (segmentsY + 1);
@@ -92,8 +125,8 @@ export class FlagInitializationSystem extends System {
     // Generate constraints
     const { structuralConstraints, shearConstraints, bendConstraints } = ClothConstraintGraph.generate(segmentsX, segmentsY, clothWidth, clothHeight);
 
-    // Generate colors (horizontal stripes by default)
-    const colors = ColorAssignmentService.generateHorizontalStripes(segmentsX, segmentsY);
+    // Generate colors based on stripe mode parameter
+    const colors = ColorAssignmentService.generateByMode(segmentsX, segmentsY, stripeMode);
 
     // Populate plugin metadata
     const meta: ClothMetadata = {
@@ -109,6 +142,17 @@ export class FlagInitializationSystem extends System {
       shearConstraints,
       bendConstraints,
       colors,
+      // Parameterized values
+      damping,
+      gravityScale,
+      integrator,
+      stiffnessStructural,
+      stiffnessShear,
+      stiffnessBend,
+      constraintIterations,
+      stripeMode,
+      windSpeed,
+      windVariation,
     };
 
     this.plugin.__internalClothMeta = meta;

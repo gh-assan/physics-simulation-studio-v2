@@ -37,8 +37,8 @@ export class FlagConstraintSolverSystem extends System {
     const meta = this.plugin.__internalClothMeta;
     if (!meta) return; // Cloth not initialized yet
 
-    // Parameters (defaults, TODO: read from schema)
-    const iterations = 8; // PBD iterations per frame
+    // Read iterations from metadata (set by initialization system from schema)
+    const iterations = meta.constraintIterations;
 
     const positions = meta.positions;
     const pinnedIndices = meta.pinnedIndices;

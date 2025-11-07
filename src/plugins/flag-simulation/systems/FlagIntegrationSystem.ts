@@ -34,10 +34,10 @@ export class FlagIntegrationSystem extends System {
     const meta = this.plugin.__internalClothMeta;
     if (!meta) return; // Cloth not initialized yet
 
-    // Parameters (defaults, TODO: read from schema)
-    const damping = 0.99; // Velocity damping factor (0-1)
+    // Read parameters from metadata (set by initialization system from schema)
+    const damping = 1 - meta.damping; // Convert from damping reduction to retention factor
     const deltaTime = 0.016; // seconds (16ms frame)
-    const integratorType = "semi-implicit"; // "semi-implicit" or "verlet"
+    const integratorType = meta.integrator; // "semi-implicit" or "verlet"
 
     // Get arrays
     const positions = meta.positions;

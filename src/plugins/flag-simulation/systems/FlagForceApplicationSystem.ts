@@ -33,10 +33,10 @@ export class FlagForceApplicationSystem extends System {
     const meta = this.plugin.__internalClothMeta;
     if (!meta) return; // Cloth not initialized yet
 
-    // Parameters (defaults, TODO: read from schema)
-    const windSpeed = 5.0; // m/s
-    const windVariation = 0.3; // 0-1 random component
-    const gravityScale = 1.0; // multiplier for gravity
+    // Read parameters from metadata (set by initialization system from schema)
+    const windSpeed = meta.windSpeed ?? 5.0;
+    const windVariation = meta.windVariation ?? 0.3;
+    const gravityScale = meta.gravityScale;
     const gravityAccel = -9.81; // m/s^2
 
     // Apply forces to each vertex

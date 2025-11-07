@@ -64,7 +64,7 @@
    - ❌ Assuming code is "old" or "legacy" without analysis
    - ❌ Skipping the pre-change safety check
    - ❌ Duplicating test setup code - use `test/helpers/` instead
-   - ❌ Keep dead code or commented-out code
+   - ❌ Keeping dead code or commented-out code
    - ❌ Ignoring established architectural patterns
    - ❌ Writing complex solutions when simpler ones suffice
 

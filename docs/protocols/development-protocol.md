@@ -42,7 +42,7 @@ or use VS Code Task: `🔒 Safe Commit`
 | `npm run pre-change` | Safety check before changes |
 | `npm run tdd-check` | Verify TDD compliance |
 | `npm run safety-check` | Full validation (TDD + Build + Tests) |
-| `npm run safe-commit -- -m` | Commit with safety validation |
+| `npm run safe-commit -- -m "your commit message"` | Commit with safety validation |
 
 ### **💡 Protocol Files Reference:**
 

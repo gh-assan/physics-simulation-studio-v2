@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-07T16:03:42.674Z",
+    "detectionDate": "2025-11-07T16:15:27.377Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1604,11 +1604,11 @@
             "lines": 162,
             "tokens": 1600,
             "sources": 1,
-            "clones": 12,
-            "duplicatedLines": 103,
-            "duplicatedTokens": 988,
-            "percentage": 63.58,
-            "percentageTokens": 61.75,
+            "clones": 13,
+            "duplicatedLines": 109,
+            "duplicatedTokens": 1045,
+            "percentage": 67.28,
+            "percentageTokens": 65.31,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1633,6 +1633,18 @@
             "duplicatedTokens": 479,
             "percentage": 41.96,
             "percentageTokens": 47.43,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts": {
+            "lines": 266,
+            "tokens": 2318,
+            "sources": 1,
+            "clones": 21,
+            "duplicatedLines": 156,
+            "duplicatedTokens": 1379,
+            "percentage": 58.65,
+            "percentageTokens": 59.49,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2045,8 +2057,8 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/index.ts": {
-            "lines": 157,
-            "tokens": 1333,
+            "lines": 168,
+            "tokens": 1407,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2982,14 +2994,14 @@
           }
         },
         "total": {
-          "lines": 30102,
-          "tokens": 254848,
-          "sources": 248,
-          "clones": 234,
-          "duplicatedLines": 1880,
-          "duplicatedTokens": 19117,
-          "percentage": 6.25,
-          "percentageTokens": 7.5,
+          "lines": 30379,
+          "tokens": 257240,
+          "sources": 249,
+          "clones": 245,
+          "duplicatedLines": 1961,
+          "duplicatedTokens": 19835,
+          "percentage": 6.46,
+          "percentageTokens": 7.71,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -3100,14 +3112,14 @@
       }
     },
     "total": {
-      "lines": 30579,
-      "tokens": 259740,
-      "sources": 254,
-      "clones": 234,
-      "duplicatedLines": 1880,
-      "duplicatedTokens": 19117,
-      "percentage": 6.15,
-      "percentageTokens": 7.36,
+      "lines": 30856,
+      "tokens": 262132,
+      "sources": 255,
+      "clones": 245,
+      "duplicatedLines": 1961,
+      "duplicatedTokens": 19835,
+      "percentage": 6.36,
+      "percentageTokens": 7.57,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -10562,6 +10574,402 @@
           "line": 33,
           "column": 6,
           "position": 221
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize cloth\n    await harness.tick(16);\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 5,
+        "end": 11,
+        "startLoc": {
+          "line": 5,
+          "column": 58,
+          "position": 43
+        },
+        "endLoc": {
+          "line": 11,
+          "column": 5,
+          "position": 100
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagIntegration.test.ts",
+        "start": 12,
+        "end": 19,
+        "startLoc": {
+          "line": 12,
+          "column": 40,
+          "position": 45
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 1,
+          "position": 102
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize\n    await harness.tick(16);\n    const initialMeta",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 84,
+        "end": 90,
+        "startLoc": {
+          "line": 84,
+          "column": 55,
+          "position": 695
+        },
+        "endLoc": {
+          "line": 90,
+          "column": 12,
+          "position": 755
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 39,
+        "end": 45,
+        "startLoc": {
+          "line": 39,
+          "column": 51,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 45,
+          "column": 5,
+          "position": 361
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize\n    await harness.tick(16);\n    const initialMeta = plugin.__internalClothMeta;\n\n    // Update damping dynamically",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 100,
+        "end": 108,
+        "startLoc": {
+          "line": 100,
+          "column": 49,
+          "position": 827
+        },
+        "endLoc": {
+          "line": 108,
+          "column": 30,
+          "position": 898
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 39,
+        "end": 92,
+        "startLoc": {
+          "line": 39,
+          "column": 51,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 92,
+          "column": 30,
+          "position": 766
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize\n    await harness.tick(16);\n    const meta = plugin.__internalClothMeta;\n\n    // Run with low damping (more oscillation)",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 116,
+        "end": 124,
+        "startLoc": {
+          "line": 116,
+          "column": 39,
+          "position": 959
+        },
+        "endLoc": {
+          "line": 124,
+          "column": 43,
+          "position": 1030
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 39,
+        "end": 47,
+        "startLoc": {
+          "line": 39,
+          "column": 51,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 47,
+          "column": 32,
+          "position": 372
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": "\n    for (let i = 0; i < meta.positions.length; i++) {\n      meta.positions[i] = meta.positions[i]; // unchanged\n    }\n\n    // Run with high damping (less oscillation)",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 131,
+        "end": 136,
+        "startLoc": {
+          "line": 131,
+          "column": 19,
+          "position": 1102
+        },
+        "endLoc": {
+          "line": 136,
+          "column": 44,
+          "position": 1158
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 56,
+        "end": 61,
+        "startLoc": {
+          "line": 56,
+          "column": 36,
+          "position": 448
+        },
+        "endLoc": {
+          "line": 61,
+          "column": 29,
+          "position": 504
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "]) > 0.01) {\n        areDifferent = true;\n        break;\n      }\n    }\n\n    expect(areDifferent).toBe(true);\n  });\n\n  it(\"allows updating structural stiffness without reinitializing\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 146,
+        "end": 155,
+        "startLoc": {
+          "line": 146,
+          "column": 2,
+          "position": 1298
+        },
+        "endLoc": {
+          "line": 155,
+          "column": 62,
+          "position": 1348
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 75,
+        "end": 84,
+        "startLoc": {
+          "line": 75,
+          "column": 2,
+          "position": 644
+        },
+        "endLoc": {
+          "line": 84,
+          "column": 55,
+          "position": 694
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize\n    await harness.tick(16);\n    const initialMeta = plugin.__internalClothMeta;\n\n    // Update stiffness dynamically",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 155,
+        "end": 163,
+        "startLoc": {
+          "line": 155,
+          "column": 62,
+          "position": 1349
+        },
+        "endLoc": {
+          "line": 163,
+          "column": 32,
+          "position": 1420
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 39,
+        "end": 92,
+        "startLoc": {
+          "line": 39,
+          "column": 51,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 92,
+          "column": 30,
+          "position": 766
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize\n    await harness.tick(16);\n    const initialMeta = plugin.__internalClothMeta;\n\n    // Update bend stiffness",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 171,
+        "end": 179,
+        "startLoc": {
+          "line": 171,
+          "column": 56,
+          "position": 1481
+        },
+        "endLoc": {
+          "line": 179,
+          "column": 25,
+          "position": 1552
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 39,
+        "end": 92,
+        "startLoc": {
+          "line": 39,
+          "column": 51,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 92,
+          "column": 30,
+          "position": 766
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize\n    await harness.tick(16);\n    const initialMeta = plugin.__internalClothMeta;\n\n    // Apply stormy scenario",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 187,
+        "end": 195,
+        "startLoc": {
+          "line": 187,
+          "column": 59,
+          "position": 1613
+        },
+        "endLoc": {
+          "line": 195,
+          "column": 25,
+          "position": 1684
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 39,
+        "end": 92,
+        "startLoc": {
+          "line": 39,
+          "column": 51,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 92,
+          "column": 30,
+          "position": 766
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize\n    await harness.tick(16);\n    const initialMeta = plugin.__internalClothMeta;\n    ",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 213,
+        "end": 220,
+        "startLoc": {
+          "line": 213,
+          "column": 50,
+          "position": 1807
+        },
+        "endLoc": {
+          "line": 220,
+          "column": 5,
+          "position": 1876
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 39,
+        "end": 92,
+        "startLoc": {
+          "line": 39,
+          "column": 51,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 92,
+          "column": 1,
+          "position": 764
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    // Initialize\n    await harness.tick(16);\n    const meta = plugin.__internalClothMeta;\n\n    // Update with valid values",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 244,
+        "end": 252,
+        "startLoc": {
+          "line": 244,
+          "column": 48,
+          "position": 2114
+        },
+        "endLoc": {
+          "line": 252,
+          "column": 28,
+          "position": 2185
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagDynamicUpdate.test.ts",
+        "start": 39,
+        "end": 47,
+        "startLoc": {
+          "line": 39,
+          "column": 51,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 47,
+          "column": 32,
+          "position": 372
         }
       }
     },

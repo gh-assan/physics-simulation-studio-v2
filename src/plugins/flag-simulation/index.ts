@@ -98,13 +98,24 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
 
   /**
    * Update parameter value from control panel.
+   * Updates both parameterValues AND cloth metadata for dynamic changes.
    * Emits runtime-config-changed event for parameter updates.
    */
   private updateParameter(groupId: string, parameterId: string, value: unknown): void {
     if (!(this as any).parameterValues) (this as any).parameterValues = {};
 
-    // Store parameter value
+    // Store parameter value for future initializations
     (this as any).parameterValues[parameterId] = value;
+
+    // Update cloth metadata if it exists (dynamic updates without reinitialization)
+    const meta = this.__internalClothMeta;
+    if (meta) {
+      // Map parameter ID to metadata field (they usually match)
+      const fieldName = parameterId;
+      if (fieldName in meta) {
+        (meta as any)[fieldName] = value;
+      }
+    }
 
     // Emit runtime-config-changed event for parameter updates
     this.eventBus?.publish?.("runtime-config-changed", { groupId, parameterId, value });

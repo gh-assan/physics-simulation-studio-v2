@@ -7,7 +7,6 @@ import { flagSimulationParameterSchema } from "./parameterSchema";
 import { ColorAssignmentService } from "./services/ColorAssignmentService";
 import { FlagConstraintSolverSystem } from "./systems/FlagConstraintSolverSystem";
 import { FlagForceApplicationSystem } from "./systems/FlagForceApplicationSystem";
-import { FlagInitializationSystem } from "./systems/FlagInitializationSystem";
 import { FlagIntegrationSystem } from "./systems/FlagIntegrationSystem";
 import { FlagRendererUpdateSystem } from "./systems/FlagRendererUpdateSystem";
 
@@ -25,7 +24,6 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
 
   protected createSystems(): System[] {
     return [
-      new FlagInitializationSystem(this.world, this),
       new FlagForceApplicationSystem(this.world, this),
       new FlagConstraintSolverSystem(this.world, this),
       new FlagIntegrationSystem(this.world, this),
@@ -34,39 +32,136 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
   }
 
   protected createRenderers(): any[] {
-    // Renderer will be created after cloth metadata is initialized
-    // FlagInitializationSystem will populate __renderer when it runs
-    return [];
+    // Initialize cloth metadata before creating renderer
+    try {
+      this.initializeClothMetadata();
+      this.logger?.info?.("FlagSimulationPlugin: Cloth metadata initialized successfully");
+    } catch (err) {
+      this.logger?.error?.(`FlagSimulationPlugin: Failed to initialize cloth metadata: ${err}`);
+      return [];
+    }
+
+    // Now create the renderer with metadata available
+    if (!this.__internalClothMeta) {
+      this.logger?.warn?.("FlagSimulationPlugin: No cloth metadata after initialization, cannot create renderer");
+      return [];
+    }
+
+    try {
+      const { FlagClothRenderer } = require("./renderers/FlagClothRenderer");
+      this.__renderer = new FlagClothRenderer(this.renderingContext, this.world, this);
+      this.logger?.info?.("FlagSimulationPlugin: Renderer created in createRenderers()");
+      return [this.__renderer];
+    } catch (err) {
+      this.logger?.error?.(`FlagSimulationPlugin: Failed to create renderer: ${err}`);
+      return [];
+    }
   }
 
   /**
    * Hook called after all services are wired.
-   * Initialize cloth metadata and renderer immediately after setup.
+   * Systems and renderers are already created at this point.
    */
   protected onSetupComplete(bag: CoreServiceBag): void {
-    this.logger?.info?.("FlagSimulationPlugin: Initializing cloth on plugin setup");
+    this.logger?.info?.("FlagSimulationPlugin: Setup complete, cloth already initialized");
+  }
 
-    // Initialize cloth metadata first
-    this.createFlagSimulation();
+  /**
+   * Initialize cloth metadata.
+   * Called in createRenderers() to ensure metadata is available before rendering.
+   */
+  private initializeClothMetadata(): void {
+    // Extract parameters from plugin.parameterValues or use schema defaults
+    const paramValues = (this as any).parameterValues || {};
 
-    // Now create and register the renderer with the cloth metadata available
-    if (this.renderingContext && this.__internalClothMeta) {
-      try {
-        const { FlagClothRenderer } = require("./renderers/FlagClothRenderer");
-        this.__renderer = new FlagClothRenderer(this.renderingContext, this.world, this);
+    // Geometry parameters (from schema with defaults)
+    const segmentsX = paramValues.segmentsX ?? 10;
+    const segmentsY = paramValues.segmentsY ?? 6;
+    const clothWidth = paramValues.width ?? 5;
+    const clothHeight = paramValues.height ?? 3;
+    const vertexMass = paramValues.mass ?? 0.1;
 
-        // Register with render orchestrator if available
-        const renderOrchestrator = (this as any).renderOrchestrator || (bag.studio as any)?.renderOrchestrator;
-        if (renderOrchestrator) {
-          renderOrchestrator.registerRenderer(this.__renderer);
-          this.logger?.info?.("FlagSimulationPlugin: Renderer created and registered");
-        } else {
-          this.logger?.warn?.("FlagSimulationPlugin: Renderer created but no orchestrator available");
-        }
-      } catch (err) {
-        this.logger?.error?.(`FlagSimulationPlugin: Failed to create renderer: ${err}`);
+    // Physics parameters (from schema with defaults)
+    const damping = paramValues.damping ?? 0.02;
+    const gravityScale = paramValues.gravityScale ?? 1;
+    const integrator = paramValues.integrator ?? "semi-implicit";
+
+    // Constraint parameters (from schema with defaults)
+    const stiffnessStructural = paramValues.stiffnessStructural ?? 800;
+    const stiffnessShear = paramValues.stiffnessShear ?? 600;
+    const stiffnessBend = paramValues.stiffnessBend ?? 300;
+    const constraintIterations = paramValues.iterations ?? 8;
+
+    // Wind parameters (from schema with defaults)
+    const windSpeed = paramValues.windSpeed ?? 5;
+    const windVariation = paramValues.windVariation ?? 0.3;
+
+    // Visualization parameters (from schema with defaults)
+    const stripeMode = paramValues.stripeMode ?? "horizontal";
+
+    // Compute vertex count
+    const vertexCount = (segmentsX + 1) * (segmentsY + 1);
+
+    // Initialize typed arrays
+    const positions = new Float32Array(vertexCount * 3);
+    const velocities = new Float32Array(vertexCount * 3);
+    const masses = new Float32Array(vertexCount);
+    const forces = new Float32Array(vertexCount * 3);
+
+    // Generate grid positions
+    const cellWidth = clothWidth / segmentsX;
+    const cellHeight = clothHeight / segmentsY;
+    for (let y = 0; y <= segmentsY; y++) {
+      for (let x = 0; x <= segmentsX; x++) {
+        const idx = y * (segmentsX + 1) + x;
+        positions[idx * 3] = x * cellWidth - clothWidth / 2; // centered in x
+        positions[idx * 3 + 1] = -y * cellHeight; // drops downward
+        positions[idx * 3 + 2] = 0;
+        masses[idx] = vertexMass;
       }
     }
+
+    // Pinned indices: top row
+    const pinnedIndices: number[] = [];
+    for (let x = 0; x <= segmentsX; x++) {
+      pinnedIndices.push(x);
+    }
+
+    // Generate constraints
+    const { ClothConstraintGraph } = require("./services/ClothConstraintGraph");
+    const { structuralConstraints, shearConstraints, bendConstraints } = ClothConstraintGraph.generate(segmentsX, segmentsY, clothWidth, clothHeight);
+
+    // Generate colors based on stripe mode parameter
+    const colors = ColorAssignmentService.generateByMode(segmentsX, segmentsY, stripeMode);
+
+    // Populate plugin metadata
+    this.__internalClothMeta = {
+      segmentsX,
+      segmentsY,
+      vertexCount,
+      positions,
+      velocities,
+      masses,
+      forces,
+      pinnedIndices,
+      structuralConstraints,
+      shearConstraints,
+      bendConstraints,
+      colors,
+      // Parameterized values
+      damping,
+      gravityScale,
+      integrator,
+      stiffnessStructural,
+      stiffnessShear,
+      stiffnessBend,
+      constraintIterations,
+      stripeMode,
+      windSpeed,
+      windVariation,
+    };
+
+    this.logger?.info?.("FlagSimulationPlugin: Cloth metadata initialized");
   }
 
   /**
@@ -98,20 +193,20 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
 
   /**
    * Create flag simulation instance.
-   * Called on plugin setup and by Start Simulation button in control panel.
-   * Can be called multiple times to reinitialize.
+   * Called by Start Simulation button in control panel.
+   * Note: The flag is automatically created when plugin is initialized,
+   * so this is primarily for logging/future expansion.
    */
   private createFlagSimulation(): void {
+    if (!this.world) {
+      this.logger?.warn?.("FlagSimulationPlugin: World not available");
+      return;
+    }
+
     try {
-      // Reset initialization flag to allow reinit
-      const sys = (this as any).getSystems?.().find((s: any) => s.getName?.() === "FlagInitializationSystem") as any;
-      if (sys) {
-        (sys as any).initialized = false;
-        if (sys.execute) {
-          sys.execute([], 0);
-        }
-      }
-      this.logger?.info?.("FlagSimulationPlugin: Flag simulation created");
+      // Flag simulation is already created during plugin initialization
+      // Systems run automatically in the frame loop
+      this.logger?.info?.("FlagSimulationPlugin: Flag simulation ready");
     } catch (err) {
       this.logger?.error?.(`FlagSimulationPlugin: Failed to create flag simulation: ${err}`);
     }
@@ -182,8 +277,8 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
     return ColorAssignmentService.getColor(x, y);
   }
 
-  public __internalClothMeta: any; // populated by FlagInitializationSystem
-  public __renderer: any; // populated by initialization
+  public __internalClothMeta: any; // populated by initializeClothMetadata()
+  public __renderer: any; // populated by createRenderers()
 }
 
 export default FlagSimulationPlugin;

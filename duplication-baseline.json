@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-07T16:15:27.377Z",
+    "detectionDate": "2025-11-07T23:53:52.467Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1492,27 +1492,15 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
-          "src/plugins/flag-simulation/systems/FlagInitializationSystem.ts": {
-            "lines": 173,
-            "tokens": 1409,
-            "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 19,
-            "duplicatedTokens": 101,
-            "percentage": 10.98,
-            "percentageTokens": 7.17,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
           "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts": {
             "lines": 79,
             "tokens": 607,
             "sources": 1,
             "clones": 2,
-            "duplicatedLines": 22,
-            "duplicatedTokens": 121,
-            "percentage": 27.85,
-            "percentageTokens": 19.93,
+            "duplicatedLines": 21,
+            "duplicatedTokens": 120,
+            "percentage": 26.58,
+            "percentageTokens": 19.77,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1566,13 +1554,13 @@
           },
           "src/plugins/flag-simulation/__tests__/FlagScenario.test.ts": {
             "lines": 188,
-            "tokens": 1888,
+            "tokens": 1883,
             "sources": 1,
             "clones": 2,
             "duplicatedLines": 10,
             "duplicatedTokens": 100,
             "percentage": 5.32,
-            "percentageTokens": 5.3,
+            "percentageTokens": 5.31,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1585,6 +1573,18 @@
             "duplicatedTokens": 144,
             "percentage": 7.32,
             "percentageTokens": 10.2,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagPluginInitialization.test.ts": {
+            "lines": 63,
+            "tokens": 567,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2057,8 +2057,8 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/index.ts": {
-            "lines": 168,
-            "tokens": 1407,
+            "lines": 284,
+            "tokens": 2397,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2994,14 +2994,14 @@
           }
         },
         "total": {
-          "lines": 30379,
-          "tokens": 257240,
+          "lines": 30385,
+          "tokens": 257383,
           "sources": 249,
-          "clones": 245,
-          "duplicatedLines": 1961,
-          "duplicatedTokens": 19835,
-          "percentage": 6.46,
-          "percentageTokens": 7.71,
+          "clones": 244,
+          "duplicatedLines": 1951,
+          "duplicatedTokens": 19784,
+          "percentage": 6.42,
+          "percentageTokens": 7.69,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -3112,14 +3112,14 @@
       }
     },
     "total": {
-      "lines": 30856,
-      "tokens": 262132,
+      "lines": 30862,
+      "tokens": 262275,
       "sources": 255,
-      "clones": 245,
-      "duplicatedLines": 1961,
-      "duplicatedTokens": 19835,
-      "percentage": 6.36,
-      "percentageTokens": 7.57,
+      "clones": 244,
+      "duplicatedLines": 1951,
+      "duplicatedTokens": 19784,
+      "percentage": 6.32,
+      "percentageTokens": 7.54,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -9716,21 +9716,21 @@
     {
       "format": "typescript",
       "lines": 10,
-      "fragment": "\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagInitializationSystem\"",
+      "fragment": "\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagForceApplicationSystem\"",
       "tokens": 0,
       "firstFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagInitializationSystem.ts",
-        "start": 48,
-        "end": 57,
+        "name": "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts",
+        "start": 16,
+        "end": 25,
         "startLoc": {
-          "line": 48,
+          "line": 16,
           "column": 1,
-          "position": 342
+          "position": 55
         },
         "endLoc": {
-          "line": 57,
-          "column": 27,
-          "position": 392
+          "line": 25,
+          "column": 29,
+          "position": 105
         }
       },
       "secondFile": {
@@ -9741,42 +9741,6 @@
           "line": 12,
           "column": 2,
           "position": 42
-        },
-        "endLoc": {
-          "line": 21,
-          "column": 27,
-          "position": 92
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 11,
-      "fragment": "\n\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagForceApplicationSystem\"",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts",
-        "start": 15,
-        "end": 25,
-        "startLoc": {
-          "line": 15,
-          "column": 37,
-          "position": 54
-        },
-        "endLoc": {
-          "line": 25,
-          "column": 29,
-          "position": 105
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagInitializationSystem.ts",
-        "start": 47,
-        "end": 21,
-        "startLoc": {
-          "line": 47,
-          "column": 2,
-          "position": 341
         },
         "endLoc": {
           "line": 21,
@@ -9988,16 +9952,16 @@
       "secondFile": {
         "name": "src/plugins/flag-simulation/services/ColorAssignmentService.ts",
         "start": 35,
-        "end": 110,
+        "end": 41,
         "startLoc": {
           "line": 35,
           "column": 20,
           "position": 264
         },
         "endLoc": {
-          "line": 110,
+          "line": 41,
           "column": 4,
-          "position": 944
+          "position": 383
         }
       }
     },
@@ -10085,12 +10049,12 @@
         "startLoc": {
           "line": 88,
           "column": 50,
-          "position": 926
+          "position": 921
         },
         "endLoc": {
           "line": 93,
           "column": 6,
-          "position": 976
+          "position": 971
         }
       },
       "secondFile": {
@@ -10100,12 +10064,12 @@
         "startLoc": {
           "line": 24,
           "column": 63,
-          "position": 283
+          "position": 278
         },
         "endLoc": {
           "line": 29,
           "column": 7,
-          "position": 333
+          "position": 328
         }
       }
     },

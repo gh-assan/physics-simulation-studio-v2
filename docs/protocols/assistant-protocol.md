@@ -54,7 +54,7 @@
    npm test
    
    # Step 6: Commit safely
-   npm run safe-commit
+   npm run safe-commit -- -m "your commit message here"
    ```
 
 3. **FORBIDDEN Actions:**
@@ -64,6 +64,9 @@
    - ❌ Assuming code is "old" or "legacy" without analysis
    - ❌ Skipping the pre-change safety check
    - ❌ Duplicating test setup code - use `test/helpers/` instead
+   - ❌ Keep dead code or commented-out code
+   - ❌ Ignoring established architectural patterns
+   - ❌ Writing complex solutions when simpler ones suffice
 
 4. **REQUIRED Actions:**
    - ✅ Read and understand existing code before changing it
@@ -114,7 +117,7 @@ Before starting ANY development work, AI assistant MUST:
    npm run pre-change
    ```
 
-3. Acknowledge understanding of protocols by stating:
+4. Acknowledge understanding of protocols by stating:
    "I have read and will follow the mandatory TDD protocol. I will run pre-change checks before making any modifications. I will prioritize good system design, simplicity, and clean code in all implementations."
 
 ## **Consequences of Protocol Violation:**

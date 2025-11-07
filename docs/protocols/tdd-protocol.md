@@ -5,7 +5,7 @@
 ### **Phase 1: Test-First Analysis (ALWAYS START HERE)**
 ```bash
 # 1. Run existing tests BEFORE any changes
-npm test -- -- testPathPatterns="[ComponentName]"
+npm test -- --testPathPattern="ComponentName"
 
 # 2. Document current test state
 echo "Current test status: X passing, Y failing, Z skipped" > change-log.md
@@ -19,6 +19,7 @@ echo "Current test status: X passing, Y failing, Z skipped" > change-log.md
 ### **Phase 2: Change Validation (NEVER SKIP)**
 ```bash
 # Before committing ANY change:
+npm run quality:fix  # Auto-fix linting/formatting issues
 npm run build        # Must pass
 npm test            # All existing tests must still pass
 npm run lint        # Code quality must be maintained

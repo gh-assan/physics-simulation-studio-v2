@@ -1,7 +1,11 @@
 # AI Self-Review Protocol (Enhanced Manual Process)
 
+> Prompt-Friendly Version Available: Use `docs/protocols/ai-self-review-condensed.md` when including this protocol in AI assistant contexts to reduce token load. This file remains the full, canonical reference.
+
 ## Purpose
-Establish a comprehensive, manual AI-driven code review process that creates detailed, actionable review artifacts before any code implementatio## Manual Review Workflow (Assistant Responsibilities## Storage & Traceability
+Establish a comprehensive, manual AI-driven code review process that creates detailed, actionable review artifacts before any code implementation.
+
+## Storage & Traceability
 - Each review file becomes an immutable artifact committed BEFORE implementation changes
 - Multiple reviews per day/task supported with flexible naming: `review-YYYYMMDD-*`
 - Git hook searches recent reviews (7 days) matching branch name, task ID, or date

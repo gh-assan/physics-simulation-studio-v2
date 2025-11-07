@@ -24,7 +24,7 @@ npm test  # Should still pass
 
 #### **3. Commit Safely:**
 ```bash
-npm run safe-commit
+npm run safe-commit -- -m "your commit message" 
 ```
 or use VS Code Task: `🔒 Safe Commit`
 
@@ -42,16 +42,7 @@ or use VS Code Task: `🔒 Safe Commit`
 | `npm run pre-change` | Safety check before changes |
 | `npm run tdd-check` | Verify TDD compliance |
 | `npm run safety-check` | Full validation (TDD + Build + Tests) |
-| `npm run safe-commit` | Commit with safety validation |
-
-### **🔄 VS Code Task Shortcuts:**
-
-- **Ctrl+Shift+P** → "Tasks: Run Task" → Choose safety task
-- Or use Command Palette to run:
-  - `🛡️ Pre-Change Safety Check`
-  - `🧪 TDD Compliance Check` 
-  - `✅ Full Safety Check`
-  - `🔒 Safe Commit`
+| `npm run safe-commit -- -m "your commit message"` | Commit with safety validation |
 
 ### **💡 Protocol Files Reference:**
 

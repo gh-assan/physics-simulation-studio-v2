@@ -132,7 +132,7 @@ class MyCustomRenderer implements IRenderer {
 - `materials.assign()`: Consistent appearance via policies
 - `handle.dispose()`: Explicit cleanup, no memory leaks
 
-See: [Migration Guide](docs/migration/graphicsmanager-to-renderingcontext.md) | [Plugin System](docs/tasks/04-plugin-system.md)
+See: [Migration Guide](docs/migration/graphicsmanager-to-renderingcontext.md) | [Plugin System](docs/tasks/old/04-plugin-system.md)
 
 ---
 

@@ -97,8 +97,8 @@ This protocol is automatically enforced through:
 | `npm run tdd-check`                         | Verify TDD compliance |  
 | `npm run safety-check`                      | Full validation |
 | `npm run safe-commit -- -m "commit message"`| Safe commit with checks |
-| `npm run quality:fix`                       | fix linting issues |
-| `npm run dup:baseline`                      | to update the duplicate baseline |
+| `npm run quality:fix`                       | Fix linting issues |
+| `npm run dup:baseline`                      | Update the duplicate baseline |
 
 ---
 **Protocol Enforcement: ACTIVE**  

@@ -8,6 +8,7 @@ import { ColorAssignmentService } from "./services/ColorAssignmentService";
 import { FlagConstraintSolverSystem } from "./systems/FlagConstraintSolverSystem";
 import { FlagForceApplicationSystem } from "./systems/FlagForceApplicationSystem";
 import { FlagIntegrationSystem } from "./systems/FlagIntegrationSystem";
+import { FlagMetricsSystem } from "./systems/FlagMetricsSystem";
 import { FlagRendererUpdateSystem } from "./systems/FlagRendererUpdateSystem";
 
 export class FlagSimulationPlugin extends BaseSimulationPlugin {
@@ -31,6 +32,7 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
       new FlagForceApplicationSystem(this.world, this),
       new FlagConstraintSolverSystem(this.world, this),
       new FlagIntegrationSystem(this.world, this),
+      new FlagMetricsSystem(this.world, this, this.eventBus),
       new FlagRendererUpdateSystem(this.world, this),
     ];
   }

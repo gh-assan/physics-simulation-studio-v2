@@ -11,10 +11,12 @@ import { FlagForceApplicationSystem } from "./systems/FlagForceApplicationSystem
 import { FlagIntegrationSystem } from "./systems/FlagIntegrationSystem";
 import { FlagMetricsSystem } from "./systems/FlagMetricsSystem";
 import { FlagRendererUpdateSystem } from "./systems/FlagRendererUpdateSystem";
+import { FlagWindSystem } from "./systems/FlagWindSystem";
 
 export class FlagSimulationPlugin extends BaseSimulationPlugin {
   private controlPanelProvider: any;
   public __adaptationSystem: FlagConstraintAdaptationSystem | null = null;
+  public __windSystem: FlagWindSystem | null = null;
 
   constructor(_physicsEngine?: any, _world?: any) {
     super();
@@ -33,7 +35,11 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
     const adaptationSystem = new FlagConstraintAdaptationSystem(this.world, this);
     this.__adaptationSystem = adaptationSystem;
 
+    const windSystem = new FlagWindSystem(this.world, this);
+    this.__windSystem = windSystem;
+
     return [
+      windSystem,
       new FlagForceApplicationSystem(this.world, this),
       new FlagConstraintSolverSystem(this.world, this),
       adaptationSystem,

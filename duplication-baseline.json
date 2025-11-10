@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-10T09:52:05.085Z",
+    "detectionDate": "2025-11-10T09:57:20.342Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -616,15 +616,27 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts": {
+            "lines": 193,
+            "tokens": 1875,
+            "sources": 1,
+            "clones": 34,
+            "duplicatedLines": 238,
+            "duplicatedTokens": 2365,
+            "percentage": 123.32,
+            "percentageTokens": 126.13,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts": {
             "lines": 220,
             "tokens": 1996,
             "sources": 1,
-            "clones": 30,
-            "duplicatedLines": 222,
-            "duplicatedTokens": 2080,
-            "percentage": 100.91,
-            "percentageTokens": 104.21,
+            "clones": 14,
+            "duplicatedLines": 115,
+            "duplicatedTokens": 1053,
+            "percentage": 52.27,
+            "percentageTokens": 52.76,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -633,10 +645,10 @@
             "tokens": 1820,
             "sources": 1,
             "clones": 10,
-            "duplicatedLines": 67,
-            "duplicatedTokens": 624,
-            "percentage": 35.45,
-            "percentageTokens": 34.29,
+            "duplicatedLines": 68,
+            "duplicatedTokens": 652,
+            "percentage": 35.98,
+            "percentageTokens": 35.82,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1492,6 +1504,18 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/flag-simulation/systems/FlagWindSystem.ts": {
+            "lines": 162,
+            "tokens": 1193,
+            "sources": 1,
+            "clones": 4,
+            "duplicatedLines": 63,
+            "duplicatedTokens": 416,
+            "percentage": 38.89,
+            "percentageTokens": 34.87,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/flag-simulation/systems/FlagRendererUpdateSystem.ts": {
             "lines": 49,
             "tokens": 323,
@@ -1508,11 +1532,11 @@
             "lines": 83,
             "tokens": 555,
             "sources": 1,
-            "clones": 4,
-            "duplicatedLines": 62,
-            "duplicatedTokens": 443,
-            "percentage": 74.7,
-            "percentageTokens": 79.82,
+            "clones": 2,
+            "duplicatedLines": 21,
+            "duplicatedTokens": 157,
+            "percentage": 25.3,
+            "percentageTokens": 28.29,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2177,8 +2201,8 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/index.ts": {
-            "lines": 363,
-            "tokens": 3164,
+            "lines": 369,
+            "tokens": 3229,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -3114,14 +3138,14 @@
           }
         },
         "total": {
-          "lines": 31781,
-          "tokens": 269343,
-          "sources": 259,
-          "clones": 269,
-          "duplicatedLines": 2146,
-          "duplicatedTokens": 21597,
-          "percentage": 6.75,
-          "percentageTokens": 8.02,
+          "lines": 32142,
+          "tokens": 272476,
+          "sources": 261,
+          "clones": 279,
+          "duplicatedLines": 2223,
+          "duplicatedTokens": 22345,
+          "percentage": 6.92,
+          "percentageTokens": 8.2,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -3232,14 +3256,14 @@
       }
     },
     "total": {
-      "lines": 32258,
-      "tokens": 274235,
-      "sources": 265,
-      "clones": 269,
-      "duplicatedLines": 2146,
-      "duplicatedTokens": 21597,
-      "percentage": 6.65,
-      "percentageTokens": 7.88,
+      "lines": 32619,
+      "tokens": 277368,
+      "sources": 267,
+      "clones": 279,
+      "duplicatedLines": 2223,
+      "duplicatedTokens": 22345,
+      "percentage": 6.82,
+      "percentageTokens": 8.06,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -6956,6 +6980,330 @@
     {
       "format": "typescript",
       "lines": 8,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 27,
+        "end": 34,
+        "startLoc": {
+          "line": 27,
+          "column": 48,
+          "position": 219
+        },
+        "endLoc": {
+          "line": 34,
+          "column": 6,
+          "position": 287
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 18,
+        "startLoc": {
+          "line": 11,
+          "column": 50,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 18,
+          "column": 7,
+          "position": 114
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    const initialSpeed",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 53,
+        "end": 60,
+        "startLoc": {
+          "line": 53,
+          "column": 67,
+          "position": 463
+        },
+        "endLoc": {
+          "line": 60,
+          "column": 13,
+          "position": 533
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 34,
+        "startLoc": {
+          "line": 11,
+          "column": 50,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 34,
+          "column": 17,
+          "position": 289
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    let",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 77,
+        "end": 84,
+        "startLoc": {
+          "line": 77,
+          "column": 59,
+          "position": 670
+        },
+        "endLoc": {
+          "line": 84,
+          "column": 4,
+          "position": 738
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 18,
+        "startLoc": {
+          "line": 11,
+          "column": 50,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 18,
+          "column": 7,
+          "position": 114
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    // Access wind system through plugin's systems",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 100,
+        "end": 106,
+        "startLoc": {
+          "line": 100,
+          "column": 57,
+          "position": 868
+        },
+        "endLoc": {
+          "line": 106,
+          "column": 47,
+          "position": 924
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 17,
+        "startLoc": {
+          "line": 11,
+          "column": 50,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 17,
+          "column": 6,
+          "position": 102
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n\n",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 129,
+        "end": 137,
+        "startLoc": {
+          "line": 129,
+          "column": 47,
+          "position": 1188
+        },
+        "endLoc": {
+          "line": 137,
+          "column": 1,
+          "position": 1255
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 18,
+        "startLoc": {
+          "line": 11,
+          "column": 50,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 18,
+          "column": 5,
+          "position": 113
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const systems",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 149,
+        "end": 155,
+        "startLoc": {
+          "line": 149,
+          "column": 50,
+          "position": 1358
+        },
+        "endLoc": {
+          "line": 155,
+          "column": 8,
+          "position": 1416
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 17,
+        "startLoc": {
+          "line": 11,
+          "column": 50,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 17,
+          "column": 5,
+          "position": 104
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "\n    const systems = (plugin as any).systems || [];\n    const windSystem = systems.find((s: any) => s.getName?.() === \"FlagWindSystem\");\n\n    expect(windSystem).toBeDefined();\n\n    // Sample wind vectors across many frames and vertices",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 154,
+        "end": 160,
+        "startLoc": {
+          "line": 154,
+          "column": 1,
+          "position": 1412
+        },
+        "endLoc": {
+          "line": 160,
+          "column": 55,
+          "position": 1484
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 106,
+        "end": 112,
+        "startLoc": {
+          "line": 106,
+          "column": 47,
+          "position": 925
+        },
+        "endLoc": {
+          "line": 112,
+          "column": 32,
+          "position": 997
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 12,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const systems = (plugin as any).systems || [];\n    const windSystem = systems.find((s: any) => s.getName?.() === \"FlagWindSystem\");\n\n    expect(windSystem).toBeDefined();\n\n    // Get pattern through telemetry method",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 174,
+        "end": 185,
+        "startLoc": {
+          "line": 174,
+          "column": 51,
+          "position": 1659
+        },
+        "endLoc": {
+          "line": 185,
+          "column": 40,
+          "position": 1785
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 112,
+        "startLoc": {
+          "line": 11,
+          "column": 50,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 112,
+          "column": 32,
+          "position": 997
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    const eventBus",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
+        "start": 50,
+        "end": 57,
+        "startLoc": {
+          "line": 50,
+          "column": 55,
+          "position": 385
+        },
+        "endLoc": {
+          "line": 57,
+          "column": 9,
+          "position": 455
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 34,
+        "startLoc": {
+          "line": 11,
+          "column": 50,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 34,
+          "column": 17,
+          "position": 289
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
       "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    const expectedVertexCount",
       "tokens": 0,
       "firstFile": {
@@ -6974,18 +7322,18 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 57,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 34,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 57,
-          "column": 9,
-          "position": 455
+          "line": 34,
+          "column": 17,
+          "position": 289
         }
       }
     },
@@ -7010,18 +7358,18 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 57,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 34,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 57,
-          "column": 9,
-          "position": 455
+          "line": 34,
+          "column": 17,
+          "position": 289
         }
       }
     },
@@ -7082,18 +7430,18 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 56,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 17,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 56,
+          "line": 17,
           "column": 5,
-          "position": 443
+          "position": 104
         }
       }
     },
@@ -7118,13 +7466,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
         "end": 134,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
           "line": 134,
@@ -7190,25 +7538,25 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 56,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 17,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 56,
+          "line": 17,
           "column": 6,
-          "position": 441
+          "position": 102
         }
       }
     },
     {
       "format": "typescript",
       "lines": 8,
-      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    expect",
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n    expect(meta)",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/__tests__/systems/FlagConstraintAdaptationSystem.test.ts",
@@ -7221,30 +7569,30 @@
         },
         "endLoc": {
           "line": 18,
-          "column": 7,
-          "position": 114
+          "column": 2,
+          "position": 117
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 57,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 18,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 57,
-          "column": 6,
-          "position": 453
+          "line": 18,
+          "column": 2,
+          "position": 117
         }
       }
     },
     {
       "format": "typescript",
       "lines": 9,
-      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n\n",
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const meta = plugin.__internalClothMeta;\n\n    // Run simulation for many frames",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/__tests__/systems/FlagConstraintAdaptationSystem.test.ts",
@@ -7257,23 +7605,23 @@
         },
         "endLoc": {
           "line": 32,
-          "column": 1,
-          "position": 244
+          "column": 34,
+          "position": 246
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 57,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 137,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 57,
-          "column": 5,
-          "position": 452
+          "line": 137,
+          "column": 43,
+          "position": 1257
         }
       }
     },
@@ -7298,18 +7646,18 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 56,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 17,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 56,
+          "line": 17,
           "column": 6,
-          "position": 441
+          "position": 102
         }
       }
     },
@@ -7334,18 +7682,18 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 56,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 17,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 56,
+          "line": 17,
           "column": 6,
-          "position": 441
+          "position": 102
         }
       }
     },
@@ -7387,37 +7735,37 @@
     },
     {
       "format": "typescript",
-      "lines": 7,
-      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const systems",
+      "lines": 8,
+      "fragment": ", async () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n\n    await harness.tick(16);\n\n    const systems = (plugin as any).systems || [];\n    const adaptationSystem",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/__tests__/systems/FlagConstraintAdaptationSystem.test.ts",
         "start": 78,
-        "end": 84,
+        "end": 85,
         "startLoc": {
           "line": 78,
           "column": 40,
           "position": 627
         },
         "endLoc": {
-          "line": 84,
-          "column": 8,
-          "position": 685
+          "line": 85,
+          "column": 17,
+          "position": 708
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 56,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 156,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 56,
-          "column": 5,
-          "position": 443
+          "line": 156,
+          "column": 11,
+          "position": 1439
         }
       }
     },
@@ -7442,18 +7790,18 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 32,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 137,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 32,
-          "column": 34,
-          "position": 246
+          "line": 137,
+          "column": 43,
+          "position": 1257
         }
       }
     },
@@ -7478,18 +7826,18 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 57,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 34,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 57,
-          "column": 9,
-          "position": 455
+          "line": 34,
+          "column": 17,
+          "position": 289
         }
       }
     },
@@ -7514,18 +7862,18 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 57,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 34,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 57,
-          "column": 9,
-          "position": 455
+          "line": 34,
+          "column": 17,
+          "position": 289
         }
       }
     },
@@ -10375,6 +10723,42 @@
     },
     {
       "format": "typescript",
+      "lines": 12,
+      "fragment": ";\n  }\n\n  /**\n   * Arrow function property for conformity with test expectations.\n   * Ensures execute() is own property (hasOwnProperty check passes).\n   */\n  execute = (_entities: any[], _delta: number): void => {\n    const meta = this.plugin.__internalClothMeta;\n    if (!meta) return; // Cloth not initialized yet\n\n    // Lazy-initialize adapter on first run",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagMetricsSystem.ts",
+        "start": 58,
+        "end": 69,
+        "startLoc": {
+          "line": 58,
+          "column": 20,
+          "position": 382
+        },
+        "endLoc": {
+          "line": 69,
+          "column": 40,
+          "position": 447
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagWindSystem.ts",
+        "start": 65,
+        "end": 76,
+        "startLoc": {
+          "line": 65,
+          "column": 17,
+          "position": 373
+        },
+        "endLoc": {
+          "line": 76,
+          "column": 5,
+          "position": 438
+        }
+      }
+    },
+    {
+      "format": "typescript",
       "lines": 10,
       "fragment": "\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagIntegrationSystem\"",
       "tokens": 0,
@@ -10502,13 +10886,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagMetricsSystem.ts",
-        "start": 58,
+        "name": "src/plugins/flag-simulation/systems/FlagWindSystem.ts",
+        "start": 65,
         "end": 49,
         "startLoc": {
-          "line": 58,
-          "column": 20,
-          "position": 382
+          "line": 65,
+          "column": 17,
+          "position": 373
         },
         "endLoc": {
           "line": 49,
@@ -10574,13 +10958,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagMetricsSystem.ts",
-        "start": 58,
+        "name": "src/plugins/flag-simulation/systems/FlagWindSystem.ts",
+        "start": 65,
         "end": 75,
         "startLoc": {
-          "line": 58,
-          "column": 20,
-          "position": 382
+          "line": 65,
+          "column": 17,
+          "position": 373
         },
         "endLoc": {
           "line": 75,
@@ -10610,13 +10994,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagMetricsSystem.ts",
-        "start": 58,
+        "name": "src/plugins/flag-simulation/systems/FlagWindSystem.ts",
+        "start": 65,
         "end": 75,
         "startLoc": {
-          "line": 58,
-          "column": 20,
-          "position": 382
+          "line": 65,
+          "column": 17,
+          "position": 373
         },
         "endLoc": {
           "line": 75,
@@ -11150,18 +11534,18 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
-        "end": 56,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
+        "end": 17,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
-          "line": 56,
+          "line": 17,
           "column": 1,
-          "position": 439
+          "position": 100
         }
       }
     },
@@ -11222,13 +11606,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
         "end": 64,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
           "line": 64,
@@ -12194,13 +12578,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
         "end": 64,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
           "line": 64,
@@ -12230,13 +12614,13 @@
         }
       },
       "secondFile": {
-        "name": "src/plugins/flag-simulation/__tests__/systems/FlagMetricsSystem.test.ts",
-        "start": 50,
+        "name": "src/plugins/flag-simulation/__tests__/systems/FlagWindSystem.test.ts",
+        "start": 11,
         "end": 64,
         "startLoc": {
-          "line": 50,
-          "column": 55,
-          "position": 385
+          "line": 11,
+          "column": 50,
+          "position": 46
         },
         "endLoc": {
           "line": 64,

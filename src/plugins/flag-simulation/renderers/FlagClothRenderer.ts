@@ -30,7 +30,17 @@ export class FlagClothRenderer {
 
   private initializeGeometry(): void {
     const meta = this.plugin.__internalClothMeta;
-    if (!meta) return;
+    if (!meta) {
+      this.plugin?.logger?.error?.("FlagClothRenderer: no cloth metadata available");
+      return;
+    }
+
+    // Debug info switched to logger to comply with logging standards
+    this.plugin?.logger?.info?.("FlagClothRenderer: initializing geometry", {
+      vertexCount: meta.vertexCount,
+      segmentsX: meta.segmentsX,
+      segmentsY: meta.segmentsY,
+    });
 
     // Create geometry using RenderingContext as boundary (imports from @rendering/three)
     this.geometry = new BufferGeometry();
@@ -71,16 +81,47 @@ export class FlagClothRenderer {
 
     this.geometry.setIndex(new BufferAttribute(new Uint32Array(indices), 1));
 
-    // Material with vertex colors (DoubleSide = 2)
-    this.material = new MeshPhongMaterial({
-      vertexColors: true,
-      side: 2,
-      wireframe: false,
-    });
+    // Compute vertex normals so lighting shows cloth (otherwise mesh can appear flat/black)
+    try {
+      this.geometry.computeVertexNormals();
+      this.plugin?.logger?.info?.("FlagClothRenderer: vertex normals computed");
+    } catch (e) {
+      this.plugin?.logger?.warn?.("FlagClothRenderer: failed computing normals", e);
+    }
+
+    // Material: Create through RenderingContext's MaterialPolicyManager for proper integration
+    // Note: We create a custom MeshPhongMaterial directly because we need:
+    // 1. Vertex colors (per-vertex coloring of cloth)
+    // 2. DoubleSide rendering
+    // These require bypassing the policy system which applies entity-based coloring
+    this.material = new MeshPhongMaterial({ vertexColors: true, side: 2 as any, wireframe: false });
+    this.plugin?.logger?.info?.("FlagClothRenderer: material created (vertex colors, DoubleSide)");
 
     // Create mesh
     this.mesh = new Mesh(this.geometry, this.material);
+
+    // Debug: compute bounds to verify mesh geometry is reasonable
+    this.geometry.computeBoundingBox();
+    const bbox = this.geometry.boundingBox;
+    this.plugin?.logger?.info?.("FlagClothRenderer: mesh bounds", {
+      minX: bbox?.min.x,
+      maxX: bbox?.max.x,
+      minY: bbox?.min.y,
+      maxY: bbox?.max.y,
+      minZ: bbox?.min.z,
+      maxZ: bbox?.max.z,
+    });
+
+    this.plugin?.logger?.info?.("FlagClothRenderer: mesh created", {
+      type: this.mesh.type,
+      geometryVertexCount: this.geometry.getAttribute("position")?.count,
+    });
+
     this.ctx.scene.add(this.mesh);
+    this.plugin?.logger?.info?.("FlagClothRenderer: mesh added to scene", {
+      childrenCount: this.ctx.scene.children?.length,
+      parentType: this.mesh.parent?.type,
+    });
   }
 
   update(_scene: any, _delta: number): void {

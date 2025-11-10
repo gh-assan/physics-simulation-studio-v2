@@ -19,10 +19,13 @@ describe("FlagSimulationPlugin - Initialization Order", () => {
   it("should create renderer successfully", () => {
     const harness = PluginTestHarness.for(FlagSimulationPlugin);
 
-    // Renderer should be created
+    // Renderer should be created (access via internal field retained for backward compatibility)
     const plugin = harness.plugin as any;
     expect(plugin.__renderer).toBeDefined();
     expect(plugin.__renderer.mesh).toBeDefined();
+    // Normals should be computed for lighting visibility
+    const normalAttr = plugin.__renderer.geometry.getAttribute("normal");
+    expect(normalAttr).toBeDefined();
   });
 
   it("should have physics systems registered (not initialization system)", () => {
@@ -59,5 +62,7 @@ describe("FlagSimulationPlugin - Initialization Order", () => {
     const plugin = harness.plugin as any;
     const hasRenderer = plugin.__renderer !== undefined;
     expect(hasRenderer).toBe(true);
+    // Confirm normals exist after renderer creation
+    expect(plugin.__renderer.geometry.getAttribute("normal")).toBeDefined();
   });
 });

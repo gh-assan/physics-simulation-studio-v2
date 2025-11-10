@@ -23,6 +23,10 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
   }
 
   protected createSystems(): System[] {
+    // Systems are created before cloth metadata is available.
+    // Metadata will be initialized in createRenderers() following standard plugin pattern.
+    // Systems can safely check for metadata existence and skip early frames if needed.
+
     return [
       new FlagForceApplicationSystem(this.world, this),
       new FlagConstraintSolverSystem(this.world, this),
@@ -32,25 +36,23 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
   }
 
   protected createRenderers(): any[] {
-    // Initialize cloth metadata before creating renderer
-    try {
-      this.initializeClothMetadata();
-      this.logger?.info?.("FlagSimulationPlugin: Cloth metadata initialized successfully");
-    } catch (err) {
-      this.logger?.error?.(`FlagSimulationPlugin: Failed to initialize cloth metadata: ${err}`);
-      return [];
-    }
-
-    // Now create the renderer with metadata available
+    // Initialize cloth metadata here (single point, no fallback).
+    // This follows standard plugin pattern: heavy simulation bootstrap in createRenderers().
     if (!this.__internalClothMeta) {
-      this.logger?.warn?.("FlagSimulationPlugin: No cloth metadata after initialization, cannot create renderer");
-      return [];
+      try {
+        this.initializeClothMetadata();
+        this.__initLocation = "renderers";
+        this.logger?.info?.("FlagSimulationPlugin: Cloth metadata initialized during createRenderers()");
+      } catch (err) {
+        this.logger?.error?.(`FlagSimulationPlugin: Failed to initialize cloth metadata in createRenderers(): ${err}`);
+        return [];
+      }
     }
 
     try {
       const { FlagClothRenderer } = require("./renderers/FlagClothRenderer");
       this.__renderer = new FlagClothRenderer(this.renderingContext, this.world, this);
-      this.logger?.info?.("FlagSimulationPlugin: Renderer created in createRenderers()");
+      this.logger?.info?.("FlagSimulationPlugin: Renderer created");
       return [this.__renderer];
     } catch (err) {
       this.logger?.error?.(`FlagSimulationPlugin: Failed to create renderer: ${err}`);
@@ -69,6 +71,7 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
   /**
    * Initialize cloth metadata.
    * Called in createRenderers() to ensure metadata is available before rendering.
+   * This is the single initialization point following standard plugin pattern.
    */
   private initializeClothMetadata(): void {
     // Extract parameters from plugin.parameterValues or use schema defaults
@@ -148,6 +151,8 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
       shearConstraints,
       bendConstraints,
       colors,
+      width: clothWidth,
+      height: clothHeight,
       // Parameterized values
       damping,
       gravityScale,
@@ -279,6 +284,68 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
 
   public __internalClothMeta: any; // populated by initializeClothMetadata()
   public __renderer: any; // populated by createRenderers()
+  public __initLocation: string | undefined; // records where initialization occurred
+
+  /**
+   * Debug diagnostics: location, size, bounds, sample colors, light count.
+   */
+  public getFlagDiagnostics(): any {
+    const meta = this.__internalClothMeta;
+    const renderer = this.__renderer;
+    if (!meta || !renderer || !renderer.geometry) return undefined;
+
+    // Compute bounds (use cached boundingBox if present else compute)
+    try {
+      renderer.geometry.computeBoundingBox();
+    } catch {
+      /* ignore */
+    }
+    const bbox = renderer.geometry.boundingBox;
+    const bounds = bbox
+      ? {
+          minX: bbox.min.x,
+          maxX: bbox.max.x,
+          minY: bbox.min.y,
+          maxY: bbox.max.y,
+          minZ: bbox.min.z,
+          maxZ: bbox.max.z,
+        }
+      : undefined;
+
+    // Sample first few vertex colors (convert back to 0-255 ints)
+    const colorAttr = renderer.geometry.getAttribute?.("color");
+    const sampleColors: number[][] = [];
+    if (colorAttr) {
+      const arr = colorAttr.array as Float32Array;
+      const sampleCount = Math.min(5, arr.length / 3);
+      for (let i = 0; i < sampleCount; i++) {
+        const r = Math.round(arr[i * 3] * 255);
+        const g = Math.round(arr[i * 3 + 1] * 255);
+        const b = Math.round(arr[i * 3 + 2] * 255);
+        sampleColors.push([r, g, b]);
+      }
+    }
+
+    // Light count in scene
+    let lightCount = 0;
+    try {
+      lightCount = this.renderingContext?.scene?.children?.filter?.((c: any) => c.isLight)?.length || 0;
+    } catch {
+      /* ignore */
+    }
+
+    return {
+      vertexCount: meta.vertexCount,
+      segmentsX: meta.segmentsX,
+      segmentsY: meta.segmentsY,
+      width: meta.width,
+      height: meta.height,
+      position: renderer.mesh?.position || { x: 0, y: 0, z: 0 },
+      bounds,
+      sampleColors,
+      lightCount,
+    };
+  }
 }
 
 export default FlagSimulationPlugin;

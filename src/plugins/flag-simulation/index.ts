@@ -4,6 +4,8 @@ import type { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import type { IParameterSchema } from "@interfaces/IParameterSchema";
 import { createFlagControlPanelProvider } from "./FlagControlPanelProvider";
 import { flagSimulationParameterSchema } from "./parameterSchema";
+import { FlagClothRenderer } from "./renderers/FlagClothRenderer";
+import { ClothConstraintGraph } from "./services/ClothConstraintGraph";
 import { ColorAssignmentService } from "./services/ColorAssignmentService";
 import { FlagConstraintAdaptationSystem } from "./systems/FlagConstraintAdaptationSystem";
 import { FlagConstraintSolverSystem } from "./systems/FlagConstraintSolverSystem";
@@ -53,25 +55,14 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
     // Initialize cloth metadata here (single point, no fallback).
     // This follows standard plugin pattern: heavy simulation bootstrap in createRenderers().
     if (!this.__internalClothMeta) {
-      try {
-        this.initializeClothMetadata();
-        this.__initLocation = "renderers";
-        this.logger?.info?.("FlagSimulationPlugin: Cloth metadata initialized during createRenderers()");
-      } catch (err) {
-        this.logger?.error?.(`FlagSimulationPlugin: Failed to initialize cloth metadata in createRenderers(): ${err}`);
-        return [];
-      }
+      this.initializeClothMetadata();
+      this.__initLocation = "renderers";
+      this.logger?.info?.("FlagSimulationPlugin: Cloth metadata initialized during createRenderers()");
     }
 
-    try {
-      const { FlagClothRenderer } = require("./renderers/FlagClothRenderer");
-      this.__renderer = new FlagClothRenderer(this.renderingContext, this.world, this);
-      this.logger?.info?.("FlagSimulationPlugin: Renderer created");
-      return [this.__renderer];
-    } catch (err) {
-      this.logger?.error?.(`FlagSimulationPlugin: Failed to create renderer: ${err}`);
-      return [];
-    }
+    this.__renderer = new FlagClothRenderer(this.renderingContext, this.world, this);
+    this.logger?.info?.("FlagSimulationPlugin: Renderer created");
+    return [this.__renderer];
   }
 
   /**
@@ -145,7 +136,6 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
     }
 
     // Generate constraints
-    const { ClothConstraintGraph } = require("./services/ClothConstraintGraph");
     const { structuralConstraints, shearConstraints, bendConstraints } = ClothConstraintGraph.generate(segmentsX, segmentsY, clothWidth, clothHeight);
 
     // Generate colors based on stripe mode parameter

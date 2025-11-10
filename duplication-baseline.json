@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-10T09:24:09.185Z",
+    "detectionDate": "2025-11-10T09:33:35.890Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1472,47 +1472,47 @@
             "lines": 49,
             "tokens": 323,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 27,
-            "duplicatedTokens": 162,
-            "percentage": 55.1,
-            "percentageTokens": 50.15,
+            "clones": 1,
+            "duplicatedLines": 9,
+            "duplicatedTokens": 50,
+            "percentage": 18.37,
+            "percentageTokens": 15.48,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts": {
-            "lines": 92,
-            "tokens": 824,
+            "lines": 58,
+            "tokens": 295,
             "sources": 1,
-            "clones": 3,
-            "duplicatedLines": 32,
-            "duplicatedTokens": 191,
-            "percentage": 34.78,
-            "percentageTokens": 23.18,
+            "clones": 4,
+            "duplicatedLines": 42,
+            "duplicatedTokens": 293,
+            "percentage": 72.41,
+            "percentageTokens": 99.32,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts": {
-            "lines": 79,
-            "tokens": 607,
+            "lines": 52,
+            "tokens": 278,
             "sources": 1,
-            "clones": 2,
-            "duplicatedLines": 21,
-            "duplicatedTokens": 120,
-            "percentage": 26.58,
-            "percentageTokens": 19.77,
+            "clones": 3,
+            "duplicatedLines": 39,
+            "duplicatedTokens": 285,
+            "percentage": 75,
+            "percentageTokens": 102.52,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
           "src/plugins/flag-simulation/systems/FlagConstraintSolverSystem.ts": {
-            "lines": 114,
-            "tokens": 892,
+            "lines": 51,
+            "tokens": 260,
             "sources": 1,
             "clones": 2,
-            "duplicatedLines": 20,
-            "duplicatedTokens": 121,
-            "percentage": 17.54,
-            "percentageTokens": 13.57,
+            "duplicatedLines": 28,
+            "duplicatedTokens": 190,
+            "percentage": 54.9,
+            "percentageTokens": 73.08,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1549,6 +1549,18 @@
             "duplicatedTokens": 0,
             "percentage": 0,
             "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/physics/FlagClothPhysicsAdapter.ts": {
+            "lines": 278,
+            "tokens": 2481,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 10,
+            "duplicatedTokens": 102,
+            "percentage": 3.6,
+            "percentageTokens": 4.11,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1735,6 +1747,18 @@
           "src/plugins/flag-simulation/__tests__/FlagColorDeterminism.test.ts": {
             "lines": 38,
             "tokens": 388,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagClothPhysicsAdapter.test.ts": {
+            "lines": 215,
+            "tokens": 1960,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -3042,14 +3066,14 @@
           }
         },
         "total": {
-          "lines": 30774,
-          "tokens": 260836,
-          "sources": 253,
-          "clones": 248,
-          "duplicatedLines": 1971,
-          "duplicatedTokens": 20006,
-          "percentage": 6.4,
-          "percentageTokens": 7.67,
+          "lines": 31143,
+          "tokens": 263787,
+          "sources": 255,
+          "clones": 249,
+          "duplicatedLines": 1985,
+          "duplicatedTokens": 20169,
+          "percentage": 6.37,
+          "percentageTokens": 7.65,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -3160,14 +3184,14 @@
       }
     },
     "total": {
-      "lines": 31251,
-      "tokens": 265728,
-      "sources": 259,
-      "clones": 248,
-      "duplicatedLines": 1971,
-      "duplicatedTokens": 20006,
-      "percentage": 6.31,
-      "percentageTokens": 7.53,
+      "lines": 31620,
+      "tokens": 268679,
+      "sources": 261,
+      "clones": 249,
+      "duplicatedLines": 1985,
+      "duplicatedTokens": 20169,
+      "percentage": 6.28,
+      "percentageTokens": 7.51,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -9728,57 +9752,21 @@
     {
       "format": "typescript",
       "lines": 10,
-      "fragment": " extends System {\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagIntegrationSystem\"",
+      "fragment": "\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagIntegrationSystem\"",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
-        "start": 17,
-        "end": 26,
+        "start": 22,
+        "end": 31,
         "startLoc": {
-          "line": 17,
-          "column": 22,
-          "position": 36
-        },
-        "endLoc": {
-          "line": 26,
-          "column": 24,
-          "position": 92
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagRendererUpdateSystem.ts",
-        "start": 12,
-        "end": 21,
-        "startLoc": {
-          "line": 12,
-          "column": 25,
-          "position": 36
-        },
-        "endLoc": {
-          "line": 21,
-          "column": 27,
-          "position": 92
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": "\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagForceApplicationSystem\"",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts",
-        "start": 16,
-        "end": 25,
-        "startLoc": {
-          "line": 16,
+          "line": 22,
           "column": 1,
-          "position": 55
+          "position": 75
         },
         "endLoc": {
-          "line": 25,
-          "column": 29,
-          "position": 105
+          "line": 31,
+          "column": 24,
+          "position": 125
         }
       },
       "secondFile": {
@@ -9799,68 +9787,32 @@
     },
     {
       "format": "typescript",
-      "lines": 13,
-      "fragment": ";\n  }\n\n  /**\n   * Arrow function property for conformity with test expectations.\n   * Ensures execute() is own property (hasOwnProperty check passes).\n   */\n  execute = (_entities: any[], _delta: number): void => {\n    const meta = this.plugin.__internalClothMeta;\n    if (!meta) return; // Cloth not initialized yet\n\n    // Read parameters from metadata (set by initialization system from schema)\n    const windSpeed",
+      "lines": 12,
+      "fragment": " extends System {\n  private adapter: FlagClothPhysicsAdapter | null = null;\n\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagForceApplicationSystem\"",
       "tokens": 0,
       "firstFile": {
         "name": "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts",
-        "start": 25,
-        "end": 37,
+        "start": 17,
+        "end": 28,
         "startLoc": {
-          "line": 25,
-          "column": 29,
-          "position": 106
+          "line": 17,
+          "column": 27,
+          "position": 51
         },
         "endLoc": {
-          "line": 37,
-          "column": 10,
-          "position": 176
+          "line": 28,
+          "column": 29,
+          "position": 125
         }
       },
       "secondFile": {
         "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
-        "start": 26,
-        "end": 38,
-        "startLoc": {
-          "line": 26,
-          "column": 24,
-          "position": 93
-        },
-        "endLoc": {
-          "line": 38,
-          "column": 8,
-          "position": 163
-        }
-      }
-    },
-    {
-      "format": "typescript",
-      "lines": 10,
-      "fragment": " extends System {\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagConstraintSolverSystem\"",
-      "tokens": 0,
-      "firstFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagConstraintSolverSystem.ts",
         "start": 20,
-        "end": 29,
-        "startLoc": {
-          "line": 20,
-          "column": 27,
-          "position": 36
-        },
-        "endLoc": {
-          "line": 29,
-          "column": 29,
-          "position": 92
-        }
-      },
-      "secondFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagRendererUpdateSystem.ts",
-        "start": 12,
         "end": 21,
         "startLoc": {
-          "line": 12,
-          "column": 25,
-          "position": 36
+          "line": 20,
+          "column": 22,
+          "position": 51
         },
         "endLoc": {
           "line": 21,
@@ -9872,36 +9824,108 @@
     {
       "format": "typescript",
       "lines": 12,
-      "fragment": ";\n  }\n\n  /**\n   * Arrow function property for conformity with test expectations.\n   * Ensures execute() is own property (hasOwnProperty check passes).\n   */\n  execute = (_entities: any[], _delta: number): void => {\n    const meta = this.plugin.__internalClothMeta;\n    if (!meta) return; // Cloth not initialized yet\n\n    // Read iterations from metadata (set by initialization system from schema)",
+      "fragment": ": number): void => {\n    const meta = this.plugin.__internalClothMeta;\n    if (!meta) return; // Cloth not initialized yet\n\n    // Lazy-initialize adapter on first run\n    if (!this.adapter) {\n      const { FlagClothPhysicsAdapter } = require(\"../physics/FlagClothPhysicsAdapter\");\n      this.adapter = new FlagClothPhysicsAdapter(meta);\n    }\n\n    // Use fixed 0.016 delta (16ms) like the original system\n    // Force application doesn't depend on delta timing, so we use fixed value",
       "tokens": 0,
       "firstFile": {
-        "name": "src/plugins/flag-simulation/systems/FlagConstraintSolverSystem.ts",
-        "start": 29,
-        "end": 40,
+        "name": "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts",
+        "start": 35,
+        "end": 46,
         "startLoc": {
-          "line": 29,
-          "column": 29,
-          "position": 93
+          "line": 35,
+          "column": 7,
+          "position": 150
         },
         "endLoc": {
-          "line": 40,
-          "column": 76,
-          "position": 158
+          "line": 46,
+          "column": 75,
+          "position": 245
         }
       },
       "secondFile": {
         "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
-        "start": 26,
-        "end": 37,
+        "start": 38,
+        "end": 49,
         "startLoc": {
-          "line": 26,
-          "column": 24,
-          "position": 93
+          "line": 38,
+          "column": 6,
+          "position": 150
         },
         "endLoc": {
-          "line": 37,
-          "column": 76,
-          "position": 158
+          "line": 49,
+          "column": 77,
+          "position": 245
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 12,
+      "fragment": " extends System {\n  private adapter: FlagClothPhysicsAdapter | null = null;\n\n  constructor(\n    private world: World,\n    private plugin: any\n  ) {\n    super();\n  }\n\n  getName(): string {\n    return \"FlagConstraintSolverSystem\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagConstraintSolverSystem.ts",
+        "start": 20,
+        "end": 31,
+        "startLoc": {
+          "line": 20,
+          "column": 27,
+          "position": 51
+        },
+        "endLoc": {
+          "line": 31,
+          "column": 29,
+          "position": 125
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagIntegrationSystem.ts",
+        "start": 20,
+        "end": 21,
+        "startLoc": {
+          "line": 20,
+          "column": 22,
+          "position": 51
+        },
+        "endLoc": {
+          "line": 21,
+          "column": 27,
+          "position": 92
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 18,
+      "fragment": ";\n  }\n\n  /**\n   * Arrow function property for conformity with test expectations.\n   * Ensures execute() is own property (hasOwnProperty check passes).\n   */\n  execute = (_entities: any[], _delta: number): void => {\n    const meta = this.plugin.__internalClothMeta;\n    if (!meta) return; // Cloth not initialized yet\n\n    // Lazy-initialize adapter on first run\n    if (!this.adapter) {\n      const { FlagClothPhysicsAdapter } = require(\"../physics/FlagClothPhysicsAdapter\");\n      this.adapter = new FlagClothPhysicsAdapter(meta);\n    }\n\n    // Delegate constraint solving to adapter",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagConstraintSolverSystem.ts",
+        "start": 31,
+        "end": 48,
+        "startLoc": {
+          "line": 31,
+          "column": 29,
+          "position": 126
+        },
+        "endLoc": {
+          "line": 48,
+          "column": 42,
+          "position": 242
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/systems/FlagForceApplicationSystem.ts",
+        "start": 28,
+        "end": 48,
+        "startLoc": {
+          "line": 28,
+          "column": 29,
+          "position": 126
+        },
+        "endLoc": {
+          "line": 48,
+          "column": 57,
+          "position": 242
         }
       }
     },
@@ -10082,6 +10106,42 @@
           "line": 61,
           "column": 2,
           "position": 600
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ";\n\n    for (let i = 0; i < meta.vertexCount; i++) {\n      // Skip pinned vertices\n      if (meta.pinnedIndices.includes(i)) {\n        velocities",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/physics/FlagClothPhysicsAdapter.ts",
+        "start": 193,
+        "end": 198,
+        "startLoc": {
+          "line": 193,
+          "column": 7,
+          "position": 1608
+        },
+        "endLoc": {
+          "line": 198,
+          "column": 11,
+          "position": 1659
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/physics/FlagClothPhysicsAdapter.ts",
+        "start": 74,
+        "end": 79,
+        "startLoc": {
+          "line": 74,
+          "column": 4,
+          "position": 432
+        },
+        "endLoc": {
+          "line": 79,
+          "column": 9,
+          "position": 483
         }
       }
     },

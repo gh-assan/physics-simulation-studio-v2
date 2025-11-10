@@ -1,6 +1,6 @@
 import type { World } from "@core/World";
 import type { RenderingContext } from "@rendering/RenderingContext";
-import { BufferAttribute, BufferGeometry, Mesh, MeshPhongMaterial } from "@rendering/three";
+import { BufferAttribute, BufferGeometry, CylinderGeometry, Mesh, MeshPhongMaterial } from "@rendering/three";
 
 /**
  * FlagClothRenderer
@@ -17,6 +17,7 @@ export class FlagClothRenderer {
   geometry!: BufferGeometry;
   material!: MeshPhongMaterial;
   mesh!: Mesh;
+  private pole!: Mesh;
   private plugin: any;
 
   constructor(
@@ -44,10 +45,10 @@ export class FlagClothRenderer {
 
     // Create geometry using RenderingContext as boundary (imports from @rendering/three)
     this.geometry = new BufferGeometry();
-
     // Positions attribute (3 floats per vertex)
-    const positionsArray = new Float32Array(meta.positions);
-    const posAttr = new BufferAttribute(positionsArray, 3);
+    // IMPORTANT: Use meta.positions directly (don't create a copy)
+    // The physics system updates this array in-place each frame
+    const posAttr = new BufferAttribute(meta.positions, 3);
     posAttr.needsUpdate = true;
     this.geometry.setAttribute("position", posAttr);
 
@@ -99,6 +100,7 @@ export class FlagClothRenderer {
 
     // Create mesh
     this.mesh = new Mesh(this.geometry, this.material);
+    this.mesh.visible = true; // Ensure mesh is visible
 
     // Debug: compute bounds to verify mesh geometry is reasonable
     this.geometry.computeBoundingBox();
@@ -122,10 +124,54 @@ export class FlagClothRenderer {
       childrenCount: this.ctx.scene.children?.length,
       parentType: this.mesh.parent?.type,
     });
+
+    // Create vertical pole for flag
+    this.createPole(meta);
+  }
+
+  private createPole(meta: any): void {
+    try {
+      // Pole dimensions: thin vertical cylinder
+      const poleRadius = 0.1;
+      const poleHeight = meta.height + 1; // extends from ground to flag attachment
+      const poleGeometry = new CylinderGeometry(poleRadius, poleRadius, poleHeight, 16);
+      const poleMaterial = new MeshPhongMaterial({ color: 0x8b7355 }); // brown wood color
+      this.pole = new Mesh(poleGeometry, poleMaterial);
+      this.pole.visible = true; // Ensure pole is visible
+
+      // Position pole: centered at x=0, z=0 (same as flag)
+      // Top of pole reaches y=meta.height (where flag is pinned)
+      // For a cylinder, position.y is the center, so: center = meta.height - poleHeight/2
+      this.pole.position.set(0, meta.height - poleHeight / 2, 0);
+      this.ctx.scene.add(this.pole);
+      this.plugin?.logger?.info?.("FlagClothRenderer: vertical pole created and added to scene", {
+        height: poleHeight,
+        radius: poleRadius,
+        poleTopY: meta.height,
+        position: `${this.pole.position.x}, ${this.pole.position.y}, ${this.pole.position.z}`,
+      });
+    } catch (e) {
+      this.plugin?.logger?.warn?.("FlagClothRenderer: failed to create pole", e);
+    }
   }
 
   update(_scene: any, _delta: number): void {
     // Update handled by FlagRendererUpdateSystem
+  }
+
+  /**
+   * Clear called when plugin deactivated during switching.
+   * Hides mesh but doesn't destroy - we'll show it again on reactivation.
+   */
+  clear(): void {
+    if (this.mesh) {
+      this.mesh.visible = false;
+      this.plugin?.logger?.info?.("FlagClothRenderer: clear() called - hiding mesh");
+    }
+    if (this.pole) {
+      this.pole.visible = false;
+      this.plugin?.logger?.info?.("FlagClothRenderer: clear() called - hiding pole");
+    }
   }
 
   dispose(): void {
@@ -133,6 +179,13 @@ export class FlagClothRenderer {
     this.material.dispose();
     if (this.mesh.parent) {
       this.mesh.parent.remove(this.mesh);
+    }
+    if (this.pole) {
+      (this.pole.geometry as any).dispose();
+      (this.pole.material as any).dispose();
+      if (this.pole.parent) {
+        this.pole.parent.remove(this.pole);
+      }
     }
   }
 

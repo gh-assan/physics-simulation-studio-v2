@@ -12,9 +12,10 @@ describe("FlagParameterBinding", () => {
     expect(meta).toBeDefined();
 
     // Should read defaults: width=5, height=3, segmentsX=10, segmentsY=6
-    // First vertex starts at -width/2, then drops by cell height
-    expect(meta.positions[0]).toBeCloseTo(-2.5, 5); // first vertex x = -width/2
-    expect(meta.positions[1]).toBeCloseTo(0, 5); // first vertex y = 0
+    // First vertex (top-left) positioned with flag attached to side of pole
+    // poleRadius=0.1, so leftmost vertex x = 0.1 + (-2.5) = -2.4
+    expect(meta.positions[0]).toBeCloseTo(-2.4, 5); // first vertex x = poleRadius - width/2
+    expect(meta.positions[1]).toBeCloseTo(3, 5); // first vertex y = clothHeight (3)
   });
 
   it("reads vertex mass from parameter schema defaults", async () => {

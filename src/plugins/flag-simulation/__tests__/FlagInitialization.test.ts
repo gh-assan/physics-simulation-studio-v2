@@ -20,7 +20,9 @@ describe("FlagSimulationPlugin - Initialization", () => {
     const expectedVertexCount = (segmentsX + 1) * (segmentsY + 1);
     expect(meta.vertexCount).toBe(expectedVertexCount);
     expect(Array.isArray(meta.pinnedIndices)).toBe(true);
-    expect(meta.pinnedIndices.length).toBe(segmentsX + 1);
+    // Pinned indices: LEFT EDGE only (where flag attaches to pole)
+    // One vertex per row: segmentsY + 1 vertices
+    expect(meta.pinnedIndices.length).toBe(segmentsY + 1);
     expect(meta.structuralConstraints).toBeDefined();
     expect(meta.shearConstraints).toBeDefined();
     expect(meta.bendConstraints).toBeDefined();

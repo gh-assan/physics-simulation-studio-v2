@@ -5,14 +5,14 @@
  */
 
 export class ColorAssignmentService {
-  // Predefined color palette (RGB as 0xRRGGBB hex or [r, g, b])
+  // Predefined color palette (RGB as 0xRRGGBB hex or [r, g, b]) - bright colors for visibility
   private static readonly PALETTE = [
-    [0.2, 0.4, 0.8], // blue
-    [0.8, 0.2, 0.2], // red
-    [0.2, 0.8, 0.4], // green
-    [0.8, 0.8, 0.2], // yellow
-    [0.8, 0.4, 0.8], // magenta
-    [0.2, 0.8, 0.8], // cyan
+    [1.0, 0.0, 0.0], // bright red
+    [0.0, 1.0, 0.0], // bright green
+    [0.0, 0.0, 1.0], // bright blue
+    [1.0, 1.0, 0.0], // bright yellow
+    [1.0, 0.0, 1.0], // bright magenta
+    [0.0, 1.0, 1.0], // bright cyan
   ];
 
   private static readonly PRIME1 = 73856093;

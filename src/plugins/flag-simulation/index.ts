@@ -2,10 +2,12 @@ import { BaseSimulationPlugin } from "@core/BaseSimulationPlugin";
 import type { System } from "@core/System";
 import type { CoreServiceBag } from "@interfaces/ICoreServiceBag";
 import type { IParameterSchema } from "@interfaces/IParameterSchema";
+import { BoxGeometry, Mesh, MeshBasicMaterial } from "@rendering/three";
 import { createFlagControlPanelProvider } from "./FlagControlPanelProvider";
 import { flagSimulationParameterSchema } from "./parameterSchema";
 import { FlagClothRenderer } from "./renderers/FlagClothRenderer";
 import { ClothConstraintGraph } from "./services/ClothConstraintGraph";
+import { ClothInitializationService } from "./services/ClothInitializationService";
 import { ColorAssignmentService } from "./services/ColorAssignmentService";
 import { FlagConstraintAdaptationSystem } from "./systems/FlagConstraintAdaptationSystem";
 import { FlagConstraintSolverSystem } from "./systems/FlagConstraintSolverSystem";
@@ -19,6 +21,7 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
   private controlPanelProvider: any;
   public __adaptationSystem: FlagConstraintAdaptationSystem | null = null;
   public __windSystem: FlagWindSystem | null = null;
+  private debugCube: any = null;
 
   constructor(_physicsEngine?: any, _world?: any) {
     super();
@@ -62,7 +65,37 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
 
     this.__renderer = new FlagClothRenderer(this.renderingContext, this.world, this);
     this.logger?.info?.("FlagSimulationPlugin: Renderer created");
+
+    // Add debug red cube at top of flag pole for visibility
+    this.addDebugCube();
+
     return [this.__renderer];
+  }
+
+  private addDebugCube(): void {
+    try {
+      // Create a red cube at the top of the flag (where it's pinned)
+      // Use MeshBasicMaterial which doesn't require lighting
+      const geometry = new BoxGeometry(0.5, 0.5, 0.5); // Larger size for visibility
+      const material = new MeshBasicMaterial({
+        color: 0xff0000, // Red
+        wireframe: false,
+      });
+      this.debugCube = new Mesh(geometry, material);
+
+      // Position at top of flag (center X, at y=0 where it's pinned, z=0)
+      // Make it slightly offset so it's clearly visible
+      this.debugCube.position.set(0, 0.25, 0.5); // Forward and up a bit
+
+      this.renderingContext?.scene.add(this.debugCube);
+      this.logger?.info?.("FlagSimulationPlugin: Red debug cube added at", {
+        position: `${this.debugCube.position.x}, ${this.debugCube.position.y}, ${this.debugCube.position.z}`,
+        color: "red (0xff0000)",
+        material: "MeshBasicMaterial (no lighting needed)",
+      });
+    } catch (err) {
+      this.logger?.warn?.("FlagSimulationPlugin: Failed to add debug cube", err);
+    }
   }
 
   /**
@@ -74,102 +107,43 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
   }
 
   /**
+   * Override setActive to handle plugin switching.
+   * Flag is already hidden by renderer.clear() on deactivation.
+   * Just need to show it again on activation.
+   */
+  setActive(active: boolean): void {
+    if (active) {
+      this.logger?.info?.("FlagSimulationPlugin: Plugin activated, showing flag", {
+        hasRenderer: !!this.__renderer,
+        hasRendererMesh: !!this.__renderer?.mesh,
+        hasDebugCube: !!this.debugCube,
+      });
+      // Show the flag and debug cube
+      if (this.__renderer && this.__renderer.mesh) {
+        this.__renderer.mesh.visible = true;
+        this.logger?.info?.("FlagSimulationPlugin: Set renderer mesh visible=true");
+      }
+      if (this.debugCube) {
+        this.debugCube.visible = true;
+        this.logger?.info?.("FlagSimulationPlugin: Set debug cube visible=true");
+      }
+    } else {
+      this.logger?.info?.("FlagSimulationPlugin: Plugin deactivated");
+      // Don't hide here - let renderer.clear() handle hiding
+      // Just call parent to trigger cleanup
+      super.setActive(active);
+    }
+  }
+
+  /**
    * Initialize cloth metadata.
    * Called in createRenderers() to ensure metadata is available before rendering.
    * This is the single initialization point following standard plugin pattern.
+   * Delegates to ClothInitializationService for clean separation of concerns.
    */
   private initializeClothMetadata(): void {
-    // Extract parameters from plugin.parameterValues or use schema defaults
     const paramValues = (this as any).parameterValues || {};
-
-    // Geometry parameters (from schema with defaults)
-    const segmentsX = paramValues.segmentsX ?? 10;
-    const segmentsY = paramValues.segmentsY ?? 6;
-    const clothWidth = paramValues.width ?? 5;
-    const clothHeight = paramValues.height ?? 3;
-    const vertexMass = paramValues.mass ?? 0.1;
-
-    // Physics parameters (from schema with defaults)
-    const damping = paramValues.damping ?? 0.02;
-    const gravityScale = paramValues.gravityScale ?? 1;
-    const integrator = paramValues.integrator ?? "semi-implicit";
-
-    // Constraint parameters (from schema with defaults)
-    const stiffnessStructural = paramValues.stiffnessStructural ?? 800;
-    const stiffnessShear = paramValues.stiffnessShear ?? 600;
-    const stiffnessBend = paramValues.stiffnessBend ?? 300;
-    const constraintIterations = paramValues.iterations ?? 8;
-
-    // Wind parameters (from schema with defaults)
-    const windSpeed = paramValues.windSpeed ?? 5;
-    const windVariation = paramValues.windVariation ?? 0.3;
-
-    // Visualization parameters (from schema with defaults)
-    const stripeMode = paramValues.stripeMode ?? "horizontal";
-
-    // Compute vertex count
-    const vertexCount = (segmentsX + 1) * (segmentsY + 1);
-
-    // Initialize typed arrays
-    const positions = new Float32Array(vertexCount * 3);
-    const velocities = new Float32Array(vertexCount * 3);
-    const masses = new Float32Array(vertexCount);
-    const forces = new Float32Array(vertexCount * 3);
-
-    // Generate grid positions
-    const cellWidth = clothWidth / segmentsX;
-    const cellHeight = clothHeight / segmentsY;
-    for (let y = 0; y <= segmentsY; y++) {
-      for (let x = 0; x <= segmentsX; x++) {
-        const idx = y * (segmentsX + 1) + x;
-        positions[idx * 3] = x * cellWidth - clothWidth / 2; // centered in x
-        positions[idx * 3 + 1] = -y * cellHeight; // drops downward
-        positions[idx * 3 + 2] = 0;
-        masses[idx] = vertexMass;
-      }
-    }
-
-    // Pinned indices: top row
-    const pinnedIndices: number[] = [];
-    for (let x = 0; x <= segmentsX; x++) {
-      pinnedIndices.push(x);
-    }
-
-    // Generate constraints
-    const { structuralConstraints, shearConstraints, bendConstraints } = ClothConstraintGraph.generate(segmentsX, segmentsY, clothWidth, clothHeight);
-
-    // Generate colors based on stripe mode parameter
-    const colors = ColorAssignmentService.generateByMode(segmentsX, segmentsY, stripeMode);
-
-    // Populate plugin metadata
-    this.__internalClothMeta = {
-      segmentsX,
-      segmentsY,
-      vertexCount,
-      positions,
-      velocities,
-      masses,
-      forces,
-      pinnedIndices,
-      structuralConstraints,
-      shearConstraints,
-      bendConstraints,
-      colors,
-      width: clothWidth,
-      height: clothHeight,
-      // Parameterized values
-      damping,
-      gravityScale,
-      integrator,
-      stiffnessStructural,
-      stiffnessShear,
-      stiffnessBend,
-      constraintIterations,
-      stripeMode,
-      windSpeed,
-      windVariation,
-    };
-
+    this.__internalClothMeta = ClothInitializationService.initializeClothMetadata(paramValues);
     this.logger?.info?.("FlagSimulationPlugin: Cloth metadata initialized");
   }
 

@@ -5,6 +5,7 @@ import type { IParameterSchema } from "@interfaces/IParameterSchema";
 import { createFlagControlPanelProvider } from "./FlagControlPanelProvider";
 import { flagSimulationParameterSchema } from "./parameterSchema";
 import { ColorAssignmentService } from "./services/ColorAssignmentService";
+import { FlagConstraintAdaptationSystem } from "./systems/FlagConstraintAdaptationSystem";
 import { FlagConstraintSolverSystem } from "./systems/FlagConstraintSolverSystem";
 import { FlagForceApplicationSystem } from "./systems/FlagForceApplicationSystem";
 import { FlagIntegrationSystem } from "./systems/FlagIntegrationSystem";
@@ -13,6 +14,7 @@ import { FlagRendererUpdateSystem } from "./systems/FlagRendererUpdateSystem";
 
 export class FlagSimulationPlugin extends BaseSimulationPlugin {
   private controlPanelProvider: any;
+  public __adaptationSystem: FlagConstraintAdaptationSystem | null = null;
 
   constructor(_physicsEngine?: any, _world?: any) {
     super();
@@ -28,9 +30,13 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
     // Metadata will be initialized in createRenderers() following standard plugin pattern.
     // Systems can safely check for metadata existence and skip early frames if needed.
 
+    const adaptationSystem = new FlagConstraintAdaptationSystem(this.world, this);
+    this.__adaptationSystem = adaptationSystem;
+
     return [
       new FlagForceApplicationSystem(this.world, this),
       new FlagConstraintSolverSystem(this.world, this),
+      adaptationSystem,
       new FlagIntegrationSystem(this.world, this),
       new FlagMetricsSystem(this.world, this, this.eventBus),
       new FlagRendererUpdateSystem(this.world, this),

@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-07T23:53:52.467Z",
+    "detectionDate": "2025-11-10T09:24:09.185Z",
     "formats": {
       "typescript": {
         "sources": {
@@ -1541,8 +1541,8 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/renderers/FlagClothRenderer.ts": {
-            "lines": 101,
-            "tokens": 848,
+            "lines": 142,
+            "tokens": 1252,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1576,9 +1576,21 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/plugins/flag-simulation/__tests__/FlagPluginInitializationUnification.test.ts": {
+            "lines": 83,
+            "tokens": 649,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/plugins/flag-simulation/__tests__/FlagPluginInitialization.test.ts": {
-            "lines": 63,
-            "tokens": 567,
+            "lines": 68,
+            "tokens": 623,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -1609,6 +1621,18 @@
             "duplicatedTokens": 1045,
             "percentage": 67.28,
             "percentageTokens": 65.31,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagInitializationPatternRefactor.test.ts": {
+            "lines": 21,
+            "tokens": 139,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -1645,6 +1669,30 @@
             "duplicatedTokens": 1379,
             "percentage": 58.65,
             "percentageTokens": 59.49,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagDiagnostics.test.ts": {
+            "lines": 29,
+            "tokens": 344,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/plugins/flag-simulation/__tests__/FlagControlPanelParameterWiring.test.ts": {
+            "lines": 139,
+            "tokens": 1191,
+            "sources": 1,
+            "clones": 8,
+            "duplicatedLines": 40,
+            "duplicatedTokens": 444,
+            "percentage": 28.78,
+            "percentageTokens": 37.28,
             "newDuplicatedLines": 0,
             "newClones": 0
           },
@@ -2057,8 +2105,8 @@
             "newClones": 0
           },
           "src/plugins/flag-simulation/index.ts": {
-            "lines": 284,
-            "tokens": 2397,
+            "lines": 355,
+            "tokens": 3067,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -2994,14 +3042,14 @@
           }
         },
         "total": {
-          "lines": 30385,
-          "tokens": 257383,
-          "sources": 249,
-          "clones": 244,
-          "duplicatedLines": 1951,
-          "duplicatedTokens": 19784,
-          "percentage": 6.42,
-          "percentageTokens": 7.69,
+          "lines": 30774,
+          "tokens": 260836,
+          "sources": 253,
+          "clones": 248,
+          "duplicatedLines": 1971,
+          "duplicatedTokens": 20006,
+          "percentage": 6.4,
+          "percentageTokens": 7.67,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
@@ -3112,14 +3160,14 @@
       }
     },
     "total": {
-      "lines": 30862,
-      "tokens": 262275,
-      "sources": 255,
-      "clones": 244,
-      "duplicatedLines": 1951,
-      "duplicatedTokens": 19784,
-      "percentage": 6.32,
-      "percentageTokens": 7.54,
+      "lines": 31251,
+      "tokens": 265728,
+      "sources": 259,
+      "clones": 248,
+      "duplicatedLines": 1971,
+      "duplicatedTokens": 20006,
+      "percentage": 6.31,
+      "percentageTokens": 7.53,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
@@ -10934,6 +10982,150 @@
           "line": 47,
           "column": 32,
           "position": 372
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ", () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n    const meta = plugin.__internalClothMeta;\n\n    const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanelParameterWiring.test.ts",
+        "start": 28,
+        "end": 33,
+        "startLoc": {
+          "line": 28,
+          "column": 74,
+          "position": 189
+        },
+        "endLoc": {
+          "line": 33,
+          "column": 6,
+          "position": 243
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanelParameterWiring.test.ts",
+        "start": 11,
+        "end": 16,
+        "startLoc": {
+          "line": 11,
+          "column": 71,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 16,
+          "column": 36,
+          "position": 100
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ", () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n    const meta = plugin.__internalClothMeta;\n\n    const initialDamping",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanelParameterWiring.test.ts",
+        "start": 44,
+        "end": 49,
+        "startLoc": {
+          "line": 44,
+          "column": 71,
+          "position": 329
+        },
+        "endLoc": {
+          "line": 49,
+          "column": 15,
+          "position": 385
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanelParameterWiring.test.ts",
+        "start": 11,
+        "end": 33,
+        "startLoc": {
+          "line": 11,
+          "column": 71,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 33,
+          "column": 15,
+          "position": 245
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ", () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n    const meta = plugin.__internalClothMeta;\n\n    const initialStiffness",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanelParameterWiring.test.ts",
+        "start": 60,
+        "end": 65,
+        "startLoc": {
+          "line": 60,
+          "column": 59,
+          "position": 469
+        },
+        "endLoc": {
+          "line": 65,
+          "column": 17,
+          "position": 525
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanelParameterWiring.test.ts",
+        "start": 11,
+        "end": 33,
+        "startLoc": {
+          "line": 11,
+          "column": 71,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 33,
+          "column": 15,
+          "position": 245
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ", () => {\n    const harness = PluginTestHarness.for(FlagSimulationPlugin);\n    const plugin = harness.plugin as any;\n    const meta = plugin.__internalClothMeta;\n\n    const initialIterations",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanelParameterWiring.test.ts",
+        "start": 76,
+        "end": 81,
+        "startLoc": {
+          "line": 76,
+          "column": 73,
+          "position": 609
+        },
+        "endLoc": {
+          "line": 81,
+          "column": 18,
+          "position": 665
+        }
+      },
+      "secondFile": {
+        "name": "src/plugins/flag-simulation/__tests__/FlagControlPanelParameterWiring.test.ts",
+        "start": 11,
+        "end": 33,
+        "startLoc": {
+          "line": 11,
+          "column": 71,
+          "position": 46
+        },
+        "endLoc": {
+          "line": 33,
+          "column": 15,
+          "position": 245
         }
       }
     },

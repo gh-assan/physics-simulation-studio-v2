@@ -231,8 +231,12 @@ export class FlagSimulationPlugin extends BaseSimulationPlugin {
     // Update cloth metadata if it exists (dynamic updates without reinitialization)
     const meta = this.__internalClothMeta;
     if (meta) {
-      // Map parameter ID to metadata field (they usually match)
-      const fieldName = parameterId;
+      // Map parameter ID to metadata field name (handle special cases where they differ)
+      const parameterIdToMetadataFieldMap: Record<string, string> = {
+        iterations: "constraintIterations", // Special case: schema uses "iterations", metadata uses "constraintIterations"
+      };
+
+      const fieldName = parameterIdToMetadataFieldMap[parameterId] || parameterId;
       if (fieldName in meta) {
         (meta as any)[fieldName] = value;
       }

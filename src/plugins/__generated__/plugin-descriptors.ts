@@ -3,10 +3,18 @@
    Deterministic output: alphabetical by id.
 */
 import { IPluginDescriptor } from "@interfaces/IPluginDescriptor";
+import { FlagSimulationPlugin } from "@plugins/flag-simulation";
 import { RigidBodyPlugin } from "@plugins/rigid-body";
 import { SolarSystemPlugin } from "@plugins/solar-system";
 
 export const GENERATED_PLUGINS: IPluginDescriptor[] = [
+  {
+    id: "flag-simulation",
+    displayName: "Flag Simulation (Cloth + Pole)",
+    exportName: "FlagSimulationPlugin",
+    factory: ({ physicsEngine, world }) =>
+      new FlagSimulationPlugin(physicsEngine, world) as any,
+  },
   {
     id: "rigid-body",
     displayName: "Rigid Body Physics",

@@ -1,8 +1,8 @@
 import { Entity } from "@core/Entity";
 import { World } from "@core/World";
-import RAPIER from "@dimforge/rapier3d-compat";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { PhysicsBody, Position, Rotation, Shape } from "../components";
+import { RAPIER } from "../rapier";
 
 /**
  * ensureGroundPlane

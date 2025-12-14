@@ -26,7 +26,8 @@ describe("Runtime Config Event Emission (Task25)", () => {
     // We simulate a parameter change using UIManager internal state approach: directly call provider.updateParameter.
     // Access plugin instances through registry (may throw if plugin not yet ready).
     const plugins = studio.pluginRegistry.getPlugins();
-    const rb = plugins.find((p: any) => p.getControlPanelProvider?.());
+    // Find RigidBodyPlugin specifically (it emits both runtime-config-changed and physics-settings-changed)
+    const rb = plugins.find((p: any) => p.getName?.() === "Rigid Body Plugin" && p.getControlPanelProvider?.());
     expect(rb).toBeTruthy();
     const provider = rb && rb.getControlPanelProvider ? rb.getControlPanelProvider() : undefined;
     expect(provider).toBeTruthy();

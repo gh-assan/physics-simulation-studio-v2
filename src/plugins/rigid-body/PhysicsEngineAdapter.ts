@@ -1,6 +1,7 @@
-import RAPIER, { World as RapierWorld } from "@dimforge/rapier3d-compat";
+import type { World as RapierWorld } from "@dimforge/rapier3d-compat";
 import { ILogger } from "@interfaces/ILogger";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
+import { RAPIER } from "./rapier";
 
 /**
  * Rapier-backed implementation of IPhysicsEngine for rigid-body physics simulation

@@ -10,6 +10,7 @@ export function setupStudioEventBridges(studio: Studio) {
   const bus = studio.eventBus;
   const rendering = studio.rendering;
   const logger = studio.logger;
+  const world = (studio as any).world;
 
   const flashCollision = (payload: any) => {
     const ids: string[] = [];
@@ -80,6 +81,12 @@ export function setupStudioEventBridges(studio: Studio) {
         }
 
         // Activate new plugin
+        try {
+          world?.setOwnershipContext?.(pluginName);
+        } catch (e) {
+          logger.warn?.("PluginActivationBridge: failed to set world ownership context", e);
+        }
+
         if (target?.setActive) {
           try {
             target.setActive(true);

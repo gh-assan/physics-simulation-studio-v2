@@ -1,11 +1,34 @@
+import { OwnedByPlugin } from "./components/OwnedByPlugin";
 import { Entity } from "./Entity";
 import { System } from "./System";
 
 export class World {
   private entities: Entity[] = [];
   private systems: System[] = [];
+  private ownershipContext: string | null = null;
+
+  private getOwnedBy(entity: Entity): OwnedByPlugin | undefined {
+    for (const component of entity.componentsIter()) {
+      if (component instanceof OwnedByPlugin) return component;
+    }
+    return undefined;
+  }
+
+  public setOwnershipContext(ownerId: string | null): void {
+    this.ownershipContext = ownerId;
+  }
+
+  public removeEntitiesOwnedBy(ownerId: string): void {
+    this.entities = this.entities.filter((entity) => {
+      const ownedBy = this.getOwnedBy(entity);
+      return ownedBy?.ownerId !== ownerId;
+    });
+  }
 
   public addEntity(entity: Entity): void {
+    if (this.ownershipContext && !this.getOwnedBy(entity)) {
+      entity.addComponent(new OwnedByPlugin(this.ownershipContext));
+    }
     this.entities.push(entity);
   }
 

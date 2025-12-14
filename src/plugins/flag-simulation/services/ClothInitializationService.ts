@@ -111,8 +111,8 @@ export class ClothInitializationService {
         const idxXYZ = idx * 3;
 
         // X: flag extends right from pole
-        // Left edge at poleRadius, extends by clothWidth
-        positions[idxXYZ] = this.POLE_RADIUS + x * cellWidth - clothWidth / 2;
+        // Left edge at poleRadius, extends by clothWidth to the right
+        positions[idxXYZ] = this.POLE_RADIUS + x * cellWidth;
 
         // Y: flag hangs down from top
         // Top row (y=0) at clothHeight, bottom row (y=segmentsY) at y=0

@@ -32,28 +32,26 @@ export class FlagRendererUpdateSystem extends System {
     const renderer = this.plugin.__renderer;
     if (!meta || !renderer) return;
 
-    // Debug logging (every 60 frames)
-    if (this.frameCount % 60 === 0) {
-      // Sample a non-pinned vertex
-      const sampleIdx = meta.segmentsX + 1;
-      this.plugin?.logger?.info?.("FlagRendererUpdateSystem: update", {
-        frame: this.frameCount,
-        sampleVertex: sampleIdx,
-        posX: meta.positions[sampleIdx * 3],
-        posY: meta.positions[sampleIdx * 3 + 1],
-        posZ: meta.positions[sampleIdx * 3 + 2],
-      });
-    }
-
     // Update position buffer from cloth metadata
     const geometry = (renderer as any).geometry;
     if (geometry && geometry.attributes.position) {
       const posAttr = geometry.attributes.position;
-      const positions = posAttr.array as Float32Array;
 
-      // Copy positions from cloth metadata
-      positions.set(meta.positions);
+      // CRITICAL: Mark the buffer attribute as dirty so THREE.js knows to upload changes
       posAttr.needsUpdate = true;
+
+      // Force Three.js to recognize all positions have changed
+      // by updating the version number
+      if (posAttr.version !== undefined) {
+        posAttr.version++;
+      }
+
+      // Recompute vertex normals to account for shape changes
+      try {
+        geometry.computeVertexNormals();
+      } catch (_e) {
+        // Ignore errors
+      }
 
       // Recompute bounding box so THREE.js frustum culling works correctly
       try {
@@ -67,6 +65,15 @@ export class FlagRendererUpdateSystem extends System {
     if (geometry && geometry.attributes.color) {
       const colorAttr = geometry.attributes.color;
       colorAttr.needsUpdate = true;
+    }
+
+    // Debug logging (every 60 frames to show progress)
+    if (this.frameCount % 60 === 0) {
+      const sampleIdx = meta.segmentsX + 1;
+      this.plugin?.logger?.info?.("FlagRendererUpdateSystem: active", {
+        frame: this.frameCount,
+        sampleY: meta.positions[sampleIdx * 3 + 1].toFixed(3),
+      });
     }
   };
 }

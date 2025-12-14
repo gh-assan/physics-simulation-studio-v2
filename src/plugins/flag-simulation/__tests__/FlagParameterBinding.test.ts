@@ -1,40 +1,27 @@
-import { PluginTestHarness } from "@core/plugin-helpers/testing";
 import { describe, expect, it } from "@jest/globals";
-import { FlagSimulationPlugin } from "../index";
+import { setupFlagPlugin } from "./flagTestHarness";
 
 describe("FlagParameterBinding", () => {
   it("reads cloth dimensions from parameter schema defaults", async () => {
-    const harness = PluginTestHarness.for(FlagSimulationPlugin);
-    await harness.tick(16);
-
-    const plugin: any = harness.plugin;
-    const meta = plugin.__internalClothMeta;
+    const { meta } = await setupFlagPlugin();
     expect(meta).toBeDefined();
 
     // Should read defaults: width=5, height=3, segmentsX=10, segmentsY=6
-    // First vertex (top-left) positioned with flag attached to side of pole
-    // poleRadius=0.1, so leftmost vertex x = 0.1 + (-2.5) = -2.4
-    expect(meta.positions[0]).toBeCloseTo(-2.4, 5); // first vertex x = poleRadius - width/2
+    // Flag is side-attached: left edge at poleRadius (0.1), extends right by clothWidth
+    const POLE_RADIUS = 0.1;
+    expect(meta.positions[0]).toBeCloseTo(POLE_RADIUS, 5); // first vertex x = poleRadius (left edge)
     expect(meta.positions[1]).toBeCloseTo(3, 5); // first vertex y = clothHeight (3)
   });
 
   it("reads vertex mass from parameter schema defaults", async () => {
-    const harness = PluginTestHarness.for(FlagSimulationPlugin);
-    await harness.tick(16);
-
-    const plugin: any = harness.plugin;
-    const meta = plugin.__internalClothMeta;
+    const { meta } = await setupFlagPlugin();
     expect(meta).toBeDefined();
     // Default mass = 0.1
     expect(meta.masses[0]).toBeCloseTo(0.1, 5);
   });
 
   it("reads constraint stiffness values from parameter schema", async () => {
-    const harness = PluginTestHarness.for(FlagSimulationPlugin);
-    await harness.tick(16);
-
-    const plugin: any = harness.plugin;
-    const meta = plugin.__internalClothMeta;
+    const { meta } = await setupFlagPlugin();
     expect(meta).toBeDefined();
 
     // Verify constraints exist with expected structure
@@ -50,11 +37,7 @@ describe("FlagParameterBinding", () => {
   });
 
   it("stores parameters in metadata for use by systems", async () => {
-    const harness = PluginTestHarness.for(FlagSimulationPlugin);
-    await harness.tick(16);
-
-    const plugin: any = harness.plugin;
-    const meta = plugin.__internalClothMeta;
+    const { meta } = await setupFlagPlugin();
     expect(meta).toBeDefined();
 
     // Should include configurable parameters:
@@ -72,11 +55,7 @@ describe("FlagParameterBinding", () => {
   });
 
   it("supports stiffness values for structural, shear, and bend", async () => {
-    const harness = PluginTestHarness.for(FlagSimulationPlugin);
-    await harness.tick(16);
-
-    const plugin: any = harness.plugin;
-    const meta = plugin.__internalClothMeta;
+    const { meta } = await setupFlagPlugin();
     expect(meta).toBeDefined();
 
     // Verify stiffness values are stored
@@ -87,11 +66,7 @@ describe("FlagParameterBinding", () => {
   });
 
   it("includes color mode parameter in metadata", async () => {
-    const harness = PluginTestHarness.for(FlagSimulationPlugin);
-    await harness.tick(16);
-
-    const plugin: any = harness.plugin;
-    const meta = plugin.__internalClothMeta;
+    const { meta } = await setupFlagPlugin();
     expect(meta).toBeDefined();
 
     // Color mode (stripeMode) should be accessible

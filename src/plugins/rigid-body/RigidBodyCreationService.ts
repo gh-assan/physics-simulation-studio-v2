@@ -1,6 +1,5 @@
 import { Entity } from "@core/Entity";
 import { getLogger } from "@core/SharedLogger";
-import RAPIER from "@dimforge/rapier3d-compat";
 import { IEntityCreationService } from "@interfaces/IEntityCreationService";
 import { IPhysicsEngine } from "@interfaces/IPhysicsEngine";
 import { PhysicsCreationParamsBase } from "@interfaces/PhysicsCreationParams";
@@ -10,6 +9,7 @@ import { Rotation } from "./components/Rotation";
 import { Shape } from "./components/Shape";
 import { MASS_RANDOMIZE_FLAG, RIGID_BODY_DEFAULT_SEED, RIGID_BODY_MASS_MAX, RIGID_BODY_MASS_MIN } from "./improvements/config";
 import { generateSingleMass } from "./improvements/massRandomizer";
+import { RAPIER } from "./rapier";
 import { buildColliderDesc } from "./shapeSupport";
 
 /**

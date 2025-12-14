@@ -1,5 +1,5 @@
-import RAPIER from "@dimforge/rapier3d-compat";
 import { Shape } from "./components/Shape";
+import { RAPIER } from "./rapier";
 
 /**
  * Resolve graphics geometry type from a Shape component.

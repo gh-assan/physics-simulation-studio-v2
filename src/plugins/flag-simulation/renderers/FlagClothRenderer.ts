@@ -1,6 +1,6 @@
 import type { World } from "@core/World";
 import type { RenderingContext } from "@rendering/RenderingContext";
-import { BufferAttribute, BufferGeometry, CylinderGeometry, Mesh, MeshPhongMaterial } from "@rendering/three";
+import { BufferAttribute, BufferGeometry, CylinderGeometry, Mesh, MeshPhongMaterial, MeshStandardMaterial } from "@rendering/three";
 
 /**
  * FlagClothRenderer
@@ -90,13 +90,15 @@ export class FlagClothRenderer {
       this.plugin?.logger?.warn?.("FlagClothRenderer: failed computing normals", e);
     }
 
-    // Material: Create through RenderingContext's MaterialPolicyManager for proper integration
-    // Note: We create a custom MeshPhongMaterial directly because we need:
-    // 1. Vertex colors (per-vertex coloring of cloth)
-    // 2. DoubleSide rendering
-    // These require bypassing the policy system which applies entity-based coloring
-    this.material = new MeshPhongMaterial({ vertexColors: true, side: 2 as any, wireframe: false });
-    this.plugin?.logger?.info?.("FlagClothRenderer: material created (vertex colors, DoubleSide)");
+    // Material: MeshPhongMaterial with vertex colors
+    // Using emissive color to ensure visibility even without bright lighting
+    this.material = new MeshPhongMaterial({
+      vertexColors: true,
+      side: 2 as any, // DoubleSide
+      wireframe: false,
+      emissive: 0x333333, // Slight emissive to ensure visibility
+    });
+    this.plugin?.logger?.info?.("FlagClothRenderer: material created (vertex colors, DoubleSide, emissive)");
 
     // Create mesh
     this.mesh = new Mesh(this.geometry, this.material);
@@ -133,9 +135,12 @@ export class FlagClothRenderer {
     try {
       // Pole dimensions: thin vertical cylinder
       const poleRadius = 0.1;
-      const poleHeight = meta.height + 1; // extends from ground to flag attachment
+      const poleHeight = meta.height + 0.5; // slightly taller than cloth for visual clarity
       const poleGeometry = new CylinderGeometry(poleRadius, poleRadius, poleHeight, 16);
-      const poleMaterial = new MeshPhongMaterial({ color: 0x8b7355 }); // brown wood color
+      const poleMaterial = new MeshPhongMaterial({
+        color: 0x8b7355, // brown wood color
+        emissive: 0x4a4a4a, // Slight emissive for visibility
+      });
       this.pole = new Mesh(poleGeometry, poleMaterial);
       this.pole.visible = true; // Ensure pole is visible
 

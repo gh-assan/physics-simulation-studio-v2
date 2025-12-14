@@ -289,10 +289,7 @@ export class RigidBodyPlugin extends BaseSimulationPlugin {
 
   public setActive(active: boolean): void {
     if (!active) {
-      const entities = this.ecsWorld.getEntities();
-      for (const entity of entities) {
-        this.ecsWorld.removeEntity(entity.id);
-      }
+      this.ecsWorld.removeEntitiesOwnedBy(this.getName());
     }
   }
 }

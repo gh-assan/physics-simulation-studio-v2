@@ -1,0 +1,6 @@
+{
+  "id": "game-of-life",
+  "main": "./src/plugins/game-of-life/index.ts",
+  "exportName": "GameOfLifePlugin",
+  "displayName": "Game of Life"
+}

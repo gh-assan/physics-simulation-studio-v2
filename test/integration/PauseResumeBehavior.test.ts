@@ -19,14 +19,23 @@ describe("Runtime Pause/Resume Behavior (Task 15)", () => {
 
   afterEach(() => studio.pause());
 
-  it("freezes motion while paused and resumes falling after resume", () => {
-    (studio as any).buildScene("tower", {
+  it("freezes motion while paused and resumes falling after resume", async () => {
+    // Make the test deterministic: explicitly activate the Rigid Body plugin so a scene builder is available.
+    const rb = studio.pluginRegistry.getPlugins().find((p: any) => p.getName?.().includes("Rigid Body"));
+    expect(rb).toBeDefined();
+    studio.eventBus.publish("plugin-changed" as any, { pluginName: rb!.getName() });
+    await Promise.resolve();
+
+    const result = await studio.buildScene("tower", {
       rows: 1,
       blocksPerRow: 1,
       spacing: 1,
     });
-    const entity = studio.world.getEntities()[0];
-    const posComp = entity.getComponent(Position)!;
+    expect(result.success).toBe(true);
+
+    const entity = studio.world.getEntities().find((e) => e.getComponent(Position));
+    expect(entity).toBeDefined();
+    const posComp = entity!.getComponent(Position)!;
     const initialY = posComp.y;
 
     // Advance some frames while running

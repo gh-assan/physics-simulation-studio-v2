@@ -22,13 +22,16 @@ describe("Runtime Config Event Emission (Task25)", () => {
 
     await studio.start();
 
-    // Find the rigid body plugin's provider by invoking getControlPanelState mutation indirectly.
-    // We simulate a parameter change using UIManager internal state approach: directly call provider.updateParameter.
-    // Access plugin instances through registry (may throw if plugin not yet ready).
+    // Make deterministic: explicitly pick the Rigid Body plugin (other plugins may also expose a provider).
     const plugins = studio.pluginRegistry.getPlugins();
-    const rb = plugins.find((p: any) => p.getControlPanelProvider?.());
+    const rb = plugins.find((p: any) => p.getName?.().includes("Rigid Body"));
     expect(rb).toBeTruthy();
-    const provider = rb && rb.getControlPanelProvider ? rb.getControlPanelProvider() : undefined;
+
+    // Activate it so its control-panel-driven runtime changes are applied in the expected context.
+    studio.eventBus.publish("plugin-changed" as any, { pluginName: (rb as any).getName?.() });
+    await Promise.resolve();
+
+    const provider = (rb as any).getControlPanelProvider ? (rb as any).getControlPanelProvider() : undefined;
     expect(provider).toBeTruthy();
 
     // Trigger a gravityX parameter update

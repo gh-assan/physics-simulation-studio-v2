@@ -1,0 +1,6 @@
+{
+  "id": "waves",
+  "main": "./src/plugins/waves/index.ts",
+  "exportName": "WavesPlugin",
+  "displayName": "Wave Equation (2D Surface)"
+}

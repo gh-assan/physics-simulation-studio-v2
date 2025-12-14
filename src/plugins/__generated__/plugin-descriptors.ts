@@ -6,6 +6,7 @@ import { IPluginDescriptor } from "@interfaces/IPluginDescriptor";
 import { GameOfLifePlugin } from "@plugins/game-of-life";
 import { RigidBodyPlugin } from "@plugins/rigid-body";
 import { SolarSystemPlugin } from "@plugins/solar-system";
+import { WavesPlugin } from "@plugins/waves";
 
 export const GENERATED_PLUGINS: IPluginDescriptor[] = [
   {
@@ -28,5 +29,12 @@ export const GENERATED_PLUGINS: IPluginDescriptor[] = [
     exportName: "SolarSystemPlugin",
     factory: ({ physicsEngine, world }) =>
       new SolarSystemPlugin(physicsEngine, world) as any,
+  },
+  {
+    id: "waves",
+    displayName: "Wave Equation (2D Surface)",
+    exportName: "WavesPlugin",
+    factory: ({ physicsEngine, world }) =>
+      new WavesPlugin(physicsEngine, world) as any,
   },
 ];

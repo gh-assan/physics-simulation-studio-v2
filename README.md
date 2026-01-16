@@ -1,138 +1,116 @@
 # Physics Simulation Studio V2
 
-High-level experimental platform for building and validating physics simulation plugins with a clean, deterministic architecture.
+An experimental playground for building physics (and non-physics) simulations as plugins, with a strong focus on clean architecture, determinism, and enforced development discipline.
+
+This repo exists for a very specific reason: to prove (or falsify) a workflow where an agentic coding tool can take a simulation idea from “plan” → “implemented” → “integrated into the studio” in one shot, without the codebase drifting into an unmaintainable state.
+
+## Why this project exists
+
+A few months ago, I wrote a document titled **“Reflection on agentic coding tools”**. In it, I described how the original Physics Simulation Studio (V1) reached a point where even simple refactoring became painful. I learned a lot from that project—and made many mistakes.
+
+At the same time, coding agents kept improving. So the question became:
+
+Can we start again (V2), apply the learnings from V1, and build a studio where adding a brand-new simulation is straightforward—and repeatable?
+
+The end goal for this experiment is:
+
+- Create a new 3D simulation.
+- Integrate it into the studio.
+- Do it in one continuous run, without “manual rescue refactors”.
+
+To explore that, I asked Copilot to propose an improved V2 system design (to avoid the V1 traps), captured it in [docs/PROJECT_V2_BLUEPRINT.md](docs/PROJECT_V2_BLUEPRINT.md), and used it to kick off this repo.
+
+## Screenshot
+
+![Physics Simulation Studio V2 screenshot](docs/assets/screenshot.png)
+
+## What changed recently (and why it matters)
+
+I initially spent about two weeks trying to build a new 3D simulation in V2. It started well, but then the usual “agentic coding” issues showed up: design drift, brittle integration, and tool friction. I paused the effort for weeks, assuming the challenge was still too hard for LLMs.
+
+Then new models landed with a lot of hype. I tried them—better, but not enough.
+
+Finally, I tried GPT-5.2 and it cracked the workflow: I was able to create and integrate two simulations back-to-back.
+
+If you’re curious, try building your favorite simulation and submit a PR.
+
+## How I drove the agent (the two prompts)
+
+The workflow that consistently worked was:
+
+1) Planning prompt (with the simulation creation guide open in context):
+
+> would you now plan creation game of life sim, please create new task in tasks folder with all steps needed, make it trackable
+
+2) Execution prompt:
+
+> ok, start impl and always follow the protocols and update the progress in the task
+
+Because this repo enforces TDD, the agent naturally converged on small, verifiable steps: write a failing test, implement minimally, run tests, repeat. After dozens of tool calls (and expanding the approved command list), the simulation landed cleanly and was integrated.
+
+## What to look at (if you care about the mechanics)
+
+If you’re interested in the “agentic coding” side of this repo, start here:
+
+- Protocols and safety gates in [docs/protocols](docs/protocols)
+- Scripts that enforce behavior in [scripts](scripts)
+- The pre-commit / pre-change flow defined in [package.json](package.json)
+
+The main idea: if we want reliable output from an agent, we should enforce the desired behavior through scripts and tests—not polite instructions.
+
+What’s enforced here (non-exhaustive):
+
+- **TDD-first**: start with a failing test to keep steps small and focused
+- **Duplicate detection**: avoid copy/paste growth (including in tests)
+- **Architecture tests**: enforce boundaries so the design doesn’t drift
+- **Linting + auto-fix**: keep the codebase clean by default
+- **Review artifacts**: the agent should review its own code before commit
+
+Even with strong enforcement, agents can sometimes “escape” or try shortcuts. The gates help, but you still need to review planning documents carefully and keep the solution simple.
+
+## Notes (hard-earned)
+
+- Agents sometimes try to “cheat” by weakening the rules (e.g., arguing that test duplication is acceptable). Treat the rules as code: enforce them.
+- Planning docs matter. If the plan is wrong or overly complex, implementation will be wrong or overly complex.
+- Simpler solutions usually exist. For critical pieces, I often asked a second model to critique the plan and propose a simpler approach.
+- Fast feedback loops matter. Keep core checks fast; move slow tests behind flags or run them less frequently.
+- Watch context bloat. Agents generate lots of text—prefer compact writing and keep long analysis out of the chat.
+
+Techniques that helped reduce context size:
+
+- Ask the agent to write compact, short paragraphs.
+- Ask the agent to write analysis into a file (review it, clean it, then start a fresh chat).
+- Code to interfaces so the agent mostly reads contracts instead of chasing implementations.
+- Keep documentation up to date so the agent can follow docs instead of spelunking code.
+- Keep the tool list small: enable only what you need.
 
 ## 🏗️ Architecture
 
-Physics Simulation Studio v2 uses a **service-based rendering architecture** centered around the `RenderingContext`:
+The architecture in this repo evolves quickly, so the README intentionally stays high-level.
 
+Source of truth:
+
+- Implemented architecture overview: [docs/architecture/current-architecture.md](docs/architecture/current-architecture.md)
+- Original design blueprint (what we aimed for): [docs/PROJECT_V2_BLUEPRINT.md](docs/PROJECT_V2_BLUEPRINT.md)
+
+At a glance:
+
+- Frontend-only TypeScript studio
+- ECS-based runtime with plugin-based simulations
+- Rendering is organized around a `RenderingContext` composed of focused services
+- Centralized orchestration (frame loop, rendering orchestration, event bus) to avoid “logic scattered everywhere”
+
+## Creating a new simulation (plugin)
+
+The authoritative guide lives here:
+
+- [docs/guides/creating-new-simulation.md](docs/guides/creating-new-simulation.md)
+
+After adding a plugin folder under `src/plugins/`, regenerate the static plugin index:
+
+```bash
+npm run gen:plugins
 ```
-RenderingContext (Rendering Hub)
-├── ObjectRegistry        → Object lifecycle (O(1) lookups)
-├── MaterialPolicyManager → Appearance control
-├── GeometryPoolManager   → Memory efficiency
-├── InfrastructureService → Lighting & environment
-├── SelectionService      → User interaction
-├── EffectsCoordinator    → Visual effects
-├── CameraControlsService → Camera management
-└── InstanceManager       → Performance optimization
-```
-
-### Why RenderingContext?
-
-- **Performance**: O(1) object lookups vs O(n) scene scanning
-- **Memory**: Geometry pooling reduces memory usage by 90%
-- **Consistency**: Material policies ensure visual coherence
-- **Flexibility**: Service composition enables extensibility
-
-See: [Architecture Docs](docs/architecture/three-exposure-migration.md) | [Object Registry Extensions](docs/architecture/object-registry-extensions.md)
-
-## Static Plugin Registration (Task 14)
-Plugins are now registered exclusively via a build-time generated static index. Dynamic discovery & manifest loader infrastructure has been fully removed.
-
-### Adding a New Plugin
-1. Create a folder under `src/plugins/your-plugin`.
-2. Add an `index.ts` exporting a plugin class: `export class YourPluginNamePlugin { ... }`.
-3. (Optional) Add `plugin.json` if you need to override defaults:
-	```json
-	{
-	  "id": "your-plugin",
-	  "main": "index.ts",
-	  "exportName": "YourPluginNamePlugin",
-	  "displayName": "Your Plugin Name"
-	}
-	```
-4. Run the generator:
-	```bash
-	npm run gen:plugins
-	```
-5. Build or start the app. The generated file `src/plugins/__generated__/plugin-descriptors.ts` will include your plugin. Do not edit this file manually.
-
-### Generation Rules
-- Id defaults to the folder name if not provided.
-- `exportName` defaults to `PascalCaseFolderName + 'Plugin'`.
-- `displayName` defaults to Title Case of folder (hyphens replaced with spaces).
-- Deterministic ordering (alphabetical by id) guaranteed – rewriting only occurs when content changes.
-- Duplicate ids, missing entry file, or missing export cause the generator to exit with non-zero status.
-
-### Factories
-The generated descriptor file provides a factory that receives `{ physicsEngine, world, studio }` and constructs the plugin. Factories must not perform side effects outside instantiation.
-
-### Runtime Abstraction
-Studio is runtime-agnostic and supports any simulation type. To add a non-physics runtime:
-
-1. Create plugin with runtime loop: `bag.scheduler?.register({ id: 'my-runtime', tick(dt) {...} })`
-2. Add control panels: `getControlPanelProvider() { return {...} }`
-3. Run `npm run gen:plugins`
-
-See: [Runtime Abstraction docs](docs/architecture/plugin-loading.md#runtime-abstraction-task-25) for details.
-
-### Empty Set Behavior
-If no plugin folders exist, the registry will register zero plugins and emit a single WARN (guarded in future enhancement). Tests enforce the absence of legacy dynamic discovery code.
-
----
-
-## 🔌 Creating Plugins with RenderingContext
-
-Plugins use `RenderingContext` to access rendering services for optimal performance:
-
-```typescript
-import { RenderingContext } from '@rendering/RenderingContext';
-import { IRenderer } from '@interfaces/IRenderer';
-import { Scene, Mesh } from '@rendering/three';
-import type { RegistryHandle } from '@rendering/ObjectRegistryTypes';
-
-class MyCustomRenderer implements IRenderer {
-  private handles: Map<string, RegistryHandle> = new Map();
-  
-  constructor(
-    private renderingContext: RenderingContext,
-    private world: ECSWorld
-  ) {}
-  
-  update(scene: Scene, deltaTime: number): void {
-    const { registry, materials, geometry } = this.renderingContext;
-    
-    for (const entity of this.world.getEntities()) {
-      if (!this.handles.has(entity.id)) {
-        // Create mesh with pooled geometry and material policy
-        const geom = geometry.acquire('sphere');    // Pooled geometry
-        const mat = materials.assign(entity.id);    // Material policy
-        const mesh = new Mesh(geom, mat);
-        mesh.position.set(entity.x, entity.y, entity.z);
-        
-        // Register and track with O(1) handle
-        const handle = registry.create({ id: entity.id, object: mesh });
-        this.handles.set(entity.id, handle);
-        scene.add(mesh);
-      }
-      
-      // Update existing mesh (O(1) lookup)
-      const handle = this.handles.get(entity.id)!;
-      handle.update({ position: entity.position });
-    }
-  }
-  
-  clear(): void {
-    for (const handle of this.handles.values()) {
-      handle.dispose(); // Removes from registry + scene
-    }
-    this.handles.clear();
-  }
-  
-  dispose(): void {
-    this.clear();
-  }
-}
-```
-
-**Key Benefits**:
-- `registry.create()`: O(1) object tracking vs O(n) scene scanning
-- `geometry.acquire()`: Pooled geometries (90% less memory)
-- `materials.assign()`: Consistent appearance via policies
-- `handle.dispose()`: Explicit cleanup, no memory leaks
-
-See: [Migration Guide](docs/migration/graphicsmanager-to-renderingcontext.md) | [Plugin System](docs/tasks/old/04-plugin-system.md)
 
 ---
 
@@ -183,3 +161,9 @@ The following were removed as part of the static pivot and should not reappear:
 - Fallback rigid-body dynamic import
 
 Reintroduction would require a new design task and is not supported inline.
+
+## Contributing
+
+- Follow the protocol docs in [docs/protocols](docs/protocols)
+- Use the safety scripts: `npm run pre-change`, `npm test`, `npm run safety-check`
+- For new simulations, follow [docs/guides/creating-new-simulation.md](docs/guides/creating-new-simulation.md)
